@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -8,7 +8,7 @@
     "polices/provisoires-iisr/IISR2002-L4-fonce-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 18,
+  "nombre_panneaux": 24,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -510,6 +510,189 @@
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ]
+    },
+    {
+      "code": "D61a_D974",
+      "famille": "d60",
+      "type_iisr": "D61a",
+      "chemin": "direction/d60/D61a_D974.svg",
+      "largeur_mm_svg": 425.14,
+      "hauteur_mm_svg": 175.0,
+      "dimensions_reelles_mm": [
+        2125.7,
+        875.0
+      ],
+      "viewbox": "0 0 42514.0 17500.0",
+      "polices": [
+        "L1",
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "d61a --hb 100 --cartouche \"D 974\" --registre \"vert:BEAUNE:38\" --registre \"blanc:NUITS S^T GEORGES:22\\nGEVREY-CHAMBERTIN:12\"",
+      "taille_octets": 47766,
+      "sha256": "d9376024b54e9a854823cab84b098b337c4b4b990a1e70a15bd93e8dc0d54261",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ]
+    },
+    {
+      "code": "D61b_A31",
+      "famille": "d60",
+      "type_iisr": "D61b",
+      "chemin": "direction/d60/D61b_A31.svg",
+      "largeur_mm_svg": 910.78,
+      "hauteur_mm_svg": 310.0,
+      "dimensions_reelles_mm": [
+        4553.9,
+        1550.0
+      ],
+      "viewbox": "0 0 91077.9 31000.0",
+      "polices": [
+        "L2"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d61b --hb 200 --cartouche \"E 17\" --cartouche \"A 31\" --registre \"bleu:BEAUNE:38\" --registre \"bleu:NUITS S^T GEORGES:22\"",
+      "taille_octets": 33254,
+      "sha256": "8bc1a779de564c6019d627c285768f48cadefe96c6b61453d87789fabe8ea0f3",
+      "hb_mm": 200.0,
+      "hc_mm": [
+        250.0
+      ]
+    },
+    {
+      "code": "D62a_N274",
+      "famille": "d60",
+      "type_iisr": "D62a",
+      "chemin": "direction/d60/D62a_N274.svg",
+      "largeur_mm_svg": 166.92,
+      "hauteur_mm_svg": 175.0,
+      "dimensions_reelles_mm": [
+        834.6,
+        875.0
+      ],
+      "viewbox": "0 0 16691.6 17500.0",
+      "polices": [
+        "L1",
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d62a --hb 100 --cartouche \"N 274\" --registre \"vert:BEAUNE\" --registre \"blanc:CHENÔVE\\nLONGVIC\"",
+      "taille_octets": 20614,
+      "sha256": "e3d5e8a1015af6fe7f55bf6d7f401d808a5384920647c1a2d84498b402b0e078",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ]
+    },
+    {
+      "code": "D62b_A38",
+      "famille": "d60",
+      "type_iisr": "D62b",
+      "chemin": "direction/d60/D62b_A38.svg",
+      "largeur_mm_svg": 646.6,
+      "hauteur_mm_svg": 394.88,
+      "dimensions_reelles_mm": [
+        3233.0,
+        1974.4
+      ],
+      "viewbox": "0 0 64659.2 39488.0",
+      "polices": [
+        "L2"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d62b --hb 250 --cartouche \"A 38\" --registre \"bleu:DIJON\" --registre \"bleu:SOMBERNON\"",
+      "taille_octets": 21746,
+      "sha256": "1a6ff6e1c59aef4b0b09fc8724053b0d5b27f29ddd8933692c3f863deb4db9ba",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ]
+    },
+    {
+      "code": "D62c_A31",
+      "famille": "d60",
+      "type_iisr": "D62c",
+      "chemin": "direction/d60/D62c_A31.svg",
+      "largeur_mm_svg": 936.02,
+      "hauteur_mm_svg": 586.88,
+      "dimensions_reelles_mm": [
+        4680.1,
+        2934.4
+      ],
+      "viewbox": "0 0 93602.2 58688.0",
+      "polices": [
+        "L2"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d62c --hb 250 --cartouche \"E 17\" --cartouche \"A 31\" --registre \"bleu:DIJON\" --registre \"bleu:NUITS S^T GEORGES\" --fleches 2",
+      "taille_octets": 27478,
+      "sha256": "0800866673b2e892c8a5f8ca4522ef5e4d5f61178a51b2507245c6e60977d24e",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ]
+    },
+    {
+      "code": "D62d_A6",
+      "famille": "d60",
+      "type_iisr": "D62d",
+      "chemin": "direction/d60/D62d_A6.svg",
+      "largeur_mm_svg": 773.0,
+      "hauteur_mm_svg": 428.92,
+      "dimensions_reelles_mm": [
+        3865.0,
+        2144.6
+      ],
+      "viewbox": "0 0 77299.2 42892.8",
+      "polices": [
+        "L2"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d62d --hb 250 --cartouche \"E 15\" --cartouche \"A 6\" --registre \"bleu:BEAUNE\" --fleches 2 --sens-fleches gauche",
+      "taille_octets": 16467,
+      "sha256": "96d27220d895de9b971c9eaac57ff883e155af038c4f5ddd867ed4b838aaa77e",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
       ]
     }
   ]

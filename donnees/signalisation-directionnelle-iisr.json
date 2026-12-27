@@ -1,5 +1,5 @@
 {
-  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43).",
+  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62).",
   "avertissement": "Ce fichier distingue strictement les prescriptions réglementaires issues des textes consolidés présents dans reglementation/ (valeur documentaire, seuls les textes publiés au Journal officiel faisant foi) des ratios géométriques mesurés sur les SVG officiels du Cerema et des usages courants de composition (NF P 98-532). Il est destiné à la simulation visuelle et à la cartographie, non à la fabrication réglementaire certifiée.",
   "sources": [
     {
@@ -12,13 +12,13 @@
       "id": "IISR-5",
       "document": "reglementation/iisr/iisr-5-indication-services-reperage-2025-09-04.pdf",
       "intitule": "IISR — 5e partie : Signalisation d'indication, des services et de repérage (version consolidée au 04/09/2025)",
-      "references": "art. 81-1 (pp. 42–45 : écriture, couleurs, ordre et nombre de mentions, distances), art. 83 (pp. 47–49 : Hb, Hc, majorations D20, alignements), art. 83-1 (p. 49 : D20), art. 83-4 (pp. 50–51 : D40 dont D42a, D42b, D43), art. 99-4 (p. 80 : cartouches E40), annexes 8 (p. 96), 11 (p. 98) et 24 (p. 109)"
+      "references": "art. 81-1 (pp. 42–45 : écriture, couleurs, ordre et nombre de mentions, distances), art. 83 (pp. 47–49 : Hb, Hc, majorations D20, alignements), art. 83-1 (p. 49 : D20), art. 83-4 (pp. 50–51 : D40 dont D42a, D42b, D43), art. 83-8 (p. 52 : D60), art. 99-4 (p. 80 : cartouches E40), annexes 8 (p. 96), 11 (p. 98), 15 (p. 101) et 24 (p. 109)"
     },
     {
       "id": "ARRETE-1967",
       "document": "reglementation/arrete-1967/arrete-1967-consolide-2026-11-06.pdf",
       "intitule": "Arrêté du 24 novembre 1967 consolidé (06/11/2026)",
-      "references": "art. 5-2 (p. 29 : couleurs de fond), art. 5-3 § A (pp. 29–30 : D21a, D21b, D29a, D29b), art. 5-3 § D (pp. 32–34 : D42a, D42b, D43), art. 5-7 § B (p. 47 : cartouches E41 à E47)"
+      "references": "art. 5-2 (p. 29 : couleurs de fond), art. 5-3 § A (pp. 29–30 : D21a, D21b, D29a, D29b), art. 5-3 § D (pp. 32–34 : D42a, D42b, D43), art. 5-3 § H (pp. 38–39 : D61, D62), art. 5-7 § B (p. 47 : cartouches E41 à E47)"
     },
     {
       "id": "ANNEXE-PANNEAUX",
@@ -201,6 +201,25 @@
       }
     }
   },
+  "panneaux_d60": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § H, pp. 38–39 ; IISR-5 art. 83-8, p. 52, art. 81-1 § C et annexe 15, p. 101",
+    "fonds_admis": {
+      "D61a": ["bleu", "vert", "blanc"],
+      "D61b": ["bleu"],
+      "D62a": ["bleu", "vert", "blanc"],
+      "D62b": ["bleu"],
+      "D62c": ["bleu"],
+      "D62d": ["bleu"]
+    },
+    "distances": "Obligatoires sur D61a et D61b ; absentes de D62a, D62b, D62c et D62d.",
+    "fleches_affectation": "Registre inférieur : une ou plusieurs flèches verticales (D62c) ou coudées (D62d).",
+    "cartouches": "Surmontés d'un cartouche E42, E43, E44, E46 ou E47, et éventuellement d'un ou plusieurs E41 (E46 non généré).",
+    "mentions_max": {
+      "par_couleur": 4,
+      "plusieurs_couleurs": 6
+    }
+  },
   "geometrie_composition_reference": {
     "statut": "mesuree_svg_cerema_et_pratique_nf_p98_532",
     "note": "Ratios relevés sur les SVG officiels Cerema du dépôt (E41-42-43-44-45.svg, D61A.svg, D43a.svg, D42A.svg, D42B_ex1.svg, D42B_ex2.svg) et sur la pratique courante de composition (NF P 98-532-4/5/7). Valeurs de référence pour la génération vectorielle, à ne pas confondre avec des cotes réglementaires de l'IISR.",
@@ -253,6 +272,19 @@
       "tete_fleche_demi_largeur_sur_hb": 1.05,
       "encart_hauteur_1ligne_sur_hc": 1.80,
       "sources_svg": ["signaux/direction/d/D42A.svg", "signaux/direction/d/D42B_ex1.svg", "signaux/direction/d/D42B_ex2.svg"]
+    },
+    "panneau_d60": {
+      "listel_sur_hc": 0.1,
+      "rayon_ext_sur_hc": 0.2,
+      "marge_interieure_sur_hc": 0.5,
+      "interligne_sur_hc": 0.5,
+      "interdistance_registres_sur_hc": 0.27,
+      "cartouche_hc": "une gamme en dessous du registre le plus haut",
+      "espace_cartouche_sur_hc": 0.25,
+      "fleche_d62c_l_x_h_sur_hc": [3.0, 2.0],
+      "fleche_d62d_l_x_h_sur_hc": [2.178, 2.502],
+      "entraxe_fleches_sur_hc": 8.7,
+      "sources_svg": ["signaux/direction/d/D61A.svg", "signaux/direction/d/D61B.svg", "signaux/direction/d/D62A.svg", "signaux/direction/d/D62B.svg", "signaux/direction/d/D62C.svg", "signaux/direction/d/D62D.svg"]
     }
   }
 }

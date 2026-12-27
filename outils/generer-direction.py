@@ -8,6 +8,8 @@ Familles prises en charge :
 - Panneaux de position à pointe de flèche `D21a` (avec distance) et `D21b` (sans distance),
   en lame simple ou en ensemble aligné avec cartouche(s) `E40`
 - Panneaux de présignalisation courante `D43` (registres superposés et flèches normalisées)
+- Panneaux de confirmation `D61a`/`D61b` (avec distances) et `D62a` à `D62d` (sans distance,
+  flèches d'affectation de voies pour `D62c` et `D62d`)
 - Panneaux de présignalisation diagrammatique `D42a` (carrefour plan) et `D42b` (giratoire)
 
 Toutes les mentions sont composées avec `Typoroute2002-L1_100.ttf` (fonds clairs) et les
@@ -36,6 +38,10 @@ Exemples :
         --branche="-90:blanc:[D 970] AUTUN" \\
         --branche "0:vert:[D 974] DIJON" \\
         --branche "90:bleu:~A 31 {SC17}" -o D42b.svg
+    /usr/bin/python3 outils/generer-direction.py d61a --hb 100 --cartouche "D 974" \\
+        --registre "vert:BEAUNE:38" --registre "blanc:NUITS S^T GEORGES:22" -o D61a.svg
+    /usr/bin/python3 outils/generer-direction.py d62c --cartouche "A 31" \\
+        --registre "bleu:DIJON" --registre "bleu:NUITS S^T GEORGES" --fleches 2 -o D62c.svg
 """
 
 from __future__ import annotations
@@ -928,7 +934,7 @@ def _verifier_ordre_distances(lame: LameD21) -> None:
         km = float(m.group(1).replace(",", ".")) / (1000.0 if (m.group(2) or "").lower() == "m" else 1.0)
         if precedente is not None and km > precedente[0]:
             raise ValueError(
-                f"Lame {lame.fond} : distances non décroissantes de haut en bas "
+                f"Fond {lame.fond} : distances non décroissantes de haut en bas "
                 f"({precedente[1]} puis {distance}) ; IISR-5, art. 81-1 § C."
             )
         precedente = (km, distance)
@@ -1208,6 +1214,190 @@ def generer_d43(
         "hc_mm": sorted({i["hc_mm"] for i in infos}),
     }
     return svg, meta
+
+
+# Panneaux de confirmation (arrêté du 24/11/1967, art. 5-3 ; IISR-5, art. 83-8).
+TYPES_D60: dict[str, dict] = {
+    "D61a": {"fonds": ("bleu", "vert", "blanc"), "distances": True, "fleches": None, "hb": 100.0},
+    "D61b": {"fonds": ("bleu",), "distances": True, "fleches": None, "hb": 200.0},
+    "D62a": {"fonds": ("bleu", "vert", "blanc"), "distances": False, "fleches": None, "hb": 100.0},
+    "D62b": {"fonds": ("bleu",), "distances": False, "fleches": None, "hb": 250.0},
+    "D62c": {"fonds": ("bleu",), "distances": False, "fleches": "verticale", "hb": 250.0},
+    "D62d": {"fonds": ("bleu",), "distances": False, "fleches": "coudee", "hb": 250.0},
+}
+CARTOUCHES_D60 = ("E41", "E42", "E43", "E44", "E47")  # E46 (symbole SU4) n'est pas généré
+# Flèches d'affectation relevées sur `D62C.svg` et `D62D.svg` (en multiples de Hc).
+FLECHE_D62C = [(1.18, 0.0), (1.21, 0.82), (0.0, 0.59), (1.5, 2.0), (3.0, 0.59), (1.79, 0.82), (1.82, 0.0)]
+FLECHE_D62D = (  # pointe vers le bas à droite
+    ("M", (0.401, 0.0)), ("L", (0.445, 1.224)), ("L", (1.047, 1.783)), ("L", (0.047, 2.367)),
+    ("C", (0.012, 2.386), (0.0, 2.43), (0.018, 2.464)), ("C", (0.032, 2.489), (0.059, 2.503), (0.086, 2.502)),
+    ("L", (2.019, 2.442)), ("C", (2.071, 2.44), (2.114, 2.398), (2.116, 2.345)), ("L", (2.176, 0.411)),
+    ("C", (2.178, 0.371), (2.148, 0.338), (2.108, 0.335)), ("C", (2.08, 0.333), (2.054, 0.347), (2.041, 0.372)),
+    ("L", (1.458, 1.372)), ("L", (1.095, 0.983)), ("L", (1.131, 0.0)),
+)  # fmt: skip
+ENTRAXE_FLECHES_D62 = 8.7  # entre axes de flèches voisines sur `D62C.svg` (en multiples de Hc)
+
+
+@dataclass
+class RegistreD60:
+    fond: str
+    mentions: list[str]
+
+
+def _chemin_fleche_d62(x: float, y: float, hc_u: float, sens: str) -> str:
+    """Flèche d'affectation de voie dont le coin haut-gauche est en (x, y) ; `sens` : bas, gauche ou droite."""
+    if sens == "bas":
+        commandes = [("M" if i == 0 else "L", p) for i, p in enumerate(FLECHE_D62C)]
+    else:
+        commandes = list(FLECHE_D62D)
+
+    def point(u: float, v: float) -> str:
+        if sens == "gauche":
+            u = 2.178 - u
+        return f"{x + u * hc_u:.1f},{y + v * hc_u:.1f}"
+
+    return " ".join(f"{cmd} {' '.join(point(*p) for p in pts)}" for cmd, *pts in commandes) + " Z"
+
+
+def _controler_d60(type_iisr: str, registres: list[RegistreD60], cartouches: list[str]) -> None:
+    """Vérifie fonds, distances, nombre et ordre des mentions, et cartouches."""
+    regles = TYPES_D60[type_iisr]
+    if not registres:
+        raise ValueError(f"Au moins un registre est requis pour un panneau {type_iisr}.")
+    par_fond: dict[str, list[str]] = {}
+    for reg in registres:
+        if reg.fond not in regles["fonds"]:
+            raise ValueError(f"{type_iisr} : fond {reg.fond} interdit (attendu : {', '.join(regles['fonds'])}).")
+        if not reg.mentions:
+            raise ValueError(f"{type_iisr} : registre {reg.fond} sans mention.")
+        par_fond.setdefault(reg.fond, []).extend(reg.mentions)
+
+    total = 0
+    for fond, mentions in par_fond.items():
+        principales = [s for s in map(parser_mention, mentions) if not s.secondaire]
+        total += len(principales)
+        if len(principales) > 4:
+            raise ValueError(f"{type_iisr} : plus de 4 mentions sur fond {fond} (IISR-5, art. 81-1 § C).")
+        for spec in principales:
+            if regles["distances"] and not spec.distance:
+                raise ValueError(f"{type_iisr} : distance manquante pour {spec.texte!r}.")
+        if not regles["distances"] and any(parser_mention(m).distance for m in mentions):
+            raise ValueError(f"{type_iisr} : ce panneau ne comporte pas de distances.")
+        _verifier_ordre_distances(LameD21(fond, mentions))
+    if total > 6:
+        raise ValueError(f"{type_iisr} : plus de 6 mentions au total (IISR-5, art. 81-1 § C).")
+
+    codes = [detecter_type_cartouche(c) for c in cartouches]
+    for numero, code in zip(cartouches, codes):
+        if code not in CARTOUCHES_D60:
+            raise ValueError(f"{type_iisr} : cartouche {code} ({numero}) non admis (IISR-5, art. 83-8).")
+    if codes and set(codes) == {"E41"}:
+        raise ValueError("Le cartouche européen E41 ne peut pas être utilisé seul (IISR-5, art. 99-4).")
+    if not codes:
+        print(f"Attention : un {type_iisr} est normalement surmonté d'un cartouche (IISR-5, art. 83-8).", file=sys.stderr)
+
+
+def generer_d60(
+    type_iisr: str,
+    registres: list[RegistreD60],
+    hb_mm: float | None = None,
+    cartouches: list[str] | None = None,
+    nb_fleches: int = 2,
+    sens_fleches: str = "droite",
+    entraxe_mm: float | None = None,
+) -> tuple[str, dict]:
+    """Génère un panneau de confirmation D61a, D61b ou D62a à D62d (registres superposés)."""
+    regles = TYPES_D60[type_iisr]
+    cartouches = cartouches or []
+    _controler_d60(type_iisr, registres, cartouches)
+    hb_mm = regles["hb"] if hb_mm is None else hb_mm
+    registres = sorted(registres, key=lambda r: ORDRE_COULEURS[r.fond])
+
+    hc_max_mm = max(hc_pour_fond(hb_mm, r.fond) for r in registres)
+    hc_ref_u = hc_max_mm * UNITES_PAR_MM_REEL
+    ep = 0.10 * hc_ref_u  # listel et rayon communs à tous les registres
+    r_ext = 0.20 * hc_ref_u
+    polices: set[str] = set()
+    infos: list[dict] = []
+    for reg in registres:
+        hc_mm = hc_pour_fond(hb_mm, reg.fond)
+        hc_u = hc_mm * UNITES_PAR_MM_REEL
+        lignes = []
+        for brut in reg.mentions:
+            largeur, hauteur, _, data = _mesurer_mention(parser_mention(brut), reg.fond, hc_mm)
+            polices.update(data["polices"])
+            lignes.append((largeur, hauteur, data))
+        h_bloc = sum(l[1] for l in lignes) + 0.50 * hc_u * (len(lignes) - 1)
+        w_dist = max((float(l[2]["info_dist"][2]) for l in lignes if l[2]["info_dist"]), default=0.0)
+        w_min = 2.0 * ep + hc_u + max(l[0] for l in lignes) + (2.0 * hc_u + w_dist if w_dist else 0.0)
+        infos.append(
+            {"reg": reg, "hc_mm": hc_mm, "hc_u": hc_u, "lignes": lignes, "h_bloc": h_bloc,
+             "h_fleches": 0.0, "w_min": w_min, "h_reg": 2.0 * ep + hc_u + h_bloc}
+        )  # fmt: skip
+
+    w_total = max(i["w_min"] for i in infos)
+    fleche_w = entraxe_u = 0.0
+    if regles["fleches"]:
+        if nb_fleches < 1:
+            raise ValueError(f"{type_iisr} : au moins une flèche d'affectation est requise.")
+        fleche_w, fleche_h, blanc_haut = (3.0, 2.0, 1.0) if regles["fleches"] == "verticale" else (2.178, 2.502, 0.5)
+        entraxe_u = ENTRAXE_FLECHES_D62 * hc_ref_u if entraxe_mm is None else entraxe_mm * UNITES_PAR_MM_REEL
+        if nb_fleches > 1 and entraxe_u < (fleche_w + 0.5) * hc_ref_u:
+            raise ValueError(f"{type_iisr} : entraxe trop faible, les flèches se toucheraient.")
+        infos[-1]["h_fleches"] = (blanc_haut + fleche_h) * hc_ref_u
+        infos[-1]["h_reg"] += infos[-1]["h_fleches"]
+        w_total = max(w_total, 2.0 * ep + (1.0 + fleche_w) * hc_ref_u + (nb_fleches - 1) * entraxe_u)
+
+    balises: list[str] = []
+    y_cur = 0.0
+    if cartouches:
+        # Cartouches composés une gamme en dessous du registre le plus haut (modèles D61B à D62D).
+        hc_cart_mm = gamme_inferieure(hc_max_mm)
+        _, w_carts, _, _ = _dessiner_rangee_cartouches(cartouches, hc_cart_mm, 0.0, 0.0)
+        w_total = max(w_total, w_carts)
+        balises, _, h_cart, p_cart = _dessiner_rangee_cartouches(cartouches, hc_cart_mm, w_total / 2.0, 0.0)
+        polices.update(p_cart)
+        y_cur = h_cart + 0.25 * hc_ref_u
+
+    for idx, info in enumerate(infos):
+        if idx > 0:
+            y_cur += 0.27 * hc_ref_u
+        reg, hc_u, h_reg = info["reg"], info["hc_u"], info["h_reg"]
+        style = STYLES_FOND[reg.fond]
+        balises.append(
+            f'  <path fill="{style["listel"]}" stroke="{CONTOUR}" stroke-width="10" '
+            f'd="{chemin_rect_arrondi(0.0, y_cur, w_total, h_reg, r_ext)}" />'
+        )
+        balises.append(
+            f'  <path fill="{style["fond"]}" stroke="none" '
+            f'd="{chemin_rect_arrondi(ep, y_cur + ep, w_total - 2 * ep, h_reg - 2 * ep, r_ext - ep)}" />'
+        )
+        y_ligne = y_cur + ep + 0.50 * hc_u
+        for largeur, hauteur, data in info["lignes"]:
+            # Mentions centrées avec des flèches d'affectation, alignées à gauche sinon.
+            x_texte = (w_total - largeur) / 2.0 if regles["fleches"] else ep + 0.50 * hc_u
+            x_dist = w_total - ep - 0.50 * hc_u
+            balises.extend(_dessiner_ligne_mention(data, reg.fond, x_texte, x_dist, y_ligne + hauteur / 2.0))
+            y_ligne += hauteur + 0.50 * hc_u
+        if info["h_fleches"]:
+            y_fleche = y_cur + h_reg - ep - (0.50 + fleche_h) * hc_ref_u
+            x_axe = w_total / 2.0 - (nb_fleches - 1) * entraxe_u / 2.0
+            sens = "bas" if regles["fleches"] == "verticale" else sens_fleches
+            for n in range(nb_fleches):
+                d = _chemin_fleche_d62(x_axe + n * entraxe_u - fleche_w * hc_ref_u / 2.0, y_fleche, hc_ref_u, sens)
+                balises.append(f'  <path fill="{style["texte"]}" stroke="none" d="{d}" />')
+        y_cur += h_reg
+
+    larg_mm = w_total / UNITES_PAR_MM_REEL
+    haut_mm = y_cur / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": sorted(polices),
+        "hb_mm": hb_mm,
+        "hc_mm": sorted({i["hc_mm"] for i in infos}),
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta
 
 
 @dataclass
@@ -1594,6 +1784,11 @@ def _parser_lame_cli(spec: str) -> LameD21:
     return LameD21(fond=fond, mentions=mentions)
 
 
+def _parser_registre_d60_cli(spec: str) -> RegistreD60:
+    lame = _parser_lame_cli(spec)
+    return RegistreD60(fond=lame.fond, mentions=lame.mentions)
+
+
 def _parser_registre_cli(spec: str) -> RegistreD43:
     parts = spec.split(":", 2)
     if len(parts) != 3:
@@ -1627,7 +1822,7 @@ def ecrire_svg(chemin: Path, contenu: str) -> None:
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 18 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 24 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -1779,6 +1974,31 @@ def produire_lot_defaut() -> None:
         ),
     ]
 
+    # Panneaux de confirmation D61 / D62 (6)
+    exemples_d60: list[tuple[str, str, float, list[str], list[RegistreD60], dict]] = [
+        ("D61a_D974", "D61a", 100.0, ["D 974"],
+         [RegistreD60("vert", ["BEAUNE:38"]), RegistreD60("blanc", ["NUITS S^T GEORGES:22", "GEVREY-CHAMBERTIN:12"])], {}),
+        ("D61b_A31", "D61b", 200.0, ["E 17", "A 31"],
+         [RegistreD60("bleu", ["BEAUNE:38"]), RegistreD60("bleu", ["NUITS S^T GEORGES:22"])], {}),
+        ("D62a_N274", "D62a", 100.0, ["N 274"],
+         [RegistreD60("vert", ["BEAUNE"]), RegistreD60("blanc", ["CHENÔVE", "LONGVIC"])], {}),
+        ("D62b_A38", "D62b", 250.0, ["A 38"],
+         [RegistreD60("bleu", ["DIJON"]), RegistreD60("bleu", ["SOMBERNON"])], {}),
+        ("D62c_A31", "D62c", 250.0, ["E 17", "A 31"],
+         [RegistreD60("bleu", ["DIJON"]), RegistreD60("bleu", ["NUITS S^T GEORGES"])], {"nb_fleches": 2}),
+        ("D62d_A6", "D62d", 250.0, ["E 15", "A 6"],
+         [RegistreD60("bleu", ["BEAUNE"])], {"nb_fleches": 2, "sens_fleches": "gauche"}),
+    ]  # fmt: skip
+    for code, type_d60, hb, carts, regs, options in exemples_d60:
+        cmd = f"{type_d60.lower()} --hb {hb:g}"
+        cmd += "".join(f' --cartouche "{c}"' for c in carts)
+        cmd += "".join(f' --registre "{r.fond}:' + "\\n".join(r.mentions) + '"' for r in regs)
+        if options:
+            cmd += f" --fleches {options['nb_fleches']}"
+        if "sens_fleches" in options:
+            cmd += f" --sens-fleches {options['sens_fleches']}"
+        taches.append((code, "d60", f"direction/d60/{code}.svg", cmd, generer_d60(type_d60, regs, hb, carts, **options)))
+
     if dossier.exists():
         shutil.rmtree(dossier)
 
@@ -1813,7 +2033,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -1860,7 +2080,20 @@ def main() -> int:
         p_d42.add_argument("--branche", action="append", required=True, help="Format 'angle:fond:ligne1\\nligne2'.")
         p_d42.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 18 fichiers du lot directionnel par défaut dans direction/.")
+    for type_d60, regles in TYPES_D60.items():
+        p_d60 = sub.add_parser(type_d60.lower(), help=f"Panneau de confirmation {type_d60}.")
+        p_d60.set_defaults(type_d60=type_d60)
+        p_d60.add_argument("--hb", type=float, default=regles["hb"])
+        p_d60.add_argument("--cartouche", action="append", default=[])
+        p_d60.add_argument("--registre", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
+        if regles["fleches"]:
+            p_d60.add_argument("--fleches", type=int, default=2, help="Nombre de flèches (une par voie).")
+            p_d60.add_argument("--entraxe", type=float, help="Entraxe des flèches en mm réels (défaut : 8,7 × Hc).")
+        if regles["fleches"] == "coudee":
+            p_d60.add_argument("--sens-fleches", choices=("droite", "gauche"), default="droite")
+        p_d60.add_argument("-o", "--sortie", type=Path, required=True)
+
+    sub.add_parser("lot", help="Génère les 24 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -1874,6 +2107,16 @@ def main() -> int:
     elif args.commande == "d43":
         regs = [_parser_registre_cli(s) for s in args.registre]
         svg, _ = generer_d43(regs, args.hb, args.cartouche)
+    elif hasattr(args, "type_d60"):
+        svg, _ = generer_d60(
+            args.type_d60,
+            [_parser_registre_d60_cli(s) for s in args.registre],
+            args.hb,
+            args.cartouche,
+            getattr(args, "fleches", 2),
+            getattr(args, "sens_fleches", "droite"),
+            getattr(args, "entraxe", None),
+        )
     elif args.commande in ("d42b", "d42a"):
         branches = _parser_branches_cli(args.branche)
         svg, _ = generer_d42(branches, args.commande == "d42b", args.hb, args.distance)
