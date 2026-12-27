@@ -20,12 +20,14 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 Toutes les polices reprennent la convention de hauteur de [`Typoroute2002-L1_100.ttf`](../typoroute/ttf/Typoroute2002-L1_100.ttf) : `unitsPerEm = 2048`, `sCapHeight = 1433` (70 % exact de la hauteur nominale). Pour obtenir une hauteur de capitale réelle `H`, composer en taille `H × 10 / 7`.
 
-| Fichier | Usage IISR (1re partie, art. 11) | Glyphes (Unicode) | Inclinaison | `xHeight / capH` | Épaisseur fût `H` / `capH` | Glyphes composés | Taille |
+| Fichier | Usage IISR (1re partie, art. 11) | Glyphes (Unicode) | Inclinaison | `xHeight / capH` | Épaisseur fût `H` / `capH` | Glyphes composés (absents des planches) | Taille |
 |---|---|---:|---:|---:|---:|---|---:|
-| `IISR2002-L2-provisoire.ttf` | Majuscules droites sur fond foncé (vert, bleu, `B29`…) | 67 (66) | `0,00°` | — | `0,157` | `Ù`, `Û`, `Ü` | 26 Ko |
-| `IISR2002-L4-clair-provisoire.ttf` | Italique sur fond clair (`Dc`, mentions secondaires `D`/`EB`, `H31`–`H33`, `C14`…) | 105 (104) | `8,88°` | `0,707` | `0,144` | `Ù`, `Û`, `Ü`, `ù`, `û`, `ü` | 39 Ko |
-| `IISR2002-L4-fonce-provisoire.ttf` | Italique sur fond foncé (aires, péages, mentions secondaires sur bleu/vert/noir) | 105 (104) | `8,65°` | `0,699` | `0,147` | `Ù`, `Û`, `Ü`, `ù`, `û`, `ü` | 40 Ko |
-| `IISR2002-L5-provisoire.ttf` | Droite avec minuscules (`H10`, `H20`, `E36`…) | 109 (108) | `0,00°` | `0,722` | `0,171` | `À`, `Ä`, `Ù`, `Û`, `Ü` | 37 Ko |
+| `IISR2002-L2-provisoire.ttf` | Majuscules droites sur fond foncé (vert, bleu, `B29`…) | 68 (67) | `0,00°` | — | `0,157` | `Ù`, `Û`, `Ü`, `Ÿ` | 26 Ko |
+| `IISR2002-L4-clair-provisoire.ttf` | Italique sur fond clair (`Dc`, mentions secondaires `D`/`EB`, `H31`–`H33`, `C14`…) | 107 (106) | `8,88°` | `0,707` | `0,144` | `Ù`, `Û`, `Ü`, `Ÿ`, `ù`, `û`, `ü`, `ÿ` | 40 Ko |
+| `IISR2002-L4-fonce-provisoire.ttf` | Italique sur fond foncé (aires, péages, mentions secondaires sur bleu/vert/noir) | 107 (106) | `8,65°` | `0,699` | `0,147` | `Ù`, `Û`, `Ü`, `Ÿ`, `ù`, `û`, `ü`, `ÿ` | 41 Ko |
+| `IISR2002-L5-provisoire.ttf` | Droite avec minuscules (`H10`, `H20`, `E36`…) | 112 (111) | `0,00°` | `0,722` | `0,171` | `À`, `Ä`, `Ù`, `Û`, `Ü`, `Ÿ`, `ä`, `ÿ` | 38 Ko |
+
+Les glyphes composés assemblent une lettre et un accent des planches officielles : toutes les lettres accentuées du français sont disponibles (majuscules seules en `L2`). Les ligatures `Æ` et `æ` manquent.
 
 Les apostrophes droites (`'`) et tirets demi-cadratin (`–`) sont aliasés respectivement vers `’` (U+2019) et `-` (U+002D). Les symboles `s/` et `s/s` sont conservés dans les polices sous les noms de glyphes internes `sur_symbol` et `sous_symbol`.
 

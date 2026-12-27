@@ -486,7 +486,10 @@ def verifier_polices_provisoires(erreurs: list[str]) -> None:
             if TTFont is not None:
                 tt = TTFont(str(chemin))
                 cmap = tt.getBestCmap() or {}
-                attendus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ÉÀÇ€"
+                accents = "ÀÂÄÇÉÈÊËÎÏÔÖŒÙÛÜŸ"
+                attendus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789€" + accents
+                if "-L2-" not in rel:  # L2 : majuscules seulement
+                    attendus += "abcdefghijklmnopqrstuvwxyz" + accents.lower()
                 manquants = [c for c in attendus if ord(c) not in cmap]
                 if manquants:
                     erreurs.append(f"Glyphes manquants dans {rel} : {''.join(manquants)}")
