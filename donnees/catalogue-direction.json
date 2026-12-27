@@ -519,8 +519,8 @@
         "#ffec00"
       ],
       "commande_generation": "d31e --hb 100 --encart \"D 974\" --registre \"vert:LANGRES\" --registre \"blanc:NORGES LA VILLE\"",
-      "taille_octets": 23651,
-      "sha256": "8a10e0140150d9720a5e241bd06104b70680c307f042f8c41d9cb4ebf60e7b13",
+      "taille_octets": 23653,
+      "sha256": "0b3b0166841e30018bf749024bfc569cb82f20a656995bb7e8c77ac01a9c5479",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,

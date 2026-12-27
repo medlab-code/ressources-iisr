@@ -104,7 +104,7 @@ def mesurer_mention(
 
     elements = [mesurer(*e) for e in spec.avant]
     if spec.texte:
-        d_txt, (xmin, _, xmax, _), _ = vectoriser_ligne(cle_police, spec.texte, h_cap_u)
+        d_txt, (xmin, _, xmax, _), _ = vectoriser_ligne(cle_police, spec.texte, h_cap_u, reduire_petits_mots=True)
         polices_utilisees.add(cle_police)
         elements.append({"type": "texte", "d": d_txt, "xmin": xmin, "w": xmax - xmin, "h": h_cap_u})
     elements += [mesurer(*e) for e in spec.apres]

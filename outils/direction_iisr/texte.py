@@ -24,6 +24,12 @@ EXPOSANT_RE = re.compile(r"\^([^\s^]*)")
 
 SUR_SOUS_RE = re.compile(r"(S/|/S)", re.IGNORECASE)
 
+# Article ou préposition à l'intérieur d'un toponyme (« ÉLOI LES MINES », « JEAN D’ANGÉLY »), jamais en tête (« LE PUY »).
+PETITS_MOTS_RE = re.compile(r"(?<=\s)(DE|DU|DES|LE|LA|LES|LÈS|LEZ|EN|ET|À|AU|AUX|SUR|SOUS)(?=\s+\S)|(?<=\s)([DL]’)(?=\S)")
+# Petit mot marqué à la main, utile quand un nom est coupé sur deux lignes (« MONTAGNY » / « _LES_ BEAUNE »).
+PETIT_MOT_MARQUE_RE = re.compile(r"_([^_]+)_")
+ESPACE_PETIT_MOT = 0.55  # blanc de part et d'autre d'un petit mot, en hauteur de capitale (`D31E.svg`)
+
 _CACHE_POLICES: dict[str, tuple[TTFont, Path]] = {}
 
 
@@ -120,12 +126,48 @@ def _shaper_morceau(
     return resultat
 
 
+def _etendue(glyph_set, glyphes: list[tuple[str, float, float, float]]) -> tuple[float, float]:
+    """Abscisses extrêmes du dessin de glyphes placés."""
+    pen = BoundsPen(glyph_set)
+    for nom, x_u, y_u, ech in glyphes:
+        glyph_set[nom].draw(TransformPen(pen, (ech, 0.0, 0.0, -ech, x_u, y_u)))
+    return (pen.bounds[0], pen.bounds[2]) if pen.bounds else (0.0, 0.0)
+
+
+def _separer_petits_mots(texte: str, automatique: bool) -> list[tuple[str, bool, bool]]:
+    """Découpe un texte en (morceau, est un petit mot, blanc réduit avant ce morceau)."""
+    trouves = [(m.start(), m.end(), m.group(1).strip()) for m in PETIT_MOT_MARQUE_RE.finditer(texte)]
+    if automatique:
+        trouves += [(m.start(), m.end(), m.group()) for m in PETITS_MOTS_RE.finditer(texte)]
+    if not trouves:
+        return [(texte, False, False)]
+    morceaux: list[tuple[str, bool, bool]] = []
+    debut = 0
+    for deb, fin, mot in sorted(trouves):
+        avant = texte[debut:deb]
+        plein = avant.strip() if debut else avant.rstrip()
+        if plein:
+            morceaux.append((plein, False, debut > 0 and avant[0].isspace()))
+        morceaux.append((mot, True, avant[-1:].isspace()))
+        debut = fin
+    reste = texte[debut:]
+    if reste.strip():
+        morceaux.append((reste.lstrip(), False, reste[0].isspace()))
+    return morceaux
+
+
 def vectoriser_ligne(
     cle_police: str,
     texte: str,
     hauteur_capitale_u: float,
+    reduire_petits_mots: bool = False,
 ) -> tuple[str, tuple[float, float, float, float], float]:
-    """Vectorise une ligne de texte en chemin SVG (ligne de base y=0, sommet capitale y=-H)."""
+    """Vectorise une ligne de texte en chemin SVG (ligne de base y=0, sommet capitale y=-H).
+
+    `reduire_petits_mots` : en L1 et L2, articles et prépositions intérieurs réduits de deux gammes, sur la même
+    ligne de base (relevé sur `D31E.svg`, `D63C.svg`, `DA31A.svg` ; l'IISR n'énonce pas la règle).
+    Un mot entre soulignés (`_LES_`) est réduit partout dans la ligne, y compris en tête ou en fin.
+    """
     font, chemin = charger_police(cle_police)
     texte_norm = normaliser_texte(texte, cle_police)
     if not texte_norm.strip():
@@ -135,7 +177,7 @@ def vectoriser_ligne(
     hmtx = font["hmtx"]
     cap_height = float(getattr(font["OS/2"], "sCapHeight", 0) or round(font["head"].unitsPerEm * 0.7))
     echelle = hauteur_capitale_u / cap_height
-    # Exposant : caractères réduits de deux gammes (IISR-5, art. 81-1 § A.b), alignés par le haut.
+    # Exposant et petit mot : caractères réduits de deux gammes (IISR-5, art. 81-1 § A.b) ; exposant aligné par le haut.
     hauteur_exp_u = gamme_inferieure(gamme_inferieure(hauteur_capitale_u / UNITES_PAR_MM_REEL)) * UNITES_PAR_MM_REEL
 
     # [(nom_glyphe, x, y, échelle)] ; x et y en unités SVG (ligne de base courante y=0).
@@ -164,10 +206,18 @@ def vectoriser_ligne(
                 glyphes.append((nom_sym, x_courant, dy_base, ech))
                 x_courant += float(hmtx[nom_sym][0]) * ech
             else:
-                morceau = _shaper_morceau(font, chemin, seg, cle_police)
-                for nom, x_pos, y_pos, _ in morceau:
-                    glyphes.append((nom, x_courant + x_pos * ech, dy_base - y_pos * ech, ech))
-                x_courant += sum(it[3] for it in morceau) * ech
+                reduire = reduire_petits_mots and not est_exposant
+                pieces = _separer_petits_mots(seg, cle_police in ("L1", "L2")) if reduire else [(seg, False, False)]
+                for texte_seg, petit, blanc_reduit in pieces:
+                    ech_seg = hauteur_exp_u / cap_height if petit else ech
+                    morceau = _shaper_morceau(font, chemin, texte_seg, cle_police)
+                    if blanc_reduit and glyphes:
+                        droite = _etendue(glyph_set, glyphes)[1]
+                        gauche = _etendue(glyph_set, [(nom, x * ech_seg, 0.0, ech_seg) for nom, x, _, _ in morceau])[0]
+                        x_courant = droite + ESPACE_PETIT_MOT * hauteur_capitale_u - gauche
+                    for nom, x_pos, y_pos, _ in morceau:
+                        glyphes.append((nom, x_courant + x_pos * ech_seg, dy_base - y_pos * ech_seg, ech_seg))
+                    x_courant += sum(it[3] for it in morceau) * ech_seg
 
     svg_pen = SVGPathPen(glyph_set)
     bounds_pen = BoundsPen(glyph_set)

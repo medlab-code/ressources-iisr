@@ -105,7 +105,8 @@
       "autres_mentions": "Minuscules italiques L4 avec majuscule initiale aux noms propres (IISR-5, art. 81-1 § A c, p. 43).",
       "diacritiques": "Accents, trémas et cédilles obligatoires sur minuscules et majuscules ; pas de point sur I et J majuscules (IISR-1, art. 11 § A.2, p. 31).",
       "traits_union": "Pas de trait d'union entre mots composés lorsque le mot jouxte un article, une préposition, une abréviation courante ou un des mots concernés par cette abréviation (IISR-5, art. 81-1 § A a, p. 42).",
-      "exposant": "Lettres d'une abréviation portées en exposant : caractères réduits de deux gammes (IISR-5, art. 81-1 § A b, pp. 42–43)."
+      "exposant": "Lettres d'une abréviation portées en exposant : caractères réduits de deux gammes (IISR-5, art. 81-1 § A b, pp. 42–43).",
+      "petits_mots": "Article ou préposition à l'intérieur d'un toponyme en L1 ou L2 (panneaux D) : réduit de deux gammes, sur la même ligne de base ; en tête, pleine hauteur. Relevé sur D31E.svg, D63C.svg et DA31A.svg (règle non énoncée par l'IISR). Blanc de 0,55 Hc de part et d'autre. Nom coupé sur deux lignes : petit mot marqué `_LES_`. Sans effet automatique en L4 ni sur les EB."
     },
     "regles_symboles": {
       "sc17_rabattement_autoroute": "Le symbole SC17 est employé sur les panneaux de rabattement vers une autoroute, sauf en cas d'utilisation du symbole SU4.",
