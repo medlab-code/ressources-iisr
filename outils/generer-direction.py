@@ -10,7 +10,8 @@ Familles prises en charge :
 - Panneaux de présignalisation courante `D43` (registres superposés et flèches normalisées)
 - Panneaux de confirmation `D61a`/`D61b` (avec distances) et `D62a` à `D62d` (sans distance,
   flèches d'affectation de voies pour `D62c` et `D62d`)
-- Panneaux de localisation `E31` (lieu traversé) et `E32` (cours d'eau)
+- Panneaux de localisation `E31` (lieu traversé), `E32` (cours d'eau), `E33a` (parc ou espace
+  protégé) et `E33b` (commune d'un parc)
 - Panneaux de présignalisation diagrammatique `D42a` (carrefour plan) et `D42b` (giratoire)
 
 Toutes les mentions sont composées avec `Typoroute2002-L1_100.ttf` (fonds clairs) et les
@@ -46,6 +47,8 @@ Exemples :
     /usr/bin/python3 outils/generer-direction.py e31 "mont Afrique\\n~~altitude 600 m" -o E31.svg
     /usr/bin/python3 outils/generer-direction.py e31 "Clos de Vougeot" --symbole ID16a -o E31_ID16a.svg
     /usr/bin/python3 outils/generer-direction.py e32 "La Saône" -o E32.svg
+    /usr/bin/python3 outils/generer-direction.py e33a "PARC NATUREL RÉGIONAL\\n_DU_ MORVAN" \\
+        --ideogramme ID15a22 -o E33a.svg
 """
 
 from __future__ import annotations
@@ -65,6 +68,7 @@ import xml.etree.ElementTree as ET
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -92,6 +96,7 @@ VERT = "#009035"
 JAUNE = "#ffec00"
 ROUGE = "#ff0000"
 CYAN = "#0099cc"
+MARRON = "#826500"
 
 # Série réglementaire des hauteurs de caractères (IISR 1re partie, art. 11 § C, p. 31).
 SERIE_HC_MM: tuple[float, ...] = (
@@ -147,10 +152,18 @@ STYLES_FOND: dict[str, dict[str, object]] = {
         "police_italique": "L4-clair",
         "est_fonce": False,
     },
-    # Localisation E31 et E32 seulement (absent d'ORDRE_COULEURS, donc refusé sur les panneaux D).
+    # Localisation seulement : noir pour E31 et E32, marron pour E33 (absents d'ORDRE_COULEURS, donc refusés sur les panneaux D).
     "noir": {
         "fond": NOIR,
         "listel": None,
+        "texte": BLANC,
+        "police_droite": "L2",
+        "police_italique": "L4-fonce",
+        "est_fonce": True,
+    },
+    "marron": {
+        "fond": MARRON,
+        "listel": BLANC,
         "texte": BLANC,
         "police_droite": "L2",
         "police_italique": "L4-fonce",
@@ -671,28 +684,33 @@ def parser_mention(brut: str) -> MentionSpec:
 _CACHE_SYMBOLES: dict[str, tuple[float, float, str, list[str]]] = {}
 
 
+def _lire_symbole(chemin: Path) -> tuple[float, float, str, list[str]]:
+    """Lit (largeur, hauteur, translation du groupe, balises <path>) d'un symbole SVG du dépôt."""
+    racine = ET.parse(chemin).getroot()
+    _, _, larg, haut = (float(v) for v in racine.attrib["viewBox"].split())
+    translations: list[str] = []
+    traces: list[str] = []
+    for elem in list(racine.iter())[1:]:
+        balise = elem.tag.rsplit("}", 1)[-1]
+        if balise == "g":
+            if "transform" in elem.attrib:
+                translations.append(elem.attrib["transform"])
+        elif balise == "path":
+            attributs = []
+            for nom in ("fill", "stroke", "stroke-width", "stroke-linejoin", "d"):
+                if nom in elem.attrib:
+                    valeur = COULEURS_SYMBOLES.get(elem.attrib[nom].lower(), elem.attrib[nom])
+                    attributs.append(f'{nom}="{valeur}"')
+            traces.append(f"    <path {' '.join(attributs)} />")
+        else:
+            raise ValueError(f"Élément <{balise}> non pris en charge dans {chemin.name}.")
+    return larg, haut, " ".join(translations), traces
+
+
 def _charger_symbole(code: str) -> tuple[float, float, str, list[str]]:
-    """Retourne (largeur, hauteur, translation du groupe, balises <path>) d'un symbole du dépôt."""
+    """Symbole insérable dans une mention ou sur un panneau E31, avec cache."""
     if code not in _CACHE_SYMBOLES:
-        racine = ET.parse(DOSSIER_SIGNAUX / {**SYMBOLES, **SYMBOLES_E31}[code]).getroot()
-        _, _, larg, haut = (float(v) for v in racine.attrib["viewBox"].split())
-        translations: list[str] = []
-        chemins: list[str] = []
-        for elem in list(racine.iter())[1:]:
-            balise = elem.tag.rsplit("}", 1)[-1]
-            if balise == "g":
-                if "transform" in elem.attrib:
-                    translations.append(elem.attrib["transform"])
-            elif balise == "path":
-                attributs = []
-                for nom in ("fill", "stroke", "stroke-width", "stroke-linejoin", "d"):
-                    if nom in elem.attrib:
-                        valeur = COULEURS_SYMBOLES.get(elem.attrib[nom].lower(), elem.attrib[nom])
-                        attributs.append(f'{nom}="{valeur}"')
-                chemins.append(f"    <path {' '.join(attributs)} />")
-            else:
-                raise ValueError(f"Élément <{balise}> non pris en charge dans le symbole {code}.")
-        _CACHE_SYMBOLES[code] = (larg, haut, " ".join(translations), chemins)
+        _CACHE_SYMBOLES[code] = _lire_symbole(DOSSIER_SIGNAUX / {**SYMBOLES, **SYMBOLES_E31}[code])
     return _CACHE_SYMBOLES[code]
 
 
@@ -1521,6 +1539,106 @@ def generer_e30(
     return assembler_svg(larg_mm, haut_mm, [fond, *balises]), meta
 
 
+# Idéogrammes des espaces protégés (E33) : parcs naturels régionaux ID15a1 à ID15a47 (Morvan : ID15a22),
+# parc national ID15b, réserve naturelle ID15c, Conservatoire du littoral ID15d.
+IDEOGRAMME_E33_RE = re.compile(r"ID15(a\d{1,2}|[bcd])", re.IGNORECASE)
+PETITS_MOTS_RE = re.compile(r"_([^_]+)_")
+
+
+def _est_cadre_id15(trace: str) -> bool:
+    """Vrai pour le cadre d'un idéogramme isolé (fond blanc, filet, bordure marron), que la case du panneau remplace."""
+    if 'fill="none" stroke="#1b1918"' in trace:
+        return True
+    pen = BoundsPen(None)
+    parse_path(re.search(r' d="([^"]+)"', trace)[1], pen)
+    if pen.bounds is None:
+        return False
+    # Le cadre touche la bordure (x < 4300 ou x > 16000) ; aucun emblème ne va aussi loin.
+    return pen.bounds[0] < 4300.0 or pen.bounds[2] > 16000.0
+
+
+def _charger_ideogramme_e33(code: str) -> tuple[float, tuple[float, float], list[str]]:
+    """Retourne (échelle pour une case de hauteur 1, centre, tracés) de l'emblème d'un idéogramme ID15, sans son cadre."""
+    if not IDEOGRAMME_E33_RE.fullmatch(code):
+        raise ValueError(f"Idéogramme {code!r} non admis sur un E33 (ID15a1 à ID15a47, ID15b, ID15c ou ID15d).")
+    code = "ID15" + code[4:].lower()
+    chemin = DOSSIER_SIGNAUX / "ideogrammes" / f"{code}.svg"
+    if not chemin.exists():
+        raise ValueError(f"Idéogramme absent du dépôt : {code}.")
+    larg, haut, translation, traces = _lire_symbole(chemin)
+    tx, ty = (float(v) for v in re.fullmatch(r"translate\(([-\d.]+),([-\d.]+)\)", translation).groups())
+    # Ovale des parcs régionaux : 14 000 unités pour 0,765 ; autres : carré blanc de 12 000 unités pour 0,84.
+    echelle = 0.765 / 14000.0 if code.startswith("ID15a") else 0.84 / 12000.0
+    return echelle, (larg / 2.0 - tx, haut / 2.0 - ty), [t for t in traces if not _est_cadre_id15(t)]
+
+
+def generer_e33(
+    type_iisr: str,
+    lignes: list[str],
+    ideogramme: str,
+    hb_mm: float = 100.0,
+) -> tuple[str, dict]:
+    """Génère un panneau E33a (espace protégé) ou E33b (commune d'un espace protégé), blanc sur fond marron."""
+    if not lignes:
+        raise ValueError(f"Un panneau {type_iisr} porte au moins une ligne de texte.")
+    if type_iisr == "E33b" and not lignes[0].lower().startswith("commune d"):
+        raise ValueError("Un E33b commence par « Commune du », « Commune de »… ; pour l'espace lui-même, utiliser E33a.")
+    echelle, (cx, cy), traces = _charger_ideogramme_e33(ideogramme)
+
+    hc_mm = hc_pour_fond(hb_mm, "marron")
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    # Lignes centrées ; un petit mot de liaison `_DU_` est réduit de deux gammes, sur la même ligne de base.
+    petit_u = gamme_inferieure(gamme_inferieure(hc_mm)) * UNITES_PAR_MM_REEL
+    composees = []
+    for ligne in lignes:
+        morceaux, x = [], 0.0
+        for rang, texte in enumerate(PETITS_MOTS_RE.split(ligne)):
+            if not texte.strip():
+                continue
+            d, (xmin, _, xmax, _), _ = vectoriser_ligne("L4-fonce", texte.strip(), petit_u if rang % 2 else hc_u)
+            x += 0.85 * hc_u if morceaux else 0.0
+            morceaux.append((d, x - xmin))
+            x += xmax - xmin
+        composees.append((x, morceaux))
+
+    # Proportions relevées sur `E33a_ex1.svg`, `E33a_ex2.svg` et `E33b.svg` ; la case de l'idéogramme est carrée.
+    h = (len(lignes) * hc_u + (len(lignes) - 1) * 0.35 * hc_u + hc_u) / 0.93
+    ep = 0.035 * h
+    w_texte = max(c[0] for c in composees)
+    w = h + w_texte + hc_u + ep
+    rayon = 0.095 * h
+    r_int = rayon - ep
+    balises = [
+        f'  <path fill="{BLANC}" stroke="{CONTOUR}" stroke-width="10" d="{chemin_rect_arrondi(0.0, 0.0, w, h, rayon)}" />',
+        f'  <path fill="{MARRON}" stroke="none" '
+        f'd="{chemin_rect_arrondi(ep, ep, h - 2.0 * ep, h - 2.0 * ep, r_int, 0.0, 0.0, r_int)}" />',
+        f'  <path fill="{BLANC}" stroke="none" d="{chemin_rect_arrondi(0.08 * h, 0.08 * h, 0.84 * h, 0.84 * h, 0.0)}" />',
+        f'  <g transform="translate({h / 2.0:.1f},{h / 2.0:.1f}) scale({echelle * h:.6f}) '
+        f'translate({-cx:g},{-cy:g})" stroke-width="28.222">',
+        *traces,
+        "  </g>",
+        f'  <path fill="{MARRON}" stroke="none" '
+        f'd="{chemin_rect_arrondi(h, ep, w - h - ep, h - 2.0 * ep, 0.0, r_int, r_int, 0.0)}" />',
+    ]
+    y = ep + 0.50 * hc_u + hc_u
+    for largeur, morceaux in composees:
+        x0 = h + (w - h - ep - largeur) / 2.0
+        for d, dx in morceaux:
+            balises.append(f'  <path fill="{BLANC}" stroke="none" transform="translate({x0 + dx:.1f},{y:.1f})" d="{d}" />')
+        y += 1.35 * hc_u
+
+    larg_mm = w / UNITES_PAR_MM_REEL
+    haut_mm = h / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": ["L4-fonce"],
+        "hb_mm": hb_mm,
+        "hc_mm": [hc_mm],
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
 @dataclass
 class BlocD42:
     fond: str
@@ -1943,7 +2061,7 @@ def ecrire_svg(chemin: Path, contenu: str) -> None:
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 32 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 36 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -2135,6 +2253,17 @@ def produire_lot_defaut() -> None:
         cmd = f'{type_e30.lower()} "' + "\\n".join(textes) + '" --hb 100' + (f" --symbole {symbole}" if symbole else "")
         taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e30(type_e30, textes, 100.0, symbole)))
 
+    # Espaces protégés E33a / E33b (4)
+    exemples_e33: list[tuple[str, str, list[str], str]] = [
+        ("E33a_PNR_Morvan", "E33a", ["PARC NATUREL RÉGIONAL", "_DU_ MORVAN"], "ID15a22"),
+        ("E33a_Parc_national_de_forets", "E33a", ["PARC NATIONAL", "_DE_ FORÊTS"], "ID15b"),
+        ("E33a_reserve_combe_Lavaux", "E33a", ["RÉSERVE NATURELLE", "_DE LA_ COMBE LAVAUX"], "ID15c"),
+        ("E33b_commune_PNR_Morvan", "E33b", ["Commune du", "PARC NATUREL RÉGIONAL", "_DU_ MORVAN"], "ID15a22"),
+    ]
+    for code, type_e33, textes, ideo in exemples_e33:
+        cmd = f'{type_e33.lower()} "' + "\\n".join(textes) + f'" --hb 100 --ideogramme {ideo}'
+        taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e33(type_e33, textes, ideo, 100.0)))
+
     if dossier.exists():
         shutil.rmtree(dossier)
 
@@ -2169,7 +2298,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31, E32) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31, E32, E33) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -2239,7 +2368,15 @@ def main() -> int:
         p_e30.add_argument("--alignement", choices=("gauche", "centre"))
         p_e30.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 32 fichiers du lot directionnel par défaut dans direction/.")
+    for type_e33, aide in (("E33a", "Parc ou espace protégé E33a."), ("E33b", "Commune d'un parc ou espace protégé E33b.")):
+        p_e33 = sub.add_parser(type_e33.lower(), help=aide)
+        p_e33.set_defaults(type_e33=type_e33)
+        p_e33.add_argument("texte", help="Lignes séparées par \\n ; petit mot de liaison entre soulignés (« _DU_ MORVAN »).")
+        p_e33.add_argument("--ideogramme", required=True, help="ID15a1 à ID15a47, ID15b, ID15c ou ID15d.")
+        p_e33.add_argument("--hb", type=float, default=100.0)
+        p_e33.add_argument("-o", "--sortie", type=Path, required=True)
+
+    sub.add_parser("lot", help="Génère les 36 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -2253,6 +2390,9 @@ def main() -> int:
     elif args.commande == "d43":
         regs = [_parser_registre_cli(s) for s in args.registre]
         svg, _ = generer_d43(regs, args.hb, args.cartouche)
+    elif hasattr(args, "type_e33"):
+        textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
+        svg, _ = generer_e33(args.type_e33, textes, args.ideogramme, args.hb)
     elif hasattr(args, "type_e30"):
         textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
         svg, _ = generer_e30(args.type_e30, textes, args.hb, getattr(args, "symbole", None), args.alignement)
