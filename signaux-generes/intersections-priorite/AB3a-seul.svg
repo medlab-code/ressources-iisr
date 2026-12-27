@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="185.18297mm" height="163.08mm" viewBox="0 0 18518.297 16308" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round">
+  <g transform="translate(-769.70374,-3500.9964)">
+    <path fill="#fefefe" stroke="none" d="M 9167,19302 908,5003 C 522,4336 1016,3503 1776,3505 h 16500 c 777,0 1251,838 874,1500 l -8246,14294 c -392,675 -1354,670 -1737,3 z" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="M 9167,19302 908,5003 C 522,4336 1016,3503 1776,3505 h 16500 c 777,0 1251,838 874,1500 l -8246,14294 c -392,675 -1354,670 -1737,3 z" />
+    <path fill="#ff0000" stroke="none" d="m 1260,4812 c -230,-445 82,-909 517,-909 l 16512,2 c 469,2 775,452 520,898 l -8251,14295 c -272,475 -800,398 -1043,3 L 5460,12136 3417,8604 Z" />
+    <path fill="none" stroke="#e30016" stroke-width="8" stroke-linejoin="miter" d="m 1260,4812 c -230,-445 82,-909 517,-909 l 16512,2 c 469,2 775,452 520,898 l -8251,14295 c -272,475 -800,398 -1043,3 L 5460,12136 3417,8604 Z" />
+    <path fill="#fefefe" stroke="none" d="m 10017,15185 -5150,-8884 10308,1 z" />
+    <path fill="none" stroke="#e30016" stroke-width="8" stroke-linejoin="miter" d="m 10017,15185 -5150,-8884 10308,1 z" />
+  </g>
+</svg>

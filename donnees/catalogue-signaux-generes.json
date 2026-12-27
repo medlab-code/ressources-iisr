@@ -1,0 +1,358 @@
+{
+  "description": "Signaux et panonceaux SVG vectoriels générés localement (échelle 1:5 Cerema, textes entièrement vectorisés).",
+  "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
+  "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
+  "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
+  "nombre_signaux": 17,
+  "signaux": [
+    {
+      "code": "AB3a-seul",
+      "categorie": "intersections-priorite",
+      "chemin": "signaux-generes/intersections-priorite/AB3a-seul.svg",
+      "largeur_mm_svg": 185.183,
+      "hauteur_mm_svg": 163.08,
+      "dimensions_reelles_mm": [
+        925.9,
+        815.4
+      ],
+      "viewbox": "0 0 18518.297 16308",
+      "couleurs": [
+        "#1b1918",
+        "#e30016",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "ab3a-seul",
+      "taille_octets": 1343,
+      "sha256": "7d8d1b9cc6dd56f07b0fcf9aeb8aa21efe95444509c800b54a583c4e88bc6f61"
+    },
+    {
+      "code": "EB10_DIJON",
+      "categorie": "localisation",
+      "chemin": "signaux-generes/localisation/EB10_DIJON.svg",
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 80.0,
+      "dimensions_reelles_mm": [
+        1300.0,
+        400.0
+      ],
+      "viewbox": "0 0 26000 8000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "eb10 \"DIJON\"",
+      "taille_octets": 6025,
+      "sha256": "0408bd7758cee67d89633d06ead676c3d231105f1e51ef9b423dc9b00d420560"
+    },
+    {
+      "code": "EB20_DIJON",
+      "categorie": "localisation",
+      "chemin": "signaux-generes/localisation/EB20_DIJON.svg",
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 80.0,
+      "dimensions_reelles_mm": [
+        1300.0,
+        400.0
+      ],
+      "viewbox": "0 0 26000 8000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "eb20 \"DIJON\"",
+      "taille_octets": 6456,
+      "sha256": "680d6fbb37e5ece79fbad68ac0f40546aa561ff1f6a4d914c9a02965aedf583b"
+    },
+    {
+      "code": "M1_150m",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M1_150m.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000 4000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m1 \"150 m\"",
+      "taille_octets": 6800,
+      "sha256": "080993eda3697aa3b7ec763f716ce21c8686c96533781557c51971cbc26e4ddb"
+    },
+    {
+      "code": "M1_200m",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M1_200m.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000 4000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m1 \"200 m\"",
+      "taille_octets": 8402,
+      "sha256": "2cb46a62ee6042728133bcb009d1ede13ce57e825dc778daed9d9470cad92ab5"
+    },
+    {
+      "code": "M1_300m",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M1_300m.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000 4000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m1 \"300 m\"",
+      "taille_octets": 9875,
+      "sha256": "b9381d5331863187f251ae9baad1ae628991d461255bc8b53fbefcdea13db53d"
+    },
+    {
+      "code": "M1_500m",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M1_500m.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000 4000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m1 \"500 m\"",
+      "taille_octets": 8862,
+      "sha256": "6603dbd54ed5b53d23a7ace9b337b98b558a956b082cae782d03f06b2c76b6b5"
+    },
+    {
+      "code": "M2_1000m",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M2_1000m.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000 4000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m2 \"1 000 m\"",
+      "taille_octets": 10208,
+      "sha256": "48abf66ac0c8ef74c9fcf96e218450b596f95897e804c2289c0d485df1befb89"
+    },
+    {
+      "code": "M2_500m",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M2_500m.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000 4000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m2 \"500 m\"",
+      "taille_octets": 9141,
+      "sha256": "fdc63194e03366b7a2a9676e57c8b6b993dc5bae470582e0190bb6367109deb0"
+    },
+    {
+      "code": "M9z_CEDEZ_LE_PASSAGE",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M9z_CEDEZ_LE_PASSAGE.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 70.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        350.0
+      ],
+      "viewbox": "0 0 14000 7000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m9z \"CÉDEZ LE\\nPASSAGE\"",
+      "taille_octets": 14248,
+      "sha256": "18b958460fa51bbf42605cff61323a5c4decd32c78f99fffe97ad5bf2c14c28a"
+    },
+    {
+      "code": "M9z_RAPPEL",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M9z_RAPPEL.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000 4000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m9z \"RAPPEL\"",
+      "taille_octets": 4280,
+      "sha256": "7277a6e04c046255fc73cfafe4f284ff4c1eb2aba7ee17f6c0e4bba0ddac7df7"
+    },
+    {
+      "code": "B14_40",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B14_40.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#e30016",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "b14 40",
+      "taille_octets": 3536,
+      "sha256": "661b8485d419bd126b0181a773cd4cf6262ee52caff4af3019e67e40c988cf18"
+    },
+    {
+      "code": "B14_60",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B14_60.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#e30016",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "b14 60",
+      "taille_octets": 6217,
+      "sha256": "2445322effa195cc412168ef82b325603595e707767774fd38100506b82bfe55"
+    },
+    {
+      "code": "B14_80",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B14_80.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#e30016",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "b14 80",
+      "taille_octets": 6637,
+      "sha256": "bf89c29862cf29d4e37de141fef4af65dfb0084d0af38e98a26f45537509a480"
+    },
+    {
+      "code": "B33_40",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B33_40.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "b33 40",
+      "taille_octets": 6477,
+      "sha256": "029876a461597d03697428a4208688ca5c6aefd717e5f2f8ea0bb8de9ed7d13e"
+    },
+    {
+      "code": "B33_60",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B33_60.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "b33 60",
+      "taille_octets": 11875,
+      "sha256": "528bc940960d71e42db43938224584fa2ec037c8c39a56df52a80a1f86c1c4ae"
+    },
+    {
+      "code": "B33_80",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B33_80.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "b33 80",
+      "taille_octets": 12687,
+      "sha256": "c90d35330aa98d7c42351ebdd57d2d11503776e90bb3751b0ca301f148bb14fd"
+    }
+  ]
+}

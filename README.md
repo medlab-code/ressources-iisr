@@ -11,12 +11,13 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 
 | Dossier / fichier | Contenu | Volume | Licence |
 |---|---|---|---|
-| `signaux/` | 833 signaux SVG officiels du Cerema nettoyés sans perte géométrique, couleurs d'origine conservées | 7,33 Mo (contre 15,41 Mo bruts, −52,5 %) | `Etalab-2.0` |
+| `signaux/` | 833 signaux SVG officiels du Cerema nettoyés sans perte géométrique (117 fonds blancs rectangulaires parasites retirés), couleurs d'origine conservées | 7,32 Mo (contre 15,41 Mo bruts, −52,5 %) | `Etalab-2.0` |
+| `signaux-generes/` | 17 signaux et panonceaux SVG vectoriels générés (`AB3a-seul`, `B14_40/60/80`, `B33_40/60/80`, `M1_*`, `M2_*`, `M9z_*`, `EB10`/`EB20`), textes entièrement vectorisés | 17 SVG | Voir `LICENCES.md` |
 | `polices/typoroute/` | 5 polices TrueType (`Typoroute2002-L1_100`, `L11`, `L12`, `Typoroute88-7R`, `7U`) + dessins `SVG` et `DXF` (commit `d608a3c993f6692312b1b87ecb71d3a4cff1be84`) | 10 fichiers | `SIL OFL 1.1` (`ttf/`) / `CC0-1.0` (`svg/`, `dxf/`) |
 | `reglementation/arrete-1967/` | Arrêté du 24 novembre 1967 consolidé (06/11/2026) et annexe panneaux (09/2025) | 2 PDF | `Etalab-2.0` |
 | `reglementation/iisr/` | Les 9 parties consolidées de l'IISR (versions Cerema 2019–2025) | 9 PDF | `Etalab-2.0` |
-| `donnees/` | Catalogue complet des SVG, dimensions & implantation IISR 1re partie, marquage au sol IISR 7e partie, correspondance indicative des couleurs | 4 JSON | `GPL-2.0-or-later` |
-| `outils/` | Scripts Python 3 (bibliothèque standard uniquement) pour télécharger, nettoyer et contrôler le dépôt | 3 scripts | `GPL-2.0-or-later` |
+| `donnees/` | Catalogues des SVG officiels et générés, dimensions & implantation IISR 1re partie, marquage au sol IISR 7e partie, correspondance indicative des couleurs | 5 JSON | `GPL-2.0-or-later` |
+| `outils/` | Scripts Python 3 pour télécharger, nettoyer, générer des panneaux paramétriques et contrôler le dépôt | 4 scripts | `GPL-2.0-or-later` |
 | `LICENCES.md` | Détail des licences et attributions par origine | — | `GPL-2.0-or-later` |
 
 ## Arborescence des signaux (`signaux/`)
@@ -53,15 +54,29 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 Python 3 (bibliothèque standard uniquement) suffit :
 
 ```bash
-# 1. Contrôler l'intégrité complète du dépôt (JSON, SVG, SHA-256, PDF, polices)
+# 1. Contrôler l'intégrité complète du dépôt (JSON, SVG, fonds blancs, SVG générés, SHA-256, PDF, polices)
 python3 outils/verifier-depot.py
 
 # 2. (Optionnel) Retélécharger les SVG bruts du Cerema puis relancer le nettoyage
 python3 outils/telecharger-cerema-svg.py --sortie brut/cerema-svg
 python3 outils/nettoyer-svg.py --entree brut/cerema-svg --sortie signaux --catalogue donnees/catalogue-signaux.json
+
+# 3. Re-nettoyer les SVG déjà classés sur place (détourage des fonds blancs parasites)
+python3 outils/nettoyer-svg.py --en-place
+
+# 4. Générer des panneaux ou panonceaux paramétriques (nécessite fontTools ; libharfbuzz-bin recommandé)
+python3 outils/generer-panneau.py lot-defaut
+python3 outils/generer-panneau.py b14 80 -o B14_80.svg
+python3 outils/generer-panneau.py b33 80 -o B33_80.svg
+python3 outils/generer-panneau.py m1 "150 m" -o M1_150m.svg
+python3 outils/generer-panneau.py m2 "500 m" -o M2_500m.svg
+python3 outils/generer-panneau.py m9z "CÉDEZ LE\nPASSAGE" -o M9z.svg
+python3 outils/generer-panneau.py eb10 "DIJON" -o EB10_DIJON.svg
+python3 outils/generer-panneau.py eb20 "DIJON" -o EB20_DIJON.svg
+python3 outils/generer-panneau.py ab3a-seul -o AB3a-seul.svg
 ```
 
-Le script de nettoyage garantit que le nombre exact de primitives graphiques visibles est strictement identique avant et après nettoyage sur chacun des 833 fichiers.
+Le script de nettoyage garantit que le nombre exact de primitives graphiques visibles est strictement identique avant et après nettoyage (à l'exception d'au plus un rectangle blanc opaque d'arrière-plan retiré sur 117 fichiers).
 
 ## Avertissement
 

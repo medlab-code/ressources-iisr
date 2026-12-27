@@ -19,6 +19,7 @@ Contrôles réalisés :
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -26,6 +27,19 @@ import sys
 import xml.etree.ElementTree as ET
 
 RACINE = Path(__file__).resolve().parent.parent
+
+
+def _charger_nettoyer_svg():
+    chemin = Path(__file__).resolve().parent / "nettoyer-svg.py"
+    spec = importlib.util.spec_from_file_location("nettoyer_svg", chemin)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Impossible de charger {chemin}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_NETTOYER = _charger_nettoyer_svg()
 
 BALISES_PRIMITIVES = {
     "path",
@@ -88,6 +102,46 @@ def verifier_json(erreurs: list[str]) -> dict[str, dict]:
     return charges
 
 
+def _controler_svg_commun(chemin: Path, rel: str, sha_attendu: str, interdire_texte: bool, erreurs: list[str]) -> ET.Element | None:
+    contenu = chemin.read_bytes()
+    if hashlib.sha256(contenu).hexdigest() != sha_attendu:
+        erreurs.append(f"SHA-256 différent pour {rel}")
+        return None
+    texte = contenu.decode("utf-8")
+    marqueurs = [m for m in MARQUEURS_INTERDITS if m in texte]
+    if marqueurs:
+        erreurs.append(f"Résidu(s) interdit(s) dans {rel} : {marqueurs}")
+        return None
+    try:
+        root = ET.fromstring(contenu)
+    except ET.ParseError as exc:
+        erreurs.append(f"XML invalide dans {rel} : {exc}")
+        return None
+    if root.attrib.get("version") != "1.1":
+        erreurs.append(f"Attribut version != '1.1' dans {rel} ({root.attrib.get('version')!r})")
+        return None
+    vb = root.attrib.get("viewBox", "")
+    nombres_vb = vb.replace(",", " ").split()
+    if len(nombres_vb) != 4:
+        erreurs.append(f"viewBox invalide dans {rel} : {vb!r}")
+        return None
+    try:
+        _, _, w_vb, h_vb = (float(x) for x in nombres_vb)
+        if w_vb <= 0 or h_vb <= 0:
+            raise ValueError("dimensions non positives")
+    except ValueError:
+        erreurs.append(f"viewBox numérique invalide dans {rel} : {vb!r}")
+        return None
+    nb_prim = sum(1 for elem in root.iter() if nom_local(elem.tag) in BALISES_PRIMITIVES)
+    if nb_prim < 1:
+        erreurs.append(f"Aucune primitive graphique dans {rel}")
+        return None
+    if interdire_texte and any(nom_local(elem.tag) == "text" for elem in root.iter()):
+        erreurs.append(f"Balise <text> non vectorisée dans {rel}")
+        return None
+    return root
+
+
 def verifier_signaux(catalogue: dict | None, erreurs: list[str]) -> None:
     dossier_signaux = RACINE / "signaux"
     svg_disque = sorted(p.relative_to(RACINE).as_posix() for p in dossier_signaux.rglob("*.svg"))
@@ -110,51 +164,53 @@ def verifier_signaux(catalogue: dict | None, erreurs: list[str]) -> None:
             erreurs.append(f"SVG non catalogués ({len(en_trop)}) : {sorted(en_trop)[:5]}")
 
     nb_ok = 0
+    nb_fonds_blancs = 0
     for e in entrees:
         chemin = RACINE / e["chemin"]
         if not chemin.exists():
             continue
-        contenu = chemin.read_bytes()
-        sha = hashlib.sha256(contenu).hexdigest()
-        if sha != e["sha256"]:
-            erreurs.append(f"SHA-256 différent pour {e['chemin']}")
+        root = _controler_svg_commun(chemin, e["chemin"], e["sha256"], False, erreurs)
+        if root is None:
             continue
-        texte = contenu.decode("utf-8")
-        marqueurs = [m for m in MARQUEURS_INTERDITS if m in texte]
-        if marqueurs:
-            erreurs.append(f"Résidu(s) interdit(s) dans {e['chemin']} : {marqueurs}")
-            continue
-        try:
-            root = ET.fromstring(contenu)
-        except ET.ParseError as exc:
-            erreurs.append(f"XML invalide dans {e['chemin']} : {exc}")
-            continue
-        if root.attrib.get("version") != "1.1":
-            erreurs.append(f"Attribut version != '1.1' dans {e['chemin']} ({root.attrib.get('version')!r})")
-            continue
-        vb = root.attrib.get("viewBox", "")
-        nombres_vb = vb.replace(",", " ").split()
-        if len(nombres_vb) != 4:
-            erreurs.append(f"viewBox invalide dans {e['chemin']} : {vb!r}")
-            continue
-        try:
-            _, _, w_vb, h_vb = (float(x) for x in nombres_vb)
-            if w_vb <= 0 or h_vb <= 0:
-                raise ValueError("dimensions non positives")
-        except ValueError:
-            erreurs.append(f"viewBox numérique invalide dans {e['chemin']} : {vb!r}")
-            continue
-        nb_prim = sum(
-            1
-            for elem in root.iter()
-            if nom_local(elem.tag) in BALISES_PRIMITIVES
-        )
-        if nb_prim < 1:
-            erreurs.append(f"Aucune primitive graphique dans {e['chemin']}")
+        if _NETTOYER.est_fond_blanc_parasite(root) is not None:
+            nb_fonds_blancs += 1
+            erreurs.append(f"Fond blanc rectangulaire parasite restant dans {e['chemin']}")
             continue
         nb_ok += 1
 
-    print(f"[SVG] {nb_ok}/{len(entrees)} signaux valides et conformes au catalogue.")
+    print(f"[SVG] {nb_ok}/{len(entrees)} signaux valides, {nb_fonds_blancs} fond(s) blanc(s) parasite(s).")
+
+
+def verifier_signaux_generes(catalogue: dict | None, erreurs: list[str]) -> None:
+    dossier = RACINE / "signaux-generes"
+    svg_disque = sorted(p.relative_to(RACINE).as_posix() for p in dossier.rglob("*.svg")) if dossier.exists() else []
+    if not catalogue:
+        erreurs.append("Catalogue donnees/catalogue-signaux-generes.json absent ou invalide.")
+        return
+
+    entrees = catalogue.get("signaux", [])
+    if catalogue.get("nombre_signaux") != len(entrees):
+        erreurs.append(
+            f"catalogue-signaux-generes : nombre_signaux ({catalogue.get('nombre_signaux')}) != len(signaux) ({len(entrees)})"
+        )
+    chemins_cat = [e["chemin"] for e in entrees]
+    if sorted(chemins_cat) != svg_disque:
+        manquants = set(chemins_cat) - set(svg_disque)
+        en_trop = set(svg_disque) - set(chemins_cat)
+        if manquants:
+            erreurs.append(f"SVG générés absents du disque ({len(manquants)}) : {sorted(manquants)[:5]}")
+        if en_trop:
+            erreurs.append(f"SVG générés non catalogués ({len(en_trop)}) : {sorted(en_trop)[:5]}")
+
+    nb_ok = 0
+    for e in entrees:
+        chemin = RACINE / e["chemin"]
+        if not chemin.exists():
+            continue
+        root = _controler_svg_commun(chemin, e["chemin"], e["sha256"], True, erreurs)
+        if root is not None:
+            nb_ok += 1
+    print(f"[SVG générés] {nb_ok}/{len(entrees)} fichiers vectoriels valides (zéro <text>).")
 
 
 def verifier_pdf(erreurs: list[str]) -> None:
@@ -209,6 +265,7 @@ def main() -> int:
     erreurs: list[str] = []
     jsons = verifier_json(erreurs)
     verifier_signaux(jsons.get("catalogue-signaux.json"), erreurs)
+    verifier_signaux_generes(jsons.get("catalogue-signaux-generes.json"), erreurs)
     verifier_pdf(erreurs)
     verifier_polices(erreurs)
 
