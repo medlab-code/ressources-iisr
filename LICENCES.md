@@ -15,7 +15,8 @@ conserve sa licence d'origine.
 | `reglementation/` | Arrêté du 24 novembre 1967 consolidé, annexe panneaux, 9 parties consolidées de l'IISR | Cerema / DSR / DGITM | Licence Ouverte 2.0 (`Etalab-2.0`) |
 | `polices/typoroute/ttf/` | 5 polices TrueType (`Typoroute2002-L1_100`, `L11`, `L12`, `Typoroute88-7R`, `7U`) | Gwenaël Jouvin (`gwenael.jouvin@laposte.net`) — commit `d608a3c993f6692312b1b87ecb71d3a4cff1be84` | `SIL OFL 1.1` (voir `polices/typoroute/LICENSE.md`, nom réservé « Typoroute ») |
 | `polices/typoroute/svg/`, `polices/typoroute/dxf/` | Dessins vectoriels des caractères de marquage routier (`7R`, `7U`) | Gwenaël Jouvin — dépôt [Typoroute](https://framagit.org/gwenj/typoroute) | `CC0-1.0` |
-| `outils/`, `donnees/`, `README.md`, `LICENCES.md`, `reglementation/SOURCES.md` | Scripts de récupération/nettoyage/vérification, tables de synthèse et documentation | Cédric COCHART | `GPL-2.0-or-later` |
+| `polices/provisoires-iisr/` | 4 polices TrueType provisoires (`L2`, `L4` clair, `L4` foncé, `L5`), sans utiliser le nom réservé « Typoroute » | Vectorisées depuis l'Annexe I de l'IISR 1re partie (Cerema / DSR / DGITM) par `outils/extraire-polices-annexe.py` | `Etalab-2.0` (voir `polices/provisoires-iisr/LISEZMOI.md`) |
+| `outils/`, `donnees/`, `README.md`, `LICENCES.md`, `reglementation/SOURCES.md` | Scripts de récupération/nettoyage/génération/vérification, tables de synthèse et documentation | Cédric COCHART | `GPL-2.0-or-later` |
 
 ## Liens vers les licences
 

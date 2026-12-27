@@ -249,6 +249,33 @@ def verifier_pdf(erreurs: list[str]) -> None:
     print(f"[PDF] {nb_ok}/{len(lignes)} documents valides et conformes à SOURCES.md.")
 
 
+FICHIERS_PROVISOIRES_ATTENDUS = [
+    "LISEZMOI.md",
+    "IISR2002-L2-provisoire.ttf",
+    "IISR2002-L4-clair-provisoire.ttf",
+    "IISR2002-L4-fonce-provisoire.ttf",
+    "IISR2002-L5-provisoire.ttf",
+]
+
+
+def _lire_upm_ttf(contenu: bytes) -> int | None:
+    """Lit `unitsPerEm` dans la table `head` d'un TTF sans dépendance externe."""
+    import struct
+
+    if len(contenu) < 12 or contenu[:4] != b"\x00\x01\x00\x00":
+        return None
+    nb_tables = struct.unpack(">H", contenu[4:6])[0]
+    for i in range(nb_tables):
+        pos = 12 + i * 16
+        if pos + 16 > len(contenu):
+            return None
+        tag = contenu[pos : pos + 4]
+        offset = struct.unpack(">I", contenu[pos + 8 : pos + 12])[0]
+        if tag == b"head" and offset + 20 <= len(contenu):
+            return struct.unpack(">H", contenu[offset + 18 : offset + 20])[0]
+    return None
+
+
 def verifier_polices(erreurs: list[str]) -> None:
     dossier = RACINE / "polices" / "typoroute"
     nb_ok = 0
@@ -261,6 +288,38 @@ def verifier_polices(erreurs: list[str]) -> None:
     print(f"[Polices] {nb_ok}/{len(FICHIERS_TYPOROUTE_ATTENDUS)} fichiers Typoroute présents.")
 
 
+def verifier_polices_provisoires(erreurs: list[str]) -> None:
+    dossier = RACINE / "polices" / "provisoires-iisr"
+    try:
+        from fontTools.ttLib import TTFont  # type: ignore[import-not-found]
+    except ImportError:
+        TTFont = None
+
+    nb_ok = 0
+    for rel in FICHIERS_PROVISOIRES_ATTENDUS:
+        chemin = dossier / rel
+        if not chemin.exists() or chemin.stat().st_size == 0:
+            erreurs.append(f"Fichier manquant ou vide : polices/provisoires-iisr/{rel}")
+            continue
+        if rel.endswith(".ttf"):
+            contenu = chemin.read_bytes()
+            upm = _lire_upm_ttf(contenu)
+            if upm != 2048:
+                erreurs.append(f"TTF invalide ou UPM != 2048 ({upm}) : polices/provisoires-iisr/{rel}")
+                continue
+            if TTFont is not None:
+                tt = TTFont(str(chemin))
+                cmap = tt.getBestCmap() or {}
+                attendus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ÉÀÇ€"
+                manquants = [c for c in attendus if ord(c) not in cmap]
+                if manquants:
+                    erreurs.append(f"Glyphes manquants dans {rel} : {''.join(manquants)}")
+                    continue
+        nb_ok += 1
+    detail = " (avec contrôle cmap)" if TTFont is not None else " (en-tête et UPM)"
+    print(f"[Polices provisoires] {nb_ok}/{len(FICHIERS_PROVISOIRES_ATTENDUS)} fichiers valides{detail}.")
+
+
 def main() -> int:
     erreurs: list[str] = []
     jsons = verifier_json(erreurs)
@@ -268,6 +327,7 @@ def main() -> int:
     verifier_signaux_generes(jsons.get("catalogue-signaux-generes.json"), erreurs)
     verifier_pdf(erreurs)
     verifier_polices(erreurs)
+    verifier_polices_provisoires(erreurs)
 
     if erreurs:
         print(f"\nÉCHEC : {len(erreurs)} erreur(s) détectée(s) :", file=sys.stderr)

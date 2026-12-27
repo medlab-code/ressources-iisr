@@ -14,10 +14,11 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 | `signaux/` | 833 signaux SVG officiels du Cerema nettoyés sans perte géométrique (117 fonds blancs rectangulaires parasites retirés), couleurs d'origine conservées | 7,32 Mo (contre 15,41 Mo bruts, −52,5 %) | `Etalab-2.0` |
 | `signaux-generes/` | 17 signaux et panonceaux SVG vectoriels générés (`AB3a-seul`, `B14_40/60/80`, `B33_40/60/80`, `M1_*`, `M2_*`, `M9z_*`, `EB10`/`EB20`), textes entièrement vectorisés | 17 SVG | Voir `LICENCES.md` |
 | `polices/typoroute/` | 5 polices TrueType (`Typoroute2002-L1_100`, `L11`, `L12`, `Typoroute88-7R`, `7U`) + dessins `SVG` et `DXF` (commit `d608a3c993f6692312b1b87ecb71d3a4cff1be84`) | 10 fichiers | `SIL OFL 1.1` (`ttf/`) / `CC0-1.0` (`svg/`, `dxf/`) |
+| `polices/provisoires-iisr/` | 4 polices TrueType provisoires (`L2`, `L4` clair, `L4` foncé, `L5`) extraites des planches Annexe I de l'IISR (lissage anti-crénelé, `L2` corrigé ×1,19) | 4 TTF + `LISEZMOI.md` | `Etalab-2.0` |
 | `reglementation/arrete-1967/` | Arrêté du 24 novembre 1967 consolidé (06/11/2026) et annexe panneaux (09/2025) | 2 PDF | `Etalab-2.0` |
 | `reglementation/iisr/` | Les 9 parties consolidées de l'IISR (versions Cerema 2019–2025) | 9 PDF | `Etalab-2.0` |
 | `donnees/` | Catalogues des SVG officiels et générés, dimensions & implantation IISR 1re partie, marquage au sol IISR 7e partie, correspondance indicative des couleurs | 5 JSON | `GPL-2.0-or-later` |
-| `outils/` | Scripts Python 3 pour télécharger, nettoyer, générer des panneaux paramétriques et contrôler le dépôt | 4 scripts | `GPL-2.0-or-later` |
+| `outils/` | Scripts Python 3 pour télécharger, nettoyer, générer des panneaux, extraire les polices provisoires et contrôler le dépôt | 5 scripts | `GPL-2.0-or-later` |
 | `LICENCES.md` | Détail des licences et attributions par origine | — | `GPL-2.0-or-later` |
 
 ## Arborescence des signaux (`signaux/`)
