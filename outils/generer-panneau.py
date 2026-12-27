@@ -571,8 +571,8 @@ def generer_eb(
         r_barre = max(r_ext - marge_int, 0.0)
         d_barre = (
             f"M {x1 + nx * demi:.1f},{y1 + ny * demi:.1f} "
-            f"L {x2 - nx * demi:.1f},{y2 - ny * demi:.1f} "
             f"L {x2 + nx * demi:.1f},{y2 + ny * demi:.1f} "
+            f"L {x2 - nx * demi:.1f},{y2 - ny * demi:.1f} "
             f"L {x1 - nx * demi:.1f},{y1 - ny * demi:.1f} Z"
         )
         corps.extend(
