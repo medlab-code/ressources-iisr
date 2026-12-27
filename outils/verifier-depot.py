@@ -434,6 +434,9 @@ FICHIERS_PROVISOIRES_ATTENDUS = [
 ]
 
 
+TOLERANCE_HAUTEUR = 4  # unités de police (capitale = 1433)
+
+
 def _lire_upm_ttf(contenu: bytes) -> int | None:
     """Lit `unitsPerEm` dans la table `head` d'un TTF sans dépendance externe."""
     import struct
@@ -462,6 +465,37 @@ def verifier_polices(erreurs: list[str]) -> None:
         else:
             nb_ok += 1
     print(f"[Polices] {nb_ok}/{len(FICHIERS_TYPOROUTE_ATTENDUS)} fichiers Typoroute présents.")
+
+
+def controler_hauteurs_police(tt, police: str) -> list[str]:
+    """Caractères dont le pied ou le sommet s'écarte des hauteurs communes de la police."""
+    from fontTools.pens.boundsPen import BoundsPen  # type: ignore[import-not-found]
+
+    sys.path.insert(0, str(RACINE / "outils"))
+    import glyphes_cerema as ref
+
+    x, hampe, rond = ref.SOMMET_X[police], ref.SOMMET_HAMPE[police], ref.DEBORD_HAUT
+    pieds = {0: "ABDEFHIKLMNPRTVWXYZÆÀÂÄÉÈÊËÎÏŸ1247fhiklmnrvwxzîï", -ref.DEBORD: "CGJOSUŒÔÖÙÛÜ035689€abcdeostuæœàâäéèêëôöùûü"}
+    sommets = {
+        ref.CAPITALE: "ABDEFHIJKLMNPRTUVWXYZÆ1457",
+        ref.CAPITALE + rond: "CGOQSŒÇ023689€",
+        x: "uvwxyz",
+        x + rond: "acegmnopqrsæœç",
+        hampe: "bdhkl",
+        hampe + rond: "f",
+    }
+    glyphes, cmap = tt.getGlyphSet(), tt.getBestCmap()
+    ecarts = []
+    for nom, rang, attendus in (("pied", 1, pieds), ("sommet", 3, sommets)):
+        for hauteur, caracteres in attendus.items():
+            for car in caracteres:
+                if ord(car) not in cmap:
+                    continue
+                pen = BoundsPen(glyphes)
+                glyphes[cmap[ord(car)]].draw(pen)
+                if abs(pen.bounds[rang] - hauteur) > TOLERANCE_HAUTEUR:
+                    ecarts.append(f"{car} ({nom} {pen.bounds[rang]:.0f}, attendu {hauteur})")
+    return ecarts
 
 
 def verifier_polices_provisoires(erreurs: list[str]) -> None:
@@ -494,8 +528,12 @@ def verifier_polices_provisoires(erreurs: list[str]) -> None:
                 if manquants:
                     erreurs.append(f"Glyphes manquants dans {rel} : {''.join(manquants)}")
                     continue
+                ecarts = controler_hauteurs_police(tt, rel.split("-")[1])
+                if ecarts:
+                    erreurs.append(f"Hauteurs irrégulières dans {rel} : {', '.join(ecarts)}")
+                    continue
         nb_ok += 1
-    detail = " (avec contrôle cmap)" if TTFont is not None else " (en-tête et UPM)"
+    detail = " (avec contrôle des caractères et des hauteurs)" if TTFont is not None else " (en-tête et UPM)"
     print(f"[Polices provisoires] {nb_ok}/{len(FICHIERS_PROVISOIRES_ATTENDUS)} fichiers valides{detail}.")
 
 

@@ -80,7 +80,7 @@ Les blancs à gauche et à droite de chaque lettre sont relevés sur les textes 
 
 ## Limites connues
 
-- Les tracés Cerema viennent de fichiers différents : la mise à l'échelle de chaque lettre dépend des lettres voisines, avec de petits écarts d'épaisseur des traits. Les fûts du `M` et du `N` de la `L4` sont environ 15 % plus fins que ceux du `H`. Les hauteurs, elles, sont unifiées.
+- Les tracés Cerema viennent de fichiers différents : la mise à l'échelle de chaque lettre dépend des lettres voisines, avec de petits écarts d'épaisseur des traits. En `L4`, les fûts du `M` et du `N` sont environ 15 % plus fins que ceux du `H`, et le `l` un peu plus épais que le `i` : la planche officielle (p. 43) montre les mêmes écarts, ils sont donc conservés. Les hauteurs, elles, sont unifiées.
 - `L5` : `à`, `â`, `é`, `ê` et `ô` sont recomposés comme les autres lettres accentuées.
 - Les caractères construits ne sont pas des tracés officiels. En `L5`, aucun chiffre n'existe dans les SVG du Cerema : ils sont dessinés d'après la planche, un JPEG (`170 × 143` ppi). Ces polices servent aux **simulations visuelles sur photo** (Panoramax 360°), **pas** à la fabrication réglementaire de vrais panneaux.
 - Tables d'espacement et de crénage non officielles (`L2` hérite des approches/paires relatives de `L1` légèrement élargies ; `L4` et `L5` : voir « Approches » ci-dessus).
@@ -90,4 +90,8 @@ Les blancs à gauche et à droite de chaque lettre sont relevés sur les textes 
 ```bash
 # Prérequis (Debian/Ubuntu) : python3-fonttools, libharfbuzz-bin
 /usr/bin/python3 outils/extraire-polices-annexe.py
+# Puis les SVG composés avec ces polices, et le contrôle (caractères, pieds et sommets) :
+/usr/bin/python3 outils/recomposer-textes-signaux.py
+/usr/bin/python3 outils/generer-direction.py lot
+/usr/bin/python3 outils/verifier-depot.py
 ```
