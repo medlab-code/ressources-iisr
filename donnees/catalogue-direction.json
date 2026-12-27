@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31, E32) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -8,7 +8,7 @@
     "polices/provisoires-iisr/IISR2002-L4-fonce-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 24,
+  "nombre_panneaux": 32,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -158,6 +158,54 @@
       "commande_generation": "cartouche \"F 7\" --hc 100",
       "taille_octets": 1202,
       "sha256": "7669af4ec313f46b3cb062b12f84291107d9d210037d1444a923c31584bcc746",
+      "hc_mm": 100.0
+    },
+    {
+      "code": "E46_rocade",
+      "famille": "cartouche",
+      "type_iisr": "E46",
+      "chemin": "direction/cartouches/E46_rocade.svg",
+      "largeur_mm_svg": 62.0,
+      "hauteur_mm_svg": 32.0,
+      "dimensions_reelles_mm": [
+        310.0,
+        160.0
+      ],
+      "viewbox": "0 0 6200.0 3200.0",
+      "polices": [],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "cartouche \"{SU4}\" --hc 100",
+      "taille_octets": 2619,
+      "sha256": "20231818517e350c00434841e3529d62f67e20603936789149f64c7087f7bf90",
+      "hc_mm": 100.0
+    },
+    {
+      "code": "E46_rocade_de_Dijon",
+      "famille": "cartouche",
+      "type_iisr": "E46",
+      "chemin": "direction/cartouches/E46_rocade_de_Dijon.svg",
+      "largeur_mm_svg": 212.04,
+      "hauteur_mm_svg": 32.0,
+      "dimensions_reelles_mm": [
+        1060.2,
+        160.0
+      ],
+      "viewbox": "0 0 21203.9 3200.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "cartouche \"{SU4} rocade de Dijon\" --hc 100",
+      "taille_octets": 38332,
+      "sha256": "3a9ef82bb186012da84b4ea230b16287093e0c3d1bbbefe448908856d01518f0",
       "hc_mm": 100.0
     },
     {
@@ -597,9 +645,9 @@
         "#fefefe",
         "#ff0000"
       ],
-      "commande_generation": "d62a --hb 100 --cartouche \"N 274\" --registre \"vert:BEAUNE\" --registre \"blanc:CHENÔVE\\nLONGVIC\"",
-      "taille_octets": 20614,
-      "sha256": "e3d5e8a1015af6fe7f55bf6d7f401d808a5384920647c1a2d84498b402b0e078",
+      "commande_generation": "d62a --hb 100 --cartouche \"N 274\" --cartouche \"{SU4}\" --registre \"vert:BEAUNE\" --registre \"blanc:CHENÔVE\\nLONGVIC\"",
+      "taille_octets": 22993,
+      "sha256": "072306353287af2a4926c03e7488ee6ac40f8211113af76e8d36727456ab8845",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
@@ -693,6 +741,176 @@
       "hb_mm": 250.0,
       "hc_mm": [
         320.0
+      ]
+    },
+    {
+      "code": "E31_Clos_de_Vougeot",
+      "famille": "e30",
+      "type_iisr": "E31",
+      "chemin": "direction/e30/E31_Clos_de_Vougeot.svg",
+      "largeur_mm_svg": 220.54,
+      "hauteur_mm_svg": 65.2,
+      "dimensions_reelles_mm": [
+        1102.7,
+        326.0
+      ],
+      "viewbox": "0 0 22053.1 6520.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#826500",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "e31 \"Clos\\nde Vougeot\" --hb 100 --symbole ID16a",
+      "taille_octets": 41950,
+      "sha256": "1f62bfefac40cea1b18f16f480a93fc6bab705fcb17460c372b89e9d83d7e304",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ]
+    },
+    {
+      "code": "E31_combe_Lavaux",
+      "famille": "e30",
+      "type_iisr": "E31",
+      "chemin": "direction/e30/E31_combe_Lavaux.svg",
+      "largeur_mm_svg": 198.5,
+      "hauteur_mm_svg": 35.2,
+      "dimensions_reelles_mm": [
+        992.5,
+        176.0
+      ],
+      "viewbox": "0 0 19849.6 3520.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e31 \"combe Lavaux\" --hb 100",
+      "taille_octets": 29518,
+      "sha256": "930654263efa5ad1bc3375b7638b9113af352a701ff56fad1c1ad30ec3567e17",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ]
+    },
+    {
+      "code": "E31_foret_de_Citeaux",
+      "famille": "e30",
+      "type_iisr": "E31",
+      "chemin": "direction/e30/E31_foret_de_Citeaux.svg",
+      "largeur_mm_svg": 154.92,
+      "hauteur_mm_svg": 65.2,
+      "dimensions_reelles_mm": [
+        774.6,
+        326.0
+      ],
+      "viewbox": "0 0 15492.1 6520.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e31 \"forêt\\nde Cîteaux\" --hb 100",
+      "taille_octets": 34441,
+      "sha256": "a264b56d2807347a14e9b94af4935904fe9022e1ba75a62a94ca3e07a82ad19c",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ]
+    },
+    {
+      "code": "E31_mont_Afrique",
+      "famille": "e30",
+      "type_iisr": "E31",
+      "chemin": "direction/e30/E31_mont_Afrique.svg",
+      "largeur_mm_svg": 184.16,
+      "hauteur_mm_svg": 61.2,
+      "dimensions_reelles_mm": [
+        920.8,
+        306.0
+      ],
+      "viewbox": "0 0 18415.3 6120.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e31 \"mont Afrique\\n~~altitude 600 m\" --hb 100",
+      "taille_octets": 49327,
+      "sha256": "b532221bf0dc33133331eb1db58532d3d697a6fba1ae739bc43b8d51e55fa63c",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ]
+    },
+    {
+      "code": "E31_rocade_de_Dijon",
+      "famille": "e30",
+      "type_iisr": "E31",
+      "chemin": "direction/e30/E31_rocade_de_Dijon.svg",
+      "largeur_mm_svg": 182.2,
+      "hauteur_mm_svg": 65.2,
+      "dimensions_reelles_mm": [
+        911.0,
+        326.0
+      ],
+      "viewbox": "0 0 18220.6 6520.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e31 \"rocade\\nde Dijon\" --hb 100 --symbole SU4",
+      "taille_octets": 38363,
+      "sha256": "6cfeb1763c967f310425447483a241205e1d86baf40c6790cf74f3216082a2f6",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ]
+    },
+    {
+      "code": "E32_La_Saone",
+      "famille": "e30",
+      "type_iisr": "E32",
+      "chemin": "direction/e30/E32_La_Saone.svg",
+      "largeur_mm_svg": 176.56,
+      "hauteur_mm_svg": 35.2,
+      "dimensions_reelles_mm": [
+        882.8,
+        176.0
+      ],
+      "viewbox": "0 0 17655.5 3520.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e32 \"La Saône\" --hb 100",
+      "taille_octets": 21723,
+      "sha256": "084806ad64de00d52068e891ff97dcbad0c6149bcb386ebf2a52033fdfbbe0dd",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
       ]
     }
   ]

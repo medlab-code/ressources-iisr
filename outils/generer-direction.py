@@ -4,12 +4,13 @@
 """Génère des panneaux de signalisation directionnelle français (IISR 5e partie) en SVG pur.
 
 Familles prises en charge :
-- Cartouches d'identification de route `E41`, `E42`, `E43`, `E44`, `E45`, `E47`
+- Cartouches d'identification de route `E41` à `E47` (rocade `E46` : « {SU4} » ou « {SU4} rocade »)
 - Panneaux de position à pointe de flèche `D21a` (avec distance) et `D21b` (sans distance),
   en lame simple ou en ensemble aligné avec cartouche(s) `E40`
 - Panneaux de présignalisation courante `D43` (registres superposés et flèches normalisées)
 - Panneaux de confirmation `D61a`/`D61b` (avec distances) et `D62a` à `D62d` (sans distance,
   flèches d'affectation de voies pour `D62c` et `D62d`)
+- Panneaux de localisation `E31` (lieu traversé) et `E32` (cours d'eau)
 - Panneaux de présignalisation diagrammatique `D42a` (carrefour plan) et `D42b` (giratoire)
 
 Toutes les mentions sont composées avec `Typoroute2002-L1_100.ttf` (fonds clairs) et les
@@ -42,6 +43,9 @@ Exemples :
         --registre "vert:BEAUNE:38" --registre "blanc:NUITS S^T GEORGES:22" -o D61a.svg
     /usr/bin/python3 outils/generer-direction.py d62c --cartouche "A 31" \\
         --registre "bleu:DIJON" --registre "bleu:NUITS S^T GEORGES" --fleches 2 -o D62c.svg
+    /usr/bin/python3 outils/generer-direction.py e31 "mont Afrique\\n~~altitude 600 m" -o E31.svg
+    /usr/bin/python3 outils/generer-direction.py e31 "Clos de Vougeot" --symbole ID16a -o E31_ID16a.svg
+    /usr/bin/python3 outils/generer-direction.py e32 "La Saône" -o E32.svg
 """
 
 from __future__ import annotations
@@ -66,7 +70,7 @@ from fontTools.ttLib import TTFont
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER_POLICES_TYPO = RACINE / "polices" / "typoroute" / "ttf"
 DOSSIER_POLICES_PROV = RACINE / "polices" / "provisoires-iisr"
-DOSSIER_SYMBOLES = RACINE / "signaux" / "symboles"
+DOSSIER_SIGNAUX = RACINE / "signaux"
 
 CHEMINS_POLICES: dict[str, Path] = {
     "L1": DOSSIER_POLICES_TYPO / "Typoroute2002-L1_100.ttf",
@@ -143,6 +147,15 @@ STYLES_FOND: dict[str, dict[str, object]] = {
         "police_italique": "L4-clair",
         "est_fonce": False,
     },
+    # Localisation E31 et E32 seulement (absent d'ORDRE_COULEURS, donc refusé sur les panneaux D).
+    "noir": {
+        "fond": NOIR,
+        "listel": None,
+        "texte": BLANC,
+        "police_droite": "L2",
+        "police_italique": "L4-fonce",
+        "est_fonce": True,
+    },
 }
 
 # Types de cartouches (Arrêté du 24/11/1967, art. 5-7 § B, p. 47 ; annexe panneaux p. 38).
@@ -152,6 +165,7 @@ STYLES_CARTOUCHE: dict[str, dict[str, object]] = {
     "E43": {"fond": JAUNE, "texte": NOIR, "listel": None, "police": "L1", "est_fonce": False},
     "E44": {"fond": BLANC, "texte": NOIR, "listel": CONTOUR, "police": "L1", "est_fonce": False},
     "E45": {"fond": VERT, "texte": BLANC, "listel": None, "police": "L2", "est_fonce": True},
+    "E46": {"fond": BLANC, "texte": NOIR, "listel": CONTOUR, "police": "L4-clair", "est_fonce": False},
     "E47": {"fond": CYAN, "texte": BLANC, "listel": None, "police": "L2", "est_fonce": True},
 }
 
@@ -172,11 +186,22 @@ UNITE_MOTS = {"m", "km", "t", "h", "min", "mn", "s"}
 COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 # Symboles insérables dans une mention, et recoloration aux teintes du générateur.
 SYMBOLES: dict[str, str] = {
-    "SC17": "sc/SC17.svg",
-    "SU2": "su-se/SU2.svg",
-    "SU4": "su-se/SU4.svg",
-    "SU5": "su-se/SU5.svg",
+    "SC17": "symboles/sc/SC17.svg",
+    "SU2": "symboles/su-se/SU2.svg",
+    "SU4": "symboles/su-se/SU4.svg",
+    "SU5": "symboles/su-se/SU5.svg",
 }
+# Symboles d'un panneau E31 : rocade, et patrimoine (arrêté du 24/11/1967, idéogrammes ID16).
+SYMBOLES_E31: dict[str, str] = {
+    "SU4": SYMBOLES["SU4"],
+    "ID16A": "ideogrammes/ID16a.svg",
+    "ID16B": "ideogrammes/ID16b.svg",
+    "ID16D": "ideogrammes/ID16d.svg",
+    "ID16E": "ideogrammes/ID16e.svg",
+}
+# Vagues du panneau E32 : trois tracés de `E31b.svg` (ancien nom du panneau) et leur boîte.
+VAGUES_E32 = ("localisation/e/E31b.svg", ("path15", "path16", "path17"), (2701.0, 11262.0, 2386.0, 1530.0))
+CARTOUCHE_ROCADE_RE = re.compile(r"^\{SU4\}\s*(.*)$", re.IGNORECASE)
 COULEURS_SYMBOLES = {"#0000ff": BLEU, "#ffff00": JAUNE}
 # Élément hors texte (encart de cartouche `[…]` ou symbole `{…}`) en début ou en fin de mention.
 _ELEMENT = r"(?:\[(?P<encart>[^\]]+)\]|\{(?P<symbole>[A-Za-z0-9]+)\})"
@@ -239,6 +264,8 @@ def detecter_type_cartouche(numero: str, force: str | None = None) -> str:
     nettoye = numero.strip().upper()
     if not nettoye:
         raise ValueError("Numéro de route vide.")
+    if CARTOUCHE_ROCADE_RE.match(nettoye):
+        return "E46"
     if nettoye[0] in PREFIXE_VERS_CARTOUCHE:
         return PREFIXE_VERS_CARTOUCHE[nettoye[0]]
     raise ValueError(f"Impossible de déduire le type de cartouche pour {numero!r} ; préciser --type.")
@@ -647,7 +674,7 @@ _CACHE_SYMBOLES: dict[str, tuple[float, float, str, list[str]]] = {}
 def _charger_symbole(code: str) -> tuple[float, float, str, list[str]]:
     """Retourne (largeur, hauteur, translation du groupe, balises <path>) d'un symbole du dépôt."""
     if code not in _CACHE_SYMBOLES:
-        racine = ET.parse(DOSSIER_SYMBOLES / SYMBOLES[code]).getroot()
+        racine = ET.parse(DOSSIER_SIGNAUX / {**SYMBOLES, **SYMBOLES_E31}[code]).getroot()
         _, _, larg, haut = (float(v) for v in racine.attrib["viewBox"].split())
         translations: list[str] = []
         chemins: list[str] = []
@@ -709,10 +736,18 @@ def construire_cartouche_elements(
         r_haut = 0.18 * hc_u
         r_bas = 0.18 * hc_u
 
+    rocade = CARTOUCHE_ROCADE_RE.match(numero.strip()) if code == "E46" else None
+    if code == "E46" and rocade is None:
+        raise ValueError("Un cartouche E46 s'écrit « {SU4} » ou « {SU4} dénomination ».")
     jetons = [j for j in numero.strip().split() if j]
+    if rocade:  # symbole de rocade, puis dénomination éventuelle d'un seul tenant
+        jetons = [rocade.group(1)] if rocade.group(1) else []
+        police = police if jetons else ""
+        h_txt = 0.525 * h  # proportions de l'exemple « périphérique » (IISR-5, annexe 24, p. 109)
     gap_jeton = 0.45 * h_txt
     pieces: list[tuple[str, float, float]] = []
-    larg_txt = 0.0
+    h_symbole = 0.76 * h if rocade else 0.0
+    larg_txt = h_symbole + (0.60 * h_txt if rocade and jetons else 0.0)
     for idx, jeton in enumerate(jetons):
         d_j, (jmin, _, jmax, _), _ = vectoriser_ligne(police, jeton, h_txt)
         jw = jmax - jmin
@@ -755,6 +790,8 @@ def construire_cartouche_elements(
     # Centrage optique horizontal sur la boîte englobante et vertical sur la capitale.
     x_depart = x0 + (w - larg_txt) / 2.0
     ty = y0 + (h + h_txt) / 2.0
+    if rocade:
+        balises.extend(_dessiner_symbole("SU4", x_depart, y0 + (h - h_symbole) / 2.0, h_symbole))
     for d_j, dx_j, _ in pieces:
         balises.append(
             f'  <path fill="{texte_hex}" stroke="none" transform="translate({x_depart + dx_j:.1f},{ty:.1f})" d="{d_j}" />'
@@ -773,7 +810,7 @@ def generer_cartouche(numero: str, hc_mm: float = 100.0, type_force: str | None 
     meta = {
         "type_iisr": code,
         "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
-        "polices": [police],
+        "polices": [police] if police else [],
         "hc_mm": hc_mm,
     }
     return svg, meta
@@ -801,7 +838,7 @@ def _mesurer_mention(
         _, w_e, h_e, _, p_e = construire_cartouche_elements(
             valeur, hc_ligne_mm, mode="encart", fond_parent=fond_hex, echelle_texte=0.78
         )
-        polices_utilisees.add(p_e)
+        polices_utilisees.update({p_e} - {""})
         return {"type": "encart", "num": valeur, "w": w_e, "h": h_e, "hc_mm": hc_ligne_mm}
 
     elements = [mesurer(*e) for e in spec.avant]
@@ -886,6 +923,12 @@ def _ordonner_cartouches(cartouches: list[str]) -> list[tuple[str, str]]:
     return paires
 
 
+def _refuser_cartouche_rocade(famille: str, cartouches: list[str]) -> None:
+    """Le cartouche E46 n'est pas admis au-dessus des panneaux D21 et D43 (IISR-5, art. 99-4)."""
+    if any(detecter_type_cartouche(c) == "E46" for c in cartouches):
+        raise ValueError(f"Cartouche E46 non admis sur un panneau {famille} (IISR-5, art. 99-4).")
+
+
 def _dessiner_rangee_cartouches(
     cartouches: list[str],
     hc_cart_mm: float,
@@ -904,7 +947,7 @@ def _dessiner_rangee_cartouches(
     for num, code in paires:
         _, w_c, h_c, _, p_c = construire_cartouche_elements(num, hc_cart_mm, type_force=code, mode="pose")
         mesures.append((num, code, w_c, h_c))
-        polices.add(p_c)
+        polices.update({p_c} - {""})
 
     larg_tot = sum(m[2] for m in mesures) + gap * (len(mesures) - 1)
     haut_max = max(m[3] for m in mesures)
@@ -955,6 +998,7 @@ def generer_d21_ensemble(
 
     lames_triees = list(lames) if conserver_ordre else sorted(lames, key=lambda l: ORDRE_COULEURS[l.fond])
     cartouches = cartouches or []
+    _refuser_cartouche_rocade("D21", cartouches)
 
     # Préparation et mesure de chaque lame (avec son Hc propre selon son fond).
     infos_lames: list[dict] = []
@@ -1097,6 +1141,7 @@ def generer_d43(
     if not registres:
         raise ValueError("Au moins un registre D43 est requis.")
     cartouches = cartouches or []
+    _refuser_cartouche_rocade("D43", cartouches)
 
     hc_max_mm = max(hc_pour_fond(hb_mm, r.fond) for r in registres)
     hc_ref_u = hc_max_mm * UNITES_PAR_MM_REEL
@@ -1225,7 +1270,7 @@ TYPES_D60: dict[str, dict] = {
     "D62c": {"fonds": ("bleu",), "distances": False, "fleches": "verticale", "hb": 250.0},
     "D62d": {"fonds": ("bleu",), "distances": False, "fleches": "coudee", "hb": 250.0},
 }
-CARTOUCHES_D60 = ("E41", "E42", "E43", "E44", "E47")  # E46 (symbole SU4) n'est pas généré
+CARTOUCHES_D60 = ("E41", "E42", "E43", "E44", "E46", "E47")
 # Flèches d'affectation relevées sur `D62C.svg` et `D62D.svg` (en multiples de Hc).
 FLECHE_D62C = [(1.18, 0.0), (1.21, 0.82), (0.0, 0.59), (1.5, 2.0), (3.0, 0.59), (1.79, 0.82), (1.82, 0.0)]
 FLECHE_D62D = (  # pointe vers le bas à droite
@@ -1398,6 +1443,82 @@ def generer_d60(
         "hc_mm": sorted({i["hc_mm"] for i in infos}),
     }
     return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
+def _charger_vagues_e32() -> list[str]:
+    """Tracés des vagues du panneau E32, extrait du modèle du Cerema."""
+    fichier, identifiants, _ = VAGUES_E32
+    racine = ET.parse(DOSSIER_SIGNAUX / fichier).getroot()
+    traces = {e.attrib.get("id"): e.attrib.get("d", "") for e in racine.iter()}
+    return [traces[i] for i in identifiants]
+
+
+def generer_e30(
+    type_iisr: str,
+    lignes: list[str],
+    hb_mm: float = 100.0,
+    symbole: str | None = None,
+    alignement: str | None = None,
+) -> tuple[str, dict]:
+    """Génère un panneau de localisation E31 (lieu) ou E32 (cours d'eau), blanc sur fond noir."""
+    if not lignes:
+        raise ValueError(f"Un panneau {type_iisr} porte au moins une ligne de texte.")
+    if symbole is not None:
+        symbole = symbole.upper()
+        if type_iisr != "E31" or symbole not in SYMBOLES_E31:
+            raise ValueError(f"Symbole {symbole} non admis sur un {type_iisr} (E31 : {', '.join(SYMBOLES_E31)}).")
+
+    # Exception de l'art. 99-1 de l'IISR-5 : Hc = Hb malgré le fond foncé.
+    hc_u = hb_mm * UNITES_PAR_MM_REEL
+    marge = 0.38 * hc_u
+    mesures = []
+    polices: set[str] = set()
+    for brut in lignes:
+        spec = parser_mention(brut)
+        if spec.distance or spec.avant or spec.apres:
+            raise ValueError(f"{type_iisr} : ni distance, ni encart, ni symbole dans le texte ({brut!r}).")
+        spec.italique = True
+        largeur, hauteur, _, data = _mesurer_mention(spec, "noir", hb_mm)
+        polices.update(data["polices"])
+        mesures.append((largeur, hauteur, data))
+    h_bloc = sum(m[1] for m in mesures) + 0.50 * hc_u * (len(mesures) - 1)
+    w_texte = max(m[0] for m in mesures)
+    h = h_bloc + 2.0 * marge
+
+    balises: list[str] = []
+    x_texte = marge
+    if type_iisr == "E32":
+        x0, y0, l0, h0 = VAGUES_E32[2]
+        ech = 1.22 * hc_u / h0
+        transformation = f"translate({0.19 * hc_u:.1f},{(h - 1.22 * hc_u) / 2.0:.1f}) scale({ech:.6f}) translate({-x0:g},{-y0:g})"
+        for d in _charger_vagues_e32():
+            balises.append(f'  <path fill="{BLANC}" stroke="none" transform="{transformation}" d="{d}" />')
+        x_texte = 0.19 * hc_u + l0 * ech + 0.59 * hc_u
+    elif symbole:
+        cote = h - 0.40 * hc_u
+        balises.extend(_dessiner_symbole(symbole, 0.20 * hc_u, 0.20 * hc_u, cote))
+        x_texte = 0.20 * hc_u + cote + 0.38 * hc_u
+    w = x_texte + w_texte + marge
+
+    # Texte centré, ou aligné à gauche à côté d'un symbole.
+    alignement = alignement or ("gauche" if symbole or type_iisr == "E32" else "centre")
+    y = marge
+    for largeur, hauteur, data in mesures:
+        x = x_texte + ((w_texte - largeur) / 2.0 if alignement == "centre" else 0.0)
+        balises.extend(_dessiner_ligne_mention(data, "noir", x, None, y + hauteur / 2.0))
+        y += hauteur + 0.50 * hc_u
+
+    fond = f'  <path fill="{NOIR}" stroke="{CONTOUR}" stroke-width="10" d="{chemin_rect_arrondi(0.0, 0.0, w, h, 0.16 * hc_u)}" />'
+    larg_mm = w / UNITES_PAR_MM_REEL
+    haut_mm = h / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": sorted(polices),
+        "hb_mm": hb_mm,
+        "hc_mm": [hb_mm],
+    }
+    return assembler_svg(larg_mm, haut_mm, [fond, *balises]), meta
 
 
 @dataclass
@@ -1778,7 +1899,7 @@ def _parser_lame_cli(spec: str) -> LameD21:
         raise ValueError(f"Format lame invalide (attendu fond:mentions) : {spec!r}")
     fond, reste = spec.split(":", 1)
     fond = fond.strip().lower()
-    if fond not in STYLES_FOND:
+    if fond not in ORDRE_COULEURS:
         raise ValueError(f"Fond inconnu : {fond!r}")
     mentions = [m.strip() for m in reste.replace("\\n", "\n").splitlines() if m.strip()]
     return LameD21(fond=fond, mentions=mentions)
@@ -1794,7 +1915,7 @@ def _parser_registre_cli(spec: str) -> RegistreD43:
     if len(parts) != 3:
         raise ValueError(f"Format registre invalide (attendu fond:direction:mentions) : {spec!r}")
     fond, direction, reste = parts[0].strip().lower(), parts[1].strip().lower(), parts[2]
-    if fond not in STYLES_FOND:
+    if fond not in ORDRE_COULEURS:
         raise ValueError(f"Fond inconnu : {fond!r}")
     mentions = [m.strip() for m in reste.replace("\\n", "\n").splitlines() if m.strip()]
     return RegistreD43(fond=fond, direction=direction, mentions=mentions)
@@ -1808,7 +1929,7 @@ def _parser_branches_cli(specs: list[str]) -> list[BrancheD42]:
             raise ValueError(f"Format branche invalide (attendu angle:fond:lignes) : {spec!r}")
         angle = float(parts[0].strip())
         fond = parts[1].strip().lower()
-        if fond not in STYLES_FOND:
+        if fond not in ORDRE_COULEURS:
             raise ValueError(f"Fond inconnu : {fond!r}")
         lignes = [l.strip() for l in parts[2].replace("\\n", "\n").splitlines() if l.strip()]
         br = par_angle.setdefault(angle, BrancheD42(angle_deg=angle))
@@ -1822,12 +1943,12 @@ def ecrire_svg(chemin: Path, contenu: str) -> None:
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 24 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 32 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
     taches: list[tuple[str, str, str, str, tuple[str, dict]]] = [
-        # Cartouches E41–E47 (7)
+        # Cartouches E41–E47 (9)
         ("E41_E15", "cartouche", "direction/cartouches/E41_E15.svg", 'cartouche "E 15" --hc 100', generer_cartouche("E 15", 100.0)),
         ("E42_A31", "cartouche", "direction/cartouches/E42_A31.svg", 'cartouche "A 31" --hc 100', generer_cartouche("A 31", 100.0)),
         ("E42_N74", "cartouche", "direction/cartouches/E42_N74.svg", 'cartouche "N 74" --hc 100', generer_cartouche("N 74", 100.0)),
@@ -1835,6 +1956,8 @@ def produire_lot_defaut() -> None:
         ("E44_C4", "cartouche", "direction/cartouches/E44_C4.svg", 'cartouche "C 4" --hc 100', generer_cartouche("C 4", 100.0)),
         ("E45_F7", "cartouche", "direction/cartouches/E45_F7.svg", 'cartouche "F 7" --hc 100', generer_cartouche("F 7", 100.0)),
         ("E47_M974", "cartouche", "direction/cartouches/E47_M974.svg", 'cartouche "M 974" --hc 100', generer_cartouche("M 974", 100.0)),
+        ("E46_rocade", "cartouche", "direction/cartouches/E46_rocade.svg", 'cartouche "{SU4}" --hc 100', generer_cartouche("{SU4}", 100.0)),
+        ("E46_rocade_de_Dijon", "cartouche", "direction/cartouches/E46_rocade_de_Dijon.svg", 'cartouche "{SU4} rocade de Dijon" --hc 100', generer_cartouche("{SU4} rocade de Dijon", 100.0)),
         # Panneaux D21a / D21b et ensembles (6)
         (
             "D21a_vert_droite_BEAUNE",
@@ -1980,7 +2103,7 @@ def produire_lot_defaut() -> None:
          [RegistreD60("vert", ["BEAUNE:38"]), RegistreD60("blanc", ["NUITS S^T GEORGES:22", "GEVREY-CHAMBERTIN:12"])], {}),
         ("D61b_A31", "D61b", 200.0, ["E 17", "A 31"],
          [RegistreD60("bleu", ["BEAUNE:38"]), RegistreD60("bleu", ["NUITS S^T GEORGES:22"])], {}),
-        ("D62a_N274", "D62a", 100.0, ["N 274"],
+        ("D62a_N274", "D62a", 100.0, ["N 274", "{SU4}"],
          [RegistreD60("vert", ["BEAUNE"]), RegistreD60("blanc", ["CHENÔVE", "LONGVIC"])], {}),
         ("D62b_A38", "D62b", 250.0, ["A 38"],
          [RegistreD60("bleu", ["DIJON"]), RegistreD60("bleu", ["SOMBERNON"])], {}),
@@ -1998,6 +2121,19 @@ def produire_lot_defaut() -> None:
         if "sens_fleches" in options:
             cmd += f" --sens-fleches {options['sens_fleches']}"
         taches.append((code, "d60", f"direction/d60/{code}.svg", cmd, generer_d60(type_d60, regs, hb, carts, **options)))
+
+    # Panneaux de localisation E31 / E32 (6)
+    exemples_e30: list[tuple[str, str, list[str], str | None]] = [
+        ("E31_combe_Lavaux", "E31", ["combe Lavaux"], None),
+        ("E31_foret_de_Citeaux", "E31", ["forêt", "de Cîteaux"], None),
+        ("E31_mont_Afrique", "E31", ["mont Afrique", "~~altitude 600 m"], None),
+        ("E31_Clos_de_Vougeot", "E31", ["Clos", "de Vougeot"], "ID16a"),
+        ("E31_rocade_de_Dijon", "E31", ["rocade", "de Dijon"], "SU4"),
+        ("E32_La_Saone", "E32", ["La Saône"], None),
+    ]
+    for code, type_e30, textes, symbole in exemples_e30:
+        cmd = f'{type_e30.lower()} "' + "\\n".join(textes) + '" --hb 100' + (f" --symbole {symbole}" if symbole else "")
+        taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e30(type_e30, textes, 100.0, symbole)))
 
     if dossier.exists():
         shutil.rmtree(dossier)
@@ -2033,7 +2169,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31, E32) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -2054,8 +2190,8 @@ def main() -> int:
     sub = parser.add_subparsers(dest="commande", required=True)
 
     p_cart = sub.add_parser("cartouche", help="Cartouche E41–E47.")
-    p_cart.add_argument("numero", help="Identifiant de route (ex. 'D 974', 'A 31', 'M 974').")
-    p_cart.add_argument("--type", dest="type_cart", help="Forcer le type (E41, E42, E43, E44, E45, E47).")
+    p_cart.add_argument("numero", help="Identifiant de route (ex. 'D 974', 'A 31', '{SU4} rocade').")
+    p_cart.add_argument("--type", dest="type_cart", help="Forcer le type (E41 à E47).")
     p_cart.add_argument("--hc", type=float, default=100.0, help="Hauteur de composition Hc en mm réels.")
     p_cart.add_argument("-o", "--sortie", type=Path, required=True)
 
@@ -2093,7 +2229,17 @@ def main() -> int:
             p_d60.add_argument("--sens-fleches", choices=("droite", "gauche"), default="droite")
         p_d60.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 24 fichiers du lot directionnel par défaut dans direction/.")
+    for type_e30, aide in (("E31", "Localisation d'un lieu traversé E31."), ("E32", "Localisation d'un cours d'eau E32.")):
+        p_e30 = sub.add_parser(type_e30.lower(), help=aide)
+        p_e30.set_defaults(type_e30=type_e30)
+        p_e30.add_argument("texte", help="Lignes séparées par \\n ; préfixe ~~ pour une ligne secondaire.")
+        p_e30.add_argument("--hb", type=float, default=100.0)
+        if type_e30 == "E31":
+            p_e30.add_argument("--symbole", help="SU4 (rocade), ID16a, ID16b, ID16d ou ID16e.")
+        p_e30.add_argument("--alignement", choices=("gauche", "centre"))
+        p_e30.add_argument("-o", "--sortie", type=Path, required=True)
+
+    sub.add_parser("lot", help="Génère les 32 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -2107,6 +2253,9 @@ def main() -> int:
     elif args.commande == "d43":
         regs = [_parser_registre_cli(s) for s in args.registre]
         svg, _ = generer_d43(regs, args.hb, args.cartouche)
+    elif hasattr(args, "type_e30"):
+        textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
+        svg, _ = generer_e30(args.type_e30, textes, args.hb, getattr(args, "symbole", None), args.alignement)
     elif hasattr(args, "type_d60"):
         svg, _ = generer_d60(
             args.type_d60,

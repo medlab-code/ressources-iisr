@@ -1,5 +1,5 @@
 {
-  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62).",
+  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, E31, E32).",
   "avertissement": "Ce fichier distingue strictement les prescriptions réglementaires issues des textes consolidés présents dans reglementation/ (valeur documentaire, seuls les textes publiés au Journal officiel faisant foi) des ratios géométriques mesurés sur les SVG officiels du Cerema et des usages courants de composition (NF P 98-532). Il est destiné à la simulation visuelle et à la cartographie, non à la fabrication réglementaire certifiée.",
   "sources": [
     {
@@ -185,10 +185,10 @@
         "fond_hex": "#fefefe",
         "texte_hex": "#000000",
         "listel_hex": "#1b1918",
-        "police": "L1",
+        "police": "L4-clair",
         "prefixes": [],
         "est_fonce": false,
-        "note": "Composition symbolique spécifique SU4 (non paramétrée dans le générateur texte simple)."
+        "note": "Symbole SU4, suivi de la dénomination de la rocade en L4 en l'absence de numérotation continue (IISR-5, art. 84-1). Admis sur D31d, Da31, Da41, D61 et D62 ; exclu de D21 et D43 (art. 99-4)."
       },
       "E47": {
         "reseau": "Métropolitain",
@@ -214,11 +214,18 @@
     },
     "distances": "Obligatoires sur D61a et D61b ; absentes de D62a, D62b, D62c et D62d.",
     "fleches_affectation": "Registre inférieur : une ou plusieurs flèches verticales (D62c) ou coudées (D62d).",
-    "cartouches": "Surmontés d'un cartouche E42, E43, E44, E46 ou E47, et éventuellement d'un ou plusieurs E41 (E46 non généré).",
+    "cartouches": "Surmontés d'un cartouche E42, E43, E44, E46 ou E47, et éventuellement d'un ou plusieurs E41.",
     "mentions_max": {
       "par_couleur": 4,
       "plusieurs_couleurs": 6
     }
+  },
+  "panneaux_e31_e32": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-7 § A, pp. 45–46 ; IISR-5 art. 99-1 (p. 78), art. 99-3 (p. 79) et annexe 23, p. 108",
+    "E31": "Lieu traversé par la route sans panneau spécifique ; inscriptions blanches sur fond noir.",
+    "E32": "Cours d'eau ; inscriptions et pictogramme blancs sur fond noir.",
+    "hauteur_composition": "Hc = Hb malgré le fond foncé (exception de l'art. 99-1)."
   },
   "geometrie_composition_reference": {
     "statut": "mesuree_svg_cerema_et_pratique_nf_p98_532",
@@ -285,6 +292,18 @@
       "fleche_d62d_l_x_h_sur_hc": [2.178, 2.502],
       "entraxe_fleches_sur_hc": 8.7,
       "sources_svg": ["signaux/direction/d/D61A.svg", "signaux/direction/d/D61B.svg", "signaux/direction/d/D62A.svg", "signaux/direction/d/D62B.svg", "signaux/direction/d/D62C.svg", "signaux/direction/d/D62D.svg"]
+    },
+    "panneau_e31_e32": {
+      "marge_sur_hc": 0.38,
+      "interligne_sur_hc": 0.5,
+      "rayon_sur_hc": 0.16,
+      "vagues_e32_hauteur_sur_hc": 1.22,
+      "sources_svg": ["signaux/localisation/e/E31a.svg", "signaux/localisation/e/E31b.svg", "signaux/localisation/e/E34A.svg"]
+    },
+    "cartouche_e46": {
+      "symbole_sur_hauteur_cartouche": 0.76,
+      "texte_sur_hauteur_cartouche": 0.525,
+      "source": "IISR-5, annexe 24, p. 109 ; signaux/localisation/e/E_46_dc.svg"
     }
   }
 }
