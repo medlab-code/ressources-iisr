@@ -325,7 +325,7 @@
       "chemin": "marquage/figurines/D1-doubles-chevrons-velo.svg",
       "categorie": "figurines",
       "code_annexe": "D.1",
-      "designation": "Doubles chevrons cyclables avec figurine vélo",
+      "designation": "Doubles chevrons cyclables avec figurine vélo (chevrons et écart non cotés)",
       "largeur_m": 0.8,
       "hauteur_m": 2.38,
       "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68)",
@@ -333,7 +333,7 @@
         "thermocolle_prefabrique",
         "peinture"
       ],
-      "sha256": "df9330bc85a4ab7929de33bccf06cb94505f78ae664315c3304748c4f5218a23"
+      "sha256": "23ff8fd836b473132f1237af93525020dca3cce9f3713c106816e599d684b7df"
     },
     {
       "chemin": "marquage/figurines/E1-zone-de-rencontre.svg",

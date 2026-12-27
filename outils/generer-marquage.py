@@ -954,7 +954,7 @@ def generer_lot() -> int:
             "marquage/figurines/D1-doubles-chevrons-velo.svg",
             "figurines",
             "D.1",
-            "Doubles chevrons cyclables avec figurine vélo",
+            "Doubles chevrons cyclables avec figurine vélo (chevrons et écart non cotés)",
             "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68)",
             ["thermocolle_prefabrique", "peinture"],
             lambda: construire_doubles_chevrons_d1(avec_velo=True),

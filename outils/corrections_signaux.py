@@ -197,6 +197,7 @@ REMPLISSAGES: dict[str, dict[str, str]] = {
     "balises/J1.svg": {"path17": "#c6cace"},
     "balises/J1_bis.svg": {"path16": "#c6cace"},
     "balises/J11.svg": {"path18": "#c6cace", "path21": "#c6cace"},
+    "localisation/e/E34B_dc.svg": {"path22": "#ff0000"},
     "ideogrammes/ID21b.svg": {
         "path20": "#000000", "path22": "#000000", "path24": "#000000", "path26": "#000000",
         "path28": "#fefefe",
@@ -212,6 +213,7 @@ NOTES: dict[str, str] = {
     "balises/J11.svg": "Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps. Trait de sol retiré.",
     "balises/J7.svg": "Manche à air redessinée en tronc de cône d'après l'annexe de l'arrêté du 24 novembre 1967.",
     "balises/J15b.svg": "Plot redessiné : retouches de l'original supprimées, socle complété.",
+    "localisation/e/E34B_dc.svg": "Fond du cartouche N 89 remis en rouge d'après l'annexe de l'arrêté du 24 novembre 1967.",
     "ideogrammes/ID21b.svg": "Skieur rempli en noir d'après l'annexe de l'arrêté du 24 novembre 1967.",
     "services/CE29.svg": "Dessins superposés retirés ; version conforme à l'annexe de l'arrêté du 24 novembre 1967.",
     "temporaire/k/K14.svg": "Ruban torsadé, fourni en image, redessiné en vectoriel.",
@@ -418,6 +420,8 @@ def appliquer(root: ET.Element, cle: str) -> Counter:
             parent.insert(rang + n, chemin)
             delta["path"] += 1
 
+    if not any(i in par_id for i in textes):
+        textes = {}  # fichier déjà corrigé
     for ident, lignes in textes.items():
         if ident not in par_id:
             raise RuntimeError(f"{ident} introuvable dans {cle}")
