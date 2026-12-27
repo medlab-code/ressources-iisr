@@ -153,8 +153,8 @@
       "chemin": "marquage/priorite/ligne-cedez-le-passage-3m.svg",
       "categorie": "priorite",
       "code_annexe": "art. 117-4 B",
-      "designation": "Ligne discontinue « CÉDEZ-LE-PASSAGE » T'2 (3 traits 50/50 × 50 cm)",
-      "largeur_m": 2.5,
+      "designation": "Ligne discontinue « CÉDEZ-LE-PASSAGE » T'2 (module 3,00 m, 3 traits 50/50 × 50 cm)",
+      "largeur_m": 3.0,
       "hauteur_m": 0.5,
       "source_iisr": "IISR 7e partie, art. 117-4 § B (p. 41)",
       "materiaux_recommandes": [
@@ -162,21 +162,21 @@
         "peinture",
         "enduit_a_chaud"
       ],
-      "sha256": "292c28decbe9ef1a8d9f935e8b0d3fd466ed73ad425307b67d39fee203aceaf3"
+      "sha256": "675389265ffccfd8eb2f6fc9e4c35967a3e5dd5e55ac2ded0c4398337808aa87"
     },
     {
       "chemin": "marquage/priorite/ligne-effet-feu-3m.svg",
       "categorie": "priorite",
       "code_annexe": "art. 117-4 C/F",
-      "designation": "Ligne d'effet T'2 de feux ou passage piétons (3 traits 50/50 × 15 cm)",
-      "largeur_m": 2.5,
+      "designation": "Ligne d'effet T'2 de feux ou passage piétons (module 3,00 m, 3 traits 50/50 × 15 cm)",
+      "largeur_m": 3.0,
       "hauteur_m": 0.15,
       "source_iisr": "IISR 7e partie, art. 117-4 § C et F (pp. 42-43)",
       "materiaux_recommandes": [
         "thermocolle_prefabrique",
         "peinture"
       ],
-      "sha256": "f982ffa8b571aa363f90878103545dadd9a52bed95a18a9a5725e11acad80566"
+      "sha256": "c196f20213b9058c35be6fbe379166d77902f202e7a6a4c3ab7572d27dabc0b1"
     },
     {
       "chemin": "marquage/speciaux/passage-pietons-rase-campagne-6m.svg",
@@ -199,14 +199,14 @@
       "code_annexe": "C.3",
       "designation": "Module de hachures (zébra) pente 2:1 avec bordures 3u (u = 6 cm)",
       "largeur_m": 2.0,
-      "hauteur_m": 4.5,
+      "hauteur_m": 8.273,
       "source_iisr": "IISR 7e partie, art. 117-2 § A (p. 37) et annexe C.3 (p. 65)",
       "materiaux_recommandes": [
         "peinture",
         "enduit_a_chaud",
         "thermocolle_prefabrique"
       ],
-      "sha256": "94160d9fa353195ee725e64106ad234fa91059e8415022ef1890087f822dd2ef"
+      "sha256": "3cf7587eb990b574e294551efdb31c35c370294f6ecfd8f3648e4c361248305f"
     },
     {
       "chemin": "marquage/speciaux/D8-ralentisseur-3-triangles.svg",

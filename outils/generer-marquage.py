@@ -283,14 +283,14 @@ def construire_ligne_stop(largeur_voie_cm: float = 300.0) -> tuple[str, float, f
 
 def construire_ligne_cedez_le_passage(nb_traits: int = 3) -> tuple[str, float, float]:
     """Ligne discontinue T'2 (50/50 cm, largeur 50 cm) (IISR 7e partie, art. 117-4 § B, p. 41)."""
-    w = nb_traits * 50.0 + (nb_traits - 1) * 50.0
+    w = nb_traits * 100.0  # dernier vide compris : le module se répète bout à bout
     rects = [f'  <rect x="{_fmt(i * 100.0)}" y="0" width="50" height="50" fill="{BLANC_PUR}"/>' for i in range(nb_traits)]
     return "\n".join(rects), w, 50.0
 
 
 def construire_ligne_effet_feu(nb_traits: int = 3) -> tuple[str, float, float]:
     """Ligne d'effet T'2 (50/50 cm, largeur 15 cm) (IISR 7e partie, art. 117-4 § C/F, pp. 42-43)."""
-    w = nb_traits * 50.0 + (nb_traits - 1) * 50.0
+    w = nb_traits * 100.0  # dernier vide compris : le module se répète bout à bout
     rects = [f'  <rect x="{_fmt(i * 100.0)}" y="0" width="50" height="15" fill="{BLANC_PUR}"/>' for i in range(nb_traits)]
     return "\n".join(rects), w, 15.0
 
@@ -392,24 +392,27 @@ def _couper_polygone_y(
 
 
 def construire_zebra_c3(u_cm: float = 6.0) -> tuple[str, float, float]:
-    """Module de hachures (zébra) pente 2:1, bande 50 cm, pas perpendiculaire 135 cm (art. 117-2 § A, p. 37)."""
+    """Module de hachures (zébra) pente 2:1, bandes de 50 cm espacées de 135 cm (art. 117-2 § A, p. 37).
+
+    Deux périodes complètes : le module se répète bout à bout.
+    """
     bord = 3.0 * u_cm
     espace = 2.0 * u_cm
     largeur_tot = 200.0
-    hauteur_tot = 450.0
     x_zone_min = bord + espace
     x_zone_max = largeur_tot - bord - espace
     # Pente 2 (axe de la route / vertical) pour 1 (transversal / horizontal) :
     # pour une bande y = -2x + c, la distance perpendiculaire entre deux droites vaut |Δc| / sqrt(5).
     racine5 = math.sqrt(5.0)
     demi_dc_bande = (50.0 * racine5) / 2.0
-    dc_pas = 135.0 * racine5
+    dc_pas = (50.0 + 135.0) * racine5  # bande + vide entre bandes (4,14 m le long de la route)
+    hauteur_tot = 2.0 * dc_pas
     elements = [
         f'  <rect x="0" y="0" width="{_fmt(bord)}" height="{_fmt(hauteur_tot)}" fill="{BLANC_PUR}"/>',
         f'  <rect x="{_fmt(largeur_tot - bord)}" y="0" width="{_fmt(bord)}" height="{_fmt(hauteur_tot)}" fill="{BLANC_PUR}"/>',
     ]
     c0 = hauteur_tot / 2.0 + 2.0 * (largeur_tot / 2.0) - dc_pas / 2.0
-    for k in (0, 1):
+    for k in (-1, 0, 1, 2):
         c_centre = c0 + k * dc_pas
         c_haut = c_centre - demi_dc_bande
         c_bas = c_centre + demi_dc_bande
@@ -667,7 +670,7 @@ def generer_lot() -> int:
             "marquage/priorite/ligne-cedez-le-passage-3m.svg",
             "priorite",
             "art. 117-4 B",
-            "Ligne discontinue « CÉDEZ-LE-PASSAGE » T'2 (3 traits 50/50 × 50 cm)",
+            "Ligne discontinue « CÉDEZ-LE-PASSAGE » T'2 (module 3,00 m, 3 traits 50/50 × 50 cm)",
             "IISR 7e partie, art. 117-4 § B (p. 41)",
             ["thermocolle_prefabrique", "peinture", "enduit_a_chaud"],
             lambda: construire_ligne_cedez_le_passage(3),
@@ -676,7 +679,7 @@ def generer_lot() -> int:
             "marquage/priorite/ligne-effet-feu-3m.svg",
             "priorite",
             "art. 117-4 C/F",
-            "Ligne d'effet T'2 de feux ou passage piétons (3 traits 50/50 × 15 cm)",
+            "Ligne d'effet T'2 de feux ou passage piétons (module 3,00 m, 3 traits 50/50 × 15 cm)",
             "IISR 7e partie, art. 117-4 § C et F (pp. 42-43)",
             ["thermocolle_prefabrique", "peinture"],
             lambda: construire_ligne_effet_feu(3),
