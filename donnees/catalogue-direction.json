@@ -256,8 +256,8 @@
         "#fefefe"
       ],
       "commande_generation": "d21 --sens gauche --hb 100 --lame \"blanc:NUITS S^T GEORGES:6\\n~zone d'activités:1,5\"",
-      "taille_octets": 56286,
-      "sha256": "e566c3483ef5a7ddbb79de5d0153d80f1b869cccb12c99f306637168f9d56934",
+      "taille_octets": 56278,
+      "sha256": "6f852ad4f8c00c6bedd7bf1fbbb449bb87f9e1db948b33fcf8e2b862b061c521",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
@@ -293,8 +293,8 @@
         "#ffec00"
       ],
       "commande_generation": "d21 --sens droite --hb 100 --cartouche \"D 974\" --lame \"vert:CHALON S/ SAÔNE:52\\nBEAUNE:22\" --lame \"blanc:NUITS S^T GEORGES:6\\nVOSNE-ROMANÉE:3\"",
-      "taille_octets": 62779,
-      "sha256": "c77bc8e312284f175b7ec45c11ff4710cc3626442cf50dbe7cc5f77c70182f2f",
+      "taille_octets": 62771,
+      "sha256": "70d5a62553d47cf80565b52fb2a2c50c8af54c75ea265058fd5412d9252a7674",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
@@ -534,13 +534,13 @@
       "famille": "d31",
       "type_iisr": "D31d",
       "chemin": "direction/d31/D31d_Nuits.svg",
-      "largeur_mm_svg": 780.0,
+      "largeur_mm_svg": 760.0,
       "hauteur_mm_svg": 373.5,
       "dimensions_reelles_mm": [
-        3900.0,
+        3800.0,
         1867.5
       ],
-      "viewbox": "0 0 78000.0 37350.0",
+      "viewbox": "0 0 76000.0 37350.0",
       "polices": [
         "L1"
       ],
@@ -550,19 +550,19 @@
         "#fefefe"
       ],
       "commande_generation": "d31d --hb 250 --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\"",
-      "taille_octets": 20768,
-      "sha256": "9c61d5c3a395251e778514ec7bb13466b9af806eb9c3b572234f6f098057e381",
+      "taille_octets": 20762,
+      "sha256": "73bc251a7d5500fac8e21453682a2bb5584242a50a7c684f3225dfd46302541b",
       "hb_mm": 250.0,
       "hc_mm": [
         250.0
       ],
       "dimensions_panneaux_mm": [
         [
-          3900.0,
+          3800.0,
           1200.0
         ],
         [
-          3900.0,
+          3800.0,
           600.0
         ]
       ]
@@ -726,13 +726,13 @@
       "famille": "d41",
       "type_iisr": "D41a",
       "chemin": "direction/d41/D41a_Nuits.svg",
-      "largeur_mm_svg": 780.0,
+      "largeur_mm_svg": 760.0,
       "hauteur_mm_svg": 313.5,
       "dimensions_reelles_mm": [
-        3900.0,
+        3800.0,
         1567.5
       ],
-      "viewbox": "0 0 78000.0 31350.0",
+      "viewbox": "0 0 76000.0 31350.0",
       "polices": [
         "L1",
         "L4-clair"
@@ -743,19 +743,19 @@
         "#fefefe"
       ],
       "commande_generation": "d41a --hb 250 --distance \"1000 m\" --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\"",
-      "taille_octets": 31712,
-      "sha256": "19719516c187669355e2ee9419a76ebdf6d08900c8bc718c6dad428768cf1d98",
+      "taille_octets": 31706,
+      "sha256": "c8832f6bcbd4f9f7ef6b7cb6fb908c26c7098a4abf0baa467564d5d9fa687c7a",
       "hb_mm": 250.0,
       "hc_mm": [
         250.0
       ],
       "dimensions_panneaux_mm": [
         [
-          3900.0,
+          3800.0,
           900.0
         ],
         [
-          3900.0,
+          3800.0,
           600.0
         ]
       ]
@@ -979,8 +979,8 @@
         "#fefefe"
       ],
       "commande_generation": "d43 --hb 100 --registre \"vert:haut:DIJON\" --registre \"blanc:droite:NUITS S^T GEORGES\\n~zone artisanale\" --registre \"blanc:gauche:CHAMBŒUF\"",
-      "taille_octets": 66979,
-      "sha256": "3c014c43f4050bfc19af3c36e974762cc73fbfd8b6669afc0fdffc164669281d",
+      "taille_octets": 66971,
+      "sha256": "c15320ce3da627360a7564567c49932d324858b984724e4e9fcff9709e2d6127",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
@@ -1969,8 +1969,8 @@
         "#ffec00"
       ],
       "commande_generation": "d61a --hb 100 --cartouche \"D 974\" --registre \"vert:BEAUNE:38\" --registre \"blanc:NUITS S^T GEORGES:22\\nGEVREY-CHAMBERTIN:12\"",
-      "taille_octets": 47766,
-      "sha256": "4c636fda3f64a2b3607307d4bf5e8d22001d71054a5ca4ad5148d7e47b647dcb",
+      "taille_octets": 47758,
+      "sha256": "7224826a623aebb39b3c7e645377530dac3dcb4a0c9da7b0a35a45e5c03eb97a",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
@@ -1992,13 +1992,13 @@
       "famille": "d60",
       "type_iisr": "D61b",
       "chemin": "direction/d60/D61b_A31.svg",
-      "largeur_mm_svg": 920.0,
+      "largeur_mm_svg": 900.0,
       "hauteur_mm_svg": 330.0,
       "dimensions_reelles_mm": [
-        4600.0,
+        4500.0,
         1650.0
       ],
-      "viewbox": "0 0 92000.0 33000.0",
+      "viewbox": "0 0 90000.0 33000.0",
       "polices": [
         "L2"
       ],
@@ -2010,19 +2010,19 @@
         "#ff0000"
       ],
       "commande_generation": "d61b --hb 200 --cartouche \"E 17\" --cartouche \"A 31\" --registre \"bleu:BEAUNE:38\" --registre \"bleu:NUITS S^T GEORGES:22\"",
-      "taille_octets": 33254,
-      "sha256": "d73306c8be6ff6f876a40159a4fa200e392bc31f630eee526df2beb39386ab22",
+      "taille_octets": 33252,
+      "sha256": "4ff6b1513a3e4cafeb73073d852b57aa7dc2dbfc049c7e875d6b65e1ffc10fee",
       "hb_mm": 200.0,
       "hc_mm": [
         250.0
       ],
       "dimensions_panneaux_mm": [
         [
-          4600.0,
+          4500.0,
           600.0
         ],
         [
-          4600.0,
+          4500.0,
           600.0
         ]
       ]
@@ -2113,13 +2113,13 @@
       "famille": "d60",
       "type_iisr": "D62c",
       "chemin": "direction/d60/D62c_A31.svg",
-      "largeur_mm_svg": 940.0,
+      "largeur_mm_svg": 920.0,
       "hauteur_mm_svg": 603.28,
       "dimensions_reelles_mm": [
-        4700.0,
+        4600.0,
         3016.4
       ],
-      "viewbox": "0 0 94000.0 60328.0",
+      "viewbox": "0 0 92000.0 60328.0",
       "polices": [
         "L2"
       ],
@@ -2131,19 +2131,19 @@
         "#ff0000"
       ],
       "commande_generation": "d62c --hb 250 --cartouche \"E 17\" --cartouche \"A 31\" --registre \"bleu:DIJON\" --registre \"bleu:NUITS S^T GEORGES\" --fleches 2",
-      "taille_octets": 27478,
-      "sha256": "b3f3d2e8235d4e185797767f269264446cd02c40d263d174e52a60a142fd0d15",
+      "taille_octets": 27481,
+      "sha256": "34f0e4b08c2cf6e42b81028dcf03f0f4bf199fe6e370a7408cefe1c0f072025c",
       "hb_mm": 250.0,
       "hc_mm": [
         320.0
       ],
       "dimensions_panneaux_mm": [
         [
-          4700.0,
+          4600.0,
           750.0
         ],
         [
-          4700.0,
+          4600.0,
           1700.0
         ]
       ]
@@ -2189,13 +2189,13 @@
       "famille": "d63",
       "type_iisr": "D63c",
       "chemin": "direction/d63/D63c_Nuits.svg",
-      "largeur_mm_svg": 780.0,
+      "largeur_mm_svg": 760.0,
       "hauteur_mm_svg": 313.5,
       "dimensions_reelles_mm": [
-        3900.0,
+        3800.0,
         1567.5
       ],
-      "viewbox": "0 0 78000.0 31350.0",
+      "viewbox": "0 0 76000.0 31350.0",
       "polices": [
         "L1"
       ],
@@ -2205,19 +2205,19 @@
         "#fefefe"
       ],
       "commande_generation": "d63c --hb 250 --sortie-numero 1 --distance \"12\" --registre \"blanc:NUITS S^T GEORGES\"",
-      "taille_octets": 22148,
-      "sha256": "eb8fd9a34ce08fed7f161260a2f1bb160c3b5180a590f4c24afe8fdb749e5e75",
+      "taille_octets": 22142,
+      "sha256": "473aafb2362dee5aa9f9474ef805c5d5fc258366c9d91ea0f19a125f1666fc71",
       "hb_mm": 250.0,
       "hc_mm": [
         250.0
       ],
       "dimensions_panneaux_mm": [
         [
-          3900.0,
+          3800.0,
           900.0
         ],
         [
-          3900.0,
+          3800.0,
           600.0
         ]
       ]
@@ -2349,13 +2349,13 @@
       "famille": "d70",
       "type_iisr": "D71",
       "chemin": "direction/d70/D71_Nuits.svg",
-      "largeur_mm_svg": 780.0,
+      "largeur_mm_svg": 760.0,
       "hauteur_mm_svg": 300.0,
       "dimensions_reelles_mm": [
-        3900.0,
+        3800.0,
         1500.0
       ],
-      "viewbox": "0 0 78000.0 30000.0",
+      "viewbox": "0 0 76000.0 30000.0",
       "polices": [
         "L1",
         "L4-clair"
@@ -2366,15 +2366,15 @@
         "#fefefe"
       ],
       "commande_generation": "d71 --hb 250 --mention \"NUITS S^T GEORGES\" --mention \"~gendarmerie\"",
-      "taille_octets": 91295,
-      "sha256": "2c389f15d8a2be494e98ac237d9c5724e11b8804c9a9aac3d6ce4e9537b18104",
+      "taille_octets": 91289,
+      "sha256": "13e1081ffb4f2a42d2170d81901be9bdc3e4ddae6ef890f1a06981fee7654fe1",
       "hb_mm": 250.0,
       "hc_mm": [
         250.0
       ],
       "dimensions_panneaux_mm": [
         [
-          3900.0,
+          3800.0,
           1500.0
         ]
       ]
@@ -2621,13 +2621,13 @@
       "famille": "da30",
       "type_iisr": "Da31a",
       "chemin": "direction/da30/Da31a_Nuits.svg",
-      "largeur_mm_svg": 780.0,
+      "largeur_mm_svg": 760.0,
       "hauteur_mm_svg": 260.0,
       "dimensions_reelles_mm": [
-        3900.0,
+        3800.0,
         1300.0
       ],
-      "viewbox": "0 0 78000.0 26000.0",
+      "viewbox": "0 0 76000.0 26000.0",
       "polices": [
         "L1"
       ],
@@ -2637,15 +2637,15 @@
         "#fefefe"
       ],
       "commande_generation": "da31a --hb 250 --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --fleches 1",
-      "taille_octets": 19951,
-      "sha256": "0a06f33670751ca374497f666a662a39d2f28d9cb446f57e6055199bedb6a1b8",
+      "taille_octets": 19945,
+      "sha256": "ce7322b9b815bf214a8d93bc033ede72bf25f12d704f80b72f988ea32baa3b8e",
       "hb_mm": 250.0,
       "hc_mm": [
         250.0
       ],
       "dimensions_panneaux_mm": [
         [
-          3900.0,
+          3800.0,
           1300.0
         ]
       ]
@@ -2733,13 +2733,13 @@
       "famille": "da30",
       "type_iisr": "Da31d",
       "chemin": "direction/da30/Da31d_Nuits.svg",
-      "largeur_mm_svg": 780.0,
+      "largeur_mm_svg": 760.0,
       "hauteur_mm_svg": 260.0,
       "dimensions_reelles_mm": [
-        3900.0,
+        3800.0,
         1300.0
       ],
-      "viewbox": "0 0 78000.0 26000.0",
+      "viewbox": "0 0 76000.0 26000.0",
       "polices": [
         "L1"
       ],
@@ -2749,15 +2749,15 @@
         "#fefefe"
       ],
       "commande_generation": "da31d --hb 250 --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --fleches 1",
-      "taille_octets": 19987,
-      "sha256": "f52914bf1231e8e0269f72dad191333c00bdaaa6c82d7d03f5e3180522ba560d",
+      "taille_octets": 19981,
+      "sha256": "f8846cd681abb9b48d0bf648536dcbfabf4fb81d9746cdb3269a818576a3825a",
       "hb_mm": 250.0,
       "hc_mm": [
         250.0
       ],
       "dimensions_panneaux_mm": [
         [
-          3900.0,
+          3800.0,
           1300.0
         ]
       ]
@@ -2916,13 +2916,13 @@
       "famille": "da41",
       "type_iisr": "Da41a",
       "chemin": "direction/da41/Da41a_Nuits.svg",
-      "largeur_mm_svg": 780.0,
+      "largeur_mm_svg": 760.0,
       "hauteur_mm_svg": 260.0,
       "dimensions_reelles_mm": [
-        3900.0,
+        3800.0,
         1300.0
       ],
-      "viewbox": "0 0 78000.0 26000.0",
+      "viewbox": "0 0 76000.0 26000.0",
       "polices": [
         "L1",
         "L4-clair"
@@ -2933,15 +2933,15 @@
         "#fefefe"
       ],
       "commande_generation": "da41a --hb 250 --distance \"600 m\" --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --fleches 1",
-      "taille_octets": 31212,
-      "sha256": "f7ba37a2572161e3e43663ab168e080512f5251425eeb1f03de8fbd12b2b7eb1",
+      "taille_octets": 31206,
+      "sha256": "8f3d6f93c06d0016a2d939d3fea057e0ed077da7f16389588590533ec80526cd",
       "hb_mm": 250.0,
       "hc_mm": [
         250.0
       ],
       "dimensions_panneaux_mm": [
         [
-          3900.0,
+          3800.0,
           1300.0
         ]
       ]
@@ -3031,13 +3031,13 @@
       "famille": "da41",
       "type_iisr": "Da41d",
       "chemin": "direction/da41/Da41d_Nuits.svg",
-      "largeur_mm_svg": 780.0,
+      "largeur_mm_svg": 760.0,
       "hauteur_mm_svg": 260.0,
       "dimensions_reelles_mm": [
-        3900.0,
+        3800.0,
         1300.0
       ],
-      "viewbox": "0 0 78000.0 26000.0",
+      "viewbox": "0 0 76000.0 26000.0",
       "polices": [
         "L1",
         "L4-clair"
@@ -3048,15 +3048,15 @@
         "#fefefe"
       ],
       "commande_generation": "da41d --hb 250 --distance \"200 m\" --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --fleches 1",
-      "taille_octets": 31189,
-      "sha256": "0f296fccebe2bedc7d395392bd0fbb6c12637f0de5f1f00e918d2ca0688e0904",
+      "taille_octets": 31183,
+      "sha256": "dbdaa031f4cfdff0e2b9a3289f08876273fa0cf4c9a39d45ea51a7a607b4482e",
       "hb_mm": 250.0,
       "hc_mm": [
         250.0
       ],
       "dimensions_panneaux_mm": [
         [
-          3900.0,
+          3800.0,
           1300.0
         ]
       ]

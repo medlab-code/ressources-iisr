@@ -29,6 +29,7 @@ PETITS_MOTS_RE = re.compile(r"(?<=\s)(DE|DU|DES|LE|LA|LES|LÈS|LEZ|EN|ET|À|AU|A
 # Petit mot marqué à la main, utile quand un nom est coupé sur deux lignes (« MONTAGNY » / « _LES_ BEAUNE »).
 PETIT_MOT_MARQUE_RE = re.compile(r"_([^_]+)_")
 ESPACE_PETIT_MOT = 0.55  # blanc de part et d'autre d'un petit mot, en hauteur de capitale (`D31E.svg`)
+ESPACE_EXPOSANT = 0.43  # blanc entre un exposant et le mot suivant, en hauteur de capitale (« Sᵀ ÉLOI », `D63C.svg`)
 
 _CACHE_POLICES: dict[str, tuple[TTFont, Path]] = {}
 
@@ -168,6 +169,8 @@ def vectoriser_ligne(
     `reduire_petits_mots` : en L1 et L2, articles et prépositions intérieurs réduits de deux gammes, sur la même
     ligne de base (relevé sur `D31E.svg`, `D63C.svg`, `DA31A.svg` ; l'IISR n'énonce pas la règle).
     Un mot entre soulignés (`_LES_`) est réduit partout dans la ligne, y compris en tête ou en fin.
+    Avec cette option, le blanc entre un exposant et le mot suivant est aussi réduit en L1 et L2 (« Sᵀ ÉLOI ») ;
+    les panneaux EB gardent un blanc entier, comme `EB10.svg`.
     `interlettrage_u` : blanc ajouté entre deux caractères, espaces compris (registres des panneaux H30).
     """
     font, chemin = charger_police(cle_police)
@@ -191,6 +194,21 @@ def vectoriser_ligne(
         est_exposant = rang % 2 == 1
         ech = hauteur_exp_u / cap_height if est_exposant else echelle
         dy_base = -(hauteur_capitale_u - hauteur_exp_u) if est_exposant else 0.0
+
+        if (
+            reduire_petits_mots
+            and cle_police in ("L1", "L2")
+            and rang
+            and not est_exposant
+            and passage[:1].isspace()
+            and passage.strip()
+            and glyphes
+        ):
+            passage = passage.lstrip()
+            droite = _etendue(glyph_set, glyphes)[1]
+            nom, x_nom, _, _ = _shaper_morceau(font, chemin, passage[0], cle_police)[0]
+            gauche = _etendue(glyph_set, [(nom, x_nom * ech, 0.0, ech)])[0]
+            x_courant = droite + ESPACE_EXPOSANT * hauteur_capitale_u - gauche
 
         # Dans L2 provisoire, S/ et /S sont stockés en glyphes nommés `sur_symbol` / `sous_symbol`.
         if cle_police == "L2" and SUR_SOUS_RE.search(passage):
