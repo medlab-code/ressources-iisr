@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61, panneaux touristiques H11 à H13, H21 à H24 et H31 à H33) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 141,
+  "nombre_panneaux": 151,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -5000,6 +5000,373 @@
       "dimensions_panneaux_mm": [
         [
           2200.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "code": "H11_Cote_de_Nuits",
+      "famille": "h",
+      "type_iisr": "H11",
+      "chemin": "direction/h/H11_Cote_de_Nuits.svg",
+      "largeur_mm_svg": 384.22,
+      "hauteur_mm_svg": 146.4,
+      "dimensions_reelles_mm": [
+        1921.1,
+        732.0
+      ],
+      "viewbox": "0 0 38422.5 14640.0",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "h11 \"Côte\\nde Nuits\" --fleche",
+      "taille_octets": 18249,
+      "sha256": "95949ed5d519154f9d839126821e8d36bb69f734cb48c0ea92b54b8eaa0e6bd4",
+      "hb_mm": 200.0,
+      "hc_mm": [
+        200.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1921.1,
+          732.0
+        ]
+      ]
+    },
+    {
+      "code": "H12_Fontenay",
+      "famille": "h",
+      "type_iisr": "H12",
+      "chemin": "direction/h/H12_Fontenay.svg",
+      "largeur_mm_svg": 800.0,
+      "hauteur_mm_svg": 560.0,
+      "dimensions_reelles_mm": [
+        4000.0,
+        2800.0
+      ],
+      "viewbox": "0 0 80000.0 56000.0",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "h12 \"abbaye de Fontenay\" --dimensions 4000x2800",
+      "taille_octets": 32656,
+      "sha256": "816ec4a4426faae8f8301eca0c928aa690dceae808af10651d403eb97669327a",
+      "hb_mm": 200.0,
+      "hc_mm": [
+        200.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          4000.0,
+          2300.0
+        ],
+        [
+          4000.0,
+          460.0
+        ]
+      ]
+    },
+    {
+      "code": "H13_Chateauneuf",
+      "famille": "h",
+      "type_iisr": "H13",
+      "chemin": "direction/h/H13_Chateauneuf.svg",
+      "largeur_mm_svg": 469.58,
+      "hauteur_mm_svg": 369.88,
+      "dimensions_reelles_mm": [
+        2347.9,
+        1849.4
+      ],
+      "viewbox": "0 0 46958.8 36987.1",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "h13 \"château\\nde Châteauneuf\"",
+      "taille_octets": 38248,
+      "sha256": "908feab2e76aa8871fceea1ff20aa224f2c44194c526104394457b97b8bbe76a",
+      "hb_mm": 200.0,
+      "hc_mm": [
+        200.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2347.9,
+          1849.4
+        ]
+      ]
+    },
+    {
+      "code": "H21_Grands_Crus",
+      "famille": "h",
+      "type_iisr": "H21",
+      "chemin": "direction/h/H21_Grands_Crus.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 80.0,
+      "dimensions_reelles_mm": [
+        1600.0,
+        400.0
+      ],
+      "viewbox": "0 0 32000.0 8000.0",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "h21 \"route des\\nGrands Crus\"",
+      "taille_octets": 34165,
+      "sha256": "a37cb3ab8782574407c43e1e10238fb07dcd5fdae4a9ec3ac172a68d5b61330f",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          400.0
+        ]
+      ]
+    },
+    {
+      "code": "H22_Grands_Crus",
+      "famille": "h",
+      "type_iisr": "H22",
+      "chemin": "direction/h/H22_Grands_Crus.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 172.6,
+      "dimensions_reelles_mm": [
+        1900.0,
+        863.0
+      ],
+      "viewbox": "0 0 38000.0 17260.0",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "h22 --panneau \"gauche:route des\\nGrands Crus\" --panneau \"haut-droite:route des\\nGrands Crus\"",
+      "taille_octets": 68728,
+      "sha256": "664451393ec8611cad5e814a119e6db873747452c0ececbaae461428d94f5d6a",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          400.0
+        ],
+        [
+          1900.0,
+          400.0
+        ]
+      ]
+    },
+    {
+      "code": "H23_gauche",
+      "famille": "h",
+      "type_iisr": "H23",
+      "chemin": "direction/h/H23_gauche.svg",
+      "largeur_mm_svg": 160.0,
+      "hauteur_mm_svg": 80.0,
+      "dimensions_reelles_mm": [
+        800.0,
+        400.0
+      ],
+      "viewbox": "0 0 16000.0 8000.0",
+      "polices": [],
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "h23 --direction gauche",
+      "taille_octets": 1246,
+      "sha256": "e145b8f1e645fc844dceef38ee9da1840313c53ca2d6b9ed5f80b8fd944621b7",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          800.0,
+          400.0
+        ]
+      ]
+    },
+    {
+      "code": "H24_Grands_Crus",
+      "famille": "h",
+      "type_iisr": "H24",
+      "chemin": "direction/h/H24_Grands_Crus.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 80.0,
+      "dimensions_reelles_mm": [
+        1600.0,
+        400.0
+      ],
+      "viewbox": "0 0 32000.0 8000.0",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "h24 \"route des\\nGrands Crus\"",
+      "taille_octets": 34373,
+      "sha256": "8643326974b0656bc91628d7135a102fc881dd3901f9e3d2eefce8ace0b874ed",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          400.0
+        ]
+      ]
+    },
+    {
+      "code": "H31_Fontenay",
+      "famille": "h",
+      "type_iisr": "H31",
+      "chemin": "direction/h/H31_Fontenay.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 140.9,
+      "dimensions_reelles_mm": [
+        1600.0,
+        704.5
+      ],
+      "viewbox": "0 0 32000.0 14090.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "h31 \"~abbaye\\n~de Fontenay\" --ideogramme ID16a --suivre MONTBARD",
+      "taille_octets": 71494,
+      "sha256": "855881d654a8e55ece89cf7f85b4c11ec2d403316225ecf847e7df21d45410c6",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          400.0
+        ],
+        [
+          1600.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "code": "H32_Fontenay",
+      "famille": "h",
+      "type_iisr": "H32",
+      "chemin": "direction/h/H32_Fontenay.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 321.8,
+      "dimensions_reelles_mm": [
+        1600.0,
+        1609.0
+      ],
+      "viewbox": "0 0 32000.0 32180.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "h32 \"~abbaye\\n~de Fontenay\" --ideogramme ID16a --distance 6 --direction \"~1ère à droite\"",
+      "taille_octets": 85578,
+      "sha256": "d20bbb889a4c4b5b0a492c6b329b68a40583849d971455d2b8b8a08d6ee30ae3",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          850.0
+        ],
+        [
+          1600.0,
+          400.0
+        ],
+        [
+          1600.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "code": "H33_Chateauneuf",
+      "famille": "h",
+      "type_iisr": "H33",
+      "chemin": "direction/h/H33_Chateauneuf.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 230.9,
+      "dimensions_reelles_mm": [
+        1600.0,
+        1154.5
+      ],
+      "viewbox": "0 0 32000.0 23090.0",
+      "polices": [
+        "L1"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "h33 \"CHÂTEAUNEUF\" --ideogramme ID16b",
+      "taille_octets": 8877,
+      "sha256": "d27166748b63100b6c321753ae6394e25f04278fc73c78a75c9fb2628646c239",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          850.0
+        ],
+        [
+          1600.0,
           250.0
         ]
       ]

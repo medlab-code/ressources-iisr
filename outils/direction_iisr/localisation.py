@@ -327,26 +327,32 @@ ESPACE_SVG = "http://www.w3.org/2000/svg"
 BALISES_LOGO_REFUSEES = {"text", "image", "script", "foreignObject"}
 
 
-def _inserer_logo(chemin: Path, x: float, y: float, cote: float) -> str:
-    """Insère un logotype SVG fourni par l'utilisateur, centré dans un carré, sans le déformer."""
+def inserer_logo(chemin: Path, x: float, y: float, cote: float, hauteur: float | None = None) -> str:
+    """Insère un SVG fourni par l'utilisateur (logotype, dessin), centré dans un cadre, sans le déformer.
+
+    Le cadre est un carré de côté `cote`, ou un rectangle de largeur `cote` quand `hauteur` est donnée.
+    """
     try:
         racine = ET.parse(chemin).getroot()
     except (OSError, ET.ParseError) as err:
-        raise ValueError(f"Logotype SVG illisible : {chemin} ({err}).") from err
+        raise ValueError(f"SVG fourni illisible : {chemin} ({err}).") from err
     if racine.tag != f"{{{ESPACE_SVG}}}svg":
-        raise ValueError(f"Le logotype {chemin.name} n'est pas un fichier SVG.")
+        raise ValueError(f"Le fichier {chemin.name} n'est pas un fichier SVG.")
     refusees = {e.tag.rsplit("}", 1)[-1] for e in racine.iter() if isinstance(e.tag, str)} & BALISES_LOGO_REFUSEES
     if refusees:
-        raise ValueError(f"Logotype {chemin.name} : tracés vectoriels seulement (trouvé : {', '.join(sorted(refusees))}).")
+        raise ValueError(f"Fichier {chemin.name} : tracés vectoriels seulement (trouvé : {', '.join(sorted(refusees))}).")
     if "viewBox" not in racine.attrib:
         try:
             larg, haut = (float(racine.attrib[k].removesuffix("px")) for k in ("width", "height"))
         except (KeyError, ValueError) as err:
-            raise ValueError(f"Logotype {chemin.name} : attribut viewBox absent.") from err
+            raise ValueError(f"Fichier {chemin.name} : attribut viewBox absent.") from err
         racine.set("viewBox", f"0 0 {larg:g} {haut:g}")
-    for nom, valeur in (("x", x), ("y", y), ("width", cote), ("height", cote)):
+    for nom, valeur in (("x", x), ("y", y), ("width", cote), ("height", cote if hauteur is None else hauteur)):
         racine.set(nom, f"{valeur:.1f}")
     racine.set("preserveAspectRatio", "xMidYMid meet")
+    # Valeurs par défaut du SVG : sans elles, le fichier inséré hériterait des réglages du panneau.
+    for nom, valeur in (("fill-rule", "nonzero"), ("stroke-width", "1"), ("stroke-linejoin", "miter")):
+        racine.attrib.setdefault(nom, valeur)
     ET.register_namespace("", ESPACE_SVG)
     return "  " + ET.tostring(racine, encoding="unicode").strip()
 
@@ -382,7 +388,7 @@ def generer_e36(
         )
         w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
         x_zone = h if logo else ep
-    contenu = [_inserer_logo(logo, 0.12 * h, 0.12 * h, 0.76 * h)] if logo else None
+    contenu = [inserer_logo(logo, 0.12 * h, 0.12 * h, 0.76 * h)] if logo else None
     balises = _habiller_panneau_a_case(w, h, ep, rayon, BLEU, JAUNE, contenu)
     y = ep + 1.705 * hc_u + (h - h_nat) / 2.0
     for d, (xmin, _, xmax, _), _ in composees:

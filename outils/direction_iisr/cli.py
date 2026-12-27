@@ -58,6 +58,18 @@ from .dv import (
 from .e37 import HB_E37, generer_e37, generer_e39
 from .e50 import ROCADE_SENS, TYPES_E50, generer_e50, generer_e51
 from .eb import generer_eb
+from .h import (
+    ANGLE_H11,
+    DIRECTIONS_H,
+    HB_H10,
+    HB_H20_H30,
+    PanneauH20,
+    generer_h11,
+    generer_h12,
+    generer_h13,
+    generer_h20,
+    generer_h30,
+)
 from .localisation import TYPES_E34, generer_e30, generer_e33, generer_e34, generer_e36
 from .lot import produire_lot_defaut
 from .trace import ecrire_svg
@@ -216,6 +228,92 @@ def _generer_dv(args) -> tuple[str, dict]:
     if type_dv == "Dv44":
         return generer_dv44(args.mention, args.cote, args.hc)
     return generer_dv61(args.mention, args.hc, args.symbole, args.cartouche, args.dv11, args.itineraire, args.ajuste)
+
+
+def _ajouter_commandes_h(sub) -> None:
+    aides = {
+        "H11": "Animation touristique, message littéral H11.",
+        "H12": "Animation touristique, message graphique H12.",
+        "H13": "Animation touristique, message graphique et littéral H13.",
+        "H21": "Localisation d'un itinéraire touristique H21.",
+        "H22": "Présignalisation d'un itinéraire touristique H22 (1 à 4 panneaux).",
+        "H23": "Présignalisation d'un itinéraire touristique sans nom H23.",
+        "H24": "Fin d'un itinéraire touristique H24.",
+        "H31": "Patrimoine culturel et direction H31.",
+        "H32": "Patrimoine culturel, dessin et direction H32.",
+        "H33": "Patrimoine culturel et dessin H33.",
+    }
+    for type_h, aide in aides.items():
+        p = sub.add_parser(type_h.lower(), help=aide)
+        p.set_defaults(type_h=type_h)
+        groupe = type_h[:2]
+        if type_h in ("H11", "H13", "H21", "H24"):
+            p.add_argument("nom", help="Lignes séparées par \\n.")
+        if type_h == "H12":
+            p.add_argument("nom", nargs="?", help="Nom du lieu (registre facultatif), lignes séparées par \\n.")
+        if type_h == "H23":
+            p.add_argument("nom", nargs="?", help="Refusé : un H23 ne porte pas de nom.")
+        if type_h == "H11":
+            p.add_argument(
+                "--fleche", type=float, nargs="?", const=ANGLE_H11,
+                help="Flèche, orientée en degrés (0 à droite, 90 en haut ; 154, celui du modèle, par défaut).",
+            )  # fmt: skip
+        if type_h in ("H12", "H13"):
+            p.add_argument("--dimensions", required=type_h == "H12", help="LONGUEURxHAUTEUR en mm (4000x2800).")
+        if type_h in ("H12", "H13", "H32", "H33"):
+            p.add_argument("--image", type=Path, help="Dessin SVG (tracés seulement) ; couleurs non contrôlées.")
+        if type_h == "H22":
+            p.add_argument("--panneau", action="append", required=True, help="« direction:nom », répétable (1 à 4).")
+        if type_h == "H23":
+            p.add_argument("--direction", choices=DIRECTIONS_H, required=True)
+        if groupe == "H2":
+            p.add_argument(
+                "--logo", type=Path, action="append", default=[],
+                help="Logotype SVG ; sur un H22, un seul pour tous les panneaux ou un par --panneau.",
+            )  # fmt: skip
+            p.add_argument("--dv11", action="store_true", help="Surmonte d'un panneau Dv11 (circuit cycliste).")
+        if groupe == "H3":
+            p.add_argument("nom", help="Nom, lignes séparées par \\n ; « ~ » en italique.")
+            p.add_argument("--ideogramme", help="ID16a, ID16b, ID16d, ID16e ou autre ID*.")
+            p.add_argument("--distance", help="Distance en kilomètres.")
+            p.add_argument("--suivre", help="Compose « suivre NOM ».")
+            p.add_argument("--direction", help="Texte libre (« ~1ère à droite »).")
+        if type_h in ("H32", "H33"):
+            p.add_argument("--hauteur-dessin", type=float, help="Hauteur du registre graphique en mm.")
+        p.add_argument("--hb", type=float, default=HB_H10 if groupe == "H1" else HB_H20_H30)
+        if groupe != "H1":
+            p.add_argument("--ajuste", action="store_true", help="Dimensions du contenu, hors tableau de l'IISR.")
+        p.add_argument("-o", "--sortie", type=Path, required=True)
+
+
+def _generer_h(args) -> tuple[str, dict]:
+    type_h = args.type_h
+    if type_h == "H11":
+        return generer_h11(args.nom, args.fleche, args.hb)
+    if type_h == "H12":
+        return generer_h12(args.dimensions, args.nom, args.image, args.hb)
+    if type_h == "H13":
+        return generer_h13(args.nom, args.image, args.dimensions, args.hb)
+    if type_h.startswith("H3"):
+        return generer_h30(
+            type_h, args.nom, args.ideogramme, args.distance, args.suivre, args.direction,
+            getattr(args, "image", None), getattr(args, "hauteur_dessin", None), args.hb, args.ajuste,
+        )  # fmt: skip
+    if type_h == "H22":
+        panneaux = []
+        for spec in args.panneau:
+            direction, sep, nom = spec.partition(":")
+            if not sep or direction.strip() not in DIRECTIONS_H:
+                raise ValueError(f"H22 : direction obligatoire, format « direction:nom » : {spec!r}.")
+            panneaux.append(PanneauH20(nom, direction.strip()))
+    else:
+        panneaux = [PanneauH20(args.nom, getattr(args, "direction", None))]
+    if args.logo and len(args.logo) not in (1, len(panneaux)):
+        raise ValueError(f"{type_h} : un logotype pour tous les panneaux, ou un par panneau.")
+    for i, panneau in enumerate(panneaux):
+        if args.logo:
+            panneau.logo = args.logo[i % len(args.logo)]
+    return generer_h20(type_h, panneaux, args.hb, args.dv11, args.ajuste)
 
 
 def main() -> int:
@@ -571,8 +669,9 @@ def main() -> int:
     p_e39.add_argument("-o", "--sortie", type=Path, required=True)
 
     _ajouter_commandes_dv(sub)
+    _ajouter_commandes_h(sub)
 
-    sub.add_parser("lot", help="Génère les 141 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 151 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -585,6 +684,8 @@ def main() -> int:
         svg, _ = generer_local(args.type_local, panneaux, args.hb, args.fond, args.ajuste)
     elif hasattr(args, "type_dv"):
         svg, _ = _generer_dv(args)
+    elif hasattr(args, "type_h"):
+        svg, _ = _generer_h(args)
     elif hasattr(args, "type_dp"):
         svg, _ = generer_dp(args.type_dp, args.distance)
     elif args.commande == "e51":

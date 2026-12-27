@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="160.00mm" height="80.00mm" viewBox="0 0 16000.0 8000.0" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="10" stroke-linejoin="round">
+  <path fill="#fefefe" stroke="#1b1918" stroke-width="10" d="M 1100.0,0.0 H 14900.0 A 1100.0,1100.0 0 0 1 16000.0,1100.0 V 6900.0 A 1100.0,1100.0 0 0 1 14900.0,8000.0 H 1100.0 A 1100.0,1100.0 0 0 1 0.0,6900.0 V 1100.0 A 1100.0,1100.0 0 0 1 1100.0,0.0 Z" />
+  <path fill="#826500" stroke="none" d="M 1100.0,400.0 H 7900.0 V 7600.0 H 1100.0 A 700.0,700.0 0 0 1 400.0,6900.0 V 1100.0 A 700.0,700.0 0 0 1 1100.0,400.0 Z" />
+  <path fill="#fefefe" stroke="none" transform="translate(4150.0,4000.0) scale(2.000000)  translate(-8663.5,-11557)" d="m 7666,11557 737,748 h 650 l -510,-519 h 1118 v -458 H 8543 l 510,-519 h -650 z" />
+  <path fill="#826500" stroke="none" d="M 8300.0,400.0 H 14900.0 A 700.0,700.0 0 0 1 15600.0,1100.0 V 6900.0 A 700.0,700.0 0 0 1 14900.0,7600.0 H 8300.0 V 400.0 Z" />
+  <path fill="#fefefe" stroke="none" d="M 9460.0,1510.0 H 14440.0 V 6490.0 H 9460.0 V 1510.0 Z" />
+  <path fill="#826500" stroke="none" d="M 9578.0,1628.0 H 14322.0 V 6372.0 H 9578.0 V 1628.0 Z" />
+</svg>

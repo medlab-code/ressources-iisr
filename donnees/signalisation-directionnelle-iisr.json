@@ -718,6 +718,71 @@
     "surmontes_de": "Cartouche E42, E43, E44 ou E47 (Dv21a, Dv21b, Dv61) ; Dv11 ou Dv12, qui remplace le symbole SC2 (Dv21a, Dv21b, Dv42, Dv43a, Dv43b, Dv61).",
     "sources_svg": ["signaux/direction/dv/", "signaux/symboles/sc/SC2.svg"]
   },
+  "panneaux_h": {
+    "statut": "reglementaire_iisr_et_modeles",
+    "sources": "ARRETE-1967 art. 5-9 ; IISR-5 art. 87-1 à 88-2 et annexe 17a ; IISR-1 art. 5-3 § 2 et 6)",
+    "couleurs": "H10 et H20 : fond marron, listel et inscriptions blancs (barre rouge sur H24). H30 : registres blancs à listel marron et inscriptions noires (le modèle H33 les a en marron), registre graphique marron à listel blanc.",
+    "polices": {
+      "H10_H20": "L5",
+      "H30": "L4-clair italique ou L1 droite"
+    },
+    "hauteur_composition": "Hc = Hb (art. 87-1) ; Hb par défaut : 200 mm (H10), 100 mm (H20, H30).",
+    "limites": {
+      "H11_longueur_maxi_mm": 8000,
+      "H12_H13_surface_m2": [
+        2.8,
+        20
+      ],
+      "H12_H13_petit_cote_mini_mm": 1200,
+      "H12_H13_grand_cote_maxi_mm": 8000,
+      "H30_surface_maxi_m2": 5
+    },
+    "dimensions": "Non prédéfinies (IISR-1) : H10 aux dimensions du contenu ou données ; H20 et H30 normalisées comme les panneaux D, sauf --ajuste.",
+    "cotes_sur_hc": {
+      "statut": "releve_sur_modeles",
+      "H11": {
+        "listel": 0.125,
+        "interligne_de_base_a_base": 1.46
+      },
+      "H12": {
+        "listel": 0.14,
+        "registre_du_nom_une_ligne": 2.3,
+        "ecart_registres": 0.2
+      },
+      "H13": {
+        "listel": 0.1,
+        "interligne": 1.4,
+        "rapport_dessin_hauteur_longueur": 0.498
+      },
+      "H20": {
+        "listel": 0.2,
+        "case": 3.49,
+        "case_fleche_H23": 3.59,
+        "logotype": 2.86,
+        "cadre_vide": 2.49,
+        "interligne": 1.39,
+        "ecart_panneaux": 0.63
+      },
+      "H30": {
+        "listel": 0.2,
+        "hauteur_registre_une_ligne": 2.19,
+        "par_ligne_en_plus": 1.5,
+        "interligne": 1.43,
+        "ecart_registres": 0.545,
+        "interlettrage_italique": 0.13,
+        "interlettrage_droit": 0.05,
+        "rapport_dessin_hauteur_longueur": {
+          "H32": 0.52,
+          "H33": 0.54
+        }
+      }
+    },
+    "dessins_et_logotypes": "SVG fournis par l'utilisateur, en tracés vectoriels seulement ; couleurs non contrôlées ; sans fichier, cadre vide.",
+    "sources_svg": [
+      "signaux/information/",
+      "signaux/ideogrammes/ID16a.svg"
+    ]
+  },
   "dimensions_normalisees": {
     "statut": "reglementaire_iisr",
     "source": "IISR-1 art. 5-3 § 2, p. 11 ; alignement des ensembles : IISR-5 art. 83, p. 49",

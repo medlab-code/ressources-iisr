@@ -35,6 +35,7 @@ Familles prises en charge :
 - Panneaux de présignalisation diagrammatique `D42a` (carrefour plan) et `D42b` (giratoire)
 - Itinéraires cyclables : identification `Dv11` et `Dv12`, position `Dv21a` à `Dv21c`, présignalisation
   `Dv42a`, `Dv42b`, `Dv43a` à `Dv43d` et encart `Dv44`, confirmation `Dv61`
+- Panneaux touristiques : animation `H11` à `H13`, itinéraires `H21` à `H24`, patrimoine culturel `H31` à `H33`
 
 Toutes les mentions sont composées avec `Typoroute2002-L1_100.ttf` (fonds clairs) et les
 polices provisoires IISR (`L2`, `L4` clair/foncé, `L5`), puis entièrement vectorisées en `<path>`
@@ -69,6 +70,16 @@ panneaux de mêmes dimensions, jamais mélangés) se donne par des `--panneau "d
 `Dv43d` : 200 × 300 mm (tableau de l'IISR, qui écrit « longueur 300 × hauteur 200 » aussi pour le `Dv43d`
 vertical ; les modèles du Cerema font 300 × 150 et 150 × 300). `Dv44` (encart à poser sur un `D42`) n'est
 produit qu'en SVG séparé, aux dimensions du contenu.
+
+Panneaux `H` : fond marron, police L5 et Hc = Hb sur les `H10` (Hb 200 mm) et `H20` (Hb 100 mm) ; registres
+blancs à listel marron et inscriptions noires sur les `H30` (Hb 100 mm), même si le modèle `H33` les a en
+marron. Les dessins (`--image`, `H12`, `H13`, `H32`, `H33`) et les logotypes (`--logo`, `H20`) sont des SVG
+fournis par l'utilisateur, en tracés vectoriels seulement ; leurs couleurs ne sont pas contrôlées. Sans
+fichier, le cadre reste vide. `H11` : 8 m au plus, `--fleche` (angle en degrés). `H12` (`--dimensions`
+obligatoire) et `H13` : 2,80 à 20 m², côtés de 1,20 à 8 m. `H22` : un `--panneau "direction:nom"` par panneau
+(1 à 4) ; `--dv11` place un `Dv11` au-dessus d'un `H20`. `H30` : `~` pour l'italique L4-clair (capitales L1
+sinon), `--ideogramme`, `--distance` en km, `--suivre` ou `--direction` (refusés sur `H33`), 5 m² au plus,
+`--hauteur-dessin` (mm) pour le registre graphique.
 
 Dépendances :
 - Python 3 + `fontTools` (`/usr/bin/python3` si installé via `python3-fonttools`)
@@ -121,6 +132,13 @@ Exemples :
         --itineraire "Voie\\ndes Vignes" -o Dv21b.svg
     /usr/bin/python3 outils/generer-direction.py dv42b --branche="-60:~Pommard" --branche "20:BEAUNE" -o Dv42b.svg
     /usr/bin/python3 outils/generer-direction.py dv43c --direction haut-droite -o Dv43c.svg
+    /usr/bin/python3 outils/generer-direction.py h11 "Côte\\nde Nuits" --fleche 154 -o H11.svg
+    /usr/bin/python3 outils/generer-direction.py h12 "abbaye de Fontenay" --dimensions 4000x2800 \\
+        --image dessin.svg -o H12.svg
+    /usr/bin/python3 outils/generer-direction.py h22 --panneau "gauche:route des\\nGrands Crus" \\
+        --panneau "haut-droite:route des\\nGrands Crus" --logo logo.svg -o H22.svg
+    /usr/bin/python3 outils/generer-direction.py h32 "~abbaye\\n~de Fontenay" --ideogramme ID16a \\
+        --distance 6 --direction "~1ère à droite" -o H32.svg
     /usr/bin/python3 outils/generer-direction.py d61a --hb 100 --cartouche "D 974" \\
         --registre "vert:BEAUNE:38" --registre "blanc:NUITS S^T GEORGES:22" -o D61a.svg
     /usr/bin/python3 outils/generer-direction.py d62c --cartouche "A 31" \\

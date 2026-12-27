@@ -51,6 +51,7 @@ from .dv import (
 from .e37 import generer_e37, generer_e39
 from .e50 import generer_e50, generer_e51
 from .eb import generer_eb
+from .h import PanneauH20, generer_h11, generer_h12, generer_h13, generer_h20, generer_h30
 from .localisation import generer_e30, generer_e33, generer_e34, generer_e36
 from .trace import ecrire_svg
 
@@ -58,7 +59,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 141 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 151 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -598,6 +599,43 @@ def produire_lot_defaut() -> None:
     ]
     taches.extend((code, "dv", f"direction/dv/{code}.svg", cmd, resultat) for code, cmd, resultat in exemples_dv)
 
+    # Panneaux touristiques H (10) : dessins et logotypes non fournis, cadres vides.
+    nom_fontenay = "~abbaye\n~de Fontenay"
+    route = "route des\nGrands Crus"
+    exemples_h: list[tuple[str, str, tuple[str, dict]]] = [
+        ("H11_Cote_de_Nuits", 'h11 "Côte\\nde Nuits" --fleche', generer_h11("Côte\nde Nuits", 154.0)),
+        (
+            "H12_Fontenay",
+            'h12 "abbaye de Fontenay" --dimensions 4000x2800',
+            generer_h12("4000x2800", "abbaye de Fontenay"),
+        ),
+        ("H13_Chateauneuf", 'h13 "château\\nde Châteauneuf"', generer_h13("château\nde Châteauneuf")),
+        ("H21_Grands_Crus", 'h21 "route des\\nGrands Crus"', generer_h20("H21", [PanneauH20(route)])),
+        (
+            "H22_Grands_Crus",
+            'h22 --panneau "gauche:route des\\nGrands Crus" --panneau "haut-droite:route des\\nGrands Crus"',
+            generer_h20("H22", [PanneauH20(route, "gauche"), PanneauH20(route, "haut-droite")]),
+        ),
+        ("H23_gauche", "h23 --direction gauche", generer_h20("H23", [PanneauH20(direction="gauche")])),
+        ("H24_Grands_Crus", 'h24 "route des\\nGrands Crus"', generer_h20("H24", [PanneauH20(route)])),
+        (
+            "H31_Fontenay",
+            'h31 "~abbaye\\n~de Fontenay" --ideogramme ID16a --suivre MONTBARD',
+            generer_h30("H31", nom_fontenay, "ID16a", suivre="MONTBARD"),
+        ),
+        (
+            "H32_Fontenay",
+            'h32 "~abbaye\\n~de Fontenay" --ideogramme ID16a --distance 6 --direction "~1ère à droite"',
+            generer_h30("H32", nom_fontenay, "ID16a", distance="6", direction="~1ère à droite"),
+        ),
+        (
+            "H33_Chateauneuf",
+            'h33 "CHÂTEAUNEUF" --ideogramme ID16b',
+            generer_h30("H33", "CHÂTEAUNEUF", "ID16b"),
+        ),
+    ]
+    taches.extend((code, "h", f"direction/h/{code}.svg", cmd, resultat) for code, cmd, resultat in exemples_h)
+
     if dossier.exists():
         shutil.rmtree(dossier)
 
@@ -634,7 +672,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61, panneaux touristiques H11 à H13, H21 à H24 et H31 à H33) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",

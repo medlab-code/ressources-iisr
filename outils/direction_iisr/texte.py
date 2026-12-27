@@ -161,12 +161,14 @@ def vectoriser_ligne(
     texte: str,
     hauteur_capitale_u: float,
     reduire_petits_mots: bool = False,
+    interlettrage_u: float = 0.0,
 ) -> tuple[str, tuple[float, float, float, float], float]:
     """Vectorise une ligne de texte en chemin SVG (ligne de base y=0, sommet capitale y=-H).
 
     `reduire_petits_mots` : en L1 et L2, articles et prépositions intérieurs réduits de deux gammes, sur la même
     ligne de base (relevé sur `D31E.svg`, `D63C.svg`, `DA31A.svg` ; l'IISR n'énonce pas la règle).
     Un mot entre soulignés (`_LES_`) est réduit partout dans la ligne, y compris en tête ou en fin.
+    `interlettrage_u` : blanc ajouté entre deux caractères, espaces compris (registres des panneaux H30).
     """
     font, chemin = charger_police(cle_police)
     texte_norm = normaliser_texte(texte, cle_police)
@@ -218,6 +220,9 @@ def vectoriser_ligne(
                     for nom, x_pos, y_pos, _ in morceau:
                         glyphes.append((nom, x_courant + x_pos * ech_seg, dy_base - y_pos * ech_seg, ech_seg))
                     x_courant += sum(it[3] for it in morceau) * ech_seg
+
+    if interlettrage_u:
+        glyphes = [(nom, x + i * interlettrage_u, y, ech) for i, (nom, x, y, ech) in enumerate(glyphes)]
 
     svg_pen = SVGPathPen(glyph_set)
     bounds_pen = BoundsPen(glyph_set)
