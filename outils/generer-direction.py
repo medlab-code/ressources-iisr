@@ -24,7 +24,10 @@ Familles prises en charge :
 - Signalisation complémentaire `D71` à `D73`, `D74a`, `D74b`, `D79a` et `D79b`
 - Panneaux de localisation `E31` (lieu traversé), `E32` (cours d'eau), `E33a` (parc ou espace
   protégé), `E33b` (commune d'un parc), `E34a` à `E34d` (entrée et sortie d'une aire), `E36a`
-  (département) et `E36b` (région)
+  (département) et `E36b` (région) ; `E35` est l'ancien nom des `E34c` et `E34d`
+- Panneaux d'œuvre d'art `E37a` (œuvre et auteur) et `E37b` (auteur), entrée dans un État membre `E39`
+- Plaquette de repérage `E51`, bornes `E52a`, `E52b`, `E53a`, `E53b`, `E54a`, `E54b`, `E57a`, `E57b` et
+  plaquettes `E52c`, `E53c`, `E54c`, `E57c`
 - Entrée et sortie d'agglomération `EB10` et `EB20`, avec cartouche et mention de la commune
 - Ensembles d'information locale `Dc29` (position) et `Dc43` (présignalisation), et jalonnement des piétons
   `Dp29` et `Dp43` : 1 à 6 panneaux, avec idéogrammes, étoiles (Dc) ou temps (Dp)
@@ -39,6 +42,14 @@ polices provisoires IISR (`L2`, `L4` clair/foncé, `L5`), puis entièrement vect
 Les panneaux D, E et EB prennent les dimensions du tableau de l'IISR (1re partie, art. 5-3 § 2) : textes,
 flèches, listels et cartouches gardent leur taille et l'espace en plus entoure le contenu (`--ajuste` pour
 garder les dimensions exactes de la composition). Les cartouches E40 seuls ne sont pas concernés.
+
+Bornes et plaquettes `E50` : l'IISR ne fixe aucune dimension ; les valeurs par défaut sont celles des modèles
+du Cerema au 1:5 (face de borne et plaquette de 175 mm, plaquette carrée de 125 mm, `E51` de 528 × 256 mm) et
+`--largeur` (mm réels, largeur de la face ou de la plaquette) met tout à l'échelle. `--cote` ajoute la vue de
+côté, qui porte alors le PR ; `--rocade-sens interieur|exterieur` écrit « INTÉRIEUR » ou « EXTÉRIEUR » (et
+donne une plaquette carrée) ; `--rocade` ajoute l'élément `SU4`. `--altitude` est obligatoire sur les variantes
+`b` et refusée ailleurs. `E37` : le texte ne fixe pas la police (L5, celle des modèles) ; Hc est la gamme
+supérieure à Hb (l'exception de l'art. 99-1 ne vise que `E31` et `E32`), Hb = 40 mm par défaut.
 
 Panneaux `Dc` et `Dp` : un `--panneau` par mention, dans l'ordre d'empilement, au format
 `"direction:mention|ID1a|fond=violet|etoiles=3|temps=10 min|non-accessible"`. Seuls la direction (`droite`,
@@ -110,6 +121,13 @@ Exemples :
     /usr/bin/python3 outils/generer-direction.py e34d "aire de\\nGevrey-Chambertin" --cartouche "A 31" -o E34d.svg
     /usr/bin/python3 outils/generer-direction.py e36a "département\\nde la Côte d'Or" --logo logo.svg -o E36a.svg
     /usr/bin/python3 outils/generer-direction.py eb10 "GAMAY" --commune "de SAINT-AUBIN" --cartouche "D 906" -o EB10.svg
+    /usr/bin/python3 outils/generer-direction.py e37a "L'Ours blanc" --metier sculpteur --auteur "François Pompon" -o E37a.svg
+    /usr/bin/python3 outils/generer-direction.py e37b --metier sculpteur --auteur "François Pompon" -o E37b.svg
+    /usr/bin/python3 outils/generer-direction.py e39 -o E39.svg
+    /usr/bin/python3 outils/generer-direction.py e51 --pr 58,5 -o E51.svg
+    /usr/bin/python3 outils/generer-direction.py e52a --route "N 274" --pr 6 --rocade-sens exterieur --rocade -o E52a.svg
+    /usr/bin/python3 outils/generer-direction.py e53b --route D971 --pr 13 --altitude 450 --cote -o E53b.svg
+    /usr/bin/python3 outils/generer-direction.py e52c --route A31 --pr 14,200 --sens G -o E52c.svg
     /usr/bin/python3 outils/generer-direction.py dc29 --panneau "droite:mairie" \\
         --panneau "gauche:gîte des Vignes|ID18" -o Dc29.svg
     /usr/bin/python3 outils/generer-direction.py dc43 --hb 62.5 --panneau "haut:office de tourisme|ID6" \\

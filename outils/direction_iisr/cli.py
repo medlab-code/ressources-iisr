@@ -42,6 +42,8 @@ from .d70 import (
 from .da30 import TYPES_DA31, TYPES_DA32, TYPES_DA41, generer_da31, generer_da32, generer_da41
 from .dc import TYPES_LOCAUX, generer_local, lire_panneau
 from .dp import TYPES_DP, generer_dp
+from .e37 import HB_E37, generer_e37, generer_e39
+from .e50 import ROCADE_SENS, TYPES_E50, generer_e50, generer_e51
 from .eb import generer_eb
 from .localisation import TYPES_E34, generer_e30, generer_e33, generer_e34, generer_e36
 from .lot import produire_lot_defaut
@@ -415,7 +417,43 @@ def main() -> int:
         p_dp.add_argument("--distance", required=True, help="Distance en mètres, sans unité (« 400 »).")
         p_dp.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 109 fichiers du lot directionnel par défaut dans direction/.")
+    p_e51 = sub.add_parser("e51", help="Plaquette de repérage E51 (point de repère seul).")
+    p_e51.add_argument("--pr", required=True, help="Point de repère (« 58,5 »).")
+    p_e51.add_argument("--largeur", type=float, help="Largeur en mm réels (défaut : 528, modèle au 1:5).")
+    p_e51.add_argument("-o", "--sortie", type=Path, required=True)
+
+    for type_e50 in TYPES_E50:
+        aide = "Plaquette" if type_e50.endswith("c") else "Borne"
+        p_e50 = sub.add_parser(type_e50.lower(), help=f"{aide} de repérage {type_e50}.")
+        p_e50.set_defaults(type_e50=type_e50)
+        p_e50.add_argument("--route", required=True, help="Numéro de la route (« A 38 », « D974 »…).")
+        p_e50.add_argument("--pr", required=True, help="Point de repère (« 12 » ou « 14,200 »).")
+        p_e50.add_argument("--sens", help="Sens de la chaussée : D ou G.")
+        p_e50.add_argument("--rocade-sens", choices=tuple(ROCADE_SENS), help="INTÉRIEUR ou EXTÉRIEUR.")
+        p_e50.add_argument("--altitude", help="Altitude en mètres (variantes b, obligatoire).")
+        p_e50.add_argument("--cote", action="store_true", help="Ajoute la vue de côté (bornes), qui porte alors le PR.")
+        p_e50.add_argument("--fleche", choices=("gauche", "droite"), help="Sens des PR croissants.")
+        p_e50.add_argument("--localite", help="Localité et distance sur la face d'une borne (« GAP 5,3 »).")
+        p_e50.add_argument("--rocade", action="store_true", help="Ajoute l'élément SU4 au-dessous.")
+        p_e50.add_argument("--largeur", type=float, help="Largeur de la face en mm réels (défaut : modèle au 1:5).")
+        p_e50.add_argument("-o", "--sortie", type=Path, required=True)
+
+    for type_e37, aide in (("E37a", "Œuvre d'art et auteur E37a."), ("E37b", "Auteur d'une œuvre d'art E37b.")):
+        p_e37 = sub.add_parser(type_e37.lower(), help=aide)
+        p_e37.set_defaults(type_e37=type_e37)
+        if type_e37 == "E37a":
+            p_e37.add_argument("oeuvre", help="Nom de l'œuvre.")
+        p_e37.add_argument("--metier", required=True, help="Métier de l'auteur (« sculpteur »).")
+        p_e37.add_argument("--auteur", required=True, help="Nom de l'auteur.")
+        p_e37.add_argument("--hb", type=float, default=HB_E37)
+        p_e37.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_e37.add_argument("-o", "--sortie", type=Path, required=True)
+
+    p_e39 = sub.add_parser("e39", help="Entrée dans un État membre de la Communauté européenne E39.")
+    p_e39.add_argument("pays", nargs="?", default="FRANCE")
+    p_e39.add_argument("-o", "--sortie", type=Path, required=True)
+
+    sub.add_parser("lot", help="Génère les 126 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -428,6 +466,17 @@ def main() -> int:
         svg, _ = generer_local(args.type_local, panneaux, args.hb, args.fond, args.ajuste)
     elif hasattr(args, "type_dp"):
         svg, _ = generer_dp(args.type_dp, args.distance)
+    elif args.commande == "e51":
+        svg, _ = generer_e51(args.pr, args.largeur)
+    elif hasattr(args, "type_e50"):
+        svg, _ = generer_e50(
+            args.type_e50, args.route, args.pr, args.sens, args.rocade_sens, args.altitude, args.cote,
+            args.fleche, args.localite, args.rocade, args.largeur,
+        )
+    elif hasattr(args, "type_e37"):
+        svg, _ = generer_e37(args.type_e37, getattr(args, "oeuvre", None), args.metier, args.auteur, args.hb, args.ajuste)
+    elif args.commande == "e39":
+        svg, _ = generer_e39(args.pays)
     elif args.commande == "d21":
         lames = [_parser_lame_cli(s) for s in args.lame]
         svg, _ = generer_d21_ensemble(lames, args.sens, args.hb, args.cartouche, args.conserver_ordre, args.ajuste)

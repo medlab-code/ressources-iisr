@@ -36,6 +36,8 @@ from .d70 import (
 from .da30 import generer_da31, generer_da32, generer_da41
 from .dc import generer_local, lire_panneau
 from .dp import generer_dp
+from .e37 import generer_e37, generer_e39
+from .e50 import generer_e50, generer_e51
 from .eb import generer_eb
 from .localisation import generer_e30, generer_e33, generer_e34, generer_e36
 from .trace import ecrire_svg
@@ -44,7 +46,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 109 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 126 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -499,6 +501,43 @@ def produire_lot_defaut() -> None:
         cmd = f"{type_dp.lower()} --distance {distance}"
         taches.append((code, "dp", f"direction/dp/{code}.svg", cmd, generer_dp(type_dp, distance)))
 
+    # Œuvres d'art E37 et entrée sur le territoire E39 (3)
+    taches.append((
+        "E37a_Dijon", "e30", "direction/e30/E37a_Dijon.svg",
+        'e37a "L\'Ours blanc" --metier sculpteur --auteur "François Pompon"',
+        generer_e37("E37a", "L'Ours blanc", "sculpteur", "François Pompon"),
+    ))  # fmt: skip
+    taches.append((
+        "E37b_Dijon", "e30", "direction/e30/E37b_Dijon.svg",
+        'e37b --metier sculpteur --auteur "François Pompon"',
+        generer_e37("E37b", None, "sculpteur", "François Pompon"),
+    ))  # fmt: skip
+    taches.append(("E39_France", "e30", "direction/e30/E39_France.svg", 'e39 "FRANCE"', generer_e39("FRANCE")))
+
+    # Bornes et plaquettes de repérage E50 (14)
+    taches.append(("E51_58_5", "e50", "direction/e50/E51_58_5.svg", 'e51 --pr "58,5"', generer_e51("58,5")))
+    exemples_e50: list[tuple[str, str, str, str, dict]] = [
+        ("E52a_A38", "E52a", "A38", "12", {"sens": "D"}),
+        ("E52a_N274_rocade", "E52a", "N274", "6", {"rocade_sens": "exterieur", "rocade": True}),
+        ("E52b_A38", "E52b", "A38", "20", {"altitude": "560"}),
+        ("E52c_A31", "E52c", "A31", "14,200", {"sens": "G"}),
+        ("E53a_D974", "E53a", "D974", "22", {}),
+        ("E53b_D971", "E53b", "D971", "13", {"altitude": "450", "cote": True}),
+        ("E53c_D974", "E53c", "D974", "24", {"fleche": "gauche"}),
+        ("E54a_C6", "E54a", "C6", "13", {}),
+        ("E54b_C6", "E54b", "C6", "13", {"altitude": "450"}),
+        ("E54c_C8", "E54c", "C8", "5", {"fleche": "gauche"}),
+        ("E57a_M974", "E57a", "M974", "14", {}),
+        ("E57b_M971", "E57b", "M971", "22", {"altitude": "450"}),
+        ("E57c_M974", "E57c", "M974", "24", {"fleche": "gauche"}),
+    ]
+    for code, type_e50, route, pr, options in exemples_e50:
+        cmd = f'{type_e50.lower()} --route "{route}" --pr "{pr}"' + "".join(
+            f" --{cle.replace('_', '-')}" if valeur is True else f" --{cle.replace('_', '-')} {valeur}"
+            for cle, valeur in options.items()
+        )
+        taches.append((code, "e50", f"direction/e50/{code}.svg", cmd, generer_e50(type_e50, route, pr, **options)))
+
     if dossier.exists():
         shutil.rmtree(dossier)
 
@@ -535,7 +574,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
