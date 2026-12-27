@@ -111,7 +111,7 @@ def _parser_branches_cli(specs: list[str]) -> list[BrancheD42]:
             raise ValueError(f"Format branche invalide (attendu angle:fond:lignes) : {spec!r}")
         angle = float(parts[0].strip())
         fond = parts[1].strip().lower()
-        if fond not in ORDRE_COULEURS:
+        if fond not in ORDRE_COULEURS and fond != "velo":
             raise ValueError(f"Fond inconnu : {fond!r}")
         lignes = [l.strip() for l in parts[2].replace("\\n", "\n").splitlines() if l.strip()]
         br = par_angle.setdefault(angle, BrancheD42(angle_deg=angle))
@@ -121,10 +121,21 @@ def _parser_branches_cli(specs: list[str]) -> list[BrancheD42]:
 
 def _parser_ligne_d48_cli(spec: str) -> LigneD48:
     champs = [c.strip() for c in spec.split("|")]
-    if len(champs) not in (3, 4) or not champs[1].isdigit() or not champs[2].isdigit():
-        raise ValueError(f"Ligne D48 invalide {spec!r} (attendu : « 2 km|1|2 » ou « 30 km|1|2|A 6 »).")
-    route = champs[3] if len(champs) == 4 and champs[3] else None
-    return LigneD48(champs[0], int(champs[1]), int(champs[2]), route)
+    if not 3 <= len(champs) <= 6 or not champs[1].isdigit() or not champs[2].isdigit():
+        raise ValueError(
+            f"Ligne D48 invalide {spec!r} (attendu : « distance|carburant|restauration|cartouche|direction|logos », "
+            "les trois derniers champs facultatifs)."
+        )
+    route, direction, logos = (champs[3:] + ["", "", ""])[:3]
+    fichiers = tuple(Path(c.strip()) for c in logos.split(",") if c.strip())
+    return LigneD48(champs[0], int(champs[1]), int(champs[2]), route or None, direction or None, fichiers)
+
+
+def _parser_bis_cli(texte: str | None) -> list[str] | None:
+    """Mentions d'un registre « Bis », séparées par \\n ; None si l'option est absente."""
+    if texte is None:
+        return None
+    return [m.strip() for m in texte.replace("\\n", "\n").splitlines() if m.strip()]
 
 
 def _parser_panneaux_dv(args) -> list[PanneauDv]:
@@ -370,7 +381,15 @@ def main() -> int:
         p_d42 = sub.add_parser(cmd_nom, help=aide)
         p_d42.add_argument("--hb", type=float, default=100.0)
         p_d42.add_argument("--distance", default="150 m")
-        p_d42.add_argument("--branche", action="append", required=True, help="Format 'angle:fond:ligne1\\nligne2'.")
+        p_d42.add_argument(
+            "--branche",
+            action="append",
+            required=True,
+            help="Format 'angle:fond:ligne1\\nligne2' ; fond « velo » : encart cyclable Dv44 (1 ou 2 mentions), "
+            "sous les autres blocs du même angle.",
+        )
+        p_d42.add_argument("--hc-velo", type=float, help="Hc des encarts vélo en mm (40 par défaut, 50 au plus).")
+        p_d42.add_argument("--listel-velo", action="store_true", help="Listel vert fin autour des encarts vélo.")
         p_d42.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d42.add_argument("-o", "--sortie", type=Path, required=True)
 
@@ -400,6 +419,8 @@ def main() -> int:
         p_d31.add_argument("--registre", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
         if regles["denomination"]:
             p_d31.add_argument("--denomination", help="Dénomination de la sortie, en italique sur fond blanc.")
+        p_d31.add_argument("--itineraire-s", help="Registre jaune d'itinéraire « S » : numéro seul (« 1 »).")
+        p_d31.add_argument("--bis", help="Registre jaune « Bis » : 1 à 4 mentions séparées par \\n, sans distance.")
         p_d31.add_argument("--aire", help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
         p_d31.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
         p_d31.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
@@ -426,6 +447,8 @@ def main() -> int:
         p_d41.add_argument("--registre", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
         if regles["denomination"]:
             p_d41.add_argument("--denomination", help="Dénomination de la sortie, en italique sur fond blanc.")
+        p_d41.add_argument("--itineraire-s", help="Registre jaune d'itinéraire « S » : numéro seul (« 1 »).")
+        p_d41.add_argument("--bis", help="Registre jaune « Bis » : 1 à 4 mentions séparées par \\n, sans distance.")
         p_d41.add_argument("--aire", help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
         p_d41.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d41.add_argument("-o", "--sortie", type=Path, required=True)
@@ -529,7 +552,8 @@ def main() -> int:
         p_d48.set_defaults(type_d48=type_d48)
         p_d48.add_argument(
             "--ligne", action="append", required=True,
-            help="« distance|logos carburant|logos restauration|route » (« 30 km|1|2|A 6 »), répétable.",
+            help="« distance|carburant|restauration|cartouche|direction|logos » (« 30 km|1|2|A 6|LYON|a.svg,b.svg »), "
+            "les trois derniers champs facultatifs ; logotypes SVG placés carburant d'abord. Répétable.",
         )  # fmt: skip
         p_d48.add_argument("--hb", type=float, default=regles["hb"])
     for nom in ("d44", "d45", *(t.lower() for t in (*TYPES_D46, *TYPES_D47, *TYPES_D48))):
@@ -695,7 +719,7 @@ def main() -> int:
     _ajouter_commandes_dv(sub)
     _ajouter_commandes_h(sub)
 
-    sub.add_parser("lot", help="Génère les 154 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 158 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -747,6 +771,8 @@ def main() -> int:
             args.aire,
             args.cote,
             args.ajuste,
+            args.itineraire_s,
+            _parser_bis_cli(args.bis),
         )
     elif hasattr(args, "type_d32"):
         svg, _ = generer_d32(args.type_d32, args.texte, args.hb, args.ajuste)
@@ -762,6 +788,8 @@ def main() -> int:
             args.aire,
             getattr(args, "cote", "droite"),
             args.ajuste,
+            args.itineraire_s,
+            _parser_bis_cli(args.bis),
         )
     elif hasattr(args, "type_da31"):
         distance = [args.distance] if args.type_da31 in TYPES_DA41 else []
@@ -886,7 +914,10 @@ def main() -> int:
         )
     elif args.commande in ("d42b", "d42a"):
         branches = _parser_branches_cli(args.branche)
-        svg, _ = generer_d42(branches, args.commande == "d42b", args.hb, args.distance, args.ajuste)
+        svg, _ = generer_d42(
+            branches, args.commande == "d42b", args.hb, args.distance, args.ajuste,
+            hc_velo_mm=args.hc_velo, listel_velo=args.listel_velo,
+        )  # fmt: skip
     else:
         return 2
 

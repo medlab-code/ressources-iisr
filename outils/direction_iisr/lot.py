@@ -60,7 +60,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 154 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 158 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -305,6 +305,48 @@ def produire_lot_defaut() -> None:
         cmd += "".join(f' --registre "{r.fond}:' + "\\n".join(r.mentions) + '"' for r in regs)
         svg_meta = generer_d41(type_d41, regs, hb, distance, numero, encarts)
         taches.append((code, "d41", f"direction/d41/{code}.svg", cmd, svg_meta))
+
+    # Registres jaunes d'itinéraire « S » et « Bis » (2)
+    nuits = [RegistreD60("blanc", ["NUITS S^T GEORGES"])]
+    taches.append((
+        "D31d_Nuits_S1", "d31", "direction/d31/D31d_Nuits_S1.svg",
+        'd31d --hb 250 --sortie-numero 1 --registre "blanc:NUITS S^T GEORGES" --itineraire-s 1',
+        generer_d31("D31d", nuits, 250.0, "1", itineraire_s="1"),
+    ))  # fmt: skip
+    taches.append((
+        "D41a_Nuits_Bis", "d41", "direction/d41/D41a_Nuits_Bis.svg",
+        'd41a --hb 250 --distance "1000 m" --sortie-numero 1 --registre "blanc:NUITS S^T GEORGES" --bis "CHALON"',
+        generer_d41("D41a", nuits, 250.0, "1000 m", "1", bis=["CHALON"]),
+    ))  # fmt: skip
+
+    # D42b avec encart cyclable Dv44 (1)
+    taches.append((
+        "D42b_Beaune_velo", "d42", "direction/d42/D42b_Beaune_velo.svg",
+        'd42b --hb 100 --distance "150 m" --branche="-90:blanc:SAVIGNY LES BEAUNE" --branche "0:vert:BEAUNE" '
+        '--branche "0:velo:~Voie des Vignes" --branche "90:blanc:POMMARD"',
+        generer_d42(
+            [
+                BrancheD42(-90.0, [BlocD42("blanc", ["SAVIGNY LES BEAUNE"])]),
+                BrancheD42(0.0, [BlocD42("vert", ["BEAUNE"]), BlocD42("velo", ["~Voie des Vignes"])]),
+                BrancheD42(90.0, [BlocD42("blanc", ["POMMARD"])]),
+            ],
+            True,
+            100.0,
+            "150 m",
+        ),
+    ))  # fmt: skip
+
+    # D48b avec mentions de direction (1)
+    lignes_dir = [
+        LigneD48("2 km", 1, 2),
+        LigneD48("30 km", 1, 2, "A 6", "PARIS"),
+        LigneD48("33 km", 1, 2, "A 31", "DIJON"),
+    ]
+    taches.append((
+        "D48b_direction", "d48", "direction/d48/D48b_direction.svg",
+        'd48b --hb 250 --ligne "2 km|1|2" --ligne "30 km|1|2|A 6|PARIS" --ligne "33 km|1|2|A 31|DIJON"',
+        generer_d48("D48b", lignes_dir, 250.0),
+    ))  # fmt: skip
 
     # Présignalisation d'affectation de voie Da41a à Da41f (6) : contenus des Da31 ci-dessus.
     distances_da41 = ("600 m", "300 m", "500 m", "200 m", "200 m", "250 m")

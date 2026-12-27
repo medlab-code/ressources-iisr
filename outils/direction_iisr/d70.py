@@ -12,21 +12,20 @@ from __future__ import annotations
 
 from collections.abc import Callable
 import math
-import re
 
 from .cartouches import construire_cartouche_elements, detecter_type_cartouche
-from .constantes import BLEU, CONTOUR, JAUNE, ORDRE_COULEURS, STYLES_FOND, UNITES_PAR_MM_REEL
+from .constantes import BLEU, CONTOUR, ORDRE_COULEURS, STYLES_FOND, UNITES_PAR_MM_REEL
 from .d31 import controler_cartouches
 from .d41 import dessiner_registre_distance, mesurer_registre_distance
 from .d42 import BlocD42, dessiner_pile_blocs_d42, mesurer_pile_blocs_d42
 from .d44 import assembler
-from .d60 import RegistreD60, controler_registres, dessiner_cadre, dessiner_registre, mesurer_registre
+from .d60 import RegistreD60, composer_bis, controler_registres, dessiner_cadre, dessiner_registre, mesurer_registre
 from .dimensions import hc_pour_fond
 from .mentions import dessiner_ligne_mention, mesurer_mention, parser_mention
 from .sortie import dessiner_sortie, mesurer_sortie
-from .symboles import charger_fichier, charger_symbole, dessiner_symbole
-from .texte import vectoriser_ligne
-from .trace import barre_de_sortie, chemin_rect_arrondi
+from .symboles import charger_fichier, composer_su1, composer_su2
+from .texte import composer_ligne, ecrire_ligne, vectoriser_ligne
+from .trace import barre_de_sortie
 
 TYPES_D70: dict[str, dict] = {
     "D69a": {"hb": 100.0}, "D69b": {"hb": 100.0}, "D71": {"hb": 250.0}, "D72": {"hb": 250.0},
@@ -35,7 +34,6 @@ TYPES_D70: dict[str, dict] = {
 }  # fmt: skip
 REFERENCE_FIN = "arrêté du 24/11/1967, art. 5-3 § H ; IISR-5, art. 84-4 et 84-5, annexe 15 (p. 101)"
 REFERENCE = "arrêté du 24/11/1967, art. 5-3 § I ; IISR-5, art. 83-9, annexe 16 (p. 102)"
-NUMERO_SU1_RE = re.compile(r"[0-9]{1,3}")
 FONDS_MENTIONS = ("bleu", "vert", "blanc")
 
 # Dessin du symbole d'échangeur `SE3.svg` sans son fond bleu : origine et dimensions dans les unités du fichier.
@@ -68,21 +66,10 @@ def _registre(
     return {"w_min": 2.0 * ep + w_int, "h_reg": 2.0 * ep + h_int, "ajout": 0.0, "dessiner": dessiner}
 
 
-def _texte(police: str, texte: str, cap_u: float) -> tuple[str, float, float]:
-    """Ligne vectorisée : (tracé, abscisse gauche du dessin, largeur du dessin)."""
-    d, (xmin, _, xmax, _), _ = vectoriser_ligne(police, texte, cap_u)
-    return d, xmin, xmax - xmin
-
-
-def _ecrire(ligne: tuple[str, float, float], x: float, base: float, couleur: str) -> str:
-    d, xmin, _ = ligne
-    return f'  <path fill="{couleur}" stroke="none" transform="translate({x - xmin:.1f},{base:.1f})" d="{d}" />'
-
-
 def _italique(fond: str, texte: str, hb_u: float, polices: set[str]) -> tuple[str, float, float]:
     police = str(STYLES_FOND[fond]["police_italique"])
     polices.add(police)
-    return _texte(police, texte, hb_u)
+    return composer_ligne(police, texte, hb_u)
 
 
 def _deux_points(hb_u: float) -> tuple[float, Callable[[float, float], list[str]]]:
@@ -97,32 +84,9 @@ def _deux_points(hb_u: float) -> tuple[float, Callable[[float, float], list[str]
     point = (d, xmin, xmax - xmin)
 
     def dessiner(x: float, base: float) -> list[str]:
-        return [_ecrire(point, x, base, CONTOUR), _ecrire(point, x + biais, base - montee, CONTOUR)]
+        return [ecrire_ligne(point, x, base, CONTOUR), ecrire_ligne(point, x + biais, base - montee, CONTOUR)]
 
     return point[2] + biais, dessiner
-
-
-def _su1(type_iisr: str, numero: str, h: float, polices: set[str]) -> tuple[float, Callable[[float, float], list[str]]]:
-    """Symbole SU1 de hauteur `h` : largeur et fonction de dessin depuis le coin haut-gauche."""
-    if not NUMERO_SU1_RE.fullmatch(numero.strip()):
-        raise ValueError(f"{type_iisr} : numéro d'itinéraire « S » invalide {numero!r} (1 à 3 chiffres).")
-    # Composé sans espace : les approches de L2 donnent le blanc du modèle entre « S » et le numéro.
-    ligne = _texte("L2", f"S{numero.strip()}", 0.72 * h)
-    polices.add("L2")
-    w = ligne[2] + 0.62 * h
-
-    def dessiner(x: float, y: float) -> list[str]:
-        boite = f'  <path fill="{CONTOUR}" stroke="none" d="{chemin_rect_arrondi(x, y, w, h, 0.0)}" />'
-        return [boite, _ecrire(ligne, x + 0.31 * h, y + 0.86 * h, JAUNE)]
-
-    return w, dessiner
-
-
-def _su2(hb_u: float) -> tuple[float, Callable[[float, float], list[str]]]:
-    """Symbole SU2 « Bis » de 2,5 Hb de haut."""
-    larg, haut, _, _ = charger_symbole("SU2")
-    h = 2.5 * hb_u
-    return larg * h / haut, lambda x, y: dessiner_symbole("SU2", x, y, h)
 
 
 def generer_d69a(numero: str, hb_mm: float | None = None, ajuste: bool = False) -> tuple[str, dict]:
@@ -130,7 +94,7 @@ def generer_d69a(numero: str, hb_mm: float | None = None, ajuste: bool = False) 
     hb_mm, hb_u = _hb("D69a", hb_mm)
     ep = 0.10 * hb_u
     polices: set[str] = set()
-    w_su, su = _su1("D69a", numero, 2.45 * hb_u, polices)
+    w_su, su = composer_su1("D69a", numero, 2.45 * hb_u, polices)
     registre = _registre(
         "jaune", ep, w_su + 10.0 * hb_u, 3.4 * hb_u,
         lambda x, y: su(x + 5.0 * hb_u, y + (3.4 - 2.45) / 2.0 * hb_u), barre=0.26 * hb_u,
@@ -148,7 +112,7 @@ def generer_d69b(
     hc_max_mm = max(hb_mm, hc_pour_fond(hb_mm, registre.fond)) if registre else hb_mm
     ep = 0.10 * hc_max_mm * UNITES_PAR_MM_REEL
     polices: set[str] = set()
-    w_su, su = _su2(hb_u)
+    w_su, su = composer_su2(hb_u)
     lignes = [_italique("jaune", t, hb_u, polices) for t in ("Fin d'itinéraire", "Bis")]
     w_txt = max(l[2] for l in lignes)
     x_txt = 0.5 * hb_u + w_su + 1.0 * hb_u
@@ -157,7 +121,7 @@ def generer_d69b(
         balises = su(x + 0.5 * hb_u, y + 0.5 * hb_u)
         base = y + 1.5 * hb_u  # bloc de 2,5 Hb centré dans 3,5 Hb
         for ligne in lignes:
-            balises.append(_ecrire(ligne, x + x_txt + (w_txt - ligne[2]) / 2.0, base, CONTOUR))
+            balises.append(ecrire_ligne(ligne, x + x_txt + (w_txt - ligne[2]) / 2.0, base, CONTOUR))
             base += 1.5 * hb_u
         return balises
 
@@ -192,7 +156,7 @@ def generer_d71(mentions: list[str], hb_mm: float | None = None, ajuste: bool = 
         x += 0.5 * hb_u
         base = y + 1.5 * hb_u
         balises = [
-            _ecrire(titre, x, base, CONTOUR),
+            ecrire_ligne(titre, x, base, CONTOUR),
             *points(x + titre[2] + 0.3 * hb_u, base),
         ]
         base += 2.0 * hb_u
@@ -235,8 +199,8 @@ def generer_d72(
     def contenu(x: float, y: float) -> list[str]:
         x += 0.5 * hb_u
         balises = [
-            _ecrire(titre, x, y + 1.5 * hb_u, CONTOUR),
-            _ecrire(ligne_nom, x, y + 3.0 * hb_u, CONTOUR),
+            ecrire_ligne(titre, x, y + 1.5 * hb_u, CONTOUR),
+            ecrire_ligne(ligne_nom, x, y + 3.0 * hb_u, CONTOUR),
             *points(x + ligne_nom[2] + 0.3 * hb_u, y + 3.0 * hb_u),
         ]
         for rang, symbole in enumerate(symboles):
@@ -355,12 +319,12 @@ def generer_d79a(
     ep = 0.10 * hcs[-1] * UNITES_PAR_MM_REEL
     polices: set[str] = set()
     suivre = _italique("jaune", "suivre", hb_u, polices)
-    w_su, su = _su1("D79a", numero, 1.8 * hb_u, polices)
+    w_su, su = composer_su1("D79a", numero, 1.8 * hb_u, polices)
     x_su = 0.5 * hb_u + suivre[2] + 0.85 * hb_u
 
     def contenu(x: float, y: float) -> list[str]:
         return [
-            _ecrire(suivre, x + 0.5 * hb_u, y + (2.3 + 1.0) / 2.0 * hb_u, CONTOUR),
+            ecrire_ligne(suivre, x + 0.5 * hb_u, y + (2.3 + 1.0) / 2.0 * hb_u, CONTOUR),
             *su(x + x_su, y + (2.3 - 1.8) / 2.0 * hb_u),
         ]
 
@@ -395,11 +359,8 @@ def generer_d79b(
     hc_max_mm = max(hb_mm, hc_suivre_mm)
     ep = 0.10 * hc_max_mm * UNITES_PAR_MM_REEL
     polices: set[str] = set()
-    w_su, su = _su2(hb_u)
-    bloc = mesurer_registre(RegistreD60("jaune", mentions), hb_mm, ep, polices)
-    x_mentions = 0.5 * hb_u + w_su + 1.0 * hb_u
-    h_jaune = max(2.5 * hb_u, bloc["h_bloc"]) + 1.0 * hb_u
-    w_jaune = x_mentions + max(l[0] for l in bloc["lignes"]) + 0.5 * hb_u
+    bis = composer_bis(mentions, hb_mm, ep, polices)
+    x_mentions, h_jaune, w_jaune = bis["x_mentions"], bis["h"], bis["w"]
 
     titre = _italique("blanc", "suivre", hb_u, polices)
     w_points, points = _deux_points(hb_u)
@@ -421,24 +382,16 @@ def generer_d79b(
     w_commun = max(w_jaune, w_blanc)
     y_mention = (0.5 + 1.0 + 0.36) * hb_u
 
-    def jaune(x: float, y: float) -> list[str]:
-        balises = su(x + 0.5 * hb_u, y + (h_jaune - 2.5 * hb_u) / 2.0)
-        y_ligne = y + (h_jaune - bloc["h_bloc"]) / 2.0
-        for _, hauteur, data_l in bloc["lignes"]:
-            balises.extend(dessiner_ligne_mention(data_l, "jaune", x + x_mentions, None, y_ligne + hauteur / 2.0))
-            y_ligne += hauteur + 0.50 * hb_u
-        return balises
-
     def blanc(x: float, y: float) -> list[str]:
         base = y + 1.5 * hb_u
         return [
-            _ecrire(titre, x + 0.5 * hb_u, base, CONTOUR),
+            ecrire_ligne(titre, x + 0.5 * hb_u, base, CONTOUR),
             *points(x + 0.5 * hb_u + titre[2] + 0.3 * hb_u, base),
             *mention(x + x_mentions, y + y_mention),
         ]
 
     infos = [
-        _registre("jaune", ep, w_commun, h_jaune, jaune),
+        _registre("jaune", ep, w_commun, h_jaune, bis["dessiner"]),
         _registre("blanc", ep, w_commun, y_mention + h_m + 0.5 * hb_u, blanc),
     ]
     svg, meta = assembler("D79b", hb_mm, hc_max_mm, infos, polices, ajuste)

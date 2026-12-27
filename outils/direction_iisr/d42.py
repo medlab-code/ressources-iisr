@@ -1,6 +1,12 @@
 # SPDX-FileCopyrightText: 2026 Cédric COCHART
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Panneaux de présignalisation diagrammatique D42a et D42b."""
+"""Panneaux de présignalisation diagrammatique D42a et D42b.
+
+Un bloc « velo » est un encart cyclable Dv44 (IISR-5, art. 91-1 et 91-5) : sous les autres blocs de sa branche,
+jamais seul, Hc de 40 mm par défaut et 50 mm au plus, sans dépasser Hb. Il est sans listel (arrêté, art. 5-6 et
+modèle `Dv44.svg`). L'art. 5-3 parle pourtant d'encarts « blancs à listel vert pour les itinéraires cyclables » :
+`listel_velo` ajoute ce listel. Sur les Dv42, le fond « velo » est celui du panneau, sans encart.
+"""
 
 from __future__ import annotations
 
@@ -89,8 +95,13 @@ def _chemin_anneau_giratoire(cx: float, cy: float, r_int: float, r_ext: float) -
     )
 
 
-def mesurer_pile_blocs_d42(blocs: list[BlocD42], hb_mm: float) -> tuple[list[dict], float, float, set[str]]:
-    """Mesure une pile verticale d'encarts/mentions associée à une branche D42."""
+def mesurer_pile_blocs_d42(
+    blocs: list[BlocD42], hb_mm: float, encart_velo: Callable[[list[str], set[str]], tuple] | None = None
+) -> tuple[list[dict], float, float, set[str]]:
+    """Mesure une pile verticale d'encarts/mentions associée à une branche D42.
+
+    `encart_velo(lignes, polices)` rend (largeur, hauteur, balises) de l'encart Dv44 d'un bloc « velo ».
+    """
     hb_u = hb_mm * UNITES_PAR_MM_REEL
     gap_blocs = 0.25 * hb_u
     infos: list[dict] = []
@@ -99,6 +110,12 @@ def mesurer_pile_blocs_d42(blocs: list[BlocD42], hb_mm: float) -> tuple[list[dic
     polices: set[str] = set()
 
     for idx, bloc in enumerate(blocs):
+        if bloc.fond == "velo" and encart_velo:
+            bw, bh, balises = encart_velo(bloc.lignes, polices)
+            infos.append({"bloc": bloc, "est_encart": False, "w": bw, "h": bh, "balises": balises})
+            w_max = max(w_max, bw)
+            h_tot += bh + (gap_blocs if idx > 0 else 0.0)
+            continue
         est_encart = bloc.fond not in ("blanc", "velo")  # fonds du panneau lui-même
         hc_mm = hc_pour_fond(hb_mm, bloc.fond)
         hc_u = hc_mm * UNITES_PAR_MM_REEL
@@ -170,6 +187,10 @@ def dessiner_pile_blocs_d42(
         else:
             bx = x_ancre
 
+        if "balises" in info:
+            balises.extend([f'  <g transform="translate({bx:.1f},{y_cur:.1f})">', *info["balises"], "  </g>"])
+            y_cur += bh + gap_blocs
+            continue
         if info["est_encart"]:
             balises.append(
                 f'  <path fill="{style["fond"]}" stroke="none" '
@@ -196,15 +217,48 @@ def generer_d42(
     ep_listel_hb: float = 0.25,
     dimensions: Callable[[float, float], tuple[float, float]] | None = None,
     distance_a_droite: bool = False,
+    hc_velo_mm: float | None = None,
+    listel_velo: bool = False,
+    velo_du_panneau: bool = False,
 ) -> tuple[str, dict]:
     """Génère un panneau diagrammatique D42b (giratoire) ou D42a (carrefour plan).
 
-    Les quatre derniers paramètres servent aux Dv42 : `teinte` du listel, du schéma et du cartouche de distance,
-    épaisseur du listel en multiples de Hb, `dimensions` (longueur et hauteur en mm pour un contenu donné, à la
+    `hc_velo_mm` et `listel_velo` règlent les encarts Dv44 des blocs « velo ». Les derniers paramètres servent
+    aux Dv42 (`velo_du_panneau` : les blocs « velo » sont le texte du panneau, sans encart) : `teinte` du listel,
+    du schéma et du cartouche de distance, épaisseur du listel en multiples de Hb, `dimensions` (longueur et hauteur en mm pour un contenu donné, à la
     place du tableau des panneaux D) et cartouche de distance en bas à droite.
     """
     if not branches:
         raise ValueError("Au moins une branche est requise pour un panneau D42.")
+
+    type_iisr = "D42b" if est_giratoire else "D42a"
+    avec_velo = not velo_du_panneau and any(b.fond == "velo" for br in branches for b in br.blocs)
+    if hc_velo_mm is not None and not 0.0 < hc_velo_mm <= min(50.0, hb_mm):
+        raise ValueError(
+            f"{type_iisr} : Hc = {hc_velo_mm:g} mm non admis pour l'encart vélo (50 mm au plus, sans dépasser "
+            f"Hb = {hb_mm:g} mm ; IISR-5, art. 91-1)."
+        )
+    hc_velo_mm = min(40.0, hb_mm) if hc_velo_mm is None else hc_velo_mm
+    if avec_velo:
+        for br in branches:
+            velos = [b for b in br.blocs if b.fond == "velo"]
+            if velos and len(velos) == len(br.blocs):
+                raise ValueError(f"{type_iisr} : un encart vélo n'est jamais seul sur une branche (IISR-5, art. 91-5).")
+            if len(velos) > 1 or any(not 1 <= len(b.lignes) <= 2 for b in velos):
+                raise ValueError(f"{type_iisr} : un seul encart vélo par branche, de 1 ou 2 mentions.")
+
+    def encart_velo(angle: float) -> Callable[[list[str], set[str]], tuple]:
+        def composer(lignes: list[str], polices_velo: set[str]) -> tuple:
+            from .dv import composer_dv44  # import ici : dv.py importe ce module
+
+            # Cycliste dans le sens de la branche, SC2 du côté extérieur.
+            bloc = composer_dv44(
+                lignes, "gauche" if angle < 0 else "droite", hc_velo_mm, polices_velo,
+                vers_droite=angle > 0, listel=listel_velo,
+            )  # fmt: skip
+            return bloc.w, bloc.h, bloc.balises
+
+        return composer
 
     hb_u = hb_mm * UNITES_PAR_MM_REEL
     ep_listel = ep_listel_hb * hb_u
@@ -224,7 +278,8 @@ def generer_d42(
     deux_hautes = len(branches_hautes) >= 2
 
     for br in branches:
-        infos, bw, bh, p_b = mesurer_pile_blocs_d42(br.blocs, hb_mm)
+        blocs = sorted(br.blocs, key=lambda b: b.fond == "velo") if avec_velo else br.blocs  # vélo en dessous
+        infos, bw, bh, p_b = mesurer_pile_blocs_d42(blocs, hb_mm, encart_velo(br.angle_deg) if avec_velo else None)
         polices.update(p_b)
         l_fut = (2.80 if est_giratoire else 3.80) * hb_u
         if est_giratoire and deux_hautes and -45.0 < br.angle_deg < 45.0:
@@ -420,11 +475,13 @@ def generer_d42(
     haut_mm = vh / UNITES_PAR_MM_REEL
     svg = assembler_svg(larg_mm, haut_mm, balises)
     meta = {
-        "type_iisr": "D42b" if est_giratoire else "D42a",
+        "type_iisr": type_iisr,
         "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
         "polices": sorted(polices),
         "hb_mm": hb_mm,
         "distance_m": distance_m,
         "dimensions_panneaux_mm": dimensions_panneaux([(vw, vh)]),
     }
+    if avec_velo:
+        meta["hc_mm"] = sorted({hc_velo_mm, *(i["hc_mm"] for e in etats for i in e["infos"] if "hc_mm" in i)})
     return svg, meta

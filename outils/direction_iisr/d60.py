@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 import sys
 
@@ -12,6 +13,7 @@ from .constantes import CONTOUR, ORDRE_COULEURS, STYLES_FOND, UNITES_PAR_MM_REEL
 from .d21 import LameD21, verifier_ordre_distances
 from .dimensions import dimensions_panneaux, gamme_inferieure, hc_pour_fond, normaliser_panneaux
 from .mentions import dessiner_ligne_mention, mesurer_mention, parser_mention
+from .symboles import composer_su2
 from .trace import assembler_svg, chemin_rect_arrondi
 
 # Panneaux de confirmation (arrêté du 24/11/1967, art. 5-3 ; IISR-5, art. 83-8).
@@ -42,6 +44,14 @@ DIMENSIONS_FLECHES_D62 = {"verticale": (3.0, 2.0, 1.0), "coudee": (2.178, 2.502,
 class RegistreD60:
     fond: str
     mentions: list[str]
+
+
+@dataclass
+class RegistrePropre:
+    """Registre qui a sa propre composition : `mesurer(ep, polices)` rend ses mesures, avec `dessiner`."""
+
+    fond: str
+    mesurer: Callable[[float, set[str]], dict]
 
 
 def chemin_fleche_d62(x: float, y: float, hc_u: float, sens: str) -> str:
@@ -127,6 +137,30 @@ def dessiner_registre(info: dict, y: float, w: float, ep: float, r_ext: float, c
         balises.extend(dessiner_ligne_mention(data, fond, x_texte, x_dist, y_ligne + hauteur / 2.0))
         y_ligne += hauteur + 0.50 * hc_u
     return balises
+
+
+def composer_bis(mentions: list[str], hb_mm: float, ep: float, polices: set[str]) -> dict:
+    """Intérieur d'un registre « Bis » : symbole SU2 puis mentions noires (D79b, D31, D41).
+
+    Rend la largeur `w` (marges comprises), la hauteur intérieure `h`, l'abscisse `x_mentions` des mentions
+    et la fonction `dessiner(x, y)` depuis le coin haut-gauche de l'intérieur.
+    """
+    hb_u = hb_mm * UNITES_PAR_MM_REEL
+    w_su, su = composer_su2(hb_u)
+    bloc = mesurer_registre(RegistreD60("jaune", mentions), hb_mm, ep, polices)
+    x_mentions = 0.5 * hb_u + w_su + 1.0 * hb_u
+    h = max(2.5 * hb_u, bloc["h_bloc"]) + 1.0 * hb_u
+    w = x_mentions + max(l[0] for l in bloc["lignes"]) + 0.5 * hb_u
+
+    def dessiner(x: float, y: float) -> list[str]:
+        balises = su(x + 0.5 * hb_u, y + (h - 2.5 * hb_u) / 2.0)
+        y_ligne = y + (h - bloc["h_bloc"]) / 2.0
+        for _, hauteur, data in bloc["lignes"]:
+            balises.extend(dessiner_ligne_mention(data, "jaune", x + x_mentions, None, y_ligne + hauteur / 2.0))
+            y_ligne += hauteur + 0.50 * hb_u
+        return balises
+
+    return {"w": w, "h": h, "x_mentions": x_mentions, "dessiner": dessiner}
 
 
 def _controler_d60(type_iisr: str, registres: list[RegistreD60], cartouches: list[str]) -> None:

@@ -214,7 +214,7 @@
     "distances": "Aucune.",
     "cartouches": "Posés : D31d seulement (E41, E42, E43, E44, E46, E47) ; en encart dans le registre de tête : E41, E42, E43, E44, E47. E41 jamais seul.",
     "registres_complementaires": "Dénomination en italique sur fond blanc (D31d, D31e), au-dessus des mentions ; aire en italique sur fond bleu, sous tous les autres.",
-    "non_pris_en_charge": "Registre jaune (itinéraire S, symbole SU1).",
+    "registre_jaune": "Facultatif, sous les mentions et au-dessus de l'aire : itinéraire « S » (symbole SU1 seul, jamais de mention, IISR-5 art. 82 et 84-4) ou « Bis » (symbole SU2 et 1 à 4 mentions sans distance, art. 84-5), pas les deux. Listel noir, Hc = Hb ; SU1 de 1,8 Hc dans une hauteur intérieure de 2,3 Hc, à 0,5 Hc du bord gauche ; registre « Bis » composé comme celui du D79b.",
     "sortie_a_gauche": "Disposition en miroir avec SE2c, sans modèle officiel.",
     "mentions_max": {
       "par_couleur": 4,
@@ -261,7 +261,7 @@
     "cartouches": "Aucun cartouche posé. En encart dans le registre de tête des D41b et D41c : E41, E42, E43, E44, E47, E41 jamais seul.",
     "registres_complementaires": "Dénomination en italique sur fond blanc (D41a, D41b), au-dessus des mentions ; aire en italique sur fond bleu, sous tous les autres.",
     "disposition": "Symbole de sortie ou encarts à gauche, distance à droite ; au moins 1,0 Hc entre les deux.",
-    "non_pris_en_charge": "Registre jaune (itinéraire S, symbole SU1).",
+    "registre_jaune": "Facultatif, sous les mentions et au-dessus de l'aire : itinéraire « S » (symbole SU1 seul, jamais de mention, IISR-5 art. 82 et 84-4) ou « Bis » (symbole SU2 et 1 à 4 mentions sans distance, art. 84-5), pas les deux. Listel noir, Hc = Hb ; SU1 de 1,8 Hc dans une hauteur intérieure de 2,3 Hc, à 0,5 Hc du bord gauche ; registre « Bis » composé comme celui du D79b.",
     "sortie_a_gauche": "Même disposition avec SE2c, sans modèle officiel.",
     "mentions_max": {
       "par_couleur": 4,
@@ -372,7 +372,8 @@
       "D48c": "Complément du D48b : une ou deux lignes, cartouche E42 sur chacune."
     },
     "disposition": "Fond bleu, Hb 250 mm. ID14a et ID26a en tête des colonnes ; une ligne par aire : distance en km puis de 1 à 3 logotypes, carburant à gauche, restauration à droite.",
-    "non_pris_en_charge": "Logotypes des marques (carrés blancs vides, à remplir) et mention de direction qui peut compléter le cartouche."
+    "mention_de_direction": "Facultative à droite du cartouche (« A 6 PARIS ») : capitales L2 blanches à la hauteur du texte du cartouche, à 0,5 fois cette hauteur ; cartouche et mention sont alignés ensemble sur la distance.",
+    "logotypes": "Les logotypes des marques ne sont pas fournis : carrés blancs vides, ou SVG de l'utilisateur en tracés vectoriels, carburant d'abord, avec une marge intérieure de 6 %."
   },
   "panneaux_d50": {
     "statut": "reglementaire_iisr",
@@ -752,6 +753,7 @@
       "Dv44": "Dimensions du contenu (encart sans listel)."
     },
     "cotes_sur_hc": {"statut": "releve_sur_modeles", "listel": 0.125, "marge": 0.5, "interligne_de_base_a_base": 1.52, "symbole_deux_lignes": 2.5, "symbole_une_ligne": 1.43, "ecart_symbole_texte": 0.43, "decimales": 0.75},
+    "encart_dv44_sur_d42": "Bloc « velo » d'une branche de D42a ou D42b : 1 ou 2 mentions et SC2 (cycliste dans le sens de la branche, à gauche si l'angle est nul ou négatif), sous les autres blocs, jamais seul (IISR-5, art. 91-5). Hc de 40 mm par défaut, 50 au plus, sans dépasser Hb (art. 91-1). Sans listel (arrêté, art. 5-6 et modèle Dv44.svg) ; listel vert fin en option, l'art. 5-3 parlant d'encarts « blancs à listel vert pour les itinéraires cyclables » : les deux textes se contredisent.",
     "ensembles": "1 à 6 panneaux Dv21a ou Dv21b de mêmes dimensions, jamais mélangés (IISR-5, art. 91-4).",
     "surmontes_de": "Cartouche E42, E43, E44 ou E47 (Dv21a, Dv21b, Dv61) ; Dv11 ou Dv12, qui remplace le symbole SC2 (Dv21a, Dv21b, Dv42, Dv43a, Dv43b, Dv61).",
     "sources_svg": ["signaux/direction/dv/", "signaux/symboles/sc/SC2.svg"]

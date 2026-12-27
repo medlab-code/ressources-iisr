@@ -13,7 +13,7 @@ Familles prises en charge :
 - Panneaux de présignalisation `D41a` à `D41c` et de présignalisation d'affectation de voie `Da41a` à `Da41f`
 - Signalisation d'un village étape `D44` et `D45`, présignalisation d'aire annexe `D46a` et `D46b`, péage
   `D47a` à `D47d`, avec panneaux `CE` insérés
-- Présignalisation des aires de service `D48a` à `D48c` (logotypes en carrés blancs, à remplir)
+- Présignalisation des aires de service `D48a` à `D48c` (logotypes SVG facultatifs, carrés blancs sinon)
 - Panneaux de position de lieux-dits et fermes `D29a` (avec distance) et `D29b` (sans distance)
 - Panneaux d'avertissement `D51c`, `D51cr`, `D51d`, `D51dr`, `D52a` à `D52c`, et avec affectation de voies
   `Da51b`, `Da51br`, `Da52a`, `Da52b`
@@ -57,6 +57,20 @@ côté, qui porte alors le PR ; `--rocade-sens interieur|exterieur` écrit « IN
 donne une plaquette carrée) ; `--rocade` ajoute l'élément `SU4`. `--altitude` est obligatoire sur les variantes
 `b` et refusée ailleurs. `E37` : le texte ne fixe pas la police (L5, celle des modèles) ; Hc est la gamme
 supérieure à Hb (l'exception de l'art. 99-1 ne vise que `E31` et `E32`), Hb = 40 mm par défaut.
+
+Registre jaune des `D31d` à `D31f` et `D41a` à `D41c` (sous les mentions, au-dessus de l'aire) :
+`--itineraire-s 1` (symbole `SU1` seul, sans mention, IISR-5 art. 82) ou `--bis "MENTION1\nMENTION2"` (symbole
+`SU2` et 1 à 4 mentions sans distance), pas les deux. Les registres de mentions restent obligatoires.
+
+Encart cyclable `Dv44` sur `D42a` et `D42b` : `--branche "0:velo:~Voie des Vignes"` (1 ou 2 mentions), en plus d'un
+autre bloc au même angle ; il est placé en dessous (IISR-5, art. 91-5). `--hc-velo` : 40 mm par défaut, 50 au plus,
+sans dépasser Hb. Sans listel (arrêté, art. 5-6, modèle `Dv44.svg`) ; `--listel-velo` ajoute un listel vert fin,
+l'art. 5-3 parlant d'encarts « blancs à listel vert pour les itinéraires cyclables » (les deux textes se
+contredisent).
+
+`D48` : `--ligne "distance|carburant|restauration|cartouche|direction|logos"`, les trois derniers champs
+facultatifs (« 30 km|1|2|A 7|LYON|a.svg,b.svg »). `direction` : mention à droite du cartouche (refusée sans
+cartouche). `logos` : SVG en tracés vectoriels, séparés par des virgules, placés dans les carrés, carburant d'abord.
 
 Panneaux `D29` : un `--panneau "droite:mention|2,5"` (`D29a`) ou `"gauche:mention"` (`D29b`) par panneau, 1 à 4 de
 mêmes dimensions ; une seconde mention suit un `\\n`. Italique L4-clair par défaut, comme l'annexe 8 ; avec
@@ -130,6 +144,12 @@ Exemples :
     /usr/bin/python3 outils/generer-direction.py d47a --mode "en flux libre" --distance "2500 m" -o D47a.svg
     /usr/bin/python3 outils/generer-direction.py d48b --ligne "2 km|1|2" --ligne "30 km|1|2|A 6" \\
         --ligne "33 km|1|2|A 31" -o D48b.svg
+    /usr/bin/python3 outils/generer-direction.py d48c --ligne "49 km|1|2|A 7|LYON|total.svg" -o D48c.svg
+    /usr/bin/python3 outils/generer-direction.py d31f --registre "bleu:NANCY" --itineraire-s 1 -o D31f.svg
+    /usr/bin/python3 outils/generer-direction.py d41b --distance "800 m" --registre "vert:LANGRES" \\
+        --bis "TROYES\\nPARIS" -o D41b_Bis.svg
+    /usr/bin/python3 outils/generer-direction.py d42a --branche "0:vert:BEAUNE" \\
+        --branche "-90:blanc:NOLAY" --branche="-90:velo:~Voie des Vignes" -o D42a.svg
     /usr/bin/python3 outils/generer-direction.py d51dr --sortie-numero 2 --sortie-numero 1 --distance "2000 m" \\
         --aire "aire de\\nGevrey Chambertin" --aire-sortie 2 -o D51dr.svg
     /usr/bin/python3 outils/generer-direction.py d52b --distance "2000 m" \\

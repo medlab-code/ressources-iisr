@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 154,
+  "nombre_panneaux": 158,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -568,6 +568,50 @@
       ]
     },
     {
+      "code": "D31d_Nuits_S1",
+      "famille": "d31",
+      "type_iisr": "D31d",
+      "chemin": "direction/d31/D31d_Nuits_S1.svg",
+      "largeur_mm_svg": 760.0,
+      "hauteur_mm_svg": 537.0,
+      "dimensions_reelles_mm": [
+        3800.0,
+        2685.0
+      ],
+      "viewbox": "0 0 76000.0 53700.0",
+      "polices": [
+        "L1",
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "d31d --hb 250 --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --itineraire-s 1",
+      "taille_octets": 24210,
+      "sha256": "b86c0065a48f00bbfaa623ff6a17b6ccba41a9ace60f1677a8f24a0de09e9d63",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3800.0,
+          1200.0
+        ],
+        [
+          3800.0,
+          600.0
+        ],
+        [
+          3800.0,
+          750.0
+        ]
+      ]
+    },
+    {
       "code": "D31e_D974",
       "famille": "d31",
       "type_iisr": "D31e",
@@ -761,6 +805,50 @@
       ]
     },
     {
+      "code": "D41a_Nuits_Bis",
+      "famille": "d41",
+      "type_iisr": "D41a",
+      "chemin": "direction/d41/D41a_Nuits_Bis.svg",
+      "largeur_mm_svg": 760.0,
+      "hauteur_mm_svg": 567.0,
+      "dimensions_reelles_mm": [
+        3800.0,
+        2835.0
+      ],
+      "viewbox": "0 0 76000.0 56700.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "d41a --hb 250 --distance \"1000 m\" --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --bis \"CHALON\"",
+      "taille_octets": 39816,
+      "sha256": "146ad02634cf4b546bcab5565a7ce4d14ae5085c61b02abad7702fe2695fefdc",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3800.0,
+          900.0
+        ],
+        [
+          3800.0,
+          600.0
+        ],
+        [
+          3800.0,
+          1200.0
+        ]
+      ]
+    },
+    {
       "code": "D41b_D974",
       "famille": "d41",
       "type_iisr": "D41b",
@@ -882,6 +970,45 @@
         [
           2500.0,
           1300.0
+        ]
+      ]
+    },
+    {
+      "code": "D42b_Beaune_velo",
+      "famille": "d42",
+      "type_iisr": "D42b",
+      "chemin": "direction/d42/D42b_Beaune_velo.svg",
+      "largeur_mm_svg": 820.0,
+      "hauteur_mm_svg": 380.0,
+      "dimensions_reelles_mm": [
+        4100.0,
+        1900.0
+      ],
+      "viewbox": "0 0 82000.0 38000.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d42b --hb 100 --distance \"150 m\" --branche=\"-90:blanc:SAVIGNY LES BEAUNE\" --branche \"0:vert:BEAUNE\" --branche \"0:velo:~Voie des Vignes\" --branche \"90:blanc:POMMARD\"",
+      "taille_octets": 67889,
+      "sha256": "e5a1e8436d05acaa77bf4a55d3ca1098f10285cc692a7300fe7eea17c3a9ae2e",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        40.0,
+        100.0,
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          4100.0,
+          1900.0
         ]
       ]
     },
@@ -1455,6 +1582,44 @@
       "dimensions_panneaux_mm": [
         [
           3900.0,
+          3600.0
+        ]
+      ]
+    },
+    {
+      "code": "D48b_direction",
+      "famille": "d48",
+      "type_iisr": "D48b",
+      "chemin": "direction/d48/D48b_direction.svg",
+      "largeur_mm_svg": 860.0,
+      "hauteur_mm_svg": 720.0,
+      "dimensions_reelles_mm": [
+        4300.0,
+        3600.0
+      ],
+      "viewbox": "0 0 86000.0 72000.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffffff"
+      ],
+      "commande_generation": "d48b --hb 250 --ligne \"2 km|1|2\" --ligne \"30 km|1|2|A 6|PARIS\" --ligne \"33 km|1|2|A 31|DIJON\"",
+      "taille_octets": 50896,
+      "sha256": "34f20a669bd979fa95687f289b81088f4765657e9e83f20d6aff186d96fbc818",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          4300.0,
           3600.0
         ]
       ]

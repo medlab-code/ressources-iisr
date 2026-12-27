@@ -549,7 +549,7 @@ def generer_dv42(
     branches = [BrancheD42(b.angle_deg, [BlocD42("velo", bloc.lignes) for bloc in b.blocs]) for b in branches]
     svg, meta = generer_d42(
         branches, type_iisr == "Dv42b", hc_mm, distance, ajuste,
-        teinte=VERT, ep_listel_hb=EP, dimensions=dimensions, distance_a_droite=type_iisr == "Dv42a",
+        velo_du_panneau=True, teinte=VERT, ep_listel_hb=EP, dimensions=dimensions, distance_a_droite=type_iisr == "Dv42a",
     )  # fmt: skip
     w, h = (v * UNITES_PAR_MM_REEL for v in meta["dimensions_reelles_mm"])
     polices = set(meta["polices"])
@@ -622,13 +622,12 @@ def generer_dv43_fleche(type_iisr: str, direction: str, hc_mm: float | None = No
     return _sortie(type_iisr, w, h, balises, set(), hc_mm, [(w, h)])
 
 
-def generer_dv44(mentions: list[str], cote_symbole: str = "droite", hc_mm: float | None = None) -> tuple[str, dict]:
-    """Encart Dv44 à placer sur un D42 : sans listel, aux dimensions du contenu (SVG séparé)."""
-    hc_mm = _verifier_hc("Dv44", hc_mm)
-    if cote_symbole not in ("droite", "gauche"):
-        raise ValueError(f"Dv44 : côté {cote_symbole!r} (attendu : droite ou gauche).")
+def composer_dv44(
+    mentions: list[str], cote_symbole: str, hc_mm: float, polices: set[str],
+    vers_droite: bool = False, listel: bool = False,
+) -> Bloc:  # fmt: skip
+    """Encart Dv44 : mentions et SC2. Sans listel (IISR-5, art. 5-6) ; `listel` ajoute un filet vert fin."""
     hc_u = hc_mm * UNITES_PAR_MM_REEL
-    polices: set[str] = set()
     info = _mesurer("Dv44", mentions, hc_mm, False, polices)
     cote = _cote_symbole(len(info["lignes"]), hc_u)
     marge = MARGE * hc_u
@@ -637,10 +636,27 @@ def generer_dv44(mentions: list[str], cote_symbole: str = "droite", hc_mm: float
     droite = cote_symbole == "droite"
     g = marge if droite else marge + cote + ECART_SYMBOLE * hc_u
     balises = [f'  <path fill="{BLANC}" stroke="none" d="{chemin_rect_arrondi(0.0, 0.0, w, h, 0.0)}" />']
+    if listel:
+        ep = EP * hc_u
+        balises = [
+            f'  <path fill="{VERT}" stroke="none" d="{chemin_rect_arrondi(0.0, 0.0, w, h, RAYON_INT * hc_u)}" />',
+            f'  <path fill="{BLANC}" stroke="none" '
+            f'd="{chemin_rect_arrondi(ep, ep, w - 2 * ep, h - 2 * ep, RAYON_INT * hc_u - ep)}" />',
+        ]
     balises += _ecrire_lignes(info, h, hc_u, g, g + info["w_texte"], droite, 0.0)
+    balises += dessiner_sc2(w - marge - cote if droite else marge, (h - cote) / 2.0, cote, vers_droite)
+    return Bloc(w, h, balises)
+
+
+def generer_dv44(mentions: list[str], cote_symbole: str = "droite", hc_mm: float | None = None) -> tuple[str, dict]:
+    """Encart Dv44 à placer sur un D42 : sans listel, aux dimensions du contenu (SVG séparé)."""
+    hc_mm = _verifier_hc("Dv44", hc_mm)
+    if cote_symbole not in ("droite", "gauche"):
+        raise ValueError(f"Dv44 : côté {cote_symbole!r} (attendu : droite ou gauche).")
+    polices: set[str] = set()
     # Le cycliste regarde vers la gauche, comme pour une direction droit devant.
-    balises += dessiner_sc2(w - marge - cote if droite else marge, (h - cote) / 2.0, cote)
-    return _sortie("Dv44", w, h, balises, polices, hc_mm, [(w, h)])
+    bloc = composer_dv44(mentions, cote_symbole, hc_mm, polices)
+    return _sortie("Dv44", bloc.w, bloc.h, bloc.balises, polices, hc_mm, [(bloc.w, bloc.h)])
 
 
 def generer_dv61(

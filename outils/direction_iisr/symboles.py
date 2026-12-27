@@ -4,10 +4,14 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 
-from .constantes import BLEU, DOSSIER_SIGNAUX, JAUNE
+from .constantes import BLEU, CONTOUR, DOSSIER_SIGNAUX, JAUNE
+from .texte import composer_ligne, ecrire_ligne
+from .trace import chemin_rect_arrondi
 
 # Symboles insérables dans une mention, et recoloration aux teintes du générateur.
 SYMBOLES: dict[str, str] = {
@@ -24,6 +28,8 @@ SYMBOLES_E31: dict[str, str] = {
     "ID16D": "ideogrammes/ID16d.svg",
     "ID16E": "ideogrammes/ID16e.svg",
 }
+
+NUMERO_SU1_RE = re.compile(r"[0-9]{1,3}")
 
 COULEURS_SYMBOLES = {"#0000ff": BLEU, "#ffff00": JAUNE}
 
@@ -80,3 +86,28 @@ def dessiner_symbole(code: str, x: float, y: float, hauteur_u: float) -> list[st
     _, haut, translation, chemins = charger_symbole(code)
     transformation = f"translate({x:.1f},{y:.1f}) scale({hauteur_u / haut:.6f}) {translation}"
     return [f'  <g transform="{transformation}" stroke-width="28.222">', *chemins, "  </g>"]
+
+
+def composer_su1(
+    type_iisr: str, numero: str, h: float, polices: set[str]
+) -> tuple[float, Callable[[float, float], list[str]]]:
+    """Symbole SU1 de hauteur `h` : largeur et fonction de dessin depuis le coin haut-gauche."""
+    if not NUMERO_SU1_RE.fullmatch(numero.strip()):
+        raise ValueError(f"{type_iisr} : numéro d'itinéraire « S » invalide {numero!r} (1 à 3 chiffres).")
+    # Composé sans espace : les approches de L2 donnent le blanc du modèle entre « S » et le numéro.
+    ligne = composer_ligne("L2", f"S{numero.strip()}", 0.72 * h)
+    polices.add("L2")
+    w = ligne[2] + 0.62 * h
+
+    def dessiner(x: float, y: float) -> list[str]:
+        boite = f'  <path fill="{CONTOUR}" stroke="none" d="{chemin_rect_arrondi(x, y, w, h, 0.0)}" />'
+        return [boite, ecrire_ligne(ligne, x + 0.31 * h, y + 0.86 * h, JAUNE)]
+
+    return w, dessiner
+
+
+def composer_su2(hb_u: float) -> tuple[float, Callable[[float, float], list[str]]]:
+    """Symbole SU2 « Bis » de 2,5 Hb de haut."""
+    larg, haut, _, _ = charger_symbole("SU2")
+    h = 2.5 * hb_u
+    return larg * h / haut, lambda x, y: dessiner_symbole("SU2", x, y, h)

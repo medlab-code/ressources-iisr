@@ -5,7 +5,8 @@
 Arrêté du 24/11/1967, art. 5-3 § B ; IISR-5, art. 83-2 et annexe 9 (p. 96).
 
 De haut en bas : cartouches posés, registre de tête (symbole de sortie, encarts, flèche oblique),
-dénomination, registres de mentions, aire. Il n'y a pas de modèle officiel pour la sortie à gauche
+dénomination, registres de mentions, registre jaune facultatif d'itinéraire « S » (SU1 seul, IISR-5, art. 82 et
+84-4) ou « Bis » (SU2 et mentions, art. 84-5), aire. Il n'y a pas de modèle officiel pour la sortie à gauche
 (`cote="gauche"`) : la disposition est le miroir de celle de droite, avec le symbole SE2c.
 """
 
@@ -20,10 +21,19 @@ from .cartouches import (
     ordonner_cartouches,
 )
 from .constantes import ORDRE_COULEURS, STYLES_FOND, UNITES_PAR_MM_REEL
-from .d60 import RegistreD60, controler_registres, dessiner_cadre, dessiner_registre, mesurer_registre
+from .d60 import (
+    RegistreD60,
+    RegistrePropre,
+    composer_bis,
+    controler_registres,
+    dessiner_cadre,
+    dessiner_registre,
+    mesurer_registre,
+)
 from .dimensions import dimensions_panneaux, gamme_inferieure, hc_pour_fond, normaliser_panneaux
 from .mentions import parser_mention
 from .sortie import dessiner_sortie, mesurer_sortie
+from .symboles import composer_su1
 from .trace import assembler_svg
 
 TYPES_D31: dict[str, dict] = {
@@ -85,6 +95,46 @@ def registre_italique(type_iisr: str, fond: str, texte: str, reference: str = RE
     return RegistreD60(fond, mentions)
 
 
+def registre_itineraire(
+    type_iisr: str, hb_mm: float, itineraire_s: str | None, bis: list[str] | None
+) -> RegistrePropre | None:
+    """Registre jaune d'un D31 ou d'un D41 : itinéraire « S » (SU1 seul) ou « Bis » (SU2 et mentions)."""
+    if itineraire_s is None and bis is None:
+        return None
+    if itineraire_s is not None and bis is not None:
+        raise ValueError(f"{type_iisr} : itinéraire « S » ou « Bis », pas les deux (IISR-5, art. 84-4 et 84-5).")
+    if bis is not None:
+        if not 1 <= len(bis) <= 4:
+            raise ValueError(f"{type_iisr} : de 1 à 4 mentions « Bis », pas {len(bis)}.")
+        controler_registres(type_iisr, [RegistreD60("jaune", bis)], ("jaune",), distances=False)
+    hc_mm = hc_pour_fond(hb_mm, "jaune")
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+
+    def mesurer(ep: float, polices: set[str]) -> dict:
+        if bis is not None:
+            compo = composer_bis(bis, hc_mm, ep, polices)
+            w_int, h_int, contenu = compo["w"], compo["h"], compo["dessiner"]
+        else:
+            # IISR-5, art. 82 : le symbole SU1 n'est jamais associé à une mention.
+            w_su, su = composer_su1(type_iisr, itineraire_s, 1.8 * hc_u, polices)
+            w_int, h_int = w_su + hc_u, 2.3 * hc_u
+
+            def contenu(x: float, y: float) -> list[str]:
+                return su(x + 0.5 * hc_u, y + 0.25 * hc_u)
+
+        def dessiner(info: dict, y: float, w: float, ep: float, r_ext: float) -> list[str]:
+            balises = dessiner_cadre("jaune", y, w, info["h_reg"], ep, r_ext)
+            balises.extend(contenu(ep, y + ep + info["ajout"] / 2.0))
+            return balises
+
+        return {
+            "w_min": 2.0 * ep + w_int, "h_reg": 2.0 * ep + h_int, "ajout": 0.0, "hc_mm": hc_mm,
+            "dessiner": dessiner,
+        }  # fmt: skip
+
+    return RegistrePropre("jaune", mesurer)
+
+
 def _mesurer_tete(
     type_iisr: str, hb_mm: float, sortie: str | None, encarts: list[str], ep: float, polices: set[str]
 ) -> dict:
@@ -136,12 +186,19 @@ def _dessiner_tete(info: dict, hb_mm: float, y: float, w: float, ep: float, r_ex
 
 
 def ordonner_registres(
-    type_iisr: str, registres: list[RegistreD60], denomination: str | None, aire: str | None, reference: str
-) -> list[RegistreD60]:
-    """Registres sous la tête : dénomination, mentions dans l'ordre des couleurs, puis aire."""
-    mentions = sorted(registres, key=lambda r: ORDRE_COULEURS[r.fond])
+    type_iisr: str,
+    registres: list[RegistreD60],
+    denomination: str | None,
+    aire: str | None,
+    reference: str,
+    itineraire: RegistrePropre | None = None,
+) -> list[RegistreD60 | RegistrePropre]:
+    """Registres sous la tête : dénomination, mentions dans l'ordre des couleurs, registre jaune, puis aire."""
+    mentions: list[RegistreD60 | RegistrePropre] = sorted(registres, key=lambda r: ORDRE_COULEURS[r.fond])
     if denomination is not None:
         mentions.insert(0, registre_italique(type_iisr, "blanc", denomination, reference))
+    if itineraire is not None:
+        mentions.append(itineraire)
     if aire is not None:
         mentions.append(registre_italique(type_iisr, "bleu", aire, reference))
     return mentions
@@ -151,7 +208,7 @@ def assembler_registres(
     type_iisr: str,
     hb_mm: float,
     fond_tete: str,
-    mentions: list[RegistreD60],
+    mentions: list[RegistreD60 | RegistrePropre],
     mesurer_tete: Callable[[float, set[str]], dict],
     dessiner_tete: Callable[[dict, float, float, float, float], list[str]],
     cartouches: list[str],
@@ -168,7 +225,10 @@ def assembler_registres(
     r_ext = 0.20 * hc_ref_u
     polices: set[str] = set()
     tete = mesurer_tete(ep, polices)
-    infos = [tete] + [mesurer_registre(reg, hb_mm, ep, polices) for reg in mentions]
+    infos = [tete] + [
+        reg.mesurer(ep, polices) if isinstance(reg, RegistrePropre) else mesurer_registre(reg, hb_mm, ep, polices)
+        for reg in mentions
+    ]
     w_total = max(i["w_min"] for i in infos)
     if cartouches:
         hc_cart_mm = gamme_inferieure(hc_max_mm)
@@ -194,7 +254,7 @@ def assembler_registres(
     y_cur += tete["h_reg"]
     for info in infos[1:]:
         y_cur += 0.27 * hc_ref_u
-        balises.extend(dessiner_registre(info, y_cur, w_total, ep, r_ext))
+        balises.extend(info.get("dessiner", dessiner_registre)(info, y_cur, w_total, ep, r_ext))
         y_cur += info["h_reg"]
 
     larg_mm = w_total / UNITES_PAR_MM_REEL
@@ -221,6 +281,8 @@ def generer_d31(
     aire: str | None = None,
     cote: str = "droite",
     ajuste: bool = False,
+    itineraire_s: str | None = None,
+    bis: list[str] | None = None,
 ) -> tuple[str, dict]:
     """Génère un panneau D31d, D31e ou D31f ; `sortie` est le numéro de sortie (D31d seulement).
 
@@ -244,7 +306,8 @@ def generer_d31(
     controler_cartouches(type_iisr, encarts, ENCARTS_D31, "encart")
 
     hb_mm = regles["hb"] if hb_mm is None else hb_mm
-    mentions = ordonner_registres(type_iisr, registres, denomination, aire, REFERENCE)
+    jaune = registre_itineraire(type_iisr, hb_mm, itineraire_s, bis)
+    mentions = ordonner_registres(type_iisr, registres, denomination, aire, REFERENCE, jaune)
     return assembler_registres(
         type_iisr,
         hb_mm,

@@ -255,3 +255,15 @@ def vectoriser_ligne(
     if not d or bounds_pen.bounds is None:
         raise ValueError(f"Aucun contour généré pour {texte!r} ({cle_police}).")
     return d, bounds_pen.bounds, x_courant
+
+
+def composer_ligne(police: str, texte: str, cap_u: float) -> tuple[str, float, float]:
+    """Ligne vectorisée : (tracé, abscisse gauche du dessin, largeur du dessin)."""
+    d, (xmin, _, xmax, _), _ = vectoriser_ligne(police, texte, cap_u)
+    return d, xmin, xmax - xmin
+
+
+def ecrire_ligne(ligne: tuple[str, float, float], x: float, base: float, couleur: str) -> str:
+    """Dessine une ligne composée : bord gauche en `x`, ligne de base en `base`."""
+    d, xmin, _ = ligne
+    return f'  <path fill="{couleur}" stroke="none" transform="translate({x - xmin:.1f},{base:.1f})" d="{d}" />'

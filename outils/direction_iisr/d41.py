@@ -6,7 +6,8 @@ Arrêté du 24/11/1967, art. 5-3 § D ; IISR-5, art. 83-4, annexe 11 (p. 98).
 
 Un D41 est un D31 (D41a : D31d, D41b : D31e, D41c : D31f) dont le registre de tête porte une distance
 à la place de la flèche oblique. De haut en bas : registre de tête (symbole de sortie ou encarts, puis
-distance), dénomination, registres de mentions, aire. Il n'y a pas de cartouche posé. La sortie à gauche
+distance), dénomination, registres de mentions, registre jaune facultatif d'itinéraire « S » ou « Bis » (comme sur les D31),
+aire. Il n'y a pas de cartouche posé. La sortie à gauche
 (`cote="gauche"`) garde la même disposition, avec le symbole SE2c.
 """
 
@@ -16,7 +17,7 @@ import re
 
 from .cartouches import construire_cartouche_elements, ordonner_cartouches
 from .constantes import STYLES_FOND, UNITES_PAR_MM_REEL
-from .d31 import ENCARTS_D31, TYPES_D31, assembler_registres, controler_cartouches, ordonner_registres
+from .d31 import ENCARTS_D31, TYPES_D31, assembler_registres, controler_cartouches, ordonner_registres, registre_itineraire
 from .d60 import RegistreD60, controler_registres, dessiner_cadre
 from .dimensions import gamme_inferieure, hc_pour_fond
 from .sortie import dessiner_sortie, mesurer_sortie
@@ -165,6 +166,8 @@ def generer_d41(
     aire: str | None = None,
     cote: str = "droite",
     ajuste: bool = False,
+    itineraire_s: str | None = None,
+    bis: list[str] | None = None,
 ) -> tuple[str, dict]:
     """Génère un panneau D41a, D41b ou D41c ; `sortie` est le numéro de sortie (D41a seulement).
 
@@ -188,7 +191,8 @@ def generer_d41(
     controler_cartouches(type_iisr, encarts, ENCARTS_D31, "encart", REFERENCE)
 
     hb_mm = regles["hb"] if hb_mm is None else hb_mm
-    mentions = ordonner_registres(type_iisr, registres, denomination, aire, REFERENCE)
+    jaune = registre_itineraire(type_iisr, hb_mm, itineraire_s, bis)
+    mentions = ordonner_registres(type_iisr, registres, denomination, aire, REFERENCE, jaune)
     return assembler_registres(
         type_iisr,
         hb_mm,
