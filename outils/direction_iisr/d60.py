@@ -57,15 +57,14 @@ def _chemin_fleche_d62(x: float, y: float, hc_u: float, sens: str) -> str:
     return " ".join(f"{cmd} {' '.join(point(*p) for p in pts)}" for cmd, *pts in commandes) + " Z"
 
 
-def _controler_d60(type_iisr: str, registres: list[RegistreD60], cartouches: list[str]) -> None:
-    """Vérifie fonds, distances, nombre et ordre des mentions, et cartouches."""
-    regles = TYPES_D60[type_iisr]
+def controler_registres(type_iisr: str, registres: list[RegistreD60], fonds: tuple[str, ...], distances: bool) -> None:
+    """Vérifie les registres de mentions : fonds, mentions, nombre, distances et ordre."""
     if not registres:
         raise ValueError(f"Au moins un registre est requis pour un panneau {type_iisr}.")
     par_fond: dict[str, list[str]] = {}
     for reg in registres:
-        if reg.fond not in regles["fonds"]:
-            raise ValueError(f"{type_iisr} : fond {reg.fond} interdit (attendu : {', '.join(regles['fonds'])}).")
+        if reg.fond not in fonds:
+            raise ValueError(f"{type_iisr} : fond {reg.fond} interdit (attendu : {', '.join(fonds)}).")
         if not reg.mentions:
             raise ValueError(f"{type_iisr} : registre {reg.fond} sans mention.")
         par_fond.setdefault(reg.fond, []).extend(reg.mentions)
@@ -77,13 +76,61 @@ def _controler_d60(type_iisr: str, registres: list[RegistreD60], cartouches: lis
         if len(principales) > 4:
             raise ValueError(f"{type_iisr} : plus de 4 mentions sur fond {fond} (IISR-5, art. 81-1 § C).")
         for spec in principales:
-            if regles["distances"] and not spec.distance:
+            if distances and not spec.distance:
                 raise ValueError(f"{type_iisr} : distance manquante pour {spec.texte!r}.")
-        if not regles["distances"] and any(parser_mention(m).distance for m in mentions):
+        if not distances and any(parser_mention(m).distance for m in mentions):
             raise ValueError(f"{type_iisr} : ce panneau ne comporte pas de distances.")
         verifier_ordre_distances(LameD21(fond, mentions))
     if total > 6:
         raise ValueError(f"{type_iisr} : plus de 6 mentions au total (IISR-5, art. 81-1 § C).")
+
+
+def mesurer_registre(reg: RegistreD60, hb_mm: float, ep: float, polices: set[str]) -> dict:
+    """Mesure un registre de mentions ; `ep` : épaisseur du listel, `polices` : ensemble complété."""
+    hc_mm = hc_pour_fond(hb_mm, reg.fond)
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    lignes = []
+    for brut in reg.mentions:
+        largeur, hauteur, _, data = mesurer_mention(parser_mention(brut), reg.fond, hc_mm)
+        polices.update(data["polices"])
+        lignes.append((largeur, hauteur, data))
+    h_bloc = sum(l[1] for l in lignes) + 0.50 * hc_u * (len(lignes) - 1)
+    w_dist = max((float(l[2]["info_dist"][2]) for l in lignes if l[2]["info_dist"]), default=0.0)
+    w_min = 2.0 * ep + hc_u + max(l[0] for l in lignes) + (2.0 * hc_u + w_dist if w_dist else 0.0)
+    return {
+        "reg": reg, "hc_mm": hc_mm, "hc_u": hc_u, "lignes": lignes, "h_bloc": h_bloc,
+        "w_min": w_min, "h_reg": 2.0 * ep + hc_u + h_bloc, "ajout": 0.0,
+    }  # fmt: skip
+
+
+def dessiner_cadre(fond: str, y: float, w: float, h: float, ep: float, r_ext: float) -> list[str]:
+    """Listel et fond d'un registre dont le bord haut est à l'ordonnée `y`."""
+    style = STYLES_FOND[fond]
+    return [
+        f'  <path fill="{style["listel"]}" stroke="{CONTOUR}" stroke-width="10" '
+        f'd="{chemin_rect_arrondi(0.0, y, w, h, r_ext)}" />',
+        f'  <path fill="{style["fond"]}" stroke="none" '
+        f'd="{chemin_rect_arrondi(ep, y + ep, w - 2 * ep, h - 2 * ep, r_ext - ep)}" />',
+    ]
+
+
+def dessiner_registre(info: dict, y: float, w: float, ep: float, r_ext: float, centre: bool = False) -> list[str]:
+    """Dessine un registre mesuré : listel, fond et mentions, alignées à gauche ou centrées."""
+    fond, hc_u = info["reg"].fond, info["hc_u"]
+    balises = dessiner_cadre(fond, y, w, info["h_reg"], ep, r_ext)
+    y_ligne = y + ep + 0.50 * hc_u + info["ajout"] / 2.0
+    for largeur, hauteur, data in info["lignes"]:
+        x_texte = (w - largeur) / 2.0 if centre else ep + 0.50 * hc_u
+        x_dist = w - ep - 0.50 * hc_u
+        balises.extend(dessiner_ligne_mention(data, fond, x_texte, x_dist, y_ligne + hauteur / 2.0))
+        y_ligne += hauteur + 0.50 * hc_u
+    return balises
+
+
+def _controler_d60(type_iisr: str, registres: list[RegistreD60], cartouches: list[str]) -> None:
+    """Vérifie les registres et les cartouches."""
+    regles = TYPES_D60[type_iisr]
+    controler_registres(type_iisr, registres, regles["fonds"], regles["distances"])
 
     codes = [detecter_type_cartouche(c) for c in cartouches]
     for numero, code in zip(cartouches, codes):
@@ -117,22 +164,9 @@ def generer_d60(
     ep = 0.10 * hc_ref_u  # listel et rayon communs à tous les registres
     r_ext = 0.20 * hc_ref_u
     polices: set[str] = set()
-    infos: list[dict] = []
-    for reg in registres:
-        hc_mm = hc_pour_fond(hb_mm, reg.fond)
-        hc_u = hc_mm * UNITES_PAR_MM_REEL
-        lignes = []
-        for brut in reg.mentions:
-            largeur, hauteur, _, data = mesurer_mention(parser_mention(brut), reg.fond, hc_mm)
-            polices.update(data["polices"])
-            lignes.append((largeur, hauteur, data))
-        h_bloc = sum(l[1] for l in lignes) + 0.50 * hc_u * (len(lignes) - 1)
-        w_dist = max((float(l[2]["info_dist"][2]) for l in lignes if l[2]["info_dist"]), default=0.0)
-        w_min = 2.0 * ep + hc_u + max(l[0] for l in lignes) + (2.0 * hc_u + w_dist if w_dist else 0.0)
-        infos.append(
-            {"reg": reg, "hc_mm": hc_mm, "hc_u": hc_u, "lignes": lignes, "h_bloc": h_bloc,
-             "h_fleches": 0.0, "w_min": w_min, "h_reg": 2.0 * ep + hc_u + h_bloc}
-        )  # fmt: skip
+    infos = [mesurer_registre(reg, hb_mm, ep, polices) for reg in registres]
+    for info in infos:
+        info["h_fleches"] = 0.0
 
     w_total = max(i["w_min"] for i in infos)
     fleche_w = entraxe_u = 0.0
@@ -154,8 +188,6 @@ def generer_d60(
         w_total = max(w_total, w_carts)
 
     # `ajout` : hauteur gagnée par registre, répartie moitié au-dessus et moitié au-dessous du contenu.
-    for info in infos:
-        info["ajout"] = 0.0
     if not ajuste:
         longueur, hauteurs = normaliser_panneaux(
             [i["h_reg"] / UNITES_PAR_MM_REEL for i in infos], lambda _: w_total / UNITES_PAR_MM_REEL
@@ -175,23 +207,10 @@ def generer_d60(
     for idx, info in enumerate(infos):
         if idx > 0:
             y_cur += 0.27 * hc_ref_u
-        reg, hc_u, h_reg = info["reg"], info["hc_u"], info["h_reg"]
+        reg, h_reg = info["reg"], info["h_reg"]
         style = STYLES_FOND[reg.fond]
-        balises.append(
-            f'  <path fill="{style["listel"]}" stroke="{CONTOUR}" stroke-width="10" '
-            f'd="{chemin_rect_arrondi(0.0, y_cur, w_total, h_reg, r_ext)}" />'
-        )
-        balises.append(
-            f'  <path fill="{style["fond"]}" stroke="none" '
-            f'd="{chemin_rect_arrondi(ep, y_cur + ep, w_total - 2 * ep, h_reg - 2 * ep, r_ext - ep)}" />'
-        )
-        y_ligne = y_cur + ep + 0.50 * hc_u + info["ajout"] / 2.0
-        for largeur, hauteur, data in info["lignes"]:
-            # Mentions centrées avec des flèches d'affectation, alignées à gauche sinon.
-            x_texte = (w_total - largeur) / 2.0 if regles["fleches"] else ep + 0.50 * hc_u
-            x_dist = w_total - ep - 0.50 * hc_u
-            balises.extend(dessiner_ligne_mention(data, reg.fond, x_texte, x_dist, y_ligne + hauteur / 2.0))
-            y_ligne += hauteur + 0.50 * hc_u
+        # Mentions centrées avec des flèches d'affectation, alignées à gauche sinon.
+        balises.extend(dessiner_registre(info, y_cur, w_total, ep, r_ext, centre=bool(regles["fleches"])))
         if info["h_fleches"]:
             y_fleche = y_cur + h_reg - ep - (0.50 + fleche_h) * hc_ref_u - info["ajout"] / 2.0
             x_axe = w_total / 2.0 - (nb_fleches - 1) * entraxe_u / 2.0

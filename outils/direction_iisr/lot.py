@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from .cartouches import generer_cartouche
 from .constantes import MM_REEL_PAR_MM_SVG, RACINE
 from .d21 import LameD21, generer_d21_ensemble
+from .d31 import generer_d31
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
 from .d60 import RegistreD60, generer_d60
@@ -24,7 +25,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 46 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 49 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -203,6 +204,20 @@ def produire_lot_defaut() -> None:
             cmd += f" --sens-fleches {options['sens_fleches']}"
         taches.append((code, "d60", f"direction/d60/{code}.svg", cmd, generer_d60(type_d60, regs, hb, carts, **options)))
 
+    # Signalisation avancée D31d à D31f (3)
+    exemples_d31: list[tuple[str, str, float, str | None, list[str], list[RegistreD60]]] = [
+        ("D31d_Nuits", "D31d", 250.0, "1", [], [RegistreD60("blanc", ["NUITS S^T GEORGES"])]),
+        ("D31e_D974", "D31e", 100.0, None, ["D 974"],
+         [RegistreD60("vert", ["LANGRES"]), RegistreD60("blanc", ["NORGES LA VILLE"])]),
+        ("D31f_A31", "D31f", 250.0, None, ["E 17", "A 31"], [RegistreD60("bleu", ["NANCY", "DIJON"])]),
+    ]  # fmt: skip
+    for code, type_d31, hb, numero, encarts, regs in exemples_d31:
+        cmd = f"{type_d31.lower()} --hb {hb:g}" + (f" --sortie-numero {numero}" if numero else "")
+        cmd += "".join(f' --encart "{e}"' for e in encarts)
+        cmd += "".join(f' --registre "{r.fond}:' + "\\n".join(r.mentions) + '"' for r in regs)
+        svg_meta = generer_d31(type_d31, regs, hb, numero, encarts)
+        taches.append((code, "d31", f"direction/d31/{code}.svg", cmd, svg_meta))
+
     # Panneaux de localisation E31 / E32 (6)
     exemples_e30: list[tuple[str, str, list[str], str | None]] = [
         ("E31_combe_Lavaux", "E31", ["combe Lavaux"], None),
@@ -294,7 +309,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",

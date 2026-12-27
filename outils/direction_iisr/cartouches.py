@@ -65,7 +65,11 @@ def construire_cartouche_elements(
     fond_parent: str | None = None,
     echelle_texte: float = 1.0,
 ) -> tuple[list[str], float, float, str, str]:
-    """Construit un cartouche E41–E47 en mode `pose` ou `encart` ; retourne (balises, w, h, code, police)."""
+    """Construit un cartouche E41–E47 ; retourne (balises, w, h, code, police).
+
+    Modes : `pose` (au-dessus d'un panneau), `encart` (dans une mention) ou `registre` (encart du registre
+    de tête d'un D31 : angles droits, sans contour, texte de hauteur Hc).
+    """
     code = detecter_type_cartouche(numero, type_force)
     style = STYLES_CARTOUCHE[code]
     police = str(style["police"])
@@ -80,6 +84,12 @@ def construire_cartouche_elements(
         marge_h = 0.35 * hc_u
         w_min = 3.10 * hc_u
         r_haut = 0.25 * hc_u
+        r_bas = 0.0
+    elif mode == "registre":
+        h = 1.50 * hc_u
+        marge_h = 0.25 * hc_u
+        w_min = 0.0
+        r_haut = 0.0
         r_bas = 0.0
     else:
         h = 1.32 * hc_u
@@ -168,7 +178,7 @@ def generer_cartouche(numero: str, hc_mm: float = 100.0, type_force: str | None 
     return svg, meta
 
 
-def _ordonner_cartouches(cartouches: list[str]) -> list[tuple[str, str]]:
+def ordonner_cartouches(cartouches: list[str]) -> list[tuple[str, str]]:
     """Place toujours le cartouche européen E41 à gauche (IISR-5, art. 99-4, p. 80)."""
     paires = [(num, detecter_type_cartouche(num)) for num in cartouches]
     paires.sort(key=lambda item: (0 if item[1] == "E41" else 1))
@@ -190,7 +200,7 @@ def dessiner_rangee_cartouches(
     """Centre une rangée de cartouches E40 sur `centre_x`."""
     if not cartouches:
         return [], 0.0, 0.0, set()
-    paires = _ordonner_cartouches(cartouches)
+    paires = ordonner_cartouches(cartouches)
     hc_u = hc_cart_mm * UNITES_PAR_MM_REEL
     gap = 0.35 * hc_u
 

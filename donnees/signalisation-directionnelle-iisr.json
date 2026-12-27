@@ -201,6 +201,25 @@
       }
     }
   },
+  "panneaux_d31": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § B ; IISR-5 art. 83-2 et annexe 9, p. 96 ; art. 84-2 (aires) ; art. 99-4 (cartouches)",
+    "panneaux": {
+      "D31d": "Registre de tête blanc avec symbole de sortie numérotée (SE2b, SE2c à gauche) et flèche oblique ; Hb 250 mm.",
+      "D31e": "Registre de tête blanc sans numéro de sortie ; Hb 100 mm.",
+      "D31f": "Registre de tête bleu sans numéro, registres bleus seulement ; Hb 250 mm."
+    },
+    "fonds_admis": {"D31d": ["bleu", "vert", "blanc"], "D31e": ["bleu", "vert", "blanc"], "D31f": ["bleu"]},
+    "distances": "Aucune.",
+    "cartouches": "Posés : D31d seulement (E41, E42, E43, E44, E46, E47) ; en encart dans le registre de tête : E41, E42, E43, E44, E47. E41 jamais seul.",
+    "registres_complementaires": "Dénomination en italique sur fond blanc (D31d, D31e), au-dessus des mentions ; aire en italique sur fond bleu, sous tous les autres.",
+    "non_pris_en_charge": "Registre jaune (itinéraire S, symbole SU1).",
+    "sortie_a_gauche": "Disposition en miroir avec SE2c, sans modèle officiel.",
+    "mentions_max": {
+      "par_couleur": 4,
+      "plusieurs_couleurs": 6
+    }
+  },
   "panneaux_d60": {
     "statut": "reglementaire_iisr",
     "sources": "ARRETE-1967 art. 5-3 § H, pp. 38–39 ; IISR-5 art. 83-8, p. 52, art. 81-1 § C et annexe 15, p. 101",

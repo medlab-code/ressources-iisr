@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 46,
+  "nombre_panneaux": 49,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -454,6 +454,130 @@
         [
           1000.0,
           250.0
+        ]
+      ]
+    },
+    {
+      "code": "D31d_Nuits",
+      "famille": "d31",
+      "type_iisr": "D31d",
+      "chemin": "direction/d31/D31d_Nuits.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 373.5,
+      "dimensions_reelles_mm": [
+        3900.0,
+        1867.5
+      ],
+      "viewbox": "0 0 78000.0 37350.0",
+      "polices": [
+        "L1"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d31d --hb 250 --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\"",
+      "taille_octets": 20768,
+      "sha256": "9c61d5c3a395251e778514ec7bb13466b9af806eb9c3b572234f6f098057e381",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          1200.0
+        ],
+        [
+          3900.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "D31e_D974",
+      "famille": "d31",
+      "type_iisr": "D31e",
+      "chemin": "direction/d31/D31e_D974.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 203.5,
+      "dimensions_reelles_mm": [
+        1600.0,
+        1017.5
+      ],
+      "viewbox": "0 0 32000.0 20350.0",
+      "polices": [
+        "L1",
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "d31e --hb 100 --encart \"D 974\" --registre \"vert:LANGRES\" --registre \"blanc:NORGES LA VILLE\"",
+      "taille_octets": 23651,
+      "sha256": "8a10e0140150d9720a5e241bd06104b70680c307f042f8c41d9cb4ebf60e7b13",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          400.0
+        ],
+        [
+          1600.0,
+          300.0
+        ],
+        [
+          1600.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "code": "D31f_A31",
+      "famille": "d31",
+      "type_iisr": "D31f",
+      "chemin": "direction/d31/D31f_A31.svg",
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 497.28,
+      "dimensions_reelles_mm": [
+        3500.0,
+        2486.4
+      ],
+      "viewbox": "0 0 70000.0 49728.0",
+      "polices": [
+        "L2"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d31f --hb 250 --encart \"E 17\" --encart \"A 31\" --registre \"bleu:NANCY\\nDIJON\"",
+      "taille_octets": 13574,
+      "sha256": "dd0b95c96f5da61f349e1b8b8a46662b514b7caa5823874443f90a7932a4ef1e",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3500.0,
+          1200.0
+        ],
+        [
+          3500.0,
+          1200.0
         ]
       ]
     },

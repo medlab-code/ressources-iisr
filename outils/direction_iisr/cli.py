@@ -10,6 +10,7 @@ from pathlib import Path
 from .cartouches import generer_cartouche
 from .constantes import ORDRE_COULEURS
 from .d21 import LameD21, generer_d21_ensemble
+from .d31 import TYPES_D31, generer_d31
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
 from .d60 import TYPES_D60, RegistreD60, generer_d60
@@ -110,6 +111,23 @@ def main() -> int:
         p_d60.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d60.add_argument("-o", "--sortie", type=Path, required=True)
 
+    for type_d31, regles in TYPES_D31.items():
+        p_d31 = sub.add_parser(type_d31.lower(), help=f"Signalisation avancée {type_d31}.")
+        p_d31.set_defaults(type_d31=type_d31)
+        p_d31.add_argument("--hb", type=float, default=regles["hb"])
+        if regles["numero"]:
+            p_d31.add_argument("--sortie-numero", required=True, help="Numéro de la sortie (« 19 », « 40b »).")
+        p_d31.add_argument("--encart", action="append", default=[], help="Route en encart (E41 à E44, E47).")
+        if regles["cartouches"]:
+            p_d31.add_argument("--cartouche", action="append", default=[])
+        p_d31.add_argument("--registre", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
+        if regles["denomination"]:
+            p_d31.add_argument("--denomination", help="Dénomination de la sortie, en italique sur fond blanc.")
+        p_d31.add_argument("--aire", help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
+        p_d31.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
+        p_d31.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_d31.add_argument("-o", "--sortie", type=Path, required=True)
+
     for type_e30, aide in (("E31", "Localisation d'un lieu traversé E31."), ("E32", "Localisation d'un cours d'eau E32.")):
         p_e30 = sub.add_parser(type_e30.lower(), help=aide)
         p_e30.set_defaults(type_e30=type_e30)
@@ -165,7 +183,7 @@ def main() -> int:
         p_eb.add_argument("--hb", type=float, default=100.0)
         p_eb.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 46 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 49 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -179,6 +197,19 @@ def main() -> int:
     elif args.commande == "d43":
         regs = [_parser_registre_cli(s) for s in args.registre]
         svg, _ = generer_d43(regs, args.hb, args.cartouche, args.ajuste)
+    elif hasattr(args, "type_d31"):
+        svg, _ = generer_d31(
+            args.type_d31,
+            [_parser_registre_d60_cli(s) for s in args.registre],
+            args.hb,
+            getattr(args, "sortie_numero", None),
+            args.encart,
+            getattr(args, "cartouche", None),
+            getattr(args, "denomination", None),
+            args.aire,
+            args.cote,
+            args.ajuste,
+        )
     elif hasattr(args, "type_eb"):
         svg, _ = generer_eb(args.type_eb, args.nom, args.hb, args.cartouche, args.commune, args.abrege, args.ajuste)
     elif hasattr(args, "type_e34"):
