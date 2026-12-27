@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from .constantes import STYLES_FOND, UNITES_PAR_MM_REEL
 from .d31 import chemin_fleche_d31, registre_italique
-from .d60 import dessiner_registre, mesurer_registre
+from .d60 import RegistreD60, dessiner_registre, mesurer_registre
 from .dimensions import dimensions_panneaux, hc_pour_fond, normaliser_panneaux
 from .trace import assembler_svg
 
@@ -20,13 +20,19 @@ TYPES_D32: dict[str, dict] = {"D32a": {"fond": "blanc", "hb": 100.0}, "D32b": {"
 REFERENCE = "arrêté du 24/11/1967, art. 5-3 § B ; IISR-5, art. 83-2 et 84-2, annexe 9 (p. 96)"
 
 
+def registre_aire(type_iisr: str, fond: str, texte: str, reference: str) -> RegistreD60:
+    """Registre d'aire en italique, dont le texte doit commencer par « aire »."""
+    reg = registre_italique(type_iisr, fond, texte, reference)
+    if reg.mentions[0].lstrip("~").split()[0].casefold() != "aire":
+        raise ValueError(f"{type_iisr} : le texte doit commencer par le mot « aire » ({reference}).")
+    return reg
+
+
 def generer_d32(type_iisr: str, texte: str, hb_mm: float | None = None, ajuste: bool = False) -> tuple[str, dict]:
     """Génère un panneau D32a ou D32b ; `texte` : texte complet (« aire de … »), une ligne par saut de ligne."""
     regles = TYPES_D32[type_iisr]
     fond = regles["fond"]
-    reg = registre_italique(type_iisr, fond, texte, REFERENCE)
-    if reg.mentions[0].lstrip("~").split()[0].casefold() != "aire":
-        raise ValueError(f"{type_iisr} : le texte doit commencer par le mot « aire » ({REFERENCE}).")
+    reg = registre_aire(type_iisr, fond, texte, REFERENCE)
 
     hb_mm = regles["hb"] if hb_mm is None else hb_mm
     hc_u = hc_pour_fond(hb_mm, fond) * UNITES_PAR_MM_REEL

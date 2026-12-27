@@ -234,6 +234,35 @@
     "cartouches": "Aucun.",
     "disposition": "Un seul registre : texte à gauche, flèche oblique de 2,5 Hc à droite. Sortie à droite seulement (aucun modèle à gauche)."
   },
+  "panneaux_da30": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § C ; IISR-5 art. 83-3, annexe 10, p. 97",
+    "panneaux": {
+      "Da31a": "Affectation de voie avec numéro de sortie ; flèche verticale, registre inférieur blanc, Hb 250 mm.",
+      "Da31b": "Affectation de voie sans numéro ; flèche verticale, registre inférieur blanc, Hb 100 mm.",
+      "Da31c": "Affectation de voie sur autoroute ; flèche verticale, fond bleu, Hb 250 mm.",
+      "Da31d": "Comme Da31a avec flèche coudée.",
+      "Da31e": "Comme Da31b avec flèche coudée.",
+      "Da31f": "Comme Da31c avec flèche coudée.",
+      "Da32a": "Affectation de voie vers une aire sur route ; fond blanc, Hb 100 mm.",
+      "Da32b": "Affectation de voie vers une aire sur autoroute ; fond bleu, Hb 250 mm."
+    },
+    "fonds_admis": {
+      "Da31a": ["bleu", "vert", "blanc"],
+      "Da31b": ["bleu", "vert", "blanc"],
+      "Da31c": ["bleu"],
+      "Da31d": ["bleu", "vert", "blanc"],
+      "Da31e": ["bleu", "vert", "blanc"],
+      "Da31f": ["bleu"],
+      "Da32a": ["blanc"],
+      "Da32b": ["bleu"]
+    },
+    "distances": "Aucune.",
+    "numero_de_sortie": "Obligatoire sur Da31a et Da31d, interdit ailleurs.",
+    "denomination": "Da31a, b, d et e : en italique sur fond blanc, juste au-dessus du registre des flèches.",
+    "cartouches": "Da31 : E41 à E44, E46 ou E47, E41 jamais seul ; attendus sur Da31b, c, e et f sauf en agglomération, facultatifs sur Da31a et d. Aucun sur Da32.",
+    "disposition": "Mentions centrées ; flèches dans le registre inférieur, entraxe 7,5 Hc ; symbole de sortie à gauche des flèches. Sortie à gauche sans modèle officiel."
+  },
   "panneaux_d60": {
     "statut": "reglementaire_iisr",
     "sources": "ARRETE-1967 art. 5-3 § H, pp. 38–39 ; IISR-5 art. 83-8, p. 52, art. 81-1 § C et annexe 15, p. 101",

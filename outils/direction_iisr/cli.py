@@ -15,6 +15,7 @@ from .d32 import TYPES_D32, generer_d32
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
 from .d60 import TYPES_D60, RegistreD60, generer_d60
+from .da30 import TYPES_DA31, TYPES_DA32, generer_da31, generer_da32
 from .eb import generer_eb
 from .localisation import TYPES_E34, generer_e30, generer_e33, generer_e34, generer_e36
 from .lot import produire_lot_defaut
@@ -137,6 +138,33 @@ def main() -> int:
         p_d32.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d32.add_argument("-o", "--sortie", type=Path, required=True)
 
+    for type_da31, regles in TYPES_DA31.items():
+        p_da31 = sub.add_parser(type_da31.lower(), help=f"Affectation de voie {type_da31}.")
+        p_da31.set_defaults(type_da31=type_da31)
+        p_da31.add_argument("--hb", type=float, default=regles["hb"])
+        if regles["numero"]:
+            p_da31.add_argument("--sortie-numero", required=True, help="Numéro de la sortie (« 19 », « 40b »).")
+        p_da31.add_argument("--cartouche", action="append", default=[])
+        p_da31.add_argument("--registre", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
+        if regles["denomination"]:
+            p_da31.add_argument("--denomination", help="Dénomination de la sortie, en italique sur fond blanc.")
+        p_da31.add_argument("--fleches", type=int, default=1, help="Nombre de flèches (une par voie).")
+        p_da31.add_argument("--entraxe", type=float, help="Entraxe des flèches en mm réels (défaut : 7,5 × Hc).")
+        if regles["numero"] or regles["fleche"] == "coudee":
+            p_da31.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
+        p_da31.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_da31.add_argument("-o", "--sortie", type=Path, required=True)
+
+    for type_da32, regles in TYPES_DA32.items():
+        p_da32 = sub.add_parser(type_da32.lower(), help=f"Affectation de voie vers une aire {type_da32}.")
+        p_da32.set_defaults(type_da32=type_da32)
+        p_da32.add_argument("texte", help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
+        p_da32.add_argument("--hb", type=float, default=regles["hb"])
+        p_da32.add_argument("--fleches", type=int, default=1, help="Nombre de flèches (une par voie).")
+        p_da32.add_argument("--entraxe", type=float, help="Entraxe des flèches en mm réels (défaut : 7,5 × Hc).")
+        p_da32.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_da32.add_argument("-o", "--sortie", type=Path, required=True)
+
     for type_e30, aide in (("E31", "Localisation d'un lieu traversé E31."), ("E32", "Localisation d'un cours d'eau E32.")):
         p_e30 = sub.add_parser(type_e30.lower(), help=aide)
         p_e30.set_defaults(type_e30=type_e30)
@@ -192,7 +220,7 @@ def main() -> int:
         p_eb.add_argument("--hb", type=float, default=100.0)
         p_eb.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 51 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 59 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -221,6 +249,21 @@ def main() -> int:
         )
     elif hasattr(args, "type_d32"):
         svg, _ = generer_d32(args.type_d32, args.texte, args.hb, args.ajuste)
+    elif hasattr(args, "type_da31"):
+        svg, _ = generer_da31(
+            args.type_da31,
+            [_parser_registre_d60_cli(s) for s in args.registre],
+            args.hb,
+            getattr(args, "sortie_numero", None),
+            args.cartouche,
+            getattr(args, "denomination", None),
+            args.fleches,
+            args.entraxe,
+            getattr(args, "cote", "droite"),
+            args.ajuste,
+        )
+    elif hasattr(args, "type_da32"):
+        svg, _ = generer_da32(args.type_da32, args.texte, args.hb, args.fleches, args.entraxe, args.ajuste)
     elif hasattr(args, "type_eb"):
         svg, _ = generer_eb(args.type_eb, args.nom, args.hb, args.cartouche, args.commune, args.abrege, args.ajuste)
     elif hasattr(args, "type_e34"):

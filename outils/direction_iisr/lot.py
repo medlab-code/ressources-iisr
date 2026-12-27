@@ -18,6 +18,7 @@ from .d32 import generer_d32
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
 from .d60 import RegistreD60, generer_d60
+from .da30 import generer_da31, generer_da32
 from .eb import generer_eb
 from .localisation import generer_e30, generer_e33, generer_e34, generer_e36
 from .trace import ecrire_svg
@@ -26,7 +27,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 51 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 59 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -228,6 +229,35 @@ def produire_lot_defaut() -> None:
         cmd = f'{type_d32.lower()} "' + texte.replace("\n", "\\n") + f'" --hb {hb:g}'
         taches.append((code, "d32", f"direction/d32/{code}.svg", cmd, generer_d32(type_d32, texte, hb)))
 
+    # Affectation de voie Da31a à Da31f (6)
+    exemples_da31: list[tuple[str, str, float, str | None, list[str], list[RegistreD60], int]] = [
+        ("Da31a_Nuits", "Da31a", 250.0, "1", [], [RegistreD60("blanc", ["NUITS S^T GEORGES"])], 1),
+        ("Da31b_D974", "Da31b", 100.0, None, ["D 974"],
+         [RegistreD60("vert", ["LANGRES"]), RegistreD60("blanc", ["NORGES LA VILLE"])], 2),
+        ("Da31c_A31", "Da31c", 250.0, None, ["E 17", "A 31"], [RegistreD60("bleu", ["NANCY", "DIJON"])], 2),
+        ("Da31d_Nuits", "Da31d", 250.0, "1", [], [RegistreD60("blanc", ["NUITS S^T GEORGES"])], 1),
+        ("Da31e_D974", "Da31e", 100.0, None, ["D 974"],
+         [RegistreD60("vert", ["BEAUNE"]), RegistreD60("blanc", ["SAVIGNY LES BEAUNE"])], 1),
+        ("Da31f_A6", "Da31f", 250.0, None, ["A 6"],
+         [RegistreD60("bleu", ["PARIS"]), RegistreD60("bleu", ["AUXERRE"])], 1),
+    ]  # fmt: skip
+    for code, type_da31, hb, numero, carts, regs, nb in exemples_da31:
+        cmd = f"{type_da31.lower()} --hb {hb:g}" + (f" --sortie-numero {numero}" if numero else "")
+        cmd += "".join(f' --cartouche "{c}"' for c in carts)
+        cmd += "".join(f' --registre "{r.fond}:' + "\\n".join(r.mentions) + '"' for r in regs)
+        cmd += f" --fleches {nb}"
+        svg_meta = generer_da31(type_da31, regs, hb, numero, carts, nb_fleches=nb)
+        taches.append((code, "da30", f"direction/da30/{code}.svg", cmd, svg_meta))
+
+    # Affectation de voie vers une aire Da32a et Da32b (2)
+    exemples_da32: list[tuple[str, str, float, str]] = [
+        ("Da32a_aire_du_Val_Suzon", "Da32a", 100.0, "aire du\nVal Suzon"),
+        ("Da32b_aire_de_Gevrey_Chambertin", "Da32b", 250.0, "aire de\nGevrey Chambertin"),
+    ]
+    for code, type_da32, hb, texte in exemples_da32:
+        cmd = f'{type_da32.lower()} "' + texte.replace("\n", "\\n") + f'" --hb {hb:g}'
+        taches.append((code, "da30", f"direction/da30/{code}.svg", cmd, generer_da32(type_da32, texte, hb)))
+
     # Panneaux de localisation E31 / E32 (6)
     exemples_e30: list[tuple[str, str, list[str], str | None]] = [
         ("E31_combe_Lavaux", "E31", ["combe Lavaux"], None),
@@ -319,7 +349,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",

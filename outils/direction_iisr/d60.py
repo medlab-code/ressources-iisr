@@ -34,6 +34,8 @@ FLECHE_D62D = (  # pointe vers le bas à droite
     ("L", (1.458, 1.372)), ("L", (1.095, 0.983)), ("L", (1.131, 0.0)),
 )  # fmt: skip
 ENTRAXE_FLECHES_D62 = 8.7  # entre axes de flèches voisines sur `D62C.svg` (en multiples de Hc)
+# Largeur, hauteur et blanc au-dessus de la flèche (en multiples de Hc).
+DIMENSIONS_FLECHES_D62 = {"verticale": (3.0, 2.0, 1.0), "coudee": (2.178, 2.502, 0.5)}
 
 
 @dataclass
@@ -42,7 +44,7 @@ class RegistreD60:
     mentions: list[str]
 
 
-def _chemin_fleche_d62(x: float, y: float, hc_u: float, sens: str) -> str:
+def chemin_fleche_d62(x: float, y: float, hc_u: float, sens: str) -> str:
     """Flèche d'affectation de voie dont le coin haut-gauche est en (x, y) ; `sens` : bas, gauche ou droite."""
     if sens == "bas":
         commandes = [("M" if i == 0 else "L", p) for i, p in enumerate(FLECHE_D62C)]
@@ -51,7 +53,7 @@ def _chemin_fleche_d62(x: float, y: float, hc_u: float, sens: str) -> str:
 
     def point(u: float, v: float) -> str:
         if sens == "gauche":
-            u = 2.178 - u
+            u = DIMENSIONS_FLECHES_D62["coudee"][0] - u
         return f"{x + u * hc_u:.1f},{y + v * hc_u:.1f}"
 
     return " ".join(f"{cmd} {' '.join(point(*p) for p in pts)}" for cmd, *pts in commandes) + " Z"
@@ -173,7 +175,7 @@ def generer_d60(
     if regles["fleches"]:
         if nb_fleches < 1:
             raise ValueError(f"{type_iisr} : au moins une flèche d'affectation est requise.")
-        fleche_w, fleche_h, blanc_haut = (3.0, 2.0, 1.0) if regles["fleches"] == "verticale" else (2.178, 2.502, 0.5)
+        fleche_w, fleche_h, blanc_haut = DIMENSIONS_FLECHES_D62[regles["fleches"]]
         entraxe_u = ENTRAXE_FLECHES_D62 * hc_ref_u if entraxe_mm is None else entraxe_mm * UNITES_PAR_MM_REEL
         if nb_fleches > 1 and entraxe_u < (fleche_w + 0.5) * hc_ref_u:
             raise ValueError(f"{type_iisr} : entraxe trop faible, les flèches se toucheraient.")
@@ -216,7 +218,7 @@ def generer_d60(
             x_axe = w_total / 2.0 - (nb_fleches - 1) * entraxe_u / 2.0
             sens = "bas" if regles["fleches"] == "verticale" else sens_fleches
             for n in range(nb_fleches):
-                d = _chemin_fleche_d62(x_axe + n * entraxe_u - fleche_w * hc_ref_u / 2.0, y_fleche, hc_ref_u, sens)
+                d = chemin_fleche_d62(x_axe + n * entraxe_u - fleche_w * hc_ref_u / 2.0, y_fleche, hc_ref_u, sens)
                 balises.append(f'  <path fill="{style["texte"]}" stroke="none" d="{d}" />')
         y_cur += h_reg
 

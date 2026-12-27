@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 51,
+  "nombre_panneaux": 59,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -1075,6 +1075,301 @@
         [
           3900.0,
           1700.0
+        ]
+      ]
+    },
+    {
+      "code": "Da31a_Nuits",
+      "famille": "da30",
+      "type_iisr": "Da31a",
+      "chemin": "direction/da30/Da31a_Nuits.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 260.0,
+      "dimensions_reelles_mm": [
+        3900.0,
+        1300.0
+      ],
+      "viewbox": "0 0 78000.0 26000.0",
+      "polices": [
+        "L1"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "da31a --hb 250 --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --fleches 1",
+      "taille_octets": 19951,
+      "sha256": "0a06f33670751ca374497f666a662a39d2f28d9cb446f57e6055199bedb6a1b8",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          1300.0
+        ]
+      ]
+    },
+    {
+      "code": "Da31b_D974",
+      "famille": "da30",
+      "type_iisr": "Da31b",
+      "chemin": "direction/da30/Da31b_D974.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 225.0,
+      "dimensions_reelles_mm": [
+        1600.0,
+        1125.0
+      ],
+      "viewbox": "0 0 32000.0 22500.0",
+      "polices": [
+        "L1",
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "da31b --hb 100 --cartouche \"D 974\" --registre \"vert:LANGRES\" --registre \"blanc:NORGES LA VILLE\" --fleches 2",
+      "taille_octets": 23135,
+      "sha256": "cdcf7817c048172a9be9952f98ad09900350efb6ec7c27678466dd584b491f42",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          300.0
+        ],
+        [
+          1600.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "Da31c_A31",
+      "famille": "da30",
+      "type_iisr": "Da31c",
+      "chemin": "direction/da30/Da31c_A31.svg",
+      "largeur_mm_svg": 760.0,
+      "hauteur_mm_svg": 536.0,
+      "dimensions_reelles_mm": [
+        3800.0,
+        2680.0
+      ],
+      "viewbox": "0 0 76000.0 53600.0",
+      "polices": [
+        "L2"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "da31c --hb 250 --cartouche \"E 17\" --cartouche \"A 31\" --registre \"bleu:NANCY\\nDIJON\" --fleches 2",
+      "taille_octets": 13115,
+      "sha256": "6176b9580c3dcdc38171699b84aa8cd847e4169c295c2115bbbffbc689a21ea2",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3800.0,
+          2200.0
+        ]
+      ]
+    },
+    {
+      "code": "Da31d_Nuits",
+      "famille": "da30",
+      "type_iisr": "Da31d",
+      "chemin": "direction/da30/Da31d_Nuits.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 260.0,
+      "dimensions_reelles_mm": [
+        3900.0,
+        1300.0
+      ],
+      "viewbox": "0 0 78000.0 26000.0",
+      "polices": [
+        "L1"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "da31d --hb 250 --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --fleches 1",
+      "taille_octets": 19987,
+      "sha256": "f52914bf1231e8e0269f72dad191333c00bdaaa6c82d7d03f5e3180522ba560d",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          1300.0
+        ]
+      ]
+    },
+    {
+      "code": "Da31e_D974",
+      "famille": "da30",
+      "type_iisr": "Da31e",
+      "chemin": "direction/da30/Da31e_D974.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 225.0,
+      "dimensions_reelles_mm": [
+        1900.0,
+        1125.0
+      ],
+      "viewbox": "0 0 38000.0 22500.0",
+      "polices": [
+        "L1",
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "da31e --hb 100 --cartouche \"D 974\" --registre \"vert:BEAUNE\" --registre \"blanc:SAVIGNY LES BEAUNE\" --fleches 1",
+      "taille_octets": 21879,
+      "sha256": "4dc5da951213353d7106f7586b15996d771f8bfcc85061474c06e81ed23ee6ab",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          300.0
+        ],
+        [
+          1900.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "Da31f_A6",
+      "famille": "da30",
+      "type_iisr": "Da31f",
+      "chemin": "direction/da30/Da31f_A6.svg",
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 603.28,
+      "dimensions_reelles_mm": [
+        2500.0,
+        3016.4
+      ],
+      "viewbox": "0 0 50000.0 60328.0",
+      "polices": [
+        "L2"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "da31f --hb 250 --cartouche \"A 6\" --registre \"bleu:PARIS\" --registre \"bleu:AUXERRE\" --fleches 1",
+      "taille_octets": 19302,
+      "sha256": "627dda3d95194b507276e311970b026fcfed96dd29c99a2ef40419e859632665",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          750.0
+        ],
+        [
+          2500.0,
+          1700.0
+        ]
+      ]
+    },
+    {
+      "code": "Da32a_aire_du_Val_Suzon",
+      "famille": "da30",
+      "type_iisr": "Da32a",
+      "chemin": "direction/da30/Da32a_aire_du_Val_Suzon.svg",
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 150.0,
+      "dimensions_reelles_mm": [
+        1300.0,
+        750.0
+      ],
+      "viewbox": "0 0 26000.0 15000.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "da32a \"aire du\\nVal Suzon\" --hb 100",
+      "taille_octets": 29214,
+      "sha256": "ebe9f1775fb1a6599e72025f962c614e36e6b1c02d161e26e0a575f5179ff57c",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1300.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "Da32b_aire_de_Gevrey_Chambertin",
+      "famille": "da30",
+      "type_iisr": "Da32b",
+      "chemin": "direction/da30/Da32b_aire_de_Gevrey_Chambertin.svg",
+      "largeur_mm_svg": 880.0,
+      "hauteur_mm_svg": 440.0,
+      "dimensions_reelles_mm": [
+        4400.0,
+        2200.0
+      ],
+      "viewbox": "0 0 88000.0 44000.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "da32b \"aire de\\nGevrey Chambertin\" --hb 250",
+      "taille_octets": 57105,
+      "sha256": "ea89170dd57b4583d2a35b2d69dffd1b4e851283a7d608d86089ef61238d479d",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          4400.0,
+          2200.0
         ]
       ]
     },
