@@ -295,6 +295,66 @@ def construire_ligne_effet_feu(nb_traits: int = 3) -> tuple[str, float, float]:
     return "\n".join(rects), w, 15.0
 
 
+# Modulations réglementaires (trait_cm, intervalle_cm) — IISR 7e partie, § B, tableau p. 6.
+MODULATIONS_LIGNES_CM: dict[str, tuple[float, float]] = {
+    "T1": (300.0, 1000.0),
+    "T'1": (150.0, 500.0),
+    "T2": (300.0, 350.0),
+    "T'2": (50.0, 50.0),
+    "T3": (300.0, 133.0),
+    "T'3": (2000.0, 600.0),
+    "T4": (3900.0, 1300.0),
+}
+
+
+def construire_ligne_longitudinale(
+    modulation: str,
+    mult_u: float = 2.0,
+    u_cm: float = 6.0,
+    nb_periodes: int = 1,
+    longueur_continue_cm: float = 1300.0,
+) -> tuple[str, float, float]:
+    """Module répétable de ligne longitudinale continue ou discontinue (1 unité SVG = 1 cm)."""
+    largeur = mult_u * u_cm
+    if modulation == "continue":
+        corps = f'  <rect x="0" y="0" width="{_fmt(largeur)}" height="{_fmt(longueur_continue_cm)}" fill="{BLANC_PUR}"/>'
+        return corps, largeur, longueur_continue_cm
+    trait, vide = MODULATIONS_LIGNES_CM[modulation]
+    periode = trait + vide
+    rects = [
+        f'  <rect x="0" y="{_fmt(i * periode)}" width="{_fmt(largeur)}" height="{_fmt(trait)}" fill="{BLANC_PUR}"/>'
+        for i in range(nb_periodes)
+    ]
+    return "\n".join(rects), largeur, nb_periodes * periode
+
+
+def construire_ligne_mixte(
+    modulation_discontinue: str = "T1",
+    mult_u: float = 2.0,
+    u_cm: float = 6.0,
+    espacement_u: float = 2.0,
+    nb_periodes: int = 1,
+    discontinue_a_gauche: bool = False,
+) -> tuple[str, float, float]:
+    """Ligne mixte : ligne continue + ligne discontinue (T1 ou T3), espacement 2u (art. 113-2)."""
+    largeur_trait = mult_u * u_cm
+    espace = espacement_u * u_cm
+    largeur_tot = 2.0 * largeur_trait + espace
+    trait, vide = MODULATIONS_LIGNES_CM[modulation_discontinue]
+    periode = trait + vide
+    hauteur_tot = nb_periodes * periode
+    x_cont = largeur_trait + espace if discontinue_a_gauche else 0.0
+    x_disc = 0.0 if discontinue_a_gauche else largeur_trait + espace
+    elements = [
+        f'  <rect x="{_fmt(x_cont)}" y="0" width="{_fmt(largeur_trait)}" height="{_fmt(hauteur_tot)}" fill="{BLANC_PUR}"/>'
+    ]
+    for i in range(nb_periodes):
+        elements.append(
+            f'  <rect x="{_fmt(x_disc)}" y="{_fmt(i * periode)}" width="{_fmt(largeur_trait)}" height="{_fmt(trait)}" fill="{BLANC_PUR}"/>'
+        )
+    return "\n".join(elements), largeur_tot, hauteur_tot
+
+
 def construire_passage_pietons(nb_bandes: int = 6, longueur_cm: float = 400.0, interdistance_cm: float = 50.0) -> tuple[str, float, float]:
     """Passage pour piétons rase campagne (IISR 7e partie, art. 118, p. 44)."""
     w = nb_bandes * 50.0 + (nb_bandes - 1) * interdistance_cm
@@ -713,6 +773,124 @@ def generer_lot() -> int:
             ["thermocolle_prefabrique", "peinture"],
             lambda: construire_inscription("70", "7R", 4.0),
         ),
+        # Lignes longitudinales répétables (référence u = 6 cm — 1 période exacte)
+        (
+            "marquage/lignes/T1-axial-2u-u6.svg",
+            "lignes",
+            "T1",
+            "Ligne discontinue axiale T1 (3,00 / 10,00 m, largeur 2u = 12 cm)",
+            "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_longitudinale("T1", 2.0, 6.0, 1),
+        ),
+        (
+            "marquage/lignes/Tp1-axial-2u-u6.svg",
+            "lignes",
+            "T'1",
+            "Ligne discontinue axiale courte T'1 (1,50 / 5,00 m, largeur 2u = 12 cm)",
+            "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_longitudinale("T'1", 2.0, 6.0, 1),
+        ),
+        (
+            "marquage/lignes/T2-rive-3u-u6.svg",
+            "lignes",
+            "T2",
+            "Ligne discontinue de rive T2 (3,00 / 3,50 m, largeur 3u = 18 cm)",
+            "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_longitudinale("T2", 3.0, 6.0, 1),
+        ),
+        (
+            "marquage/lignes/T2-voie-5u-u6.svg",
+            "lignes",
+            "T2",
+            "Ligne discontinue voie décélération/insertion T2 (3,00 / 3,50 m, largeur 5u = 30 cm)",
+            "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_longitudinale("T2", 5.0, 6.0, 1),
+        ),
+        (
+            "marquage/lignes/T3-axial-2u-u6.svg",
+            "lignes",
+            "T3",
+            "Ligne d'annonce / dissuasion T3 (3,00 / 1,33 m, largeur 2u = 12 cm)",
+            "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_longitudinale("T3", 2.0, 6.0, 1),
+        ),
+        (
+            "marquage/lignes/T3-voie-5u-u6.svg",
+            "lignes",
+            "T3",
+            "Ligne voie spécialisée / bus / cyclable T3 (3,00 / 1,33 m, largeur 5u = 30 cm)",
+            "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud", "enduit_a_froid"],
+            lambda: construire_ligne_longitudinale("T3", 5.0, 6.0, 1),
+        ),
+        (
+            "marquage/lignes/Tp3-rive-3u-u6.svg",
+            "lignes",
+            "T'3",
+            "Ligne de rive approche carrefour / bretelle T'3 (20,00 / 6,00 m, largeur 3u = 18 cm)",
+            "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_longitudinale("T'3", 3.0, 6.0, 1),
+        ),
+        (
+            "marquage/lignes/T4-bau-3u-u6.svg",
+            "lignes",
+            "T4",
+            "Ligne de rive BAU autoroute / 2×2 voies T4 (39,00 / 13,00 m, largeur 3u = 18 cm)",
+            "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+            ["enduit_a_chaud", "peinture"],
+            lambda: construire_ligne_longitudinale("T4", 3.0, 6.0, 1),
+        ),
+        (
+            "marquage/lignes/Tp2-module-2u-u6.svg",
+            "lignes",
+            "T'2",
+            "Module T'2 interruption accès riverains (0,50 / 0,50 m, largeur 2u = 12 cm)",
+            "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_ligne_longitudinale("T'2", 2.0, 6.0, 1),
+        ),
+        (
+            "marquage/lignes/continue-2u-u6.svg",
+            "lignes",
+            "continue",
+            "Ligne continue axiale (module 13,00 m, largeur 2u = 12 cm)",
+            "IISR 7e partie, art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_longitudinale("continue", 2.0, 6.0, 1, 1300.0),
+        ),
+        (
+            "marquage/lignes/continue-3u-u6.svg",
+            "lignes",
+            "continue",
+            "Ligne continue rive / îlot / 3 voies (module 13,00 m, largeur 3u = 18 cm)",
+            "IISR 7e partie, art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_longitudinale("continue", 3.0, 6.0, 1, 1300.0),
+        ),
+        (
+            "marquage/lignes/mixte-continue-T1-2u-u6.svg",
+            "lignes",
+            "mixte T1",
+            "Ligne mixte continue + T1 (largeurs 2u, espace 2u, période 13,00 m)",
+            "IISR 7e partie, art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_mixte("T1", 2.0, 6.0, 2.0, 1, False),
+        ),
+        (
+            "marquage/lignes/mixte-continue-T3-2u-u6.svg",
+            "lignes",
+            "mixte T3",
+            "Ligne mixte continue + T3 (largeurs 2u, espace 2u, 3 périodes = 12,99 m)",
+            "IISR 7e partie, art. 113-2 (p. 8)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_mixte("T3", 2.0, 6.0, 2.0, 3, False),
+        ),
     ]
 
     entrees = []
@@ -774,9 +952,40 @@ def main() -> int:
     p_insc.add_argument("--aspect", choices=["brut", "peinture", "thermocolle"], default="brut")
     p_insc.add_argument("-o", "--sortie", required=True)
 
+    p_ligne = sub.add_parser("ligne", help="Génère un module répétable de ligne longitudinale (T1..T4, continue, mixte).")
+    p_ligne.add_argument(
+        "--type",
+        required=True,
+        choices=["T1", "T'1", "T2", "T'2", "T3", "T'3", "T4", "continue", "mixte-T1", "mixte-T3"],
+    )
+    p_ligne.add_argument("--u-cm", type=float, default=6.0, help="Largeur unité u en cm (3, 5, 6 ou 7,5).")
+    p_ligne.add_argument("--mult-u", type=float, default=2.0, help="Multiplicateur de largeur (2, 3 ou 5).")
+    p_ligne.add_argument("--periodes", type=int, default=1, help="Nombre de périodes à générer.")
+    p_ligne.add_argument("--longueur-m", type=float, default=13.0, help="Longueur en m (pour --type continue).")
+    p_ligne.add_argument("--discontinue-gauche", action="store_true", help="Pour les lignes mixtes : discontinue à gauche.")
+    p_ligne.add_argument("--aspect", choices=["brut", "peinture", "thermocolle"], default="brut")
+    p_ligne.add_argument("-o", "--sortie", required=True)
+
     args = parser.parse_args()
     if args.commande == "lot":
         return generer_lot()
+
+    if args.commande == "ligne":
+        if args.type.startswith("mixte-"):
+            mod_disc = args.type.split("-", 1)[1]
+            corps, w, h = construire_ligne_mixte(
+                mod_disc, args.mult_u, args.u_cm, 2.0, args.periodes, args.discontinue_gauche
+            )
+            titre = f"Ligne mixte continue + {mod_disc} ({_fmt(args.mult_u)}u, u={_fmt(args.u_cm)} cm)"
+        else:
+            corps, w, h = construire_ligne_longitudinale(
+                args.type, args.mult_u, args.u_cm, args.periodes, args.longueur_m * 100.0
+            )
+            titre = f"Ligne {args.type} ({_fmt(args.mult_u)}u, u={_fmt(args.u_cm)} cm)"
+        svg = _emballer_svg(corps, w, h, titre, f"IISR 7e partie, art. 113-1/113-2 (aspect : {args.aspect}).", aspect=args.aspect)
+        Path(args.sortie).write_text(svg, encoding="utf-8")
+        print(f"Écrit : {args.sortie} ({_fmt(w)}×{_fmt(h)} cm, aspect={args.aspect})")
+        return 0
 
     if args.commande == "fleche":
         echelle = (4.0 / 3.0) if (args.autoroute and args.type.startswith(("B2", "B3"))) else 1.0

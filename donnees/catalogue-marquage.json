@@ -4,7 +4,7 @@
   "unite": "1 unité SVG = 1 cm",
   "sens_circulation": "vers le haut (-y)",
   "materiaux_reference": "donnees/materiaux-marquage.json",
-  "nombre_motifs": 22,
+  "nombre_motifs": 35,
   "motifs": [
     {
       "chemin": "marquage/fleches/B1-rabattement-droite.svg",
@@ -320,6 +320,189 @@
         "peinture"
       ],
       "sha256": "2b9f15c2d21d4f85674f81bca4bae385937b9ee16e2b1f0388b463dab90ab592"
+    },
+    {
+      "chemin": "marquage/lignes/T1-axial-2u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "T1",
+      "designation": "Ligne discontinue axiale T1 (3,00 / 10,00 m, largeur 2u = 12 cm)",
+      "largeur_m": 0.12,
+      "hauteur_m": 13.0,
+      "source_iisr": "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "8f1b7bf16584d7f8e4dfc9c61136505e8d7fa66f081ff6eeb3b790fee414a11f"
+    },
+    {
+      "chemin": "marquage/lignes/Tp1-axial-2u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "T'1",
+      "designation": "Ligne discontinue axiale courte T'1 (1,50 / 5,00 m, largeur 2u = 12 cm)",
+      "largeur_m": 0.12,
+      "hauteur_m": 6.5,
+      "source_iisr": "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "c72003a10012d84df5f8c8736289779df47b31e6402d39891896ecb7b673127c"
+    },
+    {
+      "chemin": "marquage/lignes/T2-rive-3u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "T2",
+      "designation": "Ligne discontinue de rive T2 (3,00 / 3,50 m, largeur 3u = 18 cm)",
+      "largeur_m": 0.18,
+      "hauteur_m": 6.5,
+      "source_iisr": "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "6dd30a23babe664679822e8c2f646c2db9eb486120d8feb8fa2c23410aa0dace"
+    },
+    {
+      "chemin": "marquage/lignes/T2-voie-5u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "T2",
+      "designation": "Ligne discontinue voie décélération/insertion T2 (3,00 / 3,50 m, largeur 5u = 30 cm)",
+      "largeur_m": 0.3,
+      "hauteur_m": 6.5,
+      "source_iisr": "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "2c0651ca799b972f29fadc96ffdd130178bd7d52837e50af0a53ef3ded506fe6"
+    },
+    {
+      "chemin": "marquage/lignes/T3-axial-2u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "T3",
+      "designation": "Ligne d'annonce / dissuasion T3 (3,00 / 1,33 m, largeur 2u = 12 cm)",
+      "largeur_m": 0.12,
+      "hauteur_m": 4.33,
+      "source_iisr": "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "b93a260677c82944119213734581b86175c78ce8140faf45bd535432fb720722"
+    },
+    {
+      "chemin": "marquage/lignes/T3-voie-5u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "T3",
+      "designation": "Ligne voie spécialisée / bus / cyclable T3 (3,00 / 1,33 m, largeur 5u = 30 cm)",
+      "largeur_m": 0.3,
+      "hauteur_m": 4.33,
+      "source_iisr": "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud",
+        "enduit_a_froid"
+      ],
+      "sha256": "9ff0f53b10f5f5506d897e1aa2b190f45da45ed4b2910cecadeaaf93cd8e716e"
+    },
+    {
+      "chemin": "marquage/lignes/Tp3-rive-3u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "T'3",
+      "designation": "Ligne de rive approche carrefour / bretelle T'3 (20,00 / 6,00 m, largeur 3u = 18 cm)",
+      "largeur_m": 0.18,
+      "hauteur_m": 26.0,
+      "source_iisr": "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "f2592f016d664a4b8c9bc3ea7ade14c5b8c70a9164b0460ea45301db2850319d"
+    },
+    {
+      "chemin": "marquage/lignes/T4-bau-3u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "T4",
+      "designation": "Ligne de rive BAU autoroute / 2×2 voies T4 (39,00 / 13,00 m, largeur 3u = 18 cm)",
+      "largeur_m": 0.18,
+      "hauteur_m": 52.0,
+      "source_iisr": "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "enduit_a_chaud",
+        "peinture"
+      ],
+      "sha256": "bbbdefc62738053a4f0039d383eb28c68d0b3c713f24ebed1a065e50b43f49cf"
+    },
+    {
+      "chemin": "marquage/lignes/Tp2-module-2u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "T'2",
+      "designation": "Module T'2 interruption accès riverains (0,50 / 0,50 m, largeur 2u = 12 cm)",
+      "largeur_m": 0.12,
+      "hauteur_m": 1.0,
+      "source_iisr": "IISR 7e partie, art. 113-1 § B (p. 6) et art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "34d9d3181eb22934b8f04b86473ff5b2f9b4ef9b87b7ea1d534b8c5c4db51541"
+    },
+    {
+      "chemin": "marquage/lignes/continue-2u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "continue",
+      "designation": "Ligne continue axiale (module 13,00 m, largeur 2u = 12 cm)",
+      "largeur_m": 0.12,
+      "hauteur_m": 13.0,
+      "source_iisr": "IISR 7e partie, art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "035f1347cb1ed9daa63fa7e250d5b39144c8044b00f0c618dbcac44fdec7b1d6"
+    },
+    {
+      "chemin": "marquage/lignes/continue-3u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "continue",
+      "designation": "Ligne continue rive / îlot / 3 voies (module 13,00 m, largeur 3u = 18 cm)",
+      "largeur_m": 0.18,
+      "hauteur_m": 13.0,
+      "source_iisr": "IISR 7e partie, art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "c8c4705de2201ff236c0257fbaf3f79f3d0691075e70bb067a2a678f81700c60"
+    },
+    {
+      "chemin": "marquage/lignes/mixte-continue-T1-2u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "mixte T1",
+      "designation": "Ligne mixte continue + T1 (largeurs 2u, espace 2u, période 13,00 m)",
+      "largeur_m": 0.36,
+      "hauteur_m": 13.0,
+      "source_iisr": "IISR 7e partie, art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "d2fa9a3bde696c5265290c5333905d6e7b5d94118dc71acc188bec6a08b6e4ec"
+    },
+    {
+      "chemin": "marquage/lignes/mixte-continue-T3-2u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "mixte T3",
+      "designation": "Ligne mixte continue + T3 (largeurs 2u, espace 2u, 3 périodes = 12,99 m)",
+      "largeur_m": 0.36,
+      "hauteur_m": 12.99,
+      "source_iisr": "IISR 7e partie, art. 113-2 (p. 8)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "f76f1535e4188a2dd3e639a2e9cfb483625f6b9fa1e484d3bb69b4dd36442872"
     }
   ]
 }
