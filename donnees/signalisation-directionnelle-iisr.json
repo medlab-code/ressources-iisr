@@ -234,6 +234,40 @@
     "cartouches": "Aucun.",
     "disposition": "Un seul registre : texte à gauche, flèche oblique de 2,5 Hc à droite. Sortie à droite seulement (aucun modèle à gauche)."
   },
+  "panneaux_d41": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § D ; IISR-5 art. 83-4 et annexe 11, p. 98 ; art. 99-4 (cartouches)",
+    "panneaux": {
+      "D41a": "Présignalisation de sortie numérotée ; registre de tête blanc avec symbole de sortie et distance, Hb 250 mm.",
+      "D41b": "Présignalisation de sortie non numérotée ; registre de tête blanc avec encart et distance, Hb 100 mm.",
+      "D41c": "Présignalisation de bifurcation autoroutière ; registres bleus seulement, Hb 250 mm."
+    },
+    "fonds_admis": {
+      "D41a": [
+        "bleu",
+        "vert",
+        "blanc"
+      ],
+      "D41b": [
+        "bleu",
+        "vert",
+        "blanc"
+      ],
+      "D41c": [
+        "bleu"
+      ]
+    },
+    "distances": "Dans le registre de tête seulement, facultative (« peut comporter »), en italique L4 à la hauteur Hc.",
+    "cartouches": "Aucun cartouche posé. En encart dans le registre de tête des D41b et D41c : E41, E42, E43, E44, E47, E41 jamais seul.",
+    "registres_complementaires": "Dénomination en italique sur fond blanc (D41a, D41b), au-dessus des mentions ; aire en italique sur fond bleu, sous tous les autres.",
+    "disposition": "Symbole de sortie ou encarts à gauche, distance à droite ; au moins 1,0 Hc entre les deux.",
+    "non_pris_en_charge": "Registre jaune (itinéraire S, symbole SU1).",
+    "sortie_a_gauche": "Même disposition avec SE2c, sans modèle officiel.",
+    "mentions_max": {
+      "par_couleur": 4,
+      "plusieurs_couleurs": 6
+    }
+  },
   "panneaux_da30": {
     "statut": "reglementaire_iisr",
     "sources": "ARRETE-1967 art. 5-3 § C ; IISR-5 art. 83-3, annexe 10, p. 97",
@@ -262,6 +296,53 @@
     "denomination": "Da31a, b, d et e : en italique sur fond blanc, juste au-dessus du registre des flèches.",
     "cartouches": "Da31 : E41 à E44, E46 ou E47, E41 jamais seul ; attendus sur Da31b, c, e et f sauf en agglomération, facultatifs sur Da31a et d. Aucun sur Da32.",
     "disposition": "Mentions centrées ; flèches dans le registre inférieur, entraxe 7,5 Hc ; symbole de sortie à gauche des flèches. Sortie à gauche sans modèle officiel."
+  },
+  "panneaux_da40": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § E ; IISR-5 art. 83-5 et annexe 12, p. 100 ; art. 99-4 (cartouches)",
+    "panneaux": {
+      "Da41a": "Comme Da31a, avec une distance dans le registre inférieur.",
+      "Da41b": "Comme Da31b, avec une distance dans le registre inférieur.",
+      "Da41c": "Comme Da31c, avec une distance dans le registre inférieur.",
+      "Da41d": "Comme Da31d, avec une distance dans le registre inférieur.",
+      "Da41e": "Comme Da31e, avec une distance dans le registre inférieur.",
+      "Da41f": "Comme Da31f, avec une distance dans le registre inférieur."
+    },
+    "fonds_admis": {
+      "Da41a": [
+        "bleu",
+        "vert",
+        "blanc"
+      ],
+      "Da41b": [
+        "bleu",
+        "vert",
+        "blanc"
+      ],
+      "Da41c": [
+        "bleu"
+      ],
+      "Da41d": [
+        "bleu",
+        "vert",
+        "blanc"
+      ],
+      "Da41e": [
+        "bleu",
+        "vert",
+        "blanc"
+      ],
+      "Da41f": [
+        "bleu"
+      ]
+    },
+    "distances": "Obligatoire ; italique L4, une gamme sous le Hc du registre inférieur, ligne de base au bas des flèches.",
+    "numero_de_sortie": "Obligatoire sur Da41a et Da41d, interdit ailleurs.",
+    "denomination": "Da41a, b, d et e : en italique sur fond blanc, juste au-dessus du registre des flèches.",
+    "cartouches": "E41 à E44, E46 ou E47, E41 jamais seul ; attendus sur Da41b, c, e et f sauf en agglomération, facultatifs sur Da41a ; E46 seulement sur Da41d.",
+    "disposition": "Une flèche : distance à droite (à gauche si sortie à gauche). Plusieurs flèches : distance entre les deux flèches du milieu, ou juste à droite du milieu (à gauche si sortie à gauche), avec 0,5 Hc de chaque côté.",
+    "non_pris_en_charge": "Registre bleu « aire de … » (IISR-5, art. 84-2) : place non précisée quand le registre inférieur porte les flèches.",
+    "sortie_a_gauche": "Disposition en miroir avec SE2c, sans modèle officiel."
   },
   "panneaux_d60": {
     "statut": "reglementaire_iisr",

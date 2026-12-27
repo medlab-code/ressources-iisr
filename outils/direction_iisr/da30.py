@@ -1,8 +1,12 @@
 # SPDX-FileCopyrightText: 2026 Cédric COCHART
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Panneaux d'affectation de voie Da31a à Da31f, Da32a et Da32b.
+"""Panneaux d'affectation de voie Da31a à Da31f, Da32a et Da32b, et leur présignalisation Da41a à Da41f.
 
-Arrêté du 24/11/1967, art. 5-3 § C ; IISR-5, art. 83-3, annexe 10 (p. 97).
+Da31 et Da32 : arrêté du 24/11/1967, art. 5-3 § C ; IISR-5, art. 83-3, annexe 10 (p. 97).
+Da41 : arrêté du 24/11/1967, art. 5-3 § E ; IISR-5, art. 83-5, annexe 12 (p. 100).
+
+Un Da41 est le Da31 de même lettre avec, en plus, une distance dans le registre inférieur : à côté de
+la flèche s'il n'y en a qu'une, sinon entre deux flèches.
 
 De haut en bas : cartouches posés, registres de mentions, dénomination, puis registre inférieur qui
 porte les mentions, les flèches d'affectation et le symbole de sortie. La flèche verticale est celle
@@ -18,6 +22,7 @@ import sys
 from .cartouches import dessiner_rangee_cartouches, detecter_type_cartouche
 from .constantes import ORDRE_COULEURS, STYLES_FOND, UNITES_PAR_MM_REEL
 from .d31 import registre_italique
+from .d41 import dessiner_distance, mesurer_distance
 from .d32 import registre_aire
 from .d60 import (
     DIMENSIONS_FLECHES_D62,
@@ -48,7 +53,11 @@ TYPES_DA31: dict[str, dict] = {
 }  # fmt: skip
 TYPES_DA32: dict[str, dict] = {"Da32a": {"fond": "blanc", "hb": 100.0}, "Da32b": {"fond": "bleu", "hb": 250.0}}
 CARTOUCHES_DA31 = ("E41", "E42", "E43", "E44", "E46", "E47")
+TYPES_DA41: dict[str, dict] = {type_iisr.replace("Da3", "Da4"): regles for type_iisr, regles in TYPES_DA31.items()}
+# L'arrêté exclut les cartouches sur le Da41d, l'IISR (art. 99-4) y admet le E46.
+CARTOUCHES_DA41 = {type_iisr: CARTOUCHES_DA31 for type_iisr in TYPES_DA41} | {"Da41d": ("E46",)}
 REFERENCE = "arrêté du 24/11/1967, art. 5-3 § C ; IISR-5, art. 83-3, annexe 10 (p. 97)"
+REFERENCE_DA41 = "arrêté du 24/11/1967, art. 5-3 § E ; IISR-5, art. 83-5, annexe 12 (p. 100)"
 ENTRAXE_FLECHES_DA = 7.5  # entre axes de flèches voisines (en multiples du plus grand Hc)
 
 # Flèche coudée relevée sur `DA31D.svg`, `DA31E.svg` et `DA31F.svg` (en multiples de Hc), pointe à droite.
@@ -66,14 +75,16 @@ def _chemin_fleche(x: float, y: float, hc_u: float, sens: str) -> str:
     return "M " + " L ".join(f"{x + u * hc_u:.1f},{y + v * hc_u:.1f}" for u, v in points) + " Z"
 
 
-def _controler_cartouches(type_iisr: str, cartouches: list[str]) -> None:
+def _controler_cartouches(
+    type_iisr: str, cartouches: list[str], admis: tuple[str, ...], attendu: bool, reference: str
+) -> None:
     codes = [detecter_type_cartouche(c) for c in cartouches]
     for numero, code in zip(cartouches, codes):
-        if code not in CARTOUCHES_DA31:
-            raise ValueError(f"{type_iisr} : cartouche {code} ({numero}) non admis ({REFERENCE}).")
+        if code not in admis:
+            raise ValueError(f"{type_iisr} : cartouche {code} ({numero}) non admis ({reference}).")
     if codes and set(codes) == {"E41"}:
         raise ValueError(f"{type_iisr} : le cartouche E41 ne peut pas être utilisé seul (IISR-5, art. 99-4).")
-    if not codes and TYPES_DA31[type_iisr]["cartouche_attendu"]:
+    if not codes and attendu:
         print(
             f"Attention : un {type_iisr} est surmonté d'un cartouche, sauf en agglomération (IISR-5, art. 99-4).",
             file=sys.stderr,
@@ -91,6 +102,7 @@ def _composer(
     entraxe_mm: float | None,
     gauche: bool,
     ajuste: bool,
+    distance: str | None = None,
 ) -> tuple[str, dict]:
     """Compose le panneau ; le dernier registre porte les flèches et peut être sans mention."""
     if nb_fleches < 1:
@@ -120,6 +132,19 @@ def _composer(
     entraxe_u = ENTRAXE_FLECHES_DA * hc_max_u if entraxe_mm is None else entraxe_mm * UNITES_PAR_MM_REEL
     if nb_fleches > 1 and entraxe_u < (fleche_w + 0.5) * hc_u:
         raise ValueError(f"{type_iisr} : entraxe trop faible, les flèches se toucheraient.")
+    mesure_dist = None
+    if distance is not None:
+        mesure_dist = mesurer_distance(type_iisr, distance, reg_bas.fond, gamme_inferieure(bas["hc_mm"]))
+        polices.update(mesure_dist["polices"])
+        # Entre deux flèches, il faut 0,5 Hc de chaque côté de la distance.
+        entraxe_mini = (fleche_w + 1.0) * hc_u + mesure_dist["w"]
+        if nb_fleches > 1 and entraxe_u < entraxe_mini - 0.01:
+            if entraxe_mm is not None:
+                raise ValueError(
+                    f"{type_iisr} : entraxe trop faible pour la distance "
+                    f"(au moins {entraxe_mini / UNITES_PAR_MM_REEL:.0f} mm)."
+                )
+            entraxe_u = entraxe_mini
     w_groupe = fleche_w * hc_u + (nb_fleches - 1) * entraxe_u
     w_total = max(*(i["w_min"] for i in infos), 2.0 * ep + hc_u + w_groupe)
 
@@ -127,8 +152,12 @@ def _composer(
     if sortie is not None:
         symbole = mesurer_sortie(sortie, hb_mm)
         polices.update(symbole["polices"])
-        # Le groupe de flèches reste centré : le symbole compte des deux côtés.
-        w_total = max(w_total, 2.0 * (ep + hc_u + symbole["w"]) + w_groupe)
+    # Le groupe de flèches reste centré : le symbole, ou la distance d'une flèche seule, compte des deux côtés.
+    w_cote = symbole["w"] if symbole else 0.0
+    if mesure_dist and nb_fleches == 1:
+        w_cote = max(w_cote, mesure_dist["w"])
+    if w_cote:
+        w_total = max(w_total, 2.0 * (ep + hc_u + w_cote) + w_groupe)
 
     if cartouches:
         hc_cart_mm = gamme_inferieure(hc_max_mm)
@@ -167,6 +196,14 @@ def _composer(
     if symbole:
         x = w_total - ep - 0.5 * hc_u - symbole["w"] if gauche else ep + 0.5 * hc_u
         balises.extend(dessiner_sortie(symbole, x, y_bas_fleches - symbole["h"], gauche))
+    if mesure_dist:
+        if nb_fleches == 1:
+            x = ep + 0.5 * hc_u if gauche else w_total - ep - 0.5 * hc_u - mesure_dist["w"]
+        else:
+            # Intervalle du milieu ; avec un nombre impair, celui à droite du milieu (à gauche si sortie à gauche).
+            rang = nb_fleches // 2 - (1 if nb_fleches % 2 == 0 or gauche else 0)
+            x = x_axe + (rang + 0.5) * entraxe_u - mesure_dist["w"] / 2.0
+        balises.append(dessiner_distance(mesure_dist, reg_bas.fond, x, y_bas_fleches))
 
     larg_mm = w_total / UNITES_PAR_MM_REEL
     haut_mm = y_cur / UNITES_PAR_MM_REEL
@@ -179,6 +216,47 @@ def _composer(
         "dimensions_panneaux_mm": dimensions_panneaux([(w_total, i["h_reg"]) for i in infos]),
     }
     return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
+def _generer_mentions(
+    type_iisr: str,
+    regles: dict,
+    cartouches_admis: tuple[str, ...],
+    reference: str,
+    registres: list[RegistreD60],
+    hb_mm: float | None,
+    sortie: str | None,
+    cartouches: list[str] | None,
+    denomination: str | None,
+    nb_fleches: int,
+    entraxe_mm: float | None,
+    cote: str,
+    ajuste: bool,
+    distance: str | None = None,
+) -> tuple[str, dict]:
+    """Partie commune aux Da31 et Da41 : contrôles, registre inférieur et dénomination."""
+    cartouches = cartouches or []
+    if cote not in ("droite", "gauche"):
+        raise ValueError(f"{type_iisr} : côté inconnu {cote!r} (droite ou gauche).")
+    if regles["numero"] and sortie is None:
+        raise ValueError(f"{type_iisr} : le numéro de sortie est obligatoire ({reference}).")
+    if not regles["numero"] and sortie is not None:
+        raise ValueError(f"{type_iisr} : ce panneau ne porte pas de numéro de sortie ({reference}).")
+    if denomination is not None and not regles["denomination"]:
+        raise ValueError(f"{type_iisr} : pas de registre de dénomination ({reference}).")
+    controler_registres(type_iisr, registres, regles["fonds"], distances=False)
+    _controler_cartouches(type_iisr, cartouches, cartouches_admis, regles["cartouche_attendu"], reference)
+
+    hb_mm = regles["hb"] if hb_mm is None else hb_mm
+    empiles = sorted(registres, key=lambda r: ORDRE_COULEURS[r.fond])
+    if empiles[-1].fond != regles["bas"]:
+        empiles.append(RegistreD60(regles["bas"], []))
+    if denomination is not None:
+        empiles.insert(-1, registre_italique(type_iisr, "blanc", denomination, reference))
+    return _composer(
+        type_iisr, empiles, regles["fleche"], hb_mm, sortie, cartouches, nb_fleches, entraxe_mm,
+        cote == "gauche", ajuste, distance,
+    )  # fmt: skip
 
 
 def generer_da31(
@@ -198,28 +276,31 @@ def generer_da31(
     Pour Da31a, b, d et e, un registre inférieur blanc sans mention est ajouté si aucun registre blanc
     n'est donné. La sortie à gauche (`cote="gauche"`) n'a pas de modèle officiel.
     """
-    regles = TYPES_DA31[type_iisr]
-    cartouches = cartouches or []
-    if cote not in ("droite", "gauche"):
-        raise ValueError(f"{type_iisr} : côté inconnu {cote!r} (droite ou gauche).")
-    if regles["numero"] and sortie is None:
-        raise ValueError(f"{type_iisr} : le numéro de sortie est obligatoire ({REFERENCE}).")
-    if not regles["numero"] and sortie is not None:
-        raise ValueError(f"{type_iisr} : ce panneau ne porte pas de numéro de sortie ({REFERENCE}).")
-    if denomination is not None and not regles["denomination"]:
-        raise ValueError(f"{type_iisr} : pas de registre de dénomination ({REFERENCE}).")
-    controler_registres(type_iisr, registres, regles["fonds"], distances=False)
-    _controler_cartouches(type_iisr, cartouches)
+    return _generer_mentions(
+        type_iisr, TYPES_DA31[type_iisr], CARTOUCHES_DA31, REFERENCE, registres, hb_mm, sortie,
+        cartouches, denomination, nb_fleches, entraxe_mm, cote, ajuste,
+    )  # fmt: skip
 
-    hb_mm = regles["hb"] if hb_mm is None else hb_mm
-    empiles = sorted(registres, key=lambda r: ORDRE_COULEURS[r.fond])
-    if empiles[-1].fond != regles["bas"]:
-        empiles.append(RegistreD60(regles["bas"], []))
-    if denomination is not None:
-        empiles.insert(-1, registre_italique(type_iisr, "blanc", denomination, REFERENCE))
-    return _composer(
-        type_iisr, empiles, regles["fleche"], hb_mm, sortie, cartouches, nb_fleches, entraxe_mm,
-        cote == "gauche", ajuste,
+
+def generer_da41(
+    type_iisr: str,
+    registres: list[RegistreD60],
+    hb_mm: float | None = None,
+    distance: str | None = None,
+    sortie: str | None = None,
+    cartouches: list[str] | None = None,
+    denomination: str | None = None,
+    nb_fleches: int = 1,
+    entraxe_mm: float | None = None,
+    cote: str = "droite",
+    ajuste: bool = False,
+) -> tuple[str, dict]:
+    """Génère un panneau Da41a à Da41f : le Da31 de même lettre avec une `distance` (« 600 m », « 2 km »)."""
+    if distance is None:
+        raise ValueError(f"{type_iisr} : la distance est obligatoire ({REFERENCE_DA41}).")
+    return _generer_mentions(
+        type_iisr, TYPES_DA41[type_iisr], CARTOUCHES_DA41[type_iisr], REFERENCE_DA41, registres, hb_mm, sortie,
+        cartouches, denomination, nb_fleches, entraxe_mm, cote, ajuste, distance,
     )  # fmt: skip
 
 

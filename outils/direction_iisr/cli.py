@@ -12,10 +12,11 @@ from .constantes import ORDRE_COULEURS
 from .d21 import LameD21, generer_d21_ensemble
 from .d31 import TYPES_D31, generer_d31
 from .d32 import TYPES_D32, generer_d32
+from .d41 import TYPES_D41, generer_d41
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
 from .d60 import TYPES_D60, RegistreD60, generer_d60
-from .da30 import TYPES_DA31, TYPES_DA32, generer_da31, generer_da32
+from .da30 import TYPES_DA31, TYPES_DA32, TYPES_DA41, generer_da31, generer_da32, generer_da41
 from .eb import generer_eb
 from .localisation import TYPES_E34, generer_e30, generer_e33, generer_e34, generer_e36
 from .lot import produire_lot_defaut
@@ -138,10 +139,29 @@ def main() -> int:
         p_d32.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d32.add_argument("-o", "--sortie", type=Path, required=True)
 
-    for type_da31, regles in TYPES_DA31.items():
+    for type_d41, regles in TYPES_D41.items():
+        p_d41 = sub.add_parser(type_d41.lower(), help=f"Présignalisation {type_d41}.")
+        p_d41.set_defaults(type_d41=type_d41)
+        p_d41.add_argument("--hb", type=float, default=regles["hb"])
+        p_d41.add_argument("--distance", help="Distance (« 1000 m », « 1,5 km »).")
+        if regles["numero"]:
+            p_d41.add_argument("--sortie-numero", required=True, help="Numéro de la sortie (« 19 », « 40b »).")
+            p_d41.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
+        if regles["encarts"]:
+            p_d41.add_argument("--encart", action="append", default=[], help="Route en encart (E41 à E44, E47).")
+        p_d41.add_argument("--registre", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
+        if regles["denomination"]:
+            p_d41.add_argument("--denomination", help="Dénomination de la sortie, en italique sur fond blanc.")
+        p_d41.add_argument("--aire", help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
+        p_d41.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_d41.add_argument("-o", "--sortie", type=Path, required=True)
+
+    for type_da31, regles in {**TYPES_DA31, **TYPES_DA41}.items():
         p_da31 = sub.add_parser(type_da31.lower(), help=f"Affectation de voie {type_da31}.")
         p_da31.set_defaults(type_da31=type_da31)
         p_da31.add_argument("--hb", type=float, default=regles["hb"])
+        if type_da31 in TYPES_DA41:
+            p_da31.add_argument("--distance", required=True, help="Distance (« 600 m », « 1,5 km »).")
         if regles["numero"]:
             p_da31.add_argument("--sortie-numero", required=True, help="Numéro de la sortie (« 19 », « 40b »).")
         p_da31.add_argument("--cartouche", action="append", default=[])
@@ -220,7 +240,7 @@ def main() -> int:
         p_eb.add_argument("--hb", type=float, default=100.0)
         p_eb.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 59 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 68 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -249,11 +269,27 @@ def main() -> int:
         )
     elif hasattr(args, "type_d32"):
         svg, _ = generer_d32(args.type_d32, args.texte, args.hb, args.ajuste)
+    elif hasattr(args, "type_d41"):
+        svg, _ = generer_d41(
+            args.type_d41,
+            [_parser_registre_d60_cli(s) for s in args.registre],
+            args.hb,
+            args.distance,
+            getattr(args, "sortie_numero", None),
+            getattr(args, "encart", None),
+            getattr(args, "denomination", None),
+            args.aire,
+            getattr(args, "cote", "droite"),
+            args.ajuste,
+        )
     elif hasattr(args, "type_da31"):
-        svg, _ = generer_da31(
+        distance = [args.distance] if args.type_da31 in TYPES_DA41 else []
+        generer = generer_da41 if distance else generer_da31
+        svg, _ = generer(
             args.type_da31,
             [_parser_registre_d60_cli(s) for s in args.registre],
             args.hb,
+            *distance,
             getattr(args, "sortie_numero", None),
             args.cartouche,
             getattr(args, "denomination", None),

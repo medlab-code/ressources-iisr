@@ -15,10 +15,11 @@ from .constantes import MM_REEL_PAR_MM_SVG, RACINE
 from .d21 import LameD21, generer_d21_ensemble
 from .d31 import generer_d31
 from .d32 import generer_d32
+from .d41 import generer_d41
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
 from .d60 import RegistreD60, generer_d60
-from .da30 import generer_da31, generer_da32
+from .da30 import generer_da31, generer_da32, generer_da41
 from .eb import generer_eb
 from .localisation import generer_e30, generer_e33, generer_e34, generer_e36
 from .trace import ecrire_svg
@@ -27,7 +28,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 59 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 68 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -258,6 +259,32 @@ def produire_lot_defaut() -> None:
         cmd = f'{type_da32.lower()} "' + texte.replace("\n", "\\n") + f'" --hb {hb:g}'
         taches.append((code, "da30", f"direction/da30/{code}.svg", cmd, generer_da32(type_da32, texte, hb)))
 
+    # Présignalisation D41a à D41c (3)
+    exemples_d41: list[tuple[str, str, float, str, str | None, list[str], list[RegistreD60]]] = [
+        ("D41a_Nuits", "D41a", 250.0, "1000 m", "1", [], [RegistreD60("blanc", ["NUITS S^T GEORGES"])]),
+        ("D41b_D974", "D41b", 100.0, "800 m", None, ["D 974"],
+         [RegistreD60("vert", ["LANGRES"]), RegistreD60("blanc", ["NORGES LA VILLE"])]),
+        ("D41c_A6", "D41c", 250.0, "1000 m", None, ["A 6"],
+         [RegistreD60("bleu", ["PARIS"]), RegistreD60("bleu", ["AUXERRE"])]),
+    ]  # fmt: skip
+    for code, type_d41, hb, distance, numero, encarts, regs in exemples_d41:
+        cmd = f'{type_d41.lower()} --hb {hb:g} --distance "{distance}"' + (f" --sortie-numero {numero}" if numero else "")
+        cmd += "".join(f' --encart "{e}"' for e in encarts)
+        cmd += "".join(f' --registre "{r.fond}:' + "\\n".join(r.mentions) + '"' for r in regs)
+        svg_meta = generer_d41(type_d41, regs, hb, distance, numero, encarts)
+        taches.append((code, "d41", f"direction/d41/{code}.svg", cmd, svg_meta))
+
+    # Présignalisation d'affectation de voie Da41a à Da41f (6) : contenus des Da31 ci-dessus.
+    distances_da41 = ("600 m", "300 m", "500 m", "200 m", "200 m", "250 m")
+    for (code_da31, type_da31, hb, numero, carts, regs, nb), distance in zip(exemples_da31, distances_da41):
+        code, type_da41 = code_da31.replace("Da3", "Da4"), type_da31.replace("Da3", "Da4")
+        cmd = f'{type_da41.lower()} --hb {hb:g} --distance "{distance}"' + (f" --sortie-numero {numero}" if numero else "")
+        cmd += "".join(f' --cartouche "{c}"' for c in carts)
+        cmd += "".join(f' --registre "{r.fond}:' + "\\n".join(r.mentions) + '"' for r in regs)
+        cmd += f" --fleches {nb}"
+        svg_meta = generer_da41(type_da41, regs, hb, distance, numero, carts, nb_fleches=nb)
+        taches.append((code, "da41", f"direction/da41/{code}.svg", cmd, svg_meta))
+
     # Panneaux de localisation E31 / E32 (6)
     exemples_e30: list[tuple[str, str, list[str], str | None]] = [
         ("E31_combe_Lavaux", "E31", ["combe Lavaux"], None),
@@ -349,7 +376,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",

@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 59,
+  "nombre_panneaux": 68,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -646,6 +646,136 @@
         [
           5500.0,
           1200.0
+        ]
+      ]
+    },
+    {
+      "code": "D41a_Nuits",
+      "famille": "d41",
+      "type_iisr": "D41a",
+      "chemin": "direction/d41/D41a_Nuits.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 313.5,
+      "dimensions_reelles_mm": [
+        3900.0,
+        1567.5
+      ],
+      "viewbox": "0 0 78000.0 31350.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d41a --hb 250 --distance \"1000 m\" --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\"",
+      "taille_octets": 31712,
+      "sha256": "19719516c187669355e2ee9419a76ebdf6d08900c8bc718c6dad428768cf1d98",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          900.0
+        ],
+        [
+          3900.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "D41b_D974",
+      "famille": "d41",
+      "type_iisr": "D41b",
+      "chemin": "direction/d41/D41b_D974.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 173.5,
+      "dimensions_reelles_mm": [
+        1600.0,
+        867.5
+      ],
+      "viewbox": "0 0 32000.0 17350.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "d41b --hb 100 --distance \"800 m\" --encart \"D 974\" --registre \"vert:LANGRES\" --registre \"blanc:NORGES LA VILLE\"",
+      "taille_octets": 36378,
+      "sha256": "4bf356973b5827ce76fadd2d061e7e8418a59a6bd80b3bd6951b061e96007601",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          250.0
+        ],
+        [
+          1600.0,
+          300.0
+        ],
+        [
+          1600.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "code": "D41c_A6",
+      "famille": "d41",
+      "type_iisr": "D41c",
+      "chemin": "direction/d41/D41c_A6.svg",
+      "largeur_mm_svg": 600.0,
+      "hauteur_mm_svg": 484.56,
+      "dimensions_reelles_mm": [
+        3000.0,
+        2422.8
+      ],
+      "viewbox": "0 0 60000.0 48456.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d41c --hb 250 --distance \"1000 m\" --encart \"A 6\" --registre \"bleu:PARIS\" --registre \"bleu:AUXERRE\"",
+      "taille_octets": 30878,
+      "sha256": "4b0b351508c02776b78ea3217650ac16ae668a6f49502467f03667d2ab609fe0",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3000.0,
+          750.0
+        ],
+        [
+          3000.0,
+          750.0
+        ],
+        [
+          3000.0,
+          750.0
         ]
       ]
     },
@@ -1370,6 +1500,239 @@
         [
           4400.0,
           2200.0
+        ]
+      ]
+    },
+    {
+      "code": "Da41a_Nuits",
+      "famille": "da41",
+      "type_iisr": "Da41a",
+      "chemin": "direction/da41/Da41a_Nuits.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 260.0,
+      "dimensions_reelles_mm": [
+        3900.0,
+        1300.0
+      ],
+      "viewbox": "0 0 78000.0 26000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "da41a --hb 250 --distance \"600 m\" --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --fleches 1",
+      "taille_octets": 31212,
+      "sha256": "f7ba37a2572161e3e43663ab168e080512f5251425eeb1f03de8fbd12b2b7eb1",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          1300.0
+        ]
+      ]
+    },
+    {
+      "code": "Da41b_D974",
+      "famille": "da41",
+      "type_iisr": "Da41b",
+      "chemin": "direction/da41/Da41b_D974.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 225.0,
+      "dimensions_reelles_mm": [
+        1600.0,
+        1125.0
+      ],
+      "viewbox": "0 0 32000.0 22500.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "da41b --hb 100 --distance \"300 m\" --cartouche \"D 974\" --registre \"vert:LANGRES\" --registre \"blanc:NORGES LA VILLE\" --fleches 2",
+      "taille_octets": 34597,
+      "sha256": "8f9bfe2ffaaa380381b7330bd8475232c9c96029259e5b84aab4bed83f7ef59f",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          300.0
+        ],
+        [
+          1600.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "Da41c_A31",
+      "famille": "da41",
+      "type_iisr": "Da41c",
+      "chemin": "direction/da41/Da41c_A31.svg",
+      "largeur_mm_svg": 760.0,
+      "hauteur_mm_svg": 536.0,
+      "dimensions_reelles_mm": [
+        3800.0,
+        2680.0
+      ],
+      "viewbox": "0 0 76000.0 53600.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "da41c --hb 250 --distance \"500 m\" --cartouche \"E 17\" --cartouche \"A 31\" --registre \"bleu:NANCY\\nDIJON\" --fleches 2",
+      "taille_octets": 22650,
+      "sha256": "0c43ba0acfc25c99f25e1c831ae06a7ffe34f6e74e47dd50e8476ce04a7cdc4b",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3800.0,
+          2200.0
+        ]
+      ]
+    },
+    {
+      "code": "Da41d_Nuits",
+      "famille": "da41",
+      "type_iisr": "Da41d",
+      "chemin": "direction/da41/Da41d_Nuits.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 260.0,
+      "dimensions_reelles_mm": [
+        3900.0,
+        1300.0
+      ],
+      "viewbox": "0 0 78000.0 26000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "da41d --hb 250 --distance \"200 m\" --sortie-numero 1 --registre \"blanc:NUITS S^T GEORGES\" --fleches 1",
+      "taille_octets": 31189,
+      "sha256": "0f296fccebe2bedc7d395392bd0fbb6c12637f0de5f1f00e918d2ca0688e0904",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          1300.0
+        ]
+      ]
+    },
+    {
+      "code": "Da41e_D974",
+      "famille": "da41",
+      "type_iisr": "Da41e",
+      "chemin": "direction/da41/Da41e_D974.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 225.0,
+      "dimensions_reelles_mm": [
+        1900.0,
+        1125.0
+      ],
+      "viewbox": "0 0 38000.0 22500.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "da41e --hb 100 --distance \"200 m\" --cartouche \"D 974\" --registre \"vert:BEAUNE\" --registre \"blanc:SAVIGNY LES BEAUNE\" --fleches 1",
+      "taille_octets": 33051,
+      "sha256": "8dde84b3a368ea334c8f3cb421d28738a3f38132cfd588ef6c989537735899f6",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          300.0
+        ],
+        [
+          1900.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "Da41f_A6",
+      "famille": "da41",
+      "type_iisr": "Da41f",
+      "chemin": "direction/da41/Da41f_A6.svg",
+      "largeur_mm_svg": 720.0,
+      "hauteur_mm_svg": 603.28,
+      "dimensions_reelles_mm": [
+        3600.0,
+        3016.4
+      ],
+      "viewbox": "0 0 72000.0 60328.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "da41f --hb 250 --distance \"250 m\" --cartouche \"A 6\" --registre \"bleu:PARIS\" --registre \"bleu:AUXERRE\" --fleches 1",
+      "taille_octets": 29084,
+      "sha256": "c8ee228b68b32f21d30081e9a77bf7d4ca010133d3c7992b4c6535c4d6e923b0",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3600.0,
+          750.0
+        ],
+        [
+          3600.0,
+          1700.0
         ]
       ]
     },

@@ -11,6 +11,8 @@ dénomination, registres de mentions, aire. Il n'y a pas de modèle officiel pou
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 from .cartouches import (
     construire_cartouche_elements,
     dessiner_rangee_cartouches,
@@ -60,11 +62,14 @@ def chemin_fleche_d31(x: float, y: float, cote_u: float, gauche: bool) -> str:
     return " ".join(f"{cmd} {' '.join(point(*p) for p in pts)}" for cmd, *pts in FLECHE_D31) + " Z"
 
 
-def _controler_cartouches(type_iisr: str, numeros: list[str], admis: tuple[str, ...], genre: str) -> None:
+def controler_cartouches(
+    type_iisr: str, numeros: list[str], admis: tuple[str, ...], genre: str, reference: str = REFERENCE
+) -> None:
+    """Vérifie les codes des cartouches ou des encarts ; E41 n'est jamais seul."""
     codes = [detecter_type_cartouche(n) for n in numeros]
     for numero, code in zip(numeros, codes):
         if code not in admis:
-            raise ValueError(f"{type_iisr} : {genre} {code} ({numero}) non admis ({REFERENCE}).")
+            raise ValueError(f"{type_iisr} : {genre} {code} ({numero}) non admis ({reference}).")
     if codes and set(codes) == {"E41"}:
         raise ValueError(f"{type_iisr} : E41 ne peut pas être utilisé seul en {genre} (IISR-5, art. 99-4).")
 
@@ -130,6 +135,81 @@ def _dessiner_tete(info: dict, hb_mm: float, y: float, w: float, ep: float, r_ex
     return balises
 
 
+def ordonner_registres(
+    type_iisr: str, registres: list[RegistreD60], denomination: str | None, aire: str | None, reference: str
+) -> list[RegistreD60]:
+    """Registres sous la tête : dénomination, mentions dans l'ordre des couleurs, puis aire."""
+    mentions = sorted(registres, key=lambda r: ORDRE_COULEURS[r.fond])
+    if denomination is not None:
+        mentions.insert(0, registre_italique(type_iisr, "blanc", denomination, reference))
+    if aire is not None:
+        mentions.append(registre_italique(type_iisr, "bleu", aire, reference))
+    return mentions
+
+
+def assembler_registres(
+    type_iisr: str,
+    hb_mm: float,
+    fond_tete: str,
+    mentions: list[RegistreD60],
+    mesurer_tete: Callable[[float, set[str]], dict],
+    dessiner_tete: Callable[[dict, float, float, float, float], list[str]],
+    cartouches: list[str],
+    ajuste: bool,
+) -> tuple[str, dict]:
+    """Empile les cartouches posés, le registre de tête et les registres de mentions (D31 et D41).
+
+    `mesurer_tete(ep, polices)` rend les mesures de la tête ; `dessiner_tete(info, y, w, ep, r_ext)` la dessine.
+    """
+    fonds = [fond_tete, *(r.fond for r in mentions)]
+    hc_max_mm = max(hc_pour_fond(hb_mm, f) for f in fonds)
+    hc_ref_u = hc_max_mm * UNITES_PAR_MM_REEL
+    ep = 0.10 * hc_ref_u  # listel et rayon communs à tous les registres
+    r_ext = 0.20 * hc_ref_u
+    polices: set[str] = set()
+    tete = mesurer_tete(ep, polices)
+    infos = [tete] + [mesurer_registre(reg, hb_mm, ep, polices) for reg in mentions]
+    w_total = max(i["w_min"] for i in infos)
+    if cartouches:
+        hc_cart_mm = gamme_inferieure(hc_max_mm)
+        _, w_carts, _, _ = dessiner_rangee_cartouches(cartouches, hc_cart_mm, 0.0, 0.0)
+        w_total = max(w_total, w_carts)
+
+    if not ajuste:
+        longueur, hauteurs = normaliser_panneaux(
+            [i["h_reg"] / UNITES_PAR_MM_REEL for i in infos], lambda _: w_total / UNITES_PAR_MM_REEL
+        )
+        w_total = longueur * UNITES_PAR_MM_REEL
+        for info, hauteur in zip(infos, hauteurs):
+            info["ajout"] = hauteur * UNITES_PAR_MM_REEL - info["h_reg"]
+            info["h_reg"] = hauteur * UNITES_PAR_MM_REEL
+
+    balises: list[str] = []
+    y_cur = 0.0
+    if cartouches:
+        balises, _, h_cart, p_cart = dessiner_rangee_cartouches(cartouches, hc_cart_mm, w_total / 2.0, 0.0)
+        polices.update(p_cart)
+        y_cur = h_cart + 0.25 * hc_ref_u
+    balises.extend(dessiner_tete(tete, y_cur, w_total, ep, r_ext))
+    y_cur += tete["h_reg"]
+    for info in infos[1:]:
+        y_cur += 0.27 * hc_ref_u
+        balises.extend(dessiner_registre(info, y_cur, w_total, ep, r_ext))
+        y_cur += info["h_reg"]
+
+    larg_mm = w_total / UNITES_PAR_MM_REEL
+    haut_mm = y_cur / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": sorted(polices - {""}),
+        "hb_mm": hb_mm,
+        "hc_mm": sorted({i["hc_mm"] for i in infos}),
+        "dimensions_panneaux_mm": dimensions_panneaux([(w_total, i["h_reg"]) for i in infos]),
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
 def generer_d31(
     type_iisr: str,
     registres: list[RegistreD60],
@@ -160,60 +240,18 @@ def generer_d31(
     if denomination is not None and not regles["denomination"]:
         raise ValueError(f"{type_iisr} : pas de registre de dénomination ({REFERENCE}).")
     controler_registres(type_iisr, registres, regles["fonds"], distances=False)
-    _controler_cartouches(type_iisr, cartouches, CARTOUCHES_D31, "cartouche")
-    _controler_cartouches(type_iisr, encarts, ENCARTS_D31, "encart")
+    controler_cartouches(type_iisr, cartouches, CARTOUCHES_D31, "cartouche")
+    controler_cartouches(type_iisr, encarts, ENCARTS_D31, "encart")
 
     hb_mm = regles["hb"] if hb_mm is None else hb_mm
-    mentions = sorted(registres, key=lambda r: ORDRE_COULEURS[r.fond])
-    if denomination is not None:
-        mentions.insert(0, registre_italique(type_iisr, "blanc", denomination))
-    if aire is not None:
-        mentions.append(registre_italique(type_iisr, "bleu", aire))
-
-    fonds = [regles["tete"], *(r.fond for r in mentions)]
-    hc_max_mm = max(hc_pour_fond(hb_mm, f) for f in fonds)
-    hc_ref_u = hc_max_mm * UNITES_PAR_MM_REEL
-    ep = 0.10 * hc_ref_u  # listel et rayon communs à tous les registres
-    r_ext = 0.20 * hc_ref_u
-    polices: set[str] = set()
-    tete = _mesurer_tete(type_iisr, hb_mm, sortie, encarts, ep, polices)
-    infos = [tete] + [mesurer_registre(reg, hb_mm, ep, polices) for reg in mentions]
-    w_total = max(i["w_min"] for i in infos)
-    if cartouches:
-        hc_cart_mm = gamme_inferieure(hc_max_mm)
-        _, w_carts, _, _ = dessiner_rangee_cartouches(cartouches, hc_cart_mm, 0.0, 0.0)
-        w_total = max(w_total, w_carts)
-
-    if not ajuste:
-        longueur, hauteurs = normaliser_panneaux(
-            [i["h_reg"] / UNITES_PAR_MM_REEL for i in infos], lambda _: w_total / UNITES_PAR_MM_REEL
-        )
-        w_total = longueur * UNITES_PAR_MM_REEL
-        for info, hauteur in zip(infos, hauteurs):
-            info["ajout"] = hauteur * UNITES_PAR_MM_REEL - info["h_reg"]
-            info["h_reg"] = hauteur * UNITES_PAR_MM_REEL
-
-    balises: list[str] = []
-    y_cur = 0.0
-    if cartouches:
-        balises, _, h_cart, p_cart = dessiner_rangee_cartouches(cartouches, hc_cart_mm, w_total / 2.0, 0.0)
-        polices.update(p_cart)
-        y_cur = h_cart + 0.25 * hc_ref_u
-    balises.extend(_dessiner_tete(tete, hb_mm, y_cur, w_total, ep, r_ext, cote == "gauche"))
-    y_cur += tete["h_reg"]
-    for info in infos[1:]:
-        y_cur += 0.27 * hc_ref_u
-        balises.extend(dessiner_registre(info, y_cur, w_total, ep, r_ext))
-        y_cur += info["h_reg"]
-
-    larg_mm = w_total / UNITES_PAR_MM_REEL
-    haut_mm = y_cur / UNITES_PAR_MM_REEL
-    meta = {
-        "type_iisr": type_iisr,
-        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
-        "polices": sorted(polices - {""}),
-        "hb_mm": hb_mm,
-        "hc_mm": sorted({i["hc_mm"] for i in infos}),
-        "dimensions_panneaux_mm": dimensions_panneaux([(w_total, i["h_reg"]) for i in infos]),
-    }
-    return assembler_svg(larg_mm, haut_mm, balises), meta
+    mentions = ordonner_registres(type_iisr, registres, denomination, aire, REFERENCE)
+    return assembler_registres(
+        type_iisr,
+        hb_mm,
+        regles["tete"],
+        mentions,
+        lambda ep, polices: _mesurer_tete(type_iisr, hb_mm, sortie, encarts, ep, polices),
+        lambda info, y, w, ep, r_ext: _dessiner_tete(info, hb_mm, y, w, ep, r_ext, cote == "gauche"),
+        cartouches,
+        ajuste,
+    )
