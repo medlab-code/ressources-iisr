@@ -82,7 +82,7 @@ def _rangees_ce(
     return max(admis), rangees
 
 
-def _assembler(
+def assembler(
     type_iisr: str,
     hb_mm: float,
     hc_mm: float,
@@ -227,7 +227,7 @@ def generer_d44(
     )
     tete["dessiner"] = lambda i, y, w, ep, r_ext: dessiner_tete_d41(i, hb_mm, y, w, ep, r_ext, False)
     infos = [tete, _registre_village("D44", nom, hc_mm, polices)]
-    return _assembler("D44", hb_mm, hc_mm, infos, polices, ajuste, chemins)
+    return assembler("D44", hb_mm, hc_mm, infos, polices, ajuste, chemins)
 
 
 def generer_d45(
@@ -255,7 +255,7 @@ def generer_d45(
         _registre_village("D45", nom, hc_mm, polices),
         _registre_distance("D45", distance, "blanc", hc_mm, polices),
     ]
-    return _assembler("D45", hb_mm, hc_mm, infos, polices, ajuste, chemins, cartouches=cartouches)
+    return assembler("D45", hb_mm, hc_mm, infos, polices, ajuste, chemins, cartouches=cartouches)
 
 
 def generer_d46(
@@ -282,7 +282,7 @@ def generer_d46(
         _registre_texte(reg, hb_mm, hc_mm, polices),
         _registre_distance(type_iisr, distance, fond, hc_mm, polices),
     ]
-    return _assembler(type_iisr, hb_mm, hc_mm, infos, polices, ajuste, chemins, par_rangee=4)
+    return assembler(type_iisr, hb_mm, hc_mm, infos, polices, ajuste, chemins, par_rangee=4)
 
 
 def generer_d47(
@@ -326,4 +326,4 @@ def generer_d47(
     infos = [_registre_texte(reg, hb_mm, hc_mm, polices)]
     if distance is not None:
         infos.append(_registre_distance(type_iisr, distance, fond, hc_mm, polices))
-    return _assembler(type_iisr, hb_mm, hc_mm, infos, polices, ajuste)
+    return assembler(type_iisr, hb_mm, hc_mm, infos, polices, ajuste)

@@ -19,6 +19,9 @@ Familles prises en charge :
 - Panneaux de présignalisation courante `D43` (registres superposés et flèches normalisées)
 - Panneaux de confirmation `D61a`/`D61b` (avec distances) et `D62a` à `D62d` (sans distance,
   flèches d'affectation de voies pour `D62c` et `D62d`)
+- Confirmation de la prochaine sortie `D63c` et de la prochaine bifurcation `D63d`, fins d'itinéraire
+  `D69a` (« S ») et `D69b` (« Bis »)
+- Signalisation complémentaire `D71` à `D73`, `D74a`, `D74b`, `D79a` et `D79b`
 - Panneaux de localisation `E31` (lieu traversé), `E32` (cours d'eau), `E33a` (parc ou espace
   protégé), `E33b` (commune d'un parc), `E34a` à `E34d` (entrée et sortie d'une aire), `E36a`
   (département) et `E36b` (région)
@@ -83,6 +86,12 @@ Exemples :
         --registre "vert:BEAUNE:38" --registre "blanc:NUITS S^T GEORGES:22" -o D61a.svg
     /usr/bin/python3 outils/generer-direction.py d62c --cartouche "A 31" \\
         --registre "bleu:DIJON" --registre "bleu:NUITS S^T GEORGES" --fleches 2 -o D62c.svg
+    /usr/bin/python3 outils/generer-direction.py d63c --sortie-numero 1 --distance 12 --registre "blanc:NUITS S^T GEORGES" -o D63c.svg
+    /usr/bin/python3 outils/generer-direction.py d63d --encart "A 31" --distance 8 --registre "bleu:NANCY" --registre "bleu:DIJON" -o D63d.svg
+    /usr/bin/python3 outils/generer-direction.py d69b --registre "vert:DIJON:17" -o D69b.svg
+    /usr/bin/python3 outils/generer-direction.py d72 "DIJON" --sortie-numero 2 --sortie-numero 3 -o D72.svg
+    /usr/bin/python3 outils/generer-direction.py d74a --encart "A 6" --encart "A 31" --distance "3000 m" -o D74a.svg
+    /usr/bin/python3 outils/generer-direction.py d79b --bis "TROYES\\nPARIS" --suivre "vert:MONTBARD" -o D79b.svg
     /usr/bin/python3 outils/generer-direction.py e31 "mont Afrique\\n~~altitude 600 m" -o E31.svg
     /usr/bin/python3 outils/generer-direction.py e31 "Clos de Vougeot" --symbole ID16a -o E31_ID16a.svg
     /usr/bin/python3 outils/generer-direction.py e32 "La Saône" -o E32.svg

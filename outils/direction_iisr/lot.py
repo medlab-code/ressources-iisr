@@ -22,6 +22,17 @@ from .d44 import generer_d44, generer_d45, generer_d46, generer_d47
 from .d48 import LigneD48, generer_d48
 from .d50 import DirectionD52, generer_d51, generer_d52
 from .d60 import RegistreD60, generer_d60
+from .d63 import generer_d63
+from .d70 import (
+    generer_d69a,
+    generer_d69b,
+    generer_d71,
+    generer_d72,
+    generer_d73,
+    generer_d74,
+    generer_d79a,
+    generer_d79b,
+)
 from .da30 import generer_da31, generer_da32, generer_da41
 from .eb import generer_eb
 from .localisation import generer_e30, generer_e33, generer_e34, generer_e36
@@ -31,7 +42,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 90 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 101 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -424,6 +435,40 @@ def produire_lot_defaut() -> None:
         )
         taches.append((code, "eb", f"direction/eb/{code}.svg", cmd, generer_eb(type_eb, nom, 100.0, **options)))
 
+    # Confirmation D63 (2)
+    taches.append((
+        "D63c_Nuits", "d63", "direction/d63/D63c_Nuits.svg",
+        'd63c --hb 250 --sortie-numero 1 --distance "12" --registre "blanc:NUITS S^T GEORGES"',
+        generer_d63("D63c", [RegistreD60("blanc", ["NUITS S^T GEORGES"])], "12", 250.0, "1"),
+    ))  # fmt: skip
+    taches.append((
+        "D63d_A31", "d63", "direction/d63/D63d_A31.svg",
+        'd63d --hb 250 --encart "E 17" --encart "A 31" --distance "8" --registre "bleu:NANCY" --registre "bleu:DIJON"',
+        generer_d63("D63d", [RegistreD60("bleu", ["NANCY"]), RegistreD60("bleu", ["DIJON"])], "8", 250.0,
+                    encarts=["E 17", "A 31"]),
+    ))  # fmt: skip
+
+    # Fins d'itinéraire D69 et signalisation complémentaire D71 à D79b (9)
+    exemples_d70: list[tuple[str, str, tuple[str, dict]]] = [
+        ("D69a_S1", 'd69a --hb 100 --numero 1', generer_d69a("1", 100.0)),
+        ("D69b_Dijon", 'd69b --hb 100 --registre "vert:DIJON:17"',
+         generer_d69b(RegistreD60("vert", ["DIJON:17"]), 100.0)),
+        ("D71_Nuits", 'd71 --hb 250 --mention "NUITS S^T GEORGES" --mention "~gendarmerie"',
+         generer_d71(["NUITS S^T GEORGES", "~gendarmerie"], 250.0)),
+        ("D72_Dijon", 'd72 "DIJON" --hb 250 --sortie-numero 2 --sortie-numero 3 --sortie-numero 4',
+         generer_d72("DIJON", ["2", "3", "4"], 250.0)),
+        ("D73_1", 'd73 --hb 250 --sortie-numero 1 --distance "2000 m"', generer_d73("1", "2000 m", 250.0)),
+        ("D74a_A6_A31", 'd74a --hb 250 --encart "A 6" --encart "A 31" --distance "3000 m"',
+         generer_d74("D74a", "3000 m", ["A 6", "A 31"], 250.0)),
+        ("D74b", 'd74b --hb 250 --distance "3000 m"', generer_d74("D74b", "3000 m", hb_mm=250.0)),
+        ("D79a_S1", 'd79a --hb 250 --registre "vert:LANGRES" --numero 1',
+         generer_d79a([RegistreD60("vert", ["LANGRES"])], "1", 250.0)),
+        ("D79b_Troyes", 'd79b --hb 100 --bis "TROYES\\nPARIS" --suivre "vert:MONTBARD"',
+         generer_d79b(["TROYES", "PARIS"], RegistreD60("vert", ["MONTBARD"]), 100.0)),
+    ]  # fmt: skip
+    for code, cmd, svg_meta in exemples_d70:
+        taches.append((code, "d70", f"direction/d70/{code}.svg", cmd, svg_meta))
+
     if dossier.exists():
         shutil.rmtree(dossier)
 
@@ -460,7 +505,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",

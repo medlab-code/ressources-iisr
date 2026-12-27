@@ -1,5 +1,5 @@
 {
-  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, E31 à E34, E36, EB10, EB20).",
+  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, D63, D69, D70, E31 à E34, E36, EB10, EB20).",
   "avertissement": "Ce fichier distingue strictement les prescriptions réglementaires issues des textes consolidés présents dans reglementation/ (valeur documentaire, seuls les textes publiés au Journal officiel faisant foi) des ratios géométriques mesurés sur les SVG officiels du Cerema et des usages courants de composition (NF P 98-532). Il est destiné à la simulation visuelle et à la cartographie, non à la fabrication réglementaire certifiée.",
   "sources": [
     {
@@ -427,6 +427,67 @@
       "par_couleur": 4,
       "plusieurs_couleurs": 6
     }
+  },
+  "panneaux_d63": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § H ; IISR-5 art. 83-8 et annexe 15, p. 101",
+    "panneaux": {
+      "D63c": "Confirmation de la prochaine sortie : registre blanc (symbole de sortie, distance), puis mentions sur registres bleu, vert, blanc.",
+      "D63d": "Annonce de la prochaine bifurcation autoroutière : registre bleu (encart E42, E41 en plus admis, distance), puis registres bleus."
+    },
+    "distances": "Obligatoire : nombre de km sans unité, en caractères droits à la hauteur Hc de la tête. Mentions sans distance.",
+    "hb_mm": 250,
+    "ecart_au_modele": "Sur D63D.svg le nombre est composé à Hb, alors que le générateur le compose à Hc.",
+    "non_pris_en_charge": "D64 : un modèle Cerema existe (D64.svg) mais ce panneau ne figure pas dans l'arrêté consolidé.",
+    "sources_svg": [
+      "signaux/direction/d/D63C.svg",
+      "signaux/direction/d/D63D.svg"
+    ]
+  },
+  "panneaux_d70": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § H et I ; IISR-5 art. 83-8, 83-9, 84-4, 84-5 et annexes 15 et 16, p. 101 et 102",
+    "panneaux": {
+      "D69a": "Fin d'itinéraire « S » : fond jaune, symbole SU1, barre rouge.",
+      "D69b": "Fin d'itinéraire « Bis » : fond jaune, symbole SU2, barre rouge ; registre de confirmation facultatif, composé comme un D61.",
+      "D71": "« prochaine sortie : » et de 1 à 3 mentions, fond blanc.",
+      "D72": "« accès à » une agglomération et au moins deux symboles de sortie, fond blanc.",
+      "D73": "Symbole de sortie puis distance, fond blanc.",
+      "D74a": "Symbole SE3 et 1 ou 2 encarts E42, puis distance, fond bleu.",
+      "D74b": "Symbole SE3 puis distance, fond bleu.",
+      "D79a": "Mentions (bleu, vert, blanc), puis « suivre » et SU1 sur fond jaune.",
+      "D79b": "SU2 et mentions de l'itinéraire « Bis » sur fond jaune, puis « suivre : » et la mention à suivre sur fond blanc."
+    },
+    "hb_mm": {
+      "D69a": 100,
+      "D69b": 100,
+      "D71": 250,
+      "D72": 250,
+      "D73": 250,
+      "D74a": 250,
+      "D74b": 250,
+      "D79a": 250,
+      "D79b": 100
+    },
+    "symbole_su1": "Composé par le générateur : boîte noire de hauteur h, « S » et numéro en L2 jaune de hauteur 0,72 h, marges de 0,31 h.",
+    "barre_rouge": "Du coin bas gauche au coin haut droit, 0,26 Hb, arrondie comme le listel ; rouge du dépôt.",
+    "symbole_se3": "Dessin du fichier sans son fond, 2,5 Hc de haut.",
+    "deux_points": "Les polices L4 n'ont pas les deux-points : ils sont faits de deux points.",
+    "distances": "D73 et D74 : obligatoires, unité de la même hauteur que le nombre.",
+    "sources_svg": [
+      "signaux/direction/d/D69A.svg",
+      "signaux/direction/d/D69b_ex1.svg",
+      "signaux/direction/d/D69b_ex2.svg",
+      "signaux/direction/d/D71.svg",
+      "signaux/direction/d/D72.svg",
+      "signaux/direction/d/D73.svg",
+      "signaux/direction/d/D74a.svg",
+      "signaux/direction/d/D74b.svg",
+      "signaux/direction/d/D79a.svg",
+      "signaux/direction/d/D79b.svg",
+      "signaux/symboles/su-se/SE3.svg",
+      "signaux/symboles/su-se/SU2.svg"
+    ]
   },
   "panneaux_e31_e32": {
     "statut": "reglementaire_iisr",

@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 90,
+  "nombre_panneaux": 101,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -2109,6 +2109,438 @@
         [
           3900.0,
           1700.0
+        ]
+      ]
+    },
+    {
+      "code": "D63c_Nuits",
+      "famille": "d63",
+      "type_iisr": "D63c",
+      "chemin": "direction/d63/D63c_Nuits.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 313.5,
+      "dimensions_reelles_mm": [
+        3900.0,
+        1567.5
+      ],
+      "viewbox": "0 0 78000.0 31350.0",
+      "polices": [
+        "L1"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d63c --hb 250 --sortie-numero 1 --distance \"12\" --registre \"blanc:NUITS S^T GEORGES\"",
+      "taille_octets": 22148,
+      "sha256": "eb8fd9a34ce08fed7f161260a2f1bb160c3b5180a590f4c24afe8fdb749e5e75",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          900.0
+        ],
+        [
+          3900.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "D63d_A31",
+      "famille": "d63",
+      "type_iisr": "D63d",
+      "chemin": "direction/d63/D63d_A31.svg",
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 484.56,
+      "dimensions_reelles_mm": [
+        2500.0,
+        2422.8
+      ],
+      "viewbox": "0 0 50000.0 48456.0",
+      "polices": [
+        "L2"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d63d --hb 250 --encart \"E 17\" --encart \"A 31\" --distance \"8\" --registre \"bleu:NANCY\" --registre \"bleu:DIJON\"",
+      "taille_octets": 16435,
+      "sha256": "1a07d27147033abd6fc7c87d8af78d288c463398660a8059eaa693ced5dd08e9",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          750.0
+        ],
+        [
+          2500.0,
+          750.0
+        ],
+        [
+          2500.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D69a_S1",
+      "famille": "d70",
+      "type_iisr": "D69a",
+      "chemin": "direction/d70/D69a_S1.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 80.0,
+      "dimensions_reelles_mm": [
+        1600.0,
+        400.0
+      ],
+      "viewbox": "0 0 32000.0 8000.0",
+      "polices": [
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#ff0000",
+        "#ffec00"
+      ],
+      "commande_generation": "d69a --hb 100 --numero 1",
+      "taille_octets": 3871,
+      "sha256": "dc05ba6402edf6500762ec4a8355280257aeab60d023afb49c79b45f6dbce6aa",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          400.0
+        ]
+      ]
+    },
+    {
+      "code": "D69b_Dijon",
+      "famille": "d70",
+      "type_iisr": "D69b",
+      "chemin": "direction/d70/D69b_Dijon.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 146.76,
+      "dimensions_reelles_mm": [
+        1600.0,
+        733.8
+      ],
+      "viewbox": "0 0 32000.0 14675.0",
+      "polices": [
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffec00"
+      ],
+      "commande_generation": "d69b --hb 100 --registre \"vert:DIJON:17\"",
+      "taille_octets": 42242,
+      "sha256": "365597c5857fed2721d7729dfa4faecc1eeedf9ad2cbccbcdeff3dfc688e1e3f",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          400.0
+        ],
+        [
+          1600.0,
+          300.0
+        ]
+      ]
+    },
+    {
+      "code": "D71_Nuits",
+      "famille": "d70",
+      "type_iisr": "D71",
+      "chemin": "direction/d70/D71_Nuits.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 300.0,
+      "dimensions_reelles_mm": [
+        3900.0,
+        1500.0
+      ],
+      "viewbox": "0 0 78000.0 30000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d71 --hb 250 --mention \"NUITS S^T GEORGES\" --mention \"~gendarmerie\"",
+      "taille_octets": 91295,
+      "sha256": "2c389f15d8a2be494e98ac237d9c5724e11b8804c9a9aac3d6ce4e9537b18104",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          1500.0
+        ]
+      ]
+    },
+    {
+      "code": "D72_Dijon",
+      "famille": "d70",
+      "type_iisr": "D72",
+      "chemin": "direction/d70/D72_Dijon.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 580.0,
+      "dimensions_reelles_mm": [
+        1900.0,
+        2900.0
+      ],
+      "viewbox": "0 0 38000.0 58000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d72 \"DIJON\" --hb 250 --sortie-numero 2 --sortie-numero 3 --sortie-numero 4",
+      "taille_octets": 39752,
+      "sha256": "5827f45186294da2f42040022ee543bb28b424e93942820d1ec5e239772aa59e",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          2900.0
+        ]
+      ]
+    },
+    {
+      "code": "D73_1",
+      "famille": "d70",
+      "type_iisr": "D73",
+      "chemin": "direction/d70/D73_1.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 373.5,
+      "dimensions_reelles_mm": [
+        1900.0,
+        1867.5
+      ],
+      "viewbox": "0 0 38000.0 37350.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d73 --hb 250 --sortie-numero 1 --distance \"2000 m\"",
+      "taille_octets": 16733,
+      "sha256": "67737c16e5083efe0d236f06da8202905ef92f440616c73147a991d56b04212b",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          1200.0
+        ],
+        [
+          1900.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "D74a_A6_A31",
+      "famille": "d70",
+      "type_iisr": "D74a",
+      "chemin": "direction/d70/D74a_A6_A31.svg",
+      "largeur_mm_svg": 760.0,
+      "hauteur_mm_svg": 407.28,
+      "dimensions_reelles_mm": [
+        3800.0,
+        2036.4
+      ],
+      "viewbox": "0 0 76000.0 40728.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d74a --hb 250 --encart \"A 6\" --encart \"A 31\" --distance \"3000 m\"",
+      "taille_octets": 28352,
+      "sha256": "55e9309c9f7ac9175a5255469e2692f88d08964d2b60d69fffdc414d19bffdda",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3800.0,
+          1200.0
+        ],
+        [
+          3800.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D74b",
+      "famille": "d70",
+      "type_iisr": "D74b",
+      "chemin": "direction/d70/D74b.svg",
+      "largeur_mm_svg": 440.0,
+      "hauteur_mm_svg": 407.28,
+      "dimensions_reelles_mm": [
+        2200.0,
+        2036.4
+      ],
+      "viewbox": "0 0 44000.0 40728.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d74b --hb 250 --distance \"3000 m\"",
+      "taille_octets": 16464,
+      "sha256": "0495aff21e44c908e40d6dadcf84650c5fc63c1ff100e22496372ebbddcafadd",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2200.0,
+          1200.0
+        ],
+        [
+          2200.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D79a_S1",
+      "famille": "d70",
+      "type_iisr": "D79a",
+      "chemin": "direction/d70/D79a_S1.svg",
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 317.28,
+      "dimensions_reelles_mm": [
+        2500.0,
+        1586.4
+      ],
+      "viewbox": "0 0 50000.0 31728.0",
+      "polices": [
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "d79a --hb 250 --registre \"vert:LANGRES\" --numero 1",
+      "taille_octets": 21355,
+      "sha256": "4299b795b1b384ae15c2ea1cb3b4d02061541f9be18d1fe9e5cf12be650b0bee",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0,
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          750.0
+        ],
+        [
+          2500.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D79b_Troyes",
+      "famille": "d70",
+      "type_iisr": "D79b",
+      "chemin": "direction/d70/D79b_Troyes.svg",
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 186.76,
+      "dimensions_reelles_mm": [
+        1600.0,
+        933.8
+      ],
+      "viewbox": "0 0 32000.0 18675.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "d79b --hb 100 --bis \"TROYES\\nPARIS\" --suivre \"vert:MONTBARD\"",
+      "taille_octets": 32397,
+      "sha256": "da0847aadb59ce110a800f72271a12b68cb0f2a5ad8d96d30ba9fac17dc110e9",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0,
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          400.0
+        ],
+        [
+          1600.0,
+          500.0
         ]
       ]
     },

@@ -27,6 +27,18 @@ from .d44 import (
 from .d48 import TYPES_D48, LigneD48, generer_d48
 from .d50 import TYPES_D51, TYPES_D52, DirectionD52, generer_d51, generer_d52
 from .d60 import TYPES_D60, RegistreD60, generer_d60
+from .d63 import TYPES_D63, generer_d63
+from .d70 import (
+    TYPES_D70,
+    generer_d69a,
+    generer_d69b,
+    generer_d71,
+    generer_d72,
+    generer_d73,
+    generer_d74,
+    generer_d79a,
+    generer_d79b,
+)
 from .da30 import TYPES_DA31, TYPES_DA32, TYPES_DA41, generer_da31, generer_da32, generer_da41
 from .eb import generer_eb
 from .localisation import TYPES_E34, generer_e30, generer_e33, generer_e34, generer_e36
@@ -282,6 +294,48 @@ def main() -> int:
         p_lot.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_lot.add_argument("-o", "--sortie", type=Path, required=True)
 
+    for type_d63, regles in TYPES_D63.items():
+        p_d63 = sub.add_parser(type_d63.lower(), help=f"Confirmation {type_d63}.")
+        p_d63.set_defaults(type_d63=type_d63)
+        if regles["numero"]:
+            p_d63.add_argument("--sortie-numero", required=True, help="Numéro de la sortie (« 19 », « 40b »).")
+            p_d63.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
+        else:
+            p_d63.add_argument("--encart", action="append", required=True, help="Autoroute (« A 31 ») ; E41 en plus admis.")
+        p_d63.add_argument("--distance", required=True, help="Nombre de km sans unité (« 25 », « 2,5 »).")
+        p_d63.add_argument("--registre", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
+
+    p_d69a = sub.add_parser("d69a", help="Fin d'itinéraire « S » D69a.")
+    p_d69a.add_argument("--numero", required=True, help="Numéro de l'itinéraire « S » (1 à 3 chiffres).")
+    p_d69b = sub.add_parser("d69b", help="Fin d'itinéraire « Bis » D69b.")
+    p_d69b.add_argument("--registre", help="Confirmation facultative, format 'fond:NOM:17' (ou 'fond:NOM|17').")
+    p_d71 = sub.add_parser("d71", help="Signalisation complémentaire de sortie D71.")
+    p_d71.add_argument("--mention", action="append", required=True, help="Mention (« ~gendarmerie » en italique), 1 à 3.")
+    p_d72 = sub.add_parser("d72", help="Sorties desservant une agglomération D72.")
+    p_d72.add_argument("nom", help="Nom de l'agglomération.")
+    p_d72.add_argument("--sortie-numero", action="append", required=True, help="Numéro de sortie, au moins deux fois.")
+    p_d73 = sub.add_parser("d73", help="Présignalisation complémentaire de sortie D73.")
+    p_d73.add_argument("--sortie-numero", required=True, help="Numéro de la sortie (« 19 », « 40b »).")
+    for p_cote in (p_d72, p_d73):
+        p_cote.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
+    p_d74a = sub.add_parser("d74a", help="Présignalisation complémentaire de bifurcation D74a.")
+    p_d74a.add_argument("--encart", action="append", required=True, help="Autoroute (« A 6 »), une ou deux fois.")
+    p_d74b = sub.add_parser("d74b", help="Présignalisation complémentaire de bifurcation D74b.")
+    for p_dist in (p_d73, p_d74a, p_d74b):
+        p_dist.add_argument("--distance", required=True, help="Distance (« 2000 m »).")
+    p_d79a = sub.add_parser("d79a", help="Signalisation complémentaire d'itinéraire « S » D79a.")
+    p_d79a.add_argument("--registre", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
+    p_d79a.add_argument("--numero", required=True, help="Numéro de l'itinéraire « S » (1 à 3 chiffres).")
+    p_d79b = sub.add_parser("d79b", help="Signalisation complémentaire d'itinéraire « Bis » D79b.")
+    p_d79b.add_argument("--bis", required=True, help="Mentions de l'itinéraire « Bis », séparées par \\n.")
+    p_d79b.add_argument("--suivre", required=True, help="Mention à suivre, format 'fond:NOM' (bleu, vert ou blanc).")
+    for nom in (t.lower() for t in (*TYPES_D63, *TYPES_D70)):
+        p_lot = sub.choices[nom]
+        regles = {t.lower(): r for t, r in {**TYPES_D63, **TYPES_D70}.items()}[nom]
+        p_lot.add_argument("--hb", type=float, default=regles["hb"])
+        p_lot.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_lot.add_argument("-o", "--sortie", type=Path, required=True)
+
     for type_e30, aide in (("E31", "Localisation d'un lieu traversé E31."), ("E32", "Localisation d'un cours d'eau E32.")):
         p_e30 = sub.add_parser(type_e30.lower(), help=aide)
         p_e30.set_defaults(type_e30=type_e30)
@@ -337,7 +391,7 @@ def main() -> int:
         p_eb.add_argument("--hb", type=float, default=100.0)
         p_eb.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 90 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 101 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -443,6 +497,36 @@ def main() -> int:
         )
     elif hasattr(args, "type_d48"):
         svg, _ = generer_d48(args.type_d48, [_parser_ligne_d48_cli(s) for s in args.ligne], args.hb, args.ajuste)
+    elif hasattr(args, "type_d63"):
+        svg, _ = generer_d63(
+            args.type_d63,
+            [_parser_registre_d60_cli(s) for s in args.registre],
+            args.distance,
+            args.hb,
+            getattr(args, "sortie_numero", None),
+            getattr(args, "encart", None),
+            getattr(args, "cote", "droite"),
+            args.ajuste,
+        )
+    elif args.commande == "d69a":
+        svg, _ = generer_d69a(args.numero, args.hb, args.ajuste)
+    elif args.commande == "d69b":
+        registre = _parser_registre_d60_cli(args.registre.replace("|", ":")) if args.registre else None
+        svg, _ = generer_d69b(registre, args.hb, args.ajuste)
+    elif args.commande == "d71":
+        svg, _ = generer_d71(args.mention, args.hb, args.ajuste)
+    elif args.commande == "d72":
+        svg, _ = generer_d72(args.nom, args.sortie_numero, args.hb, args.cote, args.ajuste)
+    elif args.commande == "d73":
+        svg, _ = generer_d73(args.sortie_numero, args.distance, args.hb, args.cote, args.ajuste)
+    elif args.commande in ("d74a", "d74b"):
+        type_d74 = "D74" + args.commande[-1]
+        svg, _ = generer_d74(type_d74, args.distance, getattr(args, "encart", None), args.hb, args.ajuste)
+    elif args.commande == "d79a":
+        svg, _ = generer_d79a([_parser_registre_d60_cli(s) for s in args.registre], args.numero, args.hb, args.ajuste)
+    elif args.commande == "d79b":
+        mentions = [m.strip() for m in args.bis.replace("\\n", "\n").splitlines() if m.strip()]
+        svg, _ = generer_d79b(mentions, _parser_registre_d60_cli(args.suivre), args.hb, args.ajuste)
     elif hasattr(args, "type_eb"):
         svg, _ = generer_eb(args.type_eb, args.nom, args.hb, args.cartouche, args.commune, args.abrege, args.ajuste)
     elif hasattr(args, "type_e34"):
