@@ -187,8 +187,8 @@ TEXTES: dict[str, dict[str, tuple | str]] = {
 
 # Tracés existants à remplir : {fichier: {id: couleur}}
 REMPLISSAGES: dict[str, dict[str, str]] = {
-    "balises/J1.svg": {"path17": "#dde0e3"},
-    "balises/J11.svg": {"path18": "#dde0e3", "path21": "#dde0e3"},
+    "balises/J1.svg": {"path17": "#c6cace"},
+    "balises/J11.svg": {"path18": "#c6cace", "path21": "#c6cace"},
     "ideogrammes/ID21b.svg": {
         "path20": "#000000", "path22": "#000000", "path24": "#000000", "path26": "#000000",
         "path28": "#fefefe",
