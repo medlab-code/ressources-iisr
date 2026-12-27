@@ -10,6 +10,7 @@ from pathlib import Path
 from .cartouches import generer_cartouche
 from .constantes import ORDRE_COULEURS
 from .d21 import LameD21, generer_d21_ensemble
+from .d29 import generer_d29, lire_panneau_d29
 from .d31 import TYPES_D31, generer_d31
 from .d32 import TYPES_D32, generer_d32
 from .d41 import TYPES_D41, generer_d41
@@ -70,7 +71,7 @@ from .h import (
     generer_h20,
     generer_h30,
 )
-from .localisation import TYPES_E34, generer_e30, generer_e33, generer_e34, generer_e36
+from .localisation import TYPES_E34, generer_e30, generer_e33, generer_e34, generer_e36, generer_e38
 from .lot import produire_lot_defaut
 from .trace import ecrire_svg
 
@@ -334,6 +335,29 @@ def main() -> int:
     p_d21.add_argument("--conserver-ordre", action="store_true")
     p_d21.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
     p_d21.add_argument("-o", "--sortie", type=Path, required=True)
+
+    for type_d29, aide in (("D29a", "Lieux-dits et fermes avec distance D29a."), ("D29b", "Lieux-dits et fermes D29b.")):
+        p_d29 = sub.add_parser(type_d29.lower(), help=aide)
+        p_d29.set_defaults(type_d29=type_d29)
+        p_d29.add_argument(
+            "--panneau",
+            action="append",
+            required=True,
+            help="« droite:Changey|2,5 » (D29a) ou « gauche:les Avots » (D29b), répétable (1 à 4).",
+        )
+        p_d29.add_argument("--hb", type=float, default=62.5, help="62,5, 100 ou 125.")
+        p_d29.add_argument("--capitales", action="store_true", help="Capitales L1 au lieu de l'italique (sauf « ~ »).")
+        p_d29.add_argument("--ajuste", action="store_true", help="Longueur du contenu, hors tableau de l'IISR.")
+        p_d29.add_argument("-o", "--sortie", type=Path, required=True)
+
+    p_e38 = sub.add_parser("e38", help="Limite de gestion d'un réseau autoroutier E38.")
+    p_e38.add_argument("texte", help="Premier registre : 1 à 3 lignes séparées par \\n.")
+    p_e38.add_argument("message", help="Second registre (« bonne route »).")
+    p_e38.add_argument("--logo", type=Path, help="Logotype SVG du gestionnaire ; sans lui, la case reste blanche.")
+    p_e38.add_argument("--sans-case", action="store_true", help="Pas de case pour le logotype.")
+    p_e38.add_argument("--hb", type=float, default=100.0)
+    p_e38.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+    p_e38.add_argument("-o", "--sortie", type=Path, required=True)
 
     p_d43 = sub.add_parser("d43", help="Panneau de présignalisation courante D43.")
     p_d43.add_argument("--hb", type=float, default=100.0)
@@ -671,7 +695,7 @@ def main() -> int:
     _ajouter_commandes_dv(sub)
     _ajouter_commandes_h(sub)
 
-    sub.add_parser("lot", help="Génère les 151 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 154 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -699,6 +723,12 @@ def main() -> int:
         svg, _ = generer_e37(args.type_e37, getattr(args, "oeuvre", None), args.metier, args.auteur, args.hb, args.ajuste)
     elif args.commande == "e39":
         svg, _ = generer_e39(args.pays)
+    elif hasattr(args, "type_d29"):
+        panneaux = [lire_panneau_d29(s) for s in args.panneau]
+        svg, _ = generer_d29(args.type_d29, panneaux, args.hb, args.capitales, args.ajuste)
+    elif args.commande == "e38":
+        textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
+        svg, _ = generer_e38(textes, args.message, args.hb, args.logo, not args.sans_case, args.ajuste)
     elif args.commande == "d21":
         lames = [_parser_lame_cli(s) for s in args.lame]
         svg, _ = generer_d21_ensemble(lames, args.sens, args.hb, args.cartouche, args.conserver_ordre, args.ajuste)

@@ -14,6 +14,7 @@ Familles prises en charge :
 - Signalisation d'un village étape `D44` et `D45`, présignalisation d'aire annexe `D46a` et `D46b`, péage
   `D47a` à `D47d`, avec panneaux `CE` insérés
 - Présignalisation des aires de service `D48a` à `D48c` (logotypes en carrés blancs, à remplir)
+- Panneaux de position de lieux-dits et fermes `D29a` (avec distance) et `D29b` (sans distance)
 - Panneaux d'avertissement `D51c`, `D51cr`, `D51d`, `D51dr`, `D52a` à `D52c`, et avec affectation de voies
   `Da51b`, `Da51br`, `Da52a`, `Da52b`
 - Panneaux de présignalisation courante `D43` (registres superposés et flèches normalisées)
@@ -25,6 +26,7 @@ Familles prises en charge :
 - Panneaux de localisation `E31` (lieu traversé), `E32` (cours d'eau), `E33a` (parc ou espace
   protégé), `E33b` (commune d'un parc), `E34a` à `E34d` (entrée et sortie d'une aire), `E36a`
   (département) et `E36b` (région) ; `E35` est l'ancien nom des `E34c` et `E34d`
+- Limite de gestion d'une autoroute `E38` (deux registres, case au logotype du gestionnaire)
 - Panneaux d'œuvre d'art `E37a` (œuvre et auteur) et `E37b` (auteur), entrée dans un État membre `E39`
 - Plaquette de repérage `E51`, bornes `E52a`, `E52b`, `E53a`, `E53b`, `E54a`, `E54b`, `E57a`, `E57b` et
   plaquettes `E52c`, `E53c`, `E54c`, `E57c`
@@ -36,6 +38,8 @@ Familles prises en charge :
 - Itinéraires cyclables : identification `Dv11` et `Dv12`, position `Dv21a` à `Dv21c`, présignalisation
   `Dv42a`, `Dv42b`, `Dv43a` à `Dv43d` et encart `Dv44`, confirmation `Dv61`
 - Panneaux touristiques : animation `H11` à `H13`, itinéraires `H21` à `H24`, patrimoine culturel `H31` à `H33`
+
+La plaque de rue `E60` n'est pas prise en charge : sa forme et ses couleurs sont libres (IISR-5, art. 99-6).
 
 Toutes les mentions sont composées avec `Typoroute2002-L1_100.ttf` (fonds clairs) et les
 polices provisoires IISR (`L2`, `L4` clair/foncé, `L5`), puis entièrement vectorisées en `<path>`
@@ -53,6 +57,15 @@ côté, qui porte alors le PR ; `--rocade-sens interieur|exterieur` écrit « IN
 donne une plaquette carrée) ; `--rocade` ajoute l'élément `SU4`. `--altitude` est obligatoire sur les variantes
 `b` et refusée ailleurs. `E37` : le texte ne fixe pas la police (L5, celle des modèles) ; Hc est la gamme
 supérieure à Hb (l'exception de l'art. 99-1 ne vise que `E31` et `E32`), Hb = 40 mm par défaut.
+
+Panneaux `D29` : un `--panneau "droite:mention|2,5"` (`D29a`) ou `"gauche:mention"` (`D29b`) par panneau, 1 à 4 de
+mêmes dimensions ; une seconde mention suit un `\\n`. Italique L4-clair par défaut, comme l'annexe 8 ; avec
+`--capitales`, les mentions sans `~` sont en capitales L1. `--hb` : 62,5 (défaut, 120 mm de haut), 100 ou 125
+(250 mm de haut, comme avec deux mentions, qui ne tiennent qu'en 62,5).
+
+`E38` : premier registre de 1 à 3 lignes, puis le texte du second. Italique L4 (IISR 1re partie, art. 11), même
+si l'annexe 23 le dessine en caractères droits ; Hc de la gamme supérieure à Hb (100 mm par défaut). `--logo` :
+SVG du gestionnaire en tracés vectoriels ; sans lui la case reste un carré blanc, `--sans-case` la supprime.
 
 Panneaux `Dc` et `Dp` : un `--panneau` par mention, dans l'ordre d'empilement, au format
 `"direction:mention|ID1a|fond=violet|etoiles=3|temps=10 min|non-accessible"`. Seuls la direction (`droite`,
@@ -122,6 +135,9 @@ Exemples :
     /usr/bin/python3 outils/generer-direction.py d52b --distance "2000 m" \\
         --principale-route "N 274" --principale "vert:LANGRES" \\
         --branche-route "A 38" --branche "bleu:PARIS" -o D52b.svg
+    /usr/bin/python3 outils/generer-direction.py d29a --panneau "droite:Changey|2,5" -o D29a.svg
+    /usr/bin/python3 outils/generer-direction.py d29b --panneau "droite:ferme de la Combe" \\
+        --panneau "gauche:les Avots" -o D29b.svg
     /usr/bin/python3 outils/generer-direction.py d42b --hb 100 --distance "150 m" \\
         --branche="-90:blanc:[D 970] AUTUN" \\
         --branche "0:vert:[D 974] DIJON" \\
@@ -159,6 +175,7 @@ Exemples :
     /usr/bin/python3 outils/generer-direction.py eb10 "GAMAY" --commune "de SAINT-AUBIN" --cartouche "D 906" -o EB10.svg
     /usr/bin/python3 outils/generer-direction.py e37a "L'Ours blanc" --metier sculpteur --auteur "François Pompon" -o E37a.svg
     /usr/bin/python3 outils/generer-direction.py e37b --metier sculpteur --auteur "François Pompon" -o E37b.svg
+    /usr/bin/python3 outils/generer-direction.py e38 "vous entrez sur\\nA 38" "bonne route" --logo logo.svg -o E38.svg
     /usr/bin/python3 outils/generer-direction.py e39 -o E39.svg
     /usr/bin/python3 outils/generer-direction.py e51 --pr 58,5 -o E51.svg
     /usr/bin/python3 outils/generer-direction.py e52a --route "N 274" --pr 6 --rocade-sens exterieur --rocade -o E52a.svg

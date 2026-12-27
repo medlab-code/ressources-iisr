@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from .cartouches import generer_cartouche
 from .constantes import MM_REEL_PAR_MM_SVG, RACINE
 from .d21 import LameD21, generer_d21_ensemble
+from .d29 import PanneauD29, generer_d29
 from .d31 import generer_d31
 from .d32 import generer_d32
 from .d41 import generer_d41
@@ -52,14 +53,14 @@ from .e37 import generer_e37, generer_e39
 from .e50 import generer_e50, generer_e51
 from .eb import generer_eb
 from .h import PanneauH20, generer_h11, generer_h12, generer_h13, generer_h20, generer_h30
-from .localisation import generer_e30, generer_e33, generer_e34, generer_e36
+from .localisation import generer_e30, generer_e33, generer_e34, generer_e36, generer_e38
 from .trace import ecrire_svg
 
 COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 151 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 154 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -439,6 +440,23 @@ def produire_lot_defaut() -> None:
         cmd = f'{type_e36.lower()} "' + "\\n".join(textes) + '" --hb 100'
         taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e36(type_e36, textes, 100.0)))
 
+    # Lieux-dits et fermes D29 (2), limite de gestion d'une autoroute E38 (1)
+    taches.append((
+        "D29a_Changey", "d29", "direction/d29/D29a_Changey.svg",
+        'd29a --panneau "droite:Changey|2,5"',
+        generer_d29("D29a", [PanneauD29(["Changey|2,5"])]),
+    ))  # fmt: skip
+    taches.append((
+        "D29b_ensemble", "d29", "direction/d29/D29b_ensemble.svg",
+        'd29b --panneau "droite:ferme de la Combe" --panneau "gauche:les Avots"',
+        generer_d29("D29b", [PanneauD29(["ferme de la Combe"]), PanneauD29(["les Avots"], "gauche")]),
+    ))  # fmt: skip
+    taches.append((
+        "E38_A38", "e30", "direction/e30/E38_A38.svg",
+        'e38 "vous entrez sur\\nA 38" "bonne route"',
+        generer_e38(["vous entrez sur", "A 38"], "bonne route"),
+    ))  # fmt: skip
+
     # Entrée et sortie d'agglomération EB10 / EB20 (4)
     exemples_eb: list[tuple[str, str, str, dict]] = [
         ("EB10_Beaune", "EB10", "BEAUNE", {"cartouche": "D 974"}),
@@ -672,7 +690,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61, panneaux touristiques H11 à H13, H21 à H24 et H31 à H33) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D29, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37, E38 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61, panneaux touristiques H11 à H13, H21 à H24 et H31 à H33) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",

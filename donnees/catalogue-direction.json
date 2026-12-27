@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61, panneaux touristiques H11 à H13, H21 à H24 et H31 à H33) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D29, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37, E38 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61, panneaux touristiques H11 à H13, H21 à H24 et H31 à H33) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 151,
+  "nombre_panneaux": 154,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -454,6 +454,78 @@
         [
           1000.0,
           250.0
+        ]
+      ]
+    },
+    {
+      "code": "D29a_Changey",
+      "famille": "d29",
+      "type_iisr": "D29a",
+      "chemin": "direction/d29/D29a_Changey.svg",
+      "largeur_mm_svg": 160.0,
+      "hauteur_mm_svg": 24.0,
+      "dimensions_reelles_mm": [
+        800.0,
+        120.0
+      ],
+      "viewbox": "0 0 16000.0 2400.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d29a --panneau \"droite:Changey|2,5\"",
+      "taille_octets": 27608,
+      "sha256": "9fabdbaaf734e22dc2ab30532501f1e13dbbe9d05c8df53233683b5afea7a18e",
+      "hb_mm": 62.5,
+      "hc_mm": [
+        62.5
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          800.0,
+          120.0
+        ]
+      ]
+    },
+    {
+      "code": "D29b_ensemble",
+      "famille": "d29",
+      "type_iisr": "Ensemble D29b",
+      "chemin": "direction/d29/D29b_ensemble.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 50.88,
+      "dimensions_reelles_mm": [
+        1000.0,
+        254.4
+      ],
+      "viewbox": "0 0 20000.0 5088.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d29b --panneau \"droite:ferme de la Combe\" --panneau \"gauche:les Avots\"",
+      "taille_octets": 58266,
+      "sha256": "45e3f107b59b7be5b8f1bd3840f52d6b63938ee32e6a62e37eab81f7afcd5834",
+      "hb_mm": 62.5,
+      "hc_mm": [
+        62.5
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          120.0
+        ],
+        [
+          1000.0,
+          120.0
         ]
       ]
     },
@@ -4471,6 +4543,44 @@
         [
           800.0,
           250.0
+        ]
+      ]
+    },
+    {
+      "code": "E38_A38",
+      "famille": "e30",
+      "type_iisr": "E38",
+      "chemin": "direction/e30/E38_A38.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 226.76,
+      "dimensions_reelles_mm": [
+        1900.0,
+        1133.8
+      ],
+      "viewbox": "0 0 38000.0 22675.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e38 \"vous entrez sur\\nA 38\" \"bonne route\"",
+      "taille_octets": 62334,
+      "sha256": "1eed9377371a2b9b56aeee580a3f877147bf4422e0d6c8240d3b4ffe7ef24554",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          600.0
+        ],
+        [
+          1900.0,
+          500.0
         ]
       ]
     },

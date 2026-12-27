@@ -208,6 +208,38 @@ def _cadre_pointe(w: float, h: float, hc_u: float, gauche: bool, rayons: tuple[f
     ]
 
 
+def mesurer_distance(type_iisr: str, distance: str, police: str, hc_u: float) -> tuple:
+    """Distance sans unité : (partie entière, décimales réduites ou None), chacune (tracé, abscisse, largeur)."""
+    m = re.fullmatch(r"(\d+)(?:[.,](\d+))?", distance)
+    if not m:
+        raise ValueError(f"{type_iisr} : distance invalide {distance!r} (nombre sans unité : « 12 », « 2,5 »).")
+    d_ent, (xmin, _, xmax, _), _ = vectoriser_ligne(police, m.group(1), hc_u)
+    entier, decimales = (d_ent, xmin, xmax - xmin), None
+    if m.group(2):
+        d_dec, (dmin, _, dmax, _), _ = vectoriser_ligne(police, "," + m.group(2), DECIMALE * hc_u)
+        decimales = (d_dec, dmin, dmax - dmin)
+    return entier, decimales
+
+
+def dessiner_distance_dv(parties: tuple, virgule: float, base: float, hc_u: float, couleur: str) -> list[str]:
+    """Distance mesurée ; `virgule` : fin de la partie entière (les parties entières sont alignées à droite)."""
+    (d_ent, xmin, w_ent), decimales = parties
+    morceaux = [(d_ent, virgule - w_ent - xmin)]
+    if decimales:
+        morceaux.append((decimales[0], virgule + ECART_VIRGULE * hc_u - decimales[1]))
+    return [
+        f'  <path fill="{couleur}" stroke="none" transform="translate({tx:.1f},{base:.1f})" d="{d}" />'
+        for d, tx in morceaux
+    ]
+
+
+def largeurs_distances(parties: list[tuple], hc_u: float) -> tuple[float, float]:
+    """Colonne des distances : largeur des parties entières et largeur totale."""
+    w_ent = max((p[0][2] for p in parties), default=0.0)
+    w_dec = max((ECART_VIRGULE * hc_u + p[1][2] for p in parties if p[1]), default=0.0)
+    return w_ent, w_ent + w_dec
+
+
 def _mesurer(type_iisr: str, mentions: list[str], hc_mm: float, distances: bool | None, polices: set[str]) -> dict:
     """Mesure 1 à 4 mentions ; `distances` : True obligatoires, False interdites."""
     if not 1 <= len(mentions) <= 4:
@@ -230,26 +262,15 @@ def _mesurer(type_iisr: str, mentions: list[str], hc_mm: float, distances: bool 
         polices.update(data["polices"])
         parties = None
         if distance:
-            m = re.fullmatch(r"(\d+)(?:[.,](\d+))?", distance)
-            if not m:
-                raise ValueError(f"{type_iisr} : distance invalide {distance!r} (nombre sans unité : « 12 », « 2,5 »).")
-            d_ent, (xmin, _, xmax, _), _ = vectoriser_ligne(police, m.group(1), hc_u)
-            entier, decimales = (d_ent, xmin, xmax - xmin), None
-            if m.group(2):
-                d_dec, (dmin, _, dmax, _), _ = vectoriser_ligne(police, "," + m.group(2), DECIMALE * hc_u)
-                decimales = (d_dec, dmin, dmax - dmin)
-            parties = (entier, decimales)
+            parties = mesurer_distance(type_iisr, distance, police, hc_u)
         lignes.append({"w": largeur, "data": data, "distance": parties})
 
-    w_ent = max((l["distance"][0][2] for l in lignes if l["distance"]), default=0.0)
-    w_dec = max(
-        (ECART_VIRGULE * hc_u + l["distance"][1][2] for l in lignes if l["distance"] and l["distance"][1]), default=0.0
-    )
+    w_ent, w_distance = largeurs_distances([l["distance"] for l in lignes if l["distance"]], hc_u)
     return {
         "lignes": lignes,
         "w_texte": max(l["w"] for l in lignes),
         "w_entier": w_ent,
-        "w_distance": w_ent + w_dec,
+        "w_distance": w_distance,
         "h_texte": (1.0 + INTERLIGNE * (len(lignes) - 1)) * hc_u,
     }
 
@@ -266,15 +287,8 @@ def _ecrire_lignes(
         balises.extend(dessiner_ligne_mention(ligne["data"], "velo", x, None, centre))
         if ligne["distance"]:
             base = centre + 0.5 * hc_u
-            (d_ent, xmin, w_ent), decimales = ligne["distance"]
-            virgule = x_distance + info["w_entier"]  # les parties entières sont alignées à droite
-            morceaux = [(d_ent, virgule - w_ent - xmin)]
-            if decimales:
-                morceaux.append((decimales[0], virgule + ECART_VIRGULE * hc_u - decimales[1]))
-            balises.extend(
-                f'  <path fill="{VERT}" stroke="none" transform="translate({tx:.1f},{base:.1f})" d="{d}" />'
-                for d, tx in morceaux
-            )
+            virgule = x_distance + info["w_entier"]
+            balises.extend(dessiner_distance_dv(ligne["distance"], virgule, base, hc_u, VERT))
     return balises
 
 

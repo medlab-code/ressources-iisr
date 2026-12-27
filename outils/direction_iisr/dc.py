@@ -243,10 +243,15 @@ def _mesurer(type_iisr: str, panneau: PanneauLocal, fond: str | None, hb_u: floa
     }
 
 
-def _contour_pointe(y: float, w: float, h: float, gauche: bool) -> str:
-    """Fond d'un Dc29 ou Dp29 : coins arrondis côté talon, pointe au sommet adouci de l'autre."""
-    r = RAYON * h
-    base = w - PROFONDEUR_POINTE * h  # début des obliques, sur les bords
+def contour_pointe(
+    y: float, w: float, h: float, gauche: bool, profondeur: float = PROFONDEUR_POINTE, rayon: float = RAYON
+) -> str:
+    """Fond d'un Dc29, Dp29 ou D29 : coins arrondis côté talon, pointe au sommet adouci de l'autre.
+
+    `profondeur` de la pointe et `rayon` des coins en multiples de `h`.
+    """
+    r = rayon * h
+    base = w - profondeur * h  # début des obliques, sur les bords
     tangente = w - 0.053 * h  # raccord des obliques et de l'arrondi du sommet
 
     def mx(x: float) -> str:
@@ -317,7 +322,7 @@ def generer_local(
         vers_gauche = direction in ("gauche", "haut-gauche")
         if a_pointe:
             balises.append(f'  <path fill="{couleur}" {filet} d="{cadre}" />')
-            balises.append(f'  <path fill="{info["fond"]}" {filet} d="{_contour_pointe(y, w, h, vers_gauche)}" />')
+            balises.append(f'  <path fill="{info["fond"]}" {filet} d="{contour_pointe(y, w, h, vers_gauche)}" />')
             reserve = PROFONDEUR_POINTE * h + marge  # du bord à signe jusqu'au contenu
         else:
             balises.append(f'  <path fill="{info["fond"]}" {filet} d="{cadre}" />')

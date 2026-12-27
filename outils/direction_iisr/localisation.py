@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Cédric COCHART
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Panneaux de localisation E31, E32, E33, E34 et E36."""
+"""Panneaux de localisation E31, E32, E33, E34, E36 et E38."""
 
 from __future__ import annotations
 
@@ -405,5 +405,95 @@ def generer_e36(
         "hb_mm": hb_mm,
         "hc_mm": [hc_mm],
         "dimensions_panneaux_mm": dimensions_panneaux([(w, h)]),
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
+# Cotes du E38 en multiples de Hc : listel, rayon et écart entre registres comme les ensembles D (`d60.py`),
+# marges et interligne comme le E36 ; hauteur du registre à case relevée sur l'annexe 23 de l'IISR.
+LISTEL_E38, RAYON_E38, ECART_E38 = 0.10, 0.20, 0.27
+MARGE_V_E38, MARGE_H_E38, INTERLIGNE_E38 = 0.705, 1.2, 0.67
+HAUTEUR_CASE_E38 = 3.5
+
+
+def generer_e38(
+    lignes: list[str],
+    message: str,
+    hb_mm: float = 100.0,
+    logo: Path | None = None,
+    case: bool = True,
+    ajuste: bool = False,
+) -> tuple[str, dict]:
+    """Génère un panneau E38 (limite de gestion d'une autoroute) : deux registres blancs sur bleu.
+
+    `lignes` : 1 à 3 lignes du premier registre ; `message` : texte du second, à droite de la case du logotype.
+    Sans `logo`, la case reste un carré blanc à remplir ; `case` à False la supprime.
+    """
+    if not 1 <= len(lignes) <= 3:
+        raise ValueError(f"E38 : 1 à 3 lignes au premier registre ({len(lignes)} données).")
+    message = message.strip()
+    if not message or "\n" in message or "\\n" in message:
+        raise ValueError("E38 : une ligne de texte au second registre.")
+    if logo and not case:
+        raise ValueError("E38 : --logo et --sans-case ne vont pas ensemble.")
+    # Italique L4 (IISR 1re partie, art. 11) ; fond foncé : Hc de la gamme supérieure (IISR 5e partie, art. 99-1).
+    hc_mm = hc_pour_fond(hb_mm, "bleu")
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    composees = [vectoriser_ligne("L4-fonce", ligne, hc_u) for ligne in [*lignes, message]]
+    largeurs = [b[2] - b[0] for _, b, _ in composees]
+
+    ep, rayon = LISTEL_E38 * hc_u, RAYON_E38 * hc_u
+    n = len(lignes)
+    hauteur_une = 2.0 * ep + (1.0 + 2.0 * MARGE_V_E38) * hc_u
+    naturelles = [
+        hauteur_une + (n - 1) * (1.0 + INTERLIGNE_E38) * hc_u,
+        max(hauteur_une, HAUTEUR_CASE_E38 * hc_u if case else 0.0),
+    ]
+    bords = 2.0 * ep + 2.0 * MARGE_H_E38 * hc_u
+    w1 = max(largeurs[:-1]) + bords
+
+    def largeur_pour(hauteurs: list[float]) -> float:
+        """Longueur minimale en unités SVG : la case carrée suit la hauteur du second registre."""
+        zone = hauteurs[1] - ep if case else 0.0
+        return max(w1, zone + largeurs[-1] + bords)
+
+    hauteurs = list(naturelles)
+    w = largeur_pour(hauteurs)
+    if not ajuste:
+        longueur, normales = normaliser_panneaux(
+            [v / UNITES_PAR_MM_REEL for v in naturelles],
+            lambda hs: largeur_pour([v * UNITES_PAR_MM_REEL for v in hs]) / UNITES_PAR_MM_REEL,
+        )
+        w = longueur * UNITES_PAR_MM_REEL
+        hauteurs = [v * UNITES_PAR_MM_REEL for v in normales]
+
+    h1, h2 = hauteurs
+    y2 = h1 + ECART_E38 * hc_u
+    balises = _habiller_panneau_a_case(w, h1, ep, rayon, BLEU, BLANC, None)
+    contenu = None
+    if case:
+        contenu = [inserer_logo(logo, 0.12 * h2, 0.12 * h2, 0.76 * h2)] if logo else []
+    balises += [f'  <g transform="translate(0,{y2:.1f})">', *_habiller_panneau_a_case(w, h2, ep, rayon, BLEU, BLANC, contenu), "  </g>"]
+
+    def ecrire(rang: int, x: float, largeur: float, base: float) -> None:
+        d, (xmin, _, xmax, _), _ = composees[rang]
+        tx = x + (largeur - (xmax - xmin)) / 2.0 - xmin
+        balises.append(f'  <path fill="{BLANC}" stroke="none" transform="translate({tx:.1f},{base:.1f})" d="{d}" />')
+
+    base = ep + (MARGE_V_E38 + 1.0) * hc_u + (h1 - naturelles[0]) / 2.0
+    for rang in range(n):
+        ecrire(rang, 0.0, w, base + rang * (1.0 + INTERLIGNE_E38) * hc_u)
+    x_zone = h2 if case else ep
+    ecrire(n, x_zone, w - x_zone - ep, y2 + (h2 + hc_u) / 2.0)
+
+    larg_mm = w / UNITES_PAR_MM_REEL
+    haut_mm = (y2 + h2) / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": "E38",
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": ["L4-fonce"],
+        "hb_mm": hb_mm,
+        "hc_mm": [hc_mm],
+        "dimensions_panneaux_mm": dimensions_panneaux([(w, h1), (w, h2)]),
     }
     return assembler_svg(larg_mm, haut_mm, balises), meta

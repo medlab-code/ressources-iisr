@@ -1,5 +1,5 @@
 {
-  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, D63, D69, D70, Dv, E31 à E34, E36, E37, E39, E50, EB10, EB20).",
+  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D29, D42, D43, D61, D62, D63, D69, D70, Dv, E31 à E34, E36, E37, E38, E39, E50, EB10, EB20).",
   "avertissement": "Ce fichier distingue strictement les prescriptions réglementaires issues des textes consolidés présents dans reglementation/ (valeur documentaire, seuls les textes publiés au Journal officiel faisant foi) des ratios géométriques mesurés sur les SVG officiels du Cerema et des usages courants de composition (NF P 98-532). Il est destiné à la simulation visuelle et à la cartographie, non à la fabrication réglementaire certifiée.",
   "sources": [
     {
@@ -526,6 +526,44 @@
     "capitales_sur_hc": {"oeuvre": 0.96, "metier": 0.84, "auteur": 1.04},
     "ecart_registres_sur_hc": 0.17,
     "sources_svg": ["signaux/localisation/e/E37a_cd.svg", "signaux/localisation/e/E37b_cd.svg"]
+  },
+  "panneaux_d29": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 ; IISR-5 art. 83-1 et annexe 8 ; IISR-1 art. 5-3 § 2 (dimensions)",
+    "D29a": "Position d'un hameau, d'une ferme ou d'un lieu-dit, avec distance.",
+    "D29b": "Même signal sans distance.",
+    "regles": "Rectangle blanc, pointe de flèche dessinée sur fond noir ; utilisé aux carrefours sans D21 sur la branche concernée.",
+    "longueurs_admises_par_hauteur_mm": {"120": [400, 600, 800, 1000, 1200], "250": [800, 1000, 1200]},
+    "composition_reference": {
+      "statut": "choix_du_generateur_releve_annexe_8",
+      "hb_mm": [62.5, 100, 125],
+      "hauteur": "120 mm pour une mention en Hb 62,5 ; 250 mm pour deux mentions ou Hb 100 ou 125.",
+      "police": "L4-clair par défaut ; capitales L1 sur demande",
+      "pointe": "profondeur 0,6 H",
+      "rayon_des_coins": "0,03 H",
+      "ecart_entre_panneaux": "0,12 H (1 à 4 panneaux)"
+    }
+  },
+  "panneaux_e38": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-7 ; IISR-5 art. 99-1, annexe 23, p. 108 ; IISR-1 art. 11",
+    "E38": "Limite de gestion ou de concession d'un réseau autoroutier : deux registres bleus, listel et inscriptions blancs ; logotype facultatif au second.",
+    "police": "L4 italique (IISR 1re partie, art. 11), bien que l'annexe 23 le dessine en caractères droits.",
+    "composition_reference": {
+      "statut": "choix_du_generateur",
+      "listel_sur_hc": 0.1,
+      "rayon_sur_hc": 0.2,
+      "ecart_entre_registres_sur_hc": 0.27,
+      "marge_verticale_sur_hc": 0.705,
+      "marge_laterale_sur_hc": 1.2,
+      "interligne_sur_hc": 0.67,
+      "hauteur_registre_a_case_sur_hc": 3.5
+    }
+  },
+  "panneaux_e60": {
+    "statut": "non_pris_en_charge",
+    "sources": "IISR-5 art. 99-6 et annexe 26",
+    "motif": "Plaque de rue : forme et couleurs libres."
   },
   "panneaux_e39": {
     "statut": "reglementaire_iisr_et_modeles",
