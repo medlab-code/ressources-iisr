@@ -105,4 +105,13 @@ STYLES_FOND: dict[str, dict[str, object]] = {
         "police_italique": "L4-fonce",
         "est_fonce": True,
     },
+    # Signalisation cyclable Dv : tout est vert sur fond blanc (IISR-5, art. 91-1 ; absent d'ORDRE_COULEURS).
+    "velo": {
+        "fond": BLANC,
+        "listel": VERT,
+        "texte": VERT,
+        "police_droite": "L1",
+        "police_italique": "L4-clair",
+        "est_fonce": False,
+    },
 }

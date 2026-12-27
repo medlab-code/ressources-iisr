@@ -36,6 +36,18 @@ from .d70 import (
 from .da30 import generer_da31, generer_da32, generer_da41
 from .dc import generer_local, lire_panneau
 from .dp import generer_dp
+from .dv import (
+    PanneauDv,
+    generer_dv11,
+    generer_dv12,
+    generer_dv21,
+    generer_dv21c,
+    generer_dv42,
+    generer_dv43,
+    generer_dv43_fleche,
+    generer_dv44,
+    generer_dv61,
+)
 from .e37 import generer_e37, generer_e39
 from .e50 import generer_e50, generer_e51
 from .eb import generer_eb
@@ -46,7 +58,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 126 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 141 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -538,6 +550,54 @@ def produire_lot_defaut() -> None:
         )
         taches.append((code, "e50", f"direction/e50/{code}.svg", cmd, generer_e50(type_e50, route, pr, **options)))
 
+    # Signalisation des itinéraires cyclables Dv (15)
+    deux = ["BEAUNE|12", "~Pommard|2,5"]
+    cmd_deux = '--mention "BEAUNE|12" --mention "~Pommard|2,5"'
+    branches_dv = [
+        BrancheD42(-60.0, [BlocD42("velo", ["~Pommard"])]),
+        BrancheD42(20.0, [BlocD42("velo", ["BEAUNE", "~Hospices"])]),
+        BrancheD42(65.0, [BlocD42("velo", ["~La Gare"])]),
+    ]
+    cmd_branches = '--branche="-60:~Pommard" --branche "20:BEAUNE\\n~Hospices" --branche "65:~La Gare"'
+    exemples_dv: list[tuple[str, str, tuple[str, dict]]] = [
+        ("Dv11", "dv11", generer_dv11()),
+        ("Dv12_Voie_des_Vignes", 'dv12 "Voie\\ndes Vignes"', generer_dv12("Voie\ndes Vignes")),
+        ("Dv21a_Beaune", f"dv21a {cmd_deux} --symbole", generer_dv21("Dv21a", [PanneauDv(deux)], symbole=True)),
+        (
+            "Dv21a_ensemble",
+            'dv21a --panneau "droite:~Meursault|6" --panneau "gauche:~Volnay|3"',
+            generer_dv21("Dv21a", [PanneauDv(["~Meursault|6"]), PanneauDv(["~Volnay|3"], "gauche")]),
+        ),
+        (
+            "Dv21b_Dijon",
+            'dv21b --mention "DIJON" --mention "~Lac Kir" --symbole',
+            generer_dv21("Dv21b", [PanneauDv(["DIJON", "~Lac Kir"])], symbole=True),
+        ),
+        ("Dv21c_gauche", "dv21c --direction gauche", generer_dv21c("gauche")),
+        ("Dv21c_droite", "dv21c --direction droite", generer_dv21c("droite")),
+        ("Dv42a_Beaune", f"dv42a {cmd_branches}", generer_dv42("Dv42a", branches_dv)),
+        ("Dv42b_Beaune", f"dv42b {cmd_branches}", generer_dv42("Dv42b", branches_dv)),
+        (
+            "Dv43a_Dijon",
+            'dv43a --direction gauche --mention "DIJON|45" --mention "~Lac Kir|2,5" --symbole',
+            generer_dv43("Dv43a", ["DIJON|45", "~Lac Kir|2,5"], "gauche", symbole=True),
+        ),
+        (
+            "Dv43b_Dijon",
+            'dv43b --direction droite --mention "DIJON" --mention "~Lac Kir" --symbole',
+            generer_dv43("Dv43b", ["DIJON", "~Lac Kir"], "droite", symbole=True),
+        ),
+        ("Dv43c_gauche", "dv43c --direction gauche", generer_dv43_fleche("Dv43c", "gauche")),
+        ("Dv43d_haut", "dv43d --direction haut", generer_dv43_fleche("Dv43d", "haut")),
+        ("Dv44_Dijon", 'dv44 --mention "DIJON" --mention "~Lac Kir"', generer_dv44(["DIJON", "~Lac Kir"])),
+        (
+            "Dv61_Beaune",
+            f'dv61 {cmd_deux} --symbole --cartouche "D 974"',
+            generer_dv61(deux, symbole=True, cartouches=["D 974"]),
+        ),
+    ]
+    taches.extend((code, "dv", f"direction/dv/{code}.svg", cmd, resultat) for code, cmd, resultat in exemples_dv)
+
     if dossier.exists():
         shutil.rmtree(dossier)
 
@@ -574,7 +634,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",

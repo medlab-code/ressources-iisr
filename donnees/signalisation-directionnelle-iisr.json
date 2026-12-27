@@ -1,5 +1,5 @@
 {
-  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, D63, D69, D70, E31 à E34, E36, E37, E39, E50, EB10, EB20).",
+  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, D63, D69, D70, Dv, E31 à E34, E36, E37, E39, E50, EB10, EB20).",
   "avertissement": "Ce fichier distingue strictement les prescriptions réglementaires issues des textes consolidés présents dans reglementation/ (valeur documentaire, seuls les textes publiés au Journal officiel faisant foi) des ratios géométriques mesurés sur les SVG officiels du Cerema et des usages courants de composition (NF P 98-532). Il est destiné à la simulation visuelle et à la cartographie, non à la fabrication réglementaire certifiée.",
   "sources": [
     {
@@ -699,6 +699,24 @@
       "signaux/direction/dp/Dp2a.svg",
       "signaux/direction/dp/Dp2b.svg"
     ]
+  },
+  "panneaux_dv": {
+    "statut": "reglementaire_iisr_et_modeles",
+    "sources": "ARRETE-1967 art. 5-6 ; IISR-5 art. 91 à 91-6 et annexe 18 ; IISR-1 art. 5-3 § 2",
+    "couleurs": "Tout est vert (hors idéogrammes) sur fond blanc (IISR-5, art. 91-1).",
+    "hauteur_composition_mm": {"normale": 40, "presignalisation_dv40": 50, "position_dv20": 30},
+    "dimensions_mm": {
+      "Dv11": [200, 200],
+      "Dv21c_Dv43c_Dv43d": "longueur 300 × hauteur 200 selon l'IISR (Dv43d produit en 200 × 300) ; les modèles du Cerema font 300 × 150 (Dv43c) et 150 × 300 (Dv43d).",
+      "Dv12_Dv21a_Dv21b_Dv43a_Dv43b_Dv61": {"hauteurs": [100, 150, 200, 250], "longueurs": [600, 900, 1200]},
+      "Dv42_carres": [700, 900, 1050, 1200, 1500],
+      "Dv42_rectangles": [[600, 1000], [750, 1000], [750, 1300], [900, 1300], [1000, 600], [1000, 750], [1300, 750], [1300, 900]],
+      "Dv44": "Dimensions du contenu (encart sans listel)."
+    },
+    "cotes_sur_hc": {"statut": "releve_sur_modeles", "listel": 0.125, "marge": 0.5, "interligne_de_base_a_base": 1.52, "symbole_deux_lignes": 2.5, "symbole_une_ligne": 1.43, "ecart_symbole_texte": 0.43, "decimales": 0.75},
+    "ensembles": "1 à 6 panneaux Dv21a ou Dv21b de mêmes dimensions, jamais mélangés (IISR-5, art. 91-4).",
+    "surmontes_de": "Cartouche E42, E43, E44 ou E47 (Dv21a, Dv21b, Dv61) ; Dv11 ou Dv12, qui remplace le symbole SC2 (Dv21a, Dv21b, Dv42, Dv43a, Dv43b, Dv61).",
+    "sources_svg": ["signaux/direction/dv/", "signaux/symboles/sc/SC2.svg"]
   },
   "dimensions_normalisees": {
     "statut": "reglementaire_iisr",

@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, E37 et E39, bornes et plaquettes E51 à E57, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43, itinéraires cyclables Dv11 à Dv61) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 126,
+  "nombre_panneaux": 141,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -3337,6 +3337,515 @@
         [
           1000.0,
           100.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv11",
+      "famille": "dv",
+      "type_iisr": "Dv11",
+      "chemin": "direction/dv/Dv11.svg",
+      "largeur_mm_svg": 40.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        200.0,
+        200.0
+      ],
+      "viewbox": "0 0 4000.0 4000.0",
+      "polices": [],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv11",
+      "taille_octets": 2110,
+      "sha256": "c4089c489b88541a43ac42f9a1d24bc164d4795b4de7dec7475ca1d91b977d72",
+      "dimensions_panneaux_mm": [
+        [
+          200.0,
+          200.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv12_Voie_des_Vignes",
+      "famille": "dv",
+      "type_iisr": "Dv12",
+      "chemin": "direction/dv/Dv12_Voie_des_Vignes.svg",
+      "largeur_mm_svg": 120.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        600.0,
+        150.0
+      ],
+      "viewbox": "0 0 12000.0 3000.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv12 \"Voie\\ndes Vignes\"",
+      "taille_octets": 37513,
+      "sha256": "4bb409ccc0c6ca08326a45bfac93a0ff314f03a70f888bdb15c0c55dd0737260",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          600.0,
+          150.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv21a_Beaune",
+      "famille": "dv",
+      "type_iisr": "Dv21a",
+      "chemin": "direction/dv/Dv21a_Beaune.svg",
+      "largeur_mm_svg": 120.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        600.0,
+        150.0
+      ],
+      "viewbox": "0 0 12000.0 3000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv21a --mention \"BEAUNE|12\" --mention \"~Pommard|2,5\" --symbole",
+      "taille_octets": 30453,
+      "sha256": "bbeb1feddc74ea29f88b3ccb7c46fbfb981dcb79e09d887fa4441c07835284a4",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          600.0,
+          150.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv21a_ensemble",
+      "famille": "dv",
+      "type_iisr": "Ensemble Dv21a",
+      "chemin": "direction/dv/Dv21a_ensemble.svg",
+      "largeur_mm_svg": 120.0,
+      "hauteur_mm_svg": 42.4,
+      "dimensions_reelles_mm": [
+        600.0,
+        212.0
+      ],
+      "viewbox": "0 0 12000.0 4240.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv21a --panneau \"droite:~Meursault|6\" --panneau \"gauche:~Volnay|3\"",
+      "taille_octets": 34436,
+      "sha256": "bd2281bd8158f946b3f6c66dbc0374b255e6c433a3fb59cfc2a4c7af9c115223",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          600.0,
+          100.0
+        ],
+        [
+          600.0,
+          100.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv21b_Dijon",
+      "famille": "dv",
+      "type_iisr": "Dv21b",
+      "chemin": "direction/dv/Dv21b_Dijon.svg",
+      "largeur_mm_svg": 120.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        600.0,
+        150.0
+      ],
+      "viewbox": "0 0 12000.0 3000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv21b --mention \"DIJON\" --mention \"~Lac Kir\" --symbole",
+      "taille_octets": 17913,
+      "sha256": "f1b6aba3b7b944bf79d1bf54230169145c6c85a61c154b04b8ad52377a35683c",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          600.0,
+          150.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv21c_droite",
+      "famille": "dv",
+      "type_iisr": "Dv21c",
+      "chemin": "direction/dv/Dv21c_droite.svg",
+      "largeur_mm_svg": 60.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        300.0,
+        200.0
+      ],
+      "viewbox": "0 0 6000.0 4000.0",
+      "polices": [],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv21c --direction droite",
+      "taille_octets": 2179,
+      "sha256": "0b7c7b9d584de2f8319ae0ebca4fbe9328a1d8b08f17e19ab0b4118837ca8d87",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          300.0,
+          200.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv21c_gauche",
+      "famille": "dv",
+      "type_iisr": "Dv21c",
+      "chemin": "direction/dv/Dv21c_gauche.svg",
+      "largeur_mm_svg": 60.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        300.0,
+        200.0
+      ],
+      "viewbox": "0 0 6000.0 4000.0",
+      "polices": [],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv21c --direction gauche",
+      "taille_octets": 2171,
+      "sha256": "10009eb65e4fd1cf50d8f38a5c3951cf37ec811d8df30a8956abab74f87b9d3b",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          300.0,
+          200.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv42a_Beaune",
+      "famille": "dv",
+      "type_iisr": "Dv42a",
+      "chemin": "direction/dv/Dv42a_Beaune.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 120.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        600.0
+      ],
+      "viewbox": "0 0 20000.0 12000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv42a --branche=\"-60:~Pommard\" --branche \"20:BEAUNE\\n~Hospices\" --branche \"65:~La Gare\"",
+      "taille_octets": 68696,
+      "sha256": "e69741f2d45e9c54e22e31de6234118809015ccebe1bdb559bb0e68fdee9852c",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv42b_Beaune",
+      "famille": "dv",
+      "type_iisr": "Dv42b",
+      "chemin": "direction/dv/Dv42b_Beaune.svg",
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 150.0,
+      "dimensions_reelles_mm": [
+        1300.0,
+        750.0
+      ],
+      "viewbox": "0 0 26000.0 15000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv42b --branche=\"-60:~Pommard\" --branche \"20:BEAUNE\\n~Hospices\" --branche \"65:~La Gare\"",
+      "taille_octets": 68867,
+      "sha256": "90a448add876ac1603a20ac5f64c3d88473afc93456d405cf1a579ddbe96cf79",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1300.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv43a_Dijon",
+      "famille": "dv",
+      "type_iisr": "Dv43a",
+      "chemin": "direction/dv/Dv43a_Dijon.svg",
+      "largeur_mm_svg": 180.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        900.0,
+        150.0
+      ],
+      "viewbox": "0 0 18000.0 3000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv43a --direction gauche --mention \"DIJON|45\" --mention \"~Lac Kir|2,5\" --symbole",
+      "taille_octets": 24984,
+      "sha256": "ff87326287b9b9c7b502a8423d399b6adcb46b3e66164dfa593a091d4c7cef48",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          900.0,
+          150.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv43b_Dijon",
+      "famille": "dv",
+      "type_iisr": "Dv43b",
+      "chemin": "direction/dv/Dv43b_Dijon.svg",
+      "largeur_mm_svg": 120.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        600.0,
+        150.0
+      ],
+      "viewbox": "0 0 12000.0 3000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv43b --direction droite --mention \"DIJON\" --mention \"~Lac Kir\" --symbole",
+      "taille_octets": 18341,
+      "sha256": "40ff19b4acaeba215cc4926db9cf9c948041fff42b4bc255ad49e295f4823af6",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          600.0,
+          150.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv43c_gauche",
+      "famille": "dv",
+      "type_iisr": "Dv43c",
+      "chemin": "direction/dv/Dv43c_gauche.svg",
+      "largeur_mm_svg": 60.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        300.0,
+        200.0
+      ],
+      "viewbox": "0 0 6000.0 4000.0",
+      "polices": [],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv43c --direction gauche",
+      "taille_octets": 2565,
+      "sha256": "a2fb979d43e885fb8675aebb897cd56f87377e3d5893b0ea1094b4565cc6f113",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          300.0,
+          200.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv43d_haut",
+      "famille": "dv",
+      "type_iisr": "Dv43d",
+      "chemin": "direction/dv/Dv43d_haut.svg",
+      "largeur_mm_svg": 40.0,
+      "hauteur_mm_svg": 60.0,
+      "dimensions_reelles_mm": [
+        200.0,
+        300.0
+      ],
+      "viewbox": "0 0 4000.0 6000.0",
+      "polices": [],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dv43d --direction haut",
+      "taille_octets": 2565,
+      "sha256": "36649135721b6963a91e096145ea25b26b561a9e2ddfb197f5e687e36d3cc6d3",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          200.0,
+          300.0
+        ]
+      ]
+    },
+    {
+      "code": "Dv44_Dijon",
+      "famille": "dv",
+      "type_iisr": "Dv44",
+      "chemin": "direction/dv/Dv44_Dijon.svg",
+      "largeur_mm_svg": 65.48,
+      "hauteur_mm_svg": 28.16,
+      "dimensions_reelles_mm": [
+        327.4,
+        140.8
+      ],
+      "viewbox": "0 0 6548.9 2816.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#009035",
+        "#fefefe"
+      ],
+      "commande_generation": "dv44 --mention \"DIJON\" --mention \"~Lac Kir\"",
+      "taille_octets": 17425,
+      "sha256": "0e5a6385637e800267ff21ed372042e2951c28025b63cd17d055defb8aef3f13",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          327.4,
+          140.8
+        ]
+      ]
+    },
+    {
+      "code": "Dv61_Beaune",
+      "famille": "dv",
+      "type_iisr": "Dv61",
+      "chemin": "direction/dv/Dv61_Beaune.svg",
+      "largeur_mm_svg": 120.0,
+      "hauteur_mm_svg": 41.84,
+      "dimensions_reelles_mm": [
+        600.0,
+        209.2
+      ],
+      "viewbox": "0 0 12000.0 4184.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "dv61 --mention \"BEAUNE|12\" --mention \"~Pommard|2,5\" --symbole --cartouche \"D 974\"",
+      "taille_octets": 35614,
+      "sha256": "dad5ba40779f1d91b8c5c5e5e34c4ac4181aca1a31aa7a5e01310bb3f73a55ee",
+      "hb_mm": 40.0,
+      "hc_mm": [
+        40.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          600.0,
+          150.0
         ]
       ]
     },

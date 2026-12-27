@@ -42,6 +42,19 @@ from .d70 import (
 from .da30 import TYPES_DA31, TYPES_DA32, TYPES_DA41, generer_da31, generer_da32, generer_da41
 from .dc import TYPES_LOCAUX, generer_local, lire_panneau
 from .dp import TYPES_DP, generer_dp
+from .dv import (
+    DIRECTIONS,
+    PanneauDv,
+    generer_dv11,
+    generer_dv12,
+    generer_dv21,
+    generer_dv21c,
+    generer_dv42,
+    generer_dv43,
+    generer_dv43_fleche,
+    generer_dv44,
+    generer_dv61,
+)
 from .e37 import HB_E37, generer_e37, generer_e39
 from .e50 import ROCADE_SENS, TYPES_E50, generer_e50, generer_e51
 from .eb import generer_eb
@@ -99,6 +112,110 @@ def _parser_ligne_d48_cli(spec: str) -> LigneD48:
         raise ValueError(f"Ligne D48 invalide {spec!r} (attendu : « 2 km|1|2 » ou « 30 km|1|2|A 6 »).")
     route = champs[3] if len(champs) == 4 and champs[3] else None
     return LigneD48(champs[0], int(champs[1]), int(champs[2]), route)
+
+
+def _parser_panneaux_dv(args) -> list[PanneauDv]:
+    """Un panneau depuis `--mention` et `--direction`, ou un ensemble depuis les `--panneau`."""
+    if not args.panneau:
+        return [PanneauDv(args.mention or [], args.direction or "droite")]
+    if args.mention or args.direction:
+        raise ValueError("Utiliser soit --mention et --direction, soit --panneau.")
+    panneaux = []
+    for spec in args.panneau:
+        direction, sep, reste = spec.partition(":")
+        if not sep:
+            raise ValueError(f"Format panneau invalide (attendu direction:mention|distance) : {spec!r}")
+        mentions = [m.strip() for m in reste.replace("\\n", "\n").splitlines() if m.strip()]
+        panneaux.append(PanneauDv(mentions, direction.strip().lower()))
+    return panneaux
+
+
+def _parser_branches_dv(specs: list[str]) -> list[BrancheD42]:
+    branches = []
+    for spec in specs:
+        angle, sep, reste = spec.partition(":")
+        if not sep:
+            raise ValueError(f"Format branche invalide (attendu angle:ligne1\\nligne2) : {spec!r}")
+        lignes = [l.strip() for l in reste.replace("\\n", "\n").splitlines() if l.strip()]
+        branches.append(BrancheD42(float(angle), [BlocD42("velo", lignes)]))
+    return sorted(branches, key=lambda b: b.angle_deg)
+
+
+def _ajouter_commandes_dv(sub) -> None:
+    aides = {
+        "Dv11": "Cartouche d'itinéraire cyclable Dv11.",
+        "Dv12": "Dénomination d'un itinéraire cyclable Dv12.",
+        "Dv21a": "Position cyclable avec distances Dv21a (panneau ou ensemble).",
+        "Dv21b": "Position cyclable sans distance Dv21b (panneau ou ensemble).",
+        "Dv21c": "Jalonnement directionnel cyclable Dv21c.",
+        "Dv42a": "Présignalisation cyclable diagrammatique d'un carrefour Dv42a.",
+        "Dv42b": "Présignalisation cyclable diagrammatique d'un giratoire Dv42b.",
+        "Dv43a": "Présignalisation cyclable avec distances Dv43a.",
+        "Dv43b": "Présignalisation cyclable sans distance Dv43b.",
+        "Dv43c": "Flèche et SC2, horizontal Dv43c.",
+        "Dv43d": "Flèche et SC2, vertical Dv43d.",
+        "Dv44": "Encart cyclable pour panneau D42 Dv44.",
+        "Dv61": "Confirmation cyclable Dv61.",
+    }
+    for type_dv, aide in aides.items():
+        p = sub.add_parser(type_dv.lower(), help=aide)
+        p.set_defaults(type_dv=type_dv)
+        groupe = type_dv[:4]
+        if type_dv == "Dv12":
+            p.add_argument("nom", help="Nom de l'itinéraire, une ou deux lignes séparées par \\n.")
+        if groupe == "Dv21" and type_dv != "Dv21c":
+            p.add_argument("--mention", action="append", help="« BEAUNE|12 » (« BEAUNE » sur Dv21b), « ~ » en italique.")
+            p.add_argument("--direction", choices=("droite", "gauche"), help="Défaut : droite.")
+            p.add_argument("--panneau", action="append", help="Ensemble : « droite:mention|12\\nmention|3 », répétable.")
+        if type_dv in ("Dv43a", "Dv43b", "Dv44", "Dv61"):
+            p.add_argument("--mention", action="append", required=True, help="« BEAUNE|12 » ou « BEAUNE », « ~ » en italique.")
+        if type_dv in ("Dv21c", "Dv43a", "Dv43b", "Dv43c", "Dv43d"):
+            choix = ("droite", "gauche") if type_dv == "Dv21c" else DIRECTIONS
+            p.add_argument("--direction", choices=choix, required=True)
+        if type_dv == "Dv44":
+            p.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté du symbole SC2.")
+        if type_dv in ("Dv21a", "Dv21b", "Dv43a", "Dv43b", "Dv61"):
+            p.add_argument("--symbole", action="store_true", help="Ajoute le symbole SC2.")
+        if type_dv in ("Dv21a", "Dv21b", "Dv61"):
+            p.add_argument("--cartouche", action="append", default=[], help="Cartouche au-dessus (« D 974 »).")
+        if type_dv in ("Dv21a", "Dv21b", "Dv42a", "Dv42b", "Dv43a", "Dv43b", "Dv61"):
+            p.add_argument("--dv11", action="store_true", help="Surmonte d'un panneau Dv11.")
+            p.add_argument("--itineraire", help="Surmonte d'un panneau Dv12 portant ce nom.")
+        if groupe == "Dv42":
+            p.add_argument("--branche", action="append", required=True, help="Format 'angle:ligne1\\nligne2'.")
+            p.add_argument("--distance", default="50 m")
+        if type_dv != "Dv11":
+            p.add_argument("--hc", type=float, default=40.0, help="40 ; 50 en présignalisation ; 30 en position.")
+        if type_dv in ("Dv12", "Dv21a", "Dv21b", "Dv42a", "Dv42b", "Dv43a", "Dv43b", "Dv61"):
+            p.add_argument("--ajuste", action="store_true", help="Dimensions du contenu, hors tableau de l'IISR.")
+        p.add_argument("-o", "--sortie", type=Path, required=True)
+
+
+def _generer_dv(args) -> tuple[str, dict]:
+    type_dv = args.type_dv
+    if type_dv == "Dv11":
+        return generer_dv11()
+    if type_dv == "Dv12":
+        return generer_dv12(args.nom, args.hc, args.ajuste)
+    if type_dv in ("Dv21a", "Dv21b"):
+        return generer_dv21(
+            type_dv, _parser_panneaux_dv(args), args.hc, args.symbole, args.cartouche, args.dv11,
+            args.itineraire, args.ajuste,
+        )  # fmt: skip
+    if type_dv == "Dv21c":
+        return generer_dv21c(args.direction, args.hc)
+    if type_dv in ("Dv42a", "Dv42b"):
+        branches = _parser_branches_dv(args.branche)
+        return generer_dv42(type_dv, branches, args.hc, args.distance, args.dv11, args.itineraire, args.ajuste)
+    if type_dv in ("Dv43a", "Dv43b"):
+        return generer_dv43(
+            type_dv, args.mention, args.direction, args.hc, args.symbole, args.dv11, args.itineraire, args.ajuste
+        )
+    if type_dv in ("Dv43c", "Dv43d"):
+        return generer_dv43_fleche(type_dv, args.direction, args.hc)
+    if type_dv == "Dv44":
+        return generer_dv44(args.mention, args.cote, args.hc)
+    return generer_dv61(args.mention, args.hc, args.symbole, args.cartouche, args.dv11, args.itineraire, args.ajuste)
 
 
 def main() -> int:
@@ -453,7 +570,9 @@ def main() -> int:
     p_e39.add_argument("pays", nargs="?", default="FRANCE")
     p_e39.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 126 fichiers du lot directionnel par défaut dans direction/.")
+    _ajouter_commandes_dv(sub)
+
+    sub.add_parser("lot", help="Génère les 141 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -464,6 +583,8 @@ def main() -> int:
     elif hasattr(args, "type_local"):
         panneaux = [lire_panneau(s) for s in args.panneau]
         svg, _ = generer_local(args.type_local, panneaux, args.hb, args.fond, args.ajuste)
+    elif hasattr(args, "type_dv"):
+        svg, _ = _generer_dv(args)
     elif hasattr(args, "type_dp"):
         svg, _ = generer_dp(args.type_dp, args.distance)
     elif args.commande == "e51":

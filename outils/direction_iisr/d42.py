@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 import math
 
@@ -98,7 +99,7 @@ def mesurer_pile_blocs_d42(blocs: list[BlocD42], hb_mm: float) -> tuple[list[dic
     polices: set[str] = set()
 
     for idx, bloc in enumerate(blocs):
-        est_encart = bloc.fond != "blanc"
+        est_encart = bloc.fond not in ("blanc", "velo")  # fonds du panneau lui-même
         hc_mm = hc_pour_fond(hb_mm, bloc.fond)
         hc_u = hc_mm * UNITES_PAR_MM_REEL
         pad_h = 0.45 * hc_u if est_encart else 0.0
@@ -191,13 +192,22 @@ def generer_d42(
     hb_mm: float = 100.0,
     distance_m: str = "150 m",
     ajuste: bool = False,
+    teinte: str = NOIR,
+    ep_listel_hb: float = 0.25,
+    dimensions: Callable[[float, float], tuple[float, float]] | None = None,
+    distance_a_droite: bool = False,
 ) -> tuple[str, dict]:
-    """Génère un panneau diagrammatique D42b (giratoire) ou D42a (carrefour plan)."""
+    """Génère un panneau diagrammatique D42b (giratoire) ou D42a (carrefour plan).
+
+    Les quatre derniers paramètres servent aux Dv42 : `teinte` du listel, du schéma et du cartouche de distance,
+    épaisseur du listel en multiples de Hb, `dimensions` (longueur et hauteur en mm pour un contenu donné, à la
+    place du tableau des panneaux D) et cartouche de distance en bas à droite.
+    """
     if not branches:
         raise ValueError("Au moins une branche est requise pour un panneau D42.")
 
     hb_u = hb_mm * UNITES_PAR_MM_REEL
-    ep_listel = 0.25 * hb_u
+    ep_listel = ep_listel_hb * hb_u
     r_ext_p = 0.45 * hb_u
     r_int_p = max(r_ext_p - ep_listel, 0.0)
     marge_p = 0.85 * hb_u
@@ -303,11 +313,15 @@ def generer_d42(
     # La distance est toujours encadrée dans l'angle bas gauche.
     w_enc = w_dist + 1.15 * hb_u
     h_enc = h_dist + 0.90 * hb_u
-    min_x = min(min_x, -w_enc - 1.3 * hb_u)
+    if distance_a_droite:
+        max_x = max(max_x, w_enc + 1.3 * hb_u)
+    else:
+        min_x = min(min_x, -w_enc - 1.3 * hb_u)
     h_zone_dist = h_enc + 0.70 * hb_u
 
     # Évite que la distance d'implantation ne colle sous la mention d'une branche gauche.
-    blocs_gauche_bas = [b for b in boites if b["e"]["br"].angle_deg <= -45.0]
+    cote_dist = 1.0 if distance_a_droite else -1.0
+    blocs_gauche_bas = [b for b in boites if cote_dist * b["e"]["br"].angle_deg >= 45.0]
     if blocs_gauche_bas:
         y_bas_gauche = max(float(b["by"]) + float(b["bh"]) for b in blocs_gauche_bas)
         y_entree_bas = max(y_entree_bas, y_bas_gauche + h_zone_dist)
@@ -322,9 +336,13 @@ def generer_d42(
         # Espace ajouté réparti à parts égales ; le tronc d'entrée descend jusqu'au nouveau bord.
         larg_nat = x_panel_max - x_panel_min
         haut_nat = y_panel_max - y_panel_min
-        longueur, hauteurs = normaliser_panneaux(
-            [haut_nat / UNITES_PAR_MM_REEL], lambda _: larg_nat / UNITES_PAR_MM_REEL
-        )
+        if dimensions:
+            longueur, hauteur = dimensions(larg_nat / UNITES_PAR_MM_REEL, haut_nat / UNITES_PAR_MM_REEL)
+            hauteurs = [hauteur]
+        else:
+            longueur, hauteurs = normaliser_panneaux(
+                [haut_nat / UNITES_PAR_MM_REEL], lambda _: larg_nat / UNITES_PAR_MM_REEL
+            )
         dx = (longueur * UNITES_PAR_MM_REEL - larg_nat) / 2.0
         dy = (hauteurs[0] * UNITES_PAR_MM_REEL - haut_nat) / 2.0
         x_panel_min -= dx
@@ -339,7 +357,7 @@ def generer_d42(
     ty = -y_panel_min
 
     balises: list[str] = [
-        f'  <path fill="{NOIR}" stroke="{CONTOUR}" stroke-width="10" '
+        f'  <path fill="{teinte}" stroke="{CONTOUR}" stroke-width="10" '
         f'd="{chemin_rect_arrondi(0.0, 0.0, vw, vh, r_ext_p)}" />',
         f'  <path fill="{BLANC}" stroke="none" '
         f'd="{chemin_rect_arrondi(ep_listel, ep_listel, vw - 2 * ep_listel, vh - 2 * ep_listel, r_int_p)}" />',
@@ -348,7 +366,7 @@ def generer_d42(
     # Diagramme noir (anneau + branches + tronc d'entrée jusqu'au bord intérieur bas).
     balises.append(f'  <g transform="translate({tx:.1f},{ty:.1f})">')
     if est_giratoire:
-        balises.append(f'    <path fill="{NOIR}" stroke="none" d="{_chemin_anneau_giratoire(cx, cy, r_int_gir, r_ext_gir)}" />')
+        balises.append(f'    <path fill="{teinte}" stroke="none" d="{_chemin_anneau_giratoire(cx, cy, r_int_gir, r_ext_gir)}" />')
         y_entree_haut = cy + r_ext_gir - 0.18 * hb_u
         w_entree = largeur_branche
     else:
@@ -356,12 +374,12 @@ def generer_d42(
         w_entree = 0.85 * hb_u if any(abs(b.angle_deg) < 5.0 for b in branches) else largeur_branche
 
     balises.append(
-        f'    <path fill="{NOIR}" stroke="none" '
+        f'    <path fill="{teinte}" stroke="none" '
         f'd="M {cx - w_entree / 2:.1f},{y_entree_haut:.1f} '
         f'H {cx + w_entree / 2:.1f} V {y_entree_bas + 1.0:.1f} H {cx - w_entree / 2:.1f} Z" />'
     )
     for d_br in diag_d:
-        balises.append(f'    <path fill="{NOIR}" stroke="none" d="{d_br}" />')
+        balises.append(f'    <path fill="{teinte}" stroke="none" d="{d_br}" />')
     balises.append("  </g>")
 
     # Blocs de mentions par branche.
@@ -378,17 +396,25 @@ def generer_d42(
         )
 
     # Distance d'implantation (bas gauche).
-    ex = ep_listel
+    ex = vw - ep_listel - w_enc if distance_a_droite else ep_listel
     ey = vh - ep_listel - h_enc
     ep_enc = 0.18 * hb_u
-    balises.append(
-        f'  <path fill="{NOIR}" stroke="none" '
-        f'd="M {ex:.1f},{ey:.1f} H {ex + w_enc:.1f} V {ey + h_enc:.1f} '
-        f'H {ex + w_enc - ep_enc:.1f} V {ey + ep_enc:.1f} H {ex:.1f} Z" />'
-    )
-    dtx = ex + (w_enc - ep_enc - w_dist) / 2.0 - dxmin
+    if distance_a_droite:  # équerre haut et gauche
+        equerre = (
+            f"M {ex:.1f},{ey:.1f} H {ex + w_enc:.1f} V {ey + ep_enc:.1f} H {ex + ep_enc:.1f} "
+            f"V {ey + h_enc:.1f} H {ex:.1f} Z"
+        )
+        x_vide = ex + ep_enc
+    else:  # équerre haut et droite
+        equerre = (
+            f"M {ex:.1f},{ey:.1f} H {ex + w_enc:.1f} V {ey + h_enc:.1f} "
+            f"H {ex + w_enc - ep_enc:.1f} V {ey + ep_enc:.1f} H {ex:.1f} Z"
+        )
+        x_vide = ex
+    balises.append(f'  <path fill="{teinte}" stroke="none" d="{equerre}" />')
+    dtx = x_vide + (w_enc - ep_enc - w_dist) / 2.0 - dxmin
     dty = ey + ep_enc + (h_enc - ep_enc + h_dist) / 2.0
-    balises.append(f'  <path fill="{NOIR}" stroke="none" transform="translate({dtx:.1f},{dty:.1f})" d="{d_dist}" />')
+    balises.append(f'  <path fill="{teinte}" stroke="none" transform="translate({dtx:.1f},{dty:.1f})" d="{d_dist}" />')
 
     larg_mm = vw / UNITES_PAR_MM_REEL
     haut_mm = vh / UNITES_PAR_MM_REEL

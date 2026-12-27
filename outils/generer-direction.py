@@ -33,6 +33,8 @@ Familles prises en charge :
   `Dp29` et `Dp43` : 1 à 6 panneaux, avec idéogrammes, étoiles (Dc) ou temps (Dp)
 - Jalonnement piétonnier des postes d'appel d'urgence `Dp1a`, `Dp1b` et des issues de secours `Dp2a`, `Dp2b`
 - Panneaux de présignalisation diagrammatique `D42a` (carrefour plan) et `D42b` (giratoire)
+- Itinéraires cyclables : identification `Dv11` et `Dv12`, position `Dv21a` à `Dv21c`, présignalisation
+  `Dv42a`, `Dv42b`, `Dv43a` à `Dv43d` et encart `Dv44`, confirmation `Dv61`
 
 Toutes les mentions sont composées avec `Typoroute2002-L1_100.ttf` (fonds clairs) et les
 polices provisoires IISR (`L2`, `L4` clair/foncé, `L5`), puis entièrement vectorisées en `<path>`
@@ -57,6 +59,16 @@ Panneaux `Dc` et `Dp` : un `--panneau` par mention, dans l'ordre d'empilement, a
 nom (violet, gris bleu, magenta, vert gris, vert pâle, rose, moutarde, taupe, bleu foncé, brun foncé) ou
 `#rrggbb`, hors couleurs de la signalisation de direction. Sur les `Dp`, `ID34a` (ou `ID34b` avec
 `non-accessible`) est ajouté d'office et `temps=` peut s'écrire `distance=`.
+
+Panneaux `Dv` : tout est vert sur fond blanc ; `--hc` vaut 40 mm (50 en présignalisation, 30 sur les `Dv21`).
+Une mention s'écrit `--mention "BEAUNE|12"` (`~` pour l'italique), 1 à 4 par panneau ; les distances sont
+obligatoires sur `Dv21a`, `Dv43a` et `Dv61`, interdites sur les autres. Un ensemble `Dv21a` ou `Dv21b` (1 à 6
+panneaux de mêmes dimensions, jamais mélangés) se donne par des `--panneau "droite:mention|12"` répétés.
+`--symbole` ajoute `SC2` ; `--dv11` ou `--itineraire` place à la place un `Dv11` ou un `Dv12` au-dessus ;
+`--cartouche` (E42, E43, E44 ou E47) va sur `Dv21a`, `Dv21b` et `Dv61`. `Dv21c`, `Dv43c` : 300 × 200 mm ;
+`Dv43d` : 200 × 300 mm (tableau de l'IISR, qui écrit « longueur 300 × hauteur 200 » aussi pour le `Dv43d`
+vertical ; les modèles du Cerema font 300 × 150 et 150 × 300). `Dv44` (encart à poser sur un `D42`) n'est
+produit qu'en SVG séparé, aux dimensions du contenu.
 
 Dépendances :
 - Python 3 + `fontTools` (`/usr/bin/python3` si installé via `python3-fonttools`)
@@ -103,6 +115,12 @@ Exemples :
         --branche="-90:blanc:[D 970] AUTUN" \\
         --branche "0:vert:[D 974] DIJON" \\
         --branche "90:bleu:~A 31 {SC17}" -o D42b.svg
+    /usr/bin/python3 outils/generer-direction.py dv21a --mention "BEAUNE|12" --mention "~Pommard|2,5" \\
+        --symbole --cartouche "D 974" -o Dv21a.svg
+    /usr/bin/python3 outils/generer-direction.py dv21b --panneau "droite:DIJON" --panneau "gauche:~Lac Kir" \\
+        --itineraire "Voie\\ndes Vignes" -o Dv21b.svg
+    /usr/bin/python3 outils/generer-direction.py dv42b --branche="-60:~Pommard" --branche "20:BEAUNE" -o Dv42b.svg
+    /usr/bin/python3 outils/generer-direction.py dv43c --direction haut-droite -o Dv43c.svg
     /usr/bin/python3 outils/generer-direction.py d61a --hb 100 --cartouche "D 974" \\
         --registre "vert:BEAUNE:38" --registre "blanc:NUITS S^T GEORGES:22" -o D61a.svg
     /usr/bin/python3 outils/generer-direction.py d62c --cartouche "A 31" \\
