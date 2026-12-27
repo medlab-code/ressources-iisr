@@ -13,6 +13,9 @@ libres `Typoroute88-7R.ttf` (hors agglomération, 4,00 m) et `Typoroute88-7U.ttf
 (agglomération, 1,50 m) — dont l'anamorphose verticale est déjà intégrée dans les TTF — puis
 entièrement vectorisées en balises `<path>` (zéro `<text>`).
 
+Les figurines (`D.1`, `E.1`, `E.2`) reprennent les silhouettes vectorielles des panneaux `B52`,
+`B54` et `B30` de `signaux/`, allongées dans le sens de la marche comme sur les planches.
+
 Convention SVG du catalogue :
 - `version="1.1"`, `1 unité SVG = 1 cm` (échelle réelle documentée).
 - Sens de circulation orienté vers le haut (`-y`).
@@ -42,6 +45,7 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+import xml.etree.ElementTree as ET
 
 RACINE = Path(__file__).resolve().parent.parent
 POLICE_7R = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute88-7R.ttf"
@@ -627,6 +631,116 @@ def construire_inscription(texte: str, police_code: str, hauteur_m: float) -> tu
     return "\n".join(paths), largeur, hauteur
 
 
+# Silhouettes reprises des panneaux officiels du Cerema (annexes D.1, E.1 et E.2 de la 7e partie).
+SVG_B30 = "signaux/prescription/prescription-zonale/B30.svg"
+SVG_B52 = "signaux/prescription/prescription-zonale/B52.svg"
+SVG_B54 = "signaux/prescription/prescription-zonale/B54.svg"
+CYCLISTE_B52 = ("path16",)
+PIETON_B52 = ("path25",)
+VOITURE_B52 = ("path24", "path26")
+# Largeur de référence : cycliste de 0,80 m (seule cote donnée, annexe D.1), pour 4 449 unités sur le B52.
+CM_PAR_UNITE_SILHOUETTE = 80.0 / 4449.0
+# Allongement dans le sens de la marche, mesuré sur les planches E.1 (zone de rencontre) et E.2.
+DILATATION_SILHOUETTES = 1.57
+
+
+def _silhouettes(
+    source: str,
+    ids: tuple[str, ...],
+    largeur_cm: float | None = None,
+    hauteur_cm: float | None = None,
+    x0: float = 0.0,
+    y0: float = 0.0,
+    contours: slice = slice(None),
+) -> tuple[list[str], float, float]:
+    """Reprend des tracés d'un panneau, mis à la taille demandée avec leur coin haut-gauche en (x0, y0).
+
+    Sans taille : échelle et allongement communs aux silhouettes. `contours` garde une partie du tracé.
+    """
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.svgLib.path import parse_path
+
+    par_id = {e.get("id"): e for e in ET.parse(RACINE / source).iter()}
+    traces = []
+    bornes = BoundsPen(None)
+    for ident in ids:
+        brut = RecordingPen()
+        parse_path(par_id[ident].get("d"), brut)
+        debuts = [i for i, (op, _) in enumerate(brut.value) if op == "moveTo"] + [len(brut.value)]
+        morceaux = [brut.value[a:b] for a, b in zip(debuts, debuts[1:])][contours]
+        trace = RecordingPen()
+        trace.value = [op for morceau in morceaux for op in morceau]
+        trace.replay(bornes)
+        traces.append(trace)
+    gx, gy, dx, dy = bornes.bounds
+    ex = largeur_cm / (dx - gx) if largeur_cm else CM_PAR_UNITE_SILHOUETTE
+    ey = hauteur_cm / (dy - gy) if hauteur_cm else CM_PAR_UNITE_SILHOUETTE * DILATATION_SILHOUETTES
+    paths = []
+    for trace in traces:
+        stylo = SVGPathPen(None, ntos=_fmt)
+        trace.replay(TransformPen(stylo, (ex, 0.0, 0.0, ey, x0 - gx * ex, y0 - gy * ey)))
+        paths.append(f'  <path d="{stylo.getCommands()}" fill="{BLANC_PUR}" fill-rule="evenodd"/>')
+    return paths, (dx - gx) * ex, (dy - gy) * ey
+
+
+def _velo_d1(x0: float = 0.0, y0: float = 0.0) -> list[str]:
+    """Figurine vélo de 0,80 × 1,28 m (annexe D.1, p. 67)."""
+    return _silhouettes(SVG_B52, CYCLISTE_B52, 80.0, 128.0, x0, y0)[0]
+
+
+def _doubles_chevrons(y0: float = 0.0) -> list[str]:
+    """Doubles chevrons de 0,80 × 1,05 m : proportions de la planche p. 68, à la largeur de la figurine."""
+    paths = []
+    for haut in (y0, y0 + 26.0):
+        pts = [(0, haut + 66), (40, haut), (80, haut + 66), (80, haut + 79), (40, haut + 13), (0, haut + 79)]
+        paths.append(f'  <path d="{_pts_path(pts)}" fill="{BLANC_PUR}"/>')
+    return paths
+
+
+def construire_velo_d1() -> tuple[str, float, float]:
+    return "\n".join(_velo_d1()), 80.0, 128.0
+
+
+def construire_velo_fleche_d1() -> tuple[str, float, float]:
+    """Figurine précédée d'une flèche B.2 réduite de moitié (art. 118-1 § C)."""
+    fleche, largeur, hauteur = construire_fleche_b2_droit(echelle=0.5)
+    y_velo = hauteur + 20.0
+    groupe = f'  <g transform="translate({_fmt((80.0 - largeur) / 2.0)},0)">\n  {fleche}\n  </g>'
+    return "\n".join([groupe, *_velo_d1(y0=y_velo)]), 80.0, y_velo + 128.0
+
+
+def construire_velo_encadre_d1() -> tuple[str, float, float]:
+    """Figurine encadrée ; cadre non coté, proportions relevées sur la planche p. 67."""
+    cadre = f'  <path d="M 0,0 H 110 V 195 H 0 Z M 8,29 V 166 H 102 V 29 Z" fill="{BLANC_PUR}" fill-rule="evenodd"/>'
+    return "\n".join([cadre, *_velo_d1(15.0, 33.5)]), 110.0, 195.0
+
+
+def construire_doubles_chevrons_d1(avec_velo: bool = False) -> tuple[str, float, float]:
+    if not avec_velo:
+        return "\n".join(_doubles_chevrons()), 80.0, 105.0
+    return "\n".join([*_velo_d1(), *_doubles_chevrons(133.0)]), 80.0, 238.0
+
+
+def construire_silhouettes(source: str, ids: tuple[str, ...]) -> tuple[str, float, float]:
+    paths, largeur, hauteur = _silhouettes(source, ids)
+    return "\n".join(paths), largeur, hauteur
+
+
+def construire_rappel_zone_30_e1() -> tuple[str, float, float]:
+    """« 30 » cerclé (annexe E.1, p. 82) ; planche non cotée : largeur de 0,90 m comme l'ovale E.3."""
+    anneau = (
+        "M 0,53.3 A 45,53.3 0 1 1 90,53.3 A 45,53.3 0 1 1 0,53.3 Z "
+        "M 5,53.3 A 40,48.3 0 1 1 85,53.3 A 40,48.3 0 1 1 5,53.3 Z"
+    )
+    # Chiffres du panneau B30 : les quatre premiers contours sont le 0, le dernier est le 3.
+    trois = _silhouettes(SVG_B30, ("path19",), 27.5, 53.3, 10.5, 26.65, contours=slice(4, 5))[0]
+    zero = _silhouettes(SVG_B30, ("path19",), 28.0, 53.3, 51.0, 26.65, contours=slice(0, 4))[0]
+    return "\n".join([f'  <path d="{anneau}" fill="{BLANC_PUR}" fill-rule="evenodd"/>', *trois, *zero]), 90.0, 106.6
+
+
 def _sha256(chemin: Path) -> str:
     return hashlib.sha256(chemin.read_bytes()).hexdigest()
 
@@ -781,6 +895,96 @@ def generer_lot() -> int:
             "IISR 7e partie, art. 118-7 (p. 53) et annexe E.3 (p. 84)",
             ["thermocolle_prefabrique", "peinture"],
             construire_vitesse_50_e3,
+        ),
+        (
+            "marquage/inscriptions/E1-zone-30.svg",
+            "inscriptions",
+            "E.1",
+            "Inscription « ZONE 30 » d'entrée de zone (Typoroute88-7R, 4,00 m)",
+            "IISR 7e partie, art. 118-7 (pp. 53-54) et annexe E.1 (p. 82)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_inscription("ZONE 30", "7R", 4.0),
+        ),
+        (
+            "marquage/inscriptions/E1-rappel-zone-30.svg",
+            "inscriptions",
+            "E.1",
+            "Rappel de zone 30 : « 30 » cerclé (0,90 × 1,07 m, planche non cotée)",
+            "IISR 7e partie, art. 118-7 (pp. 53-54) et annexe E.1 (p. 82)",
+            ["thermocolle_prefabrique", "peinture"],
+            construire_rappel_zone_30_e1,
+        ),
+        (
+            "marquage/figurines/D1-velo.svg",
+            "figurines",
+            "D.1",
+            "Figurine vélo pour voie cyclable (0,80 × 1,28 m)",
+            "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 67)",
+            ["thermocolle_prefabrique", "peinture"],
+            construire_velo_d1,
+        ),
+        (
+            "marquage/figurines/D1-velo-fleche.svg",
+            "figurines",
+            "D.1",
+            "Figurine vélo précédée d'une flèche directionnelle réduite de moitié",
+            "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 67)",
+            ["thermocolle_prefabrique", "peinture"],
+            construire_velo_fleche_d1,
+        ),
+        (
+            "marquage/figurines/D1-velo-encadre.svg",
+            "figurines",
+            "D.1",
+            "Figurine vélo encadrée (cadre 1,10 × 1,95 m, non coté)",
+            "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 67)",
+            ["thermocolle_prefabrique", "peinture"],
+            construire_velo_encadre_d1,
+        ),
+        (
+            "marquage/figurines/D1-doubles-chevrons.svg",
+            "figurines",
+            "D.1",
+            "Doubles chevrons cyclables (0,80 × 1,05 m, planche non cotée)",
+            "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68)",
+            ["thermocolle_prefabrique", "peinture"],
+            construire_doubles_chevrons_d1,
+        ),
+        (
+            "marquage/figurines/D1-doubles-chevrons-velo.svg",
+            "figurines",
+            "D.1",
+            "Doubles chevrons cyclables avec figurine vélo",
+            "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_doubles_chevrons_d1(avec_velo=True),
+        ),
+        (
+            "marquage/figurines/E1-zone-de-rencontre.svg",
+            "figurines",
+            "E.1",
+            "Silhouettes d'entrée de zone de rencontre (panneau B52 dilaté, planche non cotée)",
+            "IISR 7e partie, art. 118-7 (pp. 53-54) et annexe E.1 (p. 82)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_silhouettes(SVG_B52, VOITURE_B52 + CYCLISTE_B52 + PIETON_B52),
+        ),
+        (
+            "marquage/figurines/E1-aire-pietonne.svg",
+            "figurines",
+            "E.1",
+            "Silhouettes d'entrée d'aire piétonne (panneau B54 dilaté, planche non cotée)",
+            "IISR 7e partie, art. 118-7 (pp. 53-54) et annexe E.1 (p. 82)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_silhouettes(SVG_B54, ("path16", "path17")),
+        ),
+        (
+            "marquage/figurines/E2-pieton.svg",
+            "figurines",
+            "E.2",
+            "Figurine piéton (silhouette du panneau B52 dilatée, planche non cotée)",
+            "IISR 7e partie, art. 118-7 (p. 54) et annexe E.2 (p. 83)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_silhouettes(SVG_B52, PIETON_B52),
         ),
         (
             "marquage/speciaux/D8-ralentisseur-3-triangles.svg",

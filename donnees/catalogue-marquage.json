@@ -4,7 +4,7 @@
   "unite": "1 unité SVG = 1 cm",
   "sens_circulation": "vers le haut (-y)",
   "materiaux_reference": "donnees/materiaux-marquage.json",
-  "nombre_motifs": 37,
+  "nombre_motifs": 47,
   "motifs": [
     {
       "chemin": "marquage/fleches/B1-rabattement-droite.svg",
@@ -236,6 +236,146 @@
         "peinture"
       ],
       "sha256": "aa0b142ad8281428287e44775293c353080ecc1178d2ea9eb9c8d30f575e661e"
+    },
+    {
+      "chemin": "marquage/inscriptions/E1-zone-30.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "E.1",
+      "designation": "Inscription « ZONE 30 » d'entrée de zone (Typoroute88-7R, 4,00 m)",
+      "largeur_m": 4.403,
+      "hauteur_m": 4.099,
+      "source_iisr": "IISR 7e partie, art. 118-7 (pp. 53-54) et annexe E.1 (p. 82)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "f41c7e60ae65d0910701ad66d4b7feaaf93d027ca4dec1c6a0ddc50e400e3429"
+    },
+    {
+      "chemin": "marquage/inscriptions/E1-rappel-zone-30.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "E.1",
+      "designation": "Rappel de zone 30 : « 30 » cerclé (0,90 × 1,07 m, planche non cotée)",
+      "largeur_m": 0.9,
+      "hauteur_m": 1.066,
+      "source_iisr": "IISR 7e partie, art. 118-7 (pp. 53-54) et annexe E.1 (p. 82)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "12e7376977bdcd26ca07b336a6bb90b7855b85f0fc6324349415b0c1e2d4f5b2"
+    },
+    {
+      "chemin": "marquage/figurines/D1-velo.svg",
+      "categorie": "figurines",
+      "code_annexe": "D.1",
+      "designation": "Figurine vélo pour voie cyclable (0,80 × 1,28 m)",
+      "largeur_m": 0.8,
+      "hauteur_m": 1.28,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 67)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "7b7f7b1ee75236ab880c5ae0f798060e4ebf156879e43afb65962a783222838f"
+    },
+    {
+      "chemin": "marquage/figurines/D1-velo-fleche.svg",
+      "categorie": "figurines",
+      "code_annexe": "D.1",
+      "designation": "Figurine vélo précédée d'une flèche directionnelle réduite de moitié",
+      "largeur_m": 0.8,
+      "hauteur_m": 3.48,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 67)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "fbd026fb4971761b58afc579197cbd5e9d3be8b1001990679bf574c83bfb1bf7"
+    },
+    {
+      "chemin": "marquage/figurines/D1-velo-encadre.svg",
+      "categorie": "figurines",
+      "code_annexe": "D.1",
+      "designation": "Figurine vélo encadrée (cadre 1,10 × 1,95 m, non coté)",
+      "largeur_m": 1.1,
+      "hauteur_m": 1.95,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 67)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "1a24c113ecff82929f74c4af35feca8e40b993c60c7cb70e9bbf0f34a7d3f47d"
+    },
+    {
+      "chemin": "marquage/figurines/D1-doubles-chevrons.svg",
+      "categorie": "figurines",
+      "code_annexe": "D.1",
+      "designation": "Doubles chevrons cyclables (0,80 × 1,05 m, planche non cotée)",
+      "largeur_m": 0.8,
+      "hauteur_m": 1.05,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "817313f81c1323377eb63dd46754c43038f3836ce6340c420a9144d030e62dba"
+    },
+    {
+      "chemin": "marquage/figurines/D1-doubles-chevrons-velo.svg",
+      "categorie": "figurines",
+      "code_annexe": "D.1",
+      "designation": "Doubles chevrons cyclables avec figurine vélo",
+      "largeur_m": 0.8,
+      "hauteur_m": 2.38,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "df9330bc85a4ab7929de33bccf06cb94505f78ae664315c3304748c4f5218a23"
+    },
+    {
+      "chemin": "marquage/figurines/E1-zone-de-rencontre.svg",
+      "categorie": "figurines",
+      "code_annexe": "E.1",
+      "designation": "Silhouettes d'entrée de zone de rencontre (panneau B52 dilaté, planche non cotée)",
+      "largeur_m": 1.783,
+      "hauteur_m": 2.99,
+      "source_iisr": "IISR 7e partie, art. 118-7 (pp. 53-54) et annexe E.1 (p. 82)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "a09ebadcd57fc7b5e8b7950ddad9718b6b7a7df905ff3a0c8a2ff8dd24ff6843"
+    },
+    {
+      "chemin": "marquage/figurines/E1-aire-pietonne.svg",
+      "categorie": "figurines",
+      "code_annexe": "E.1",
+      "designation": "Silhouettes d'entrée d'aire piétonne (panneau B54 dilaté, planche non cotée)",
+      "largeur_m": 1.331,
+      "hauteur_m": 2.797,
+      "source_iisr": "IISR 7e partie, art. 118-7 (pp. 53-54) et annexe E.1 (p. 82)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "ca5ab025d0e44fc021ac27167a233ef3e76336c4b6bd379c82097bf700312b0a"
+    },
+    {
+      "chemin": "marquage/figurines/E2-pieton.svg",
+      "categorie": "figurines",
+      "code_annexe": "E.2",
+      "designation": "Figurine piéton (silhouette du panneau B52 dilatée, planche non cotée)",
+      "largeur_m": 0.843,
+      "hauteur_m": 2.034,
+      "source_iisr": "IISR 7e partie, art. 118-7 (p. 54) et annexe E.2 (p. 83)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "1cebbfddaafd407946e05ed316d17d334f59e07b2216d90296fbe7725d40779e"
     },
     {
       "chemin": "marquage/speciaux/D8-ralentisseur-3-triangles.svg",

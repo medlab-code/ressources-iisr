@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="80cm" height="105cm" viewBox="0 0 80 105">
+  <title>Doubles chevrons cyclables (0,80 × 1,05 m, planche non cotée)</title>
+  <desc>Source : IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68). Unité : 1 unité SVG = 1 cm.</desc>
+  <path d="M 0,66 L 40,0 L 80,66 L 80,79 L 40,13 L 0,79 Z" fill="#ffffff"/>
+  <path d="M 0,92 L 40,26 L 80,92 L 80,105 L 40,39 L 0,105 Z" fill="#ffffff"/>
+</svg>
