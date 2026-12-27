@@ -19,19 +19,23 @@ Dépendances :
 - Python 3 + `fontTools` (`/usr/bin/python3` si installé via `python3-fonttools`)
 - `hb-shape` (paquet `libharfbuzz-bin`) recommandé pour le crénage OpenType (`kern`, `calt`)
 
+Syntaxe des mentions : `~` italique L4, `~~` italique secondaire, `:18` distance, `[D 970]`
+cartouche en encart, `{SC17}`, `{SU2}`, `{SU4}`, `{SU5}` symbole (en début ou fin de mention),
+`S^T` caractères en exposant (jusqu'à l'espace suivante).
+
 Exemples :
     /usr/bin/python3 outils/generer-direction.py lot
     /usr/bin/python3 outils/generer-direction.py cartouche "D 974" --hc 100 -o E43_D974.svg
     /usr/bin/python3 outils/generer-direction.py d21 --sens droite --hb 100 \\
-        --cartouche "D 974" --lame "vert:BEAUNE:18\\nCHALON S/ SAÔNE:45" \\
-        --lame "blanc:NUITS-ST-GEORGES:6" -o D21_D974.svg
+        --cartouche "D 974" --lame "vert:CHALON S/ SAÔNE:52\\nBEAUNE:22" \\
+        --lame "blanc:NUITS S^T GEORGES:6" -o D21_D974.svg
     /usr/bin/python3 outils/generer-direction.py d43 --hb 100 \\
         --registre "vert:haut:DIJON" \\
-        --registre "blanc:droite:NUITS-ST-GEORGES\\n~Zone artisanale" -o D43.svg
+        --registre "blanc:droite:NUITS S^T GEORGES\\n~zone artisanale" -o D43.svg
     /usr/bin/python3 outils/generer-direction.py d42b --hb 100 --distance "150 m" \\
         --branche="-90:blanc:[D 970] AUTUN" \\
         --branche "0:vert:[D 974] DIJON" \\
-        --branche "90:bleu:~[A 31] LYON" -o D42b.svg
+        --branche "90:bleu:~A 31 {SC17}" -o D42b.svg
 """
 
 from __future__ import annotations
@@ -56,6 +60,7 @@ from fontTools.ttLib import TTFont
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER_POLICES_TYPO = RACINE / "polices" / "typoroute" / "ttf"
 DOSSIER_POLICES_PROV = RACINE / "polices" / "provisoires-iisr"
+DOSSIER_SYMBOLES = RACINE / "signaux" / "symboles"
 
 CHEMINS_POLICES: dict[str, Path] = {
     "L1": DOSSIER_POLICES_TYPO / "Typoroute2002-L1_100.ttf",
@@ -159,8 +164,24 @@ PREFIXE_VERS_CARTOUCHE: dict[str, str] = {
 
 UNITE_MOTS = {"m", "km", "t", "h", "min", "mn", "s"}
 COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
-ENCART_DEBUT_RE = re.compile(r"^\[([^\]]+)\]\s*(.*)$")
-ENCART_FIN_RE = re.compile(r"^(.*?)\s*\[([^\]]+)\]$")
+# Symboles insérables dans une mention, et recoloration aux teintes du générateur.
+SYMBOLES: dict[str, str] = {
+    "SC17": "sc/SC17.svg",
+    "SU2": "su-se/SU2.svg",
+    "SU4": "su-se/SU4.svg",
+    "SU5": "su-se/SU5.svg",
+}
+COULEURS_SYMBOLES = {"#0000ff": BLEU, "#ffff00": JAUNE}
+# Élément hors texte (encart de cartouche `[…]` ou symbole `{…}`) en début ou en fin de mention.
+_ELEMENT = r"(?:\[(?P<encart>[^\]]+)\]|\{(?P<symbole>[A-Za-z0-9]+)\})"
+ELEMENT_DEBUT_RE = re.compile(rf"^{_ELEMENT}\s*")
+ELEMENT_FIN_RE = re.compile(rf"\s*{_ELEMENT}$")
+EXPOSANT_RE = re.compile(r"\^([^\s^]*)")
+
+# Lame D21 à pointe pleine : ratios relevés sur `signaux/temporaire/kd/KD21a.svg` (H = hauteur de lame).
+EPAULE_D21 = 0.55  # recul de l'épaule par rapport à l'extrémité de la lame
+SOMMET_EXT_D21 = 0.70  # avancée du sommet virtuel extérieur depuis l'épaule
+SOMMET_INT_D21 = 0.35  # avancée du sommet vif intérieur depuis l'épaule
 SUR_SOUS_RE = re.compile(r"(S/|/S)", re.IGNORECASE)
 
 _CACHE_POLICES: dict[str, tuple[TTFont, Path]] = {}
@@ -315,46 +336,53 @@ def vectoriser_ligne(
     hmtx = font["hmtx"]
     cap_height = float(getattr(font["OS/2"], "sCapHeight", 0) or round(font["head"].unitsPerEm * 0.7))
     echelle = hauteur_capitale_u / cap_height
+    # Exposant : caractères réduits de deux gammes (IISR-5, art. 81-1 § A.b), alignés par le haut.
+    hauteur_exp_u = gamme_inferieure(gamme_inferieure(hauteur_capitale_u / UNITES_PAR_MM_REEL)) * UNITES_PAR_MM_REEL
 
+    # [(nom_glyphe, x, y, échelle)] ; x et y en unités SVG (ligne de base courante y=0).
     glyphes: list[tuple[str, float, float, float]] = []
     x_courant = 0.0
 
-    # Dans L2 provisoire, S/ et /S sont stockés en glyphes nommés `sur_symbol` / `sous_symbol`.
-    if cle_police == "L2" and SUR_SOUS_RE.search(texte_norm):
-        segments = SUR_SOUS_RE.split(texte_norm)
-    else:
-        segments = [texte_norm]
+    # `re.split` avec groupe capturant : les rangs impairs sont les exposants.
+    for rang, passage in enumerate(EXPOSANT_RE.split(texte_norm)):
+        est_exposant = rang % 2 == 1
+        ech = hauteur_exp_u / cap_height if est_exposant else echelle
+        dy_base = -(hauteur_capitale_u - hauteur_exp_u) if est_exposant else 0.0
 
-    for seg in segments:
-        if not seg:
-            continue
-        if cle_police == "L2" and seg.upper() in ("S/", "/S"):
-            nom_sym = "sur_symbol" if seg.upper() == "S/" else "sous_symbol"
-            if nom_sym not in glyph_set:
-                raise ValueError(f"Glyphe spécial absent de {cle_police} : {nom_sym}")
-            ax = float(hmtx[nom_sym][0])
-            glyphes.append((nom_sym, x_courant, 0.0, ax))
-            x_courant += ax
+        # Dans L2 provisoire, S/ et /S sont stockés en glyphes nommés `sur_symbol` / `sous_symbol`.
+        if cle_police == "L2" and SUR_SOUS_RE.search(passage):
+            segments = SUR_SOUS_RE.split(passage)
         else:
-            for nom, x_pos, y_pos, ax in _shaper_morceau(font, chemin, seg, cle_police):
-                glyphes.append((nom, x_courant + x_pos, y_pos, ax))
-            if glyphes:
-                dernier_morceau = _shaper_morceau(font, chemin, seg, cle_police)
-                x_courant += sum(it[3] for it in dernier_morceau)
+            segments = [passage]
+
+        for seg in segments:
+            if not seg:
+                continue
+            if cle_police == "L2" and seg.upper() in ("S/", "/S"):
+                nom_sym = "sur_symbol" if seg.upper() == "S/" else "sous_symbol"
+                if nom_sym not in glyph_set:
+                    raise ValueError(f"Glyphe spécial absent de {cle_police} : {nom_sym}")
+                glyphes.append((nom_sym, x_courant, dy_base, ech))
+                x_courant += float(hmtx[nom_sym][0]) * ech
+            else:
+                morceau = _shaper_morceau(font, chemin, seg, cle_police)
+                for nom, x_pos, y_pos, _ in morceau:
+                    glyphes.append((nom, x_courant + x_pos * ech, dy_base - y_pos * ech, ech))
+                x_courant += sum(it[3] for it in morceau) * ech
 
     svg_pen = SVGPathPen(glyph_set)
     bounds_pen = BoundsPen(glyph_set)
-    for nom, x_pos, y_pos, _ in glyphes:
+    for nom, x_u, y_u, ech in glyphes:
         if nom not in glyph_set:
             continue
-        mat = (echelle, 0.0, 0.0, -echelle, x_pos * echelle, -y_pos * echelle)
+        mat = (ech, 0.0, 0.0, -ech, x_u, y_u)
         glyph_set[nom].draw(TransformPen(svg_pen, mat))
         glyph_set[nom].draw(TransformPen(bounds_pen, mat))
 
     d = svg_pen.getCommands()
     if not d or bounds_pen.bounds is None:
         raise ValueError(f"Aucun contour généré pour {texte!r} ({cle_police}).")
-    return d, bounds_pen.bounds, x_courant * echelle
+    return d, bounds_pen.bounds, x_courant
 
 
 def chemin_rect_arrondi(
@@ -399,80 +427,68 @@ def chemin_rect_arrondi(
     return " ".join(parts)
 
 
-def chemin_lame_d21(
+def chemins_lame_d21(
     x0: float,
     y0: float,
     w: float,
     h: float,
     sens: str,
     r_talon: float,
-    r_pointe: float,
-    inset: float = 0.0,
-    profondeur_pointe: float | None = None,
-) -> str:
-    """Construit une lame D21 à pointe de flèche par décalage normal exact (`inset`)."""
-    dh = h / 2.0
-    cy = y0 + dh
-    l_p = profondeur_pointe if profondeur_pointe is not None else 0.48 * h
-    diag_len = math.hypot(l_p, dh)
-    ux = l_p / diag_len
-    uy = dh / diag_len
-    nx = -uy
-    ny = ux
+    ep: float,
+) -> tuple[str, str]:
+    """Contour extérieur (listel) et fond intérieur d'une lame D21 à pointe pleine (cf. KD21a)."""
+    cy = y0 + h / 2.0
+    y_b = y0 + h
+    x_sh = x0 + w - EPAULE_D21 * h  # épaule, commune aux deux contours
 
-    x_l = x0 + inset
-    y_t = y0 + inset
-    y_b = y0 + h - inset
-
-    # Intersection exacte du pan oblique décalé avec le bord supérieur et l'axe médian.
-    p1x = x0 + w - l_p + inset * nx
-    p1y = y0 + inset * ny
-    t_sh = (y_t - p1y) / uy
-    x_sh = p1x + t_sh * ux
-    t_tip = (cy - p1y) / uy
-    x_tip = p1x + t_tip * ux
-
-    theta = math.atan2(dh, l_p)
-    r_t = max(r_talon - inset, 0.0)
-    r_sh = max(0.08 * h - inset, 0.0)
-    r_p = max(r_pointe - inset, 0.0)
-
+    # Direction du bord oblique extérieur, de l'épaule vers le sommet virtuel.
+    lg = math.hypot(SOMMET_EXT_D21, 0.50)
+    ux, uy = SOMMET_EXT_D21 / lg, 0.50 / lg
+    x_som = x_sh + SOMMET_EXT_D21 * h
+    theta = math.atan2(0.50, SOMMET_EXT_D21)  # inclinaison du bord sur l'horizontale
+    r_p = 0.208 * h
+    d_p = r_p / math.tan(theta)  # longueur de tangence depuis le sommet
+    r_sh = 0.08 * h
     d_sh = r_sh * math.tan(theta / 2.0)
-    d_tip = r_p * (dh / l_p)
-    # Borne de sécurité pour éviter le croisement d'arcs sur des lames très courtes.
-    long_pan = math.hypot(x_tip - x_sh, cy - y_t)
-    if d_sh + d_tip > 0.92 * long_pan:
-        facteur = 0.92 * long_pan / (d_sh + d_tip)
-        d_sh *= facteur
-        d_tip *= facteur
-        r_sh *= facteur
-        r_p *= facteur
 
-    def mx(x: float) -> float:
-        return x if sens == "droite" else (2.0 * x0 + w - x)
+    def mx(x: float) -> str:
+        return f"{x if sens == 'droite' else 2.0 * x0 + w - x:.1f}"
 
     sweep = "1" if sens == "droite" else "0"
 
     def arc(r: float, ex: float, ey: float) -> str:
         if r <= 0.1:
-            return f"L {mx(ex):.1f},{ey:.1f}"
-        return f"A {r:.1f},{r:.1f} 0 0 {sweep} {mx(ex):.1f},{ey:.1f}"
+            return f"L {mx(ex)},{ey:.1f}"
+        return f"A {r:.1f},{r:.1f} 0 0 {sweep} {mx(ex)},{ey:.1f}"
 
-    parts = [
-        f"M {mx(x_l + r_t):.1f},{y_t:.1f}",
-        f"L {mx(x_sh - d_sh):.1f},{y_t:.1f}",
-        arc(r_sh, x_sh + d_sh * ux, y_t + d_sh * uy),
-        f"L {mx(x_tip - d_tip * ux):.1f},{cy - d_tip * uy:.1f}",
-        arc(r_p, x_tip - d_tip * ux, cy + d_tip * uy),
-        f"L {mx(x_sh + d_sh * ux):.1f},{y_b - d_sh * uy:.1f}",
+    def talon(x_g: float, y_h: float, y_bas: float, r: float) -> list[str]:
+        return [
+            f"L {mx(x_g + r)},{y_bas:.1f}",
+            arc(r, x_g, y_bas - r),
+            f"L {mx(x_g)},{y_h + r:.1f}",
+            arc(r, x_g + r, y_h),
+            "Z",
+        ]
+
+    exterieur = [
+        f"M {mx(x0 + r_talon)},{y0:.1f}",
+        f"L {mx(x_sh - d_sh)},{y0:.1f}",
+        arc(r_sh, x_sh + d_sh * ux, y0 + d_sh * uy),
+        f"L {mx(x_som - d_p * ux)},{cy - d_p * uy:.1f}",
+        arc(r_p, x_som - d_p * ux, cy + d_p * uy),
+        f"L {mx(x_sh + d_sh * ux)},{y_b - d_sh * uy:.1f}",
         arc(r_sh, x_sh - d_sh, y_b),
-        f"L {mx(x_l + r_t):.1f},{y_b:.1f}",
-        arc(r_t, x_l, y_b - r_t),
-        f"L {mx(x_l):.1f},{y_t + r_t:.1f}",
-        arc(r_t, x_l + r_t, y_t),
-        "Z",
+        *talon(x0, y0, y_b, r_talon),
     ]
-    return " ".join(parts)
+    r_int = max(r_talon - ep, 0.0)
+    interieur = [
+        f"M {mx(x0 + ep + r_int)},{y0 + ep:.1f}",
+        f"L {mx(x_sh)},{y0 + ep:.1f}",
+        f"L {mx(x_sh + SOMMET_INT_D21 * h)},{cy:.1f}",
+        f"L {mx(x_sh)},{y_b - ep:.1f}",
+        *talon(x0 + ep, y0 + ep, y_b - ep, r_int),
+    ]
+    return " ".join(exterieur), " ".join(interieur)
 
 
 def chemin_fleche_d43(x: float, y: float, hc_u: float, direction: str, fill: str) -> tuple[str, float, float]:
@@ -567,12 +583,13 @@ class MentionSpec:
     italique: bool = False
     secondaire: bool = False
     distance: str | None = None
-    cartouche_debut: str | None = None
-    cartouche_fin: str | None = None
+    # Éléments hors texte, de gauche à droite : ("encart", numéro) ou ("symbole", code).
+    avant: list[tuple[str, str]] = field(default_factory=list)
+    apres: list[tuple[str, str]] = field(default_factory=list)
 
 
 def parser_mention(brut: str) -> MentionSpec:
-    """Analyse une mention compacte (ex. « ~[A 31] LYON:18 », « ~~Zone nord »)."""
+    """Analyse une mention compacte (ex. « ~[A 31] LYON:18 », « {SU2} AUTUN », « ~~Zone nord »)."""
     s = brut.strip()
     italique = False
     secondaire = False
@@ -591,26 +608,66 @@ def parser_mention(brut: str) -> MentionSpec:
             s = gauche.strip()
             distance = droite.strip()
 
-    cart_debut: str | None = None
-    cart_fin: str | None = None
-    m1 = ENCART_DEBUT_RE.match(s)
-    if m1:
-        cart_debut = m1.group(1).strip()
-        s = m1.group(2).strip()
-    else:
-        m2 = ENCART_FIN_RE.match(s)
-        if m2:
-            s = m2.group(1).strip()
-            cart_fin = m2.group(2).strip()
+    def element(m: re.Match) -> tuple[str, str]:
+        if m.group("encart") is not None:
+            return ("encart", m.group("encart").strip())
+        code = m.group("symbole").upper()
+        if code not in SYMBOLES:
+            raise ValueError(f"Symbole inconnu : {code!r} (attendu : {', '.join(SYMBOLES)})")
+        return ("symbole", code)
+
+    avant: list[tuple[str, str]] = []
+    apres: list[tuple[str, str]] = []
+    while m := ELEMENT_DEBUT_RE.match(s):
+        avant.append(element(m))
+        s = s[m.end() :]
+    while m := ELEMENT_FIN_RE.search(s):
+        apres.insert(0, element(m))
+        s = s[: m.start()]
 
     return MentionSpec(
-        texte=s,
+        texte=s.strip(),
         italique=italique,
         secondaire=secondaire,
         distance=distance,
-        cartouche_debut=cart_debut,
-        cartouche_fin=cart_fin,
+        avant=avant,
+        apres=apres,
     )
+
+
+_CACHE_SYMBOLES: dict[str, tuple[float, float, str, list[str]]] = {}
+
+
+def _charger_symbole(code: str) -> tuple[float, float, str, list[str]]:
+    """Retourne (largeur, hauteur, translation du groupe, balises <path>) d'un symbole du dépôt."""
+    if code not in _CACHE_SYMBOLES:
+        racine = ET.parse(DOSSIER_SYMBOLES / SYMBOLES[code]).getroot()
+        _, _, larg, haut = (float(v) for v in racine.attrib["viewBox"].split())
+        translations: list[str] = []
+        chemins: list[str] = []
+        for elem in list(racine.iter())[1:]:
+            balise = elem.tag.rsplit("}", 1)[-1]
+            if balise == "g":
+                if "transform" in elem.attrib:
+                    translations.append(elem.attrib["transform"])
+            elif balise == "path":
+                attributs = []
+                for nom in ("fill", "stroke", "stroke-width", "stroke-linejoin", "d"):
+                    if nom in elem.attrib:
+                        valeur = COULEURS_SYMBOLES.get(elem.attrib[nom].lower(), elem.attrib[nom])
+                        attributs.append(f'{nom}="{valeur}"')
+                chemins.append(f"    <path {' '.join(attributs)} />")
+            else:
+                raise ValueError(f"Élément <{balise}> non pris en charge dans le symbole {code}.")
+        _CACHE_SYMBOLES[code] = (larg, haut, " ".join(translations), chemins)
+    return _CACHE_SYMBOLES[code]
+
+
+def _dessiner_symbole(code: str, x: float, y: float, hauteur_u: float) -> list[str]:
+    """Dessine un symbole de hauteur `hauteur_u` dont le coin haut-gauche est en (x, y)."""
+    _, haut, translation, chemins = _charger_symbole(code)
+    transformation = f"translate({x:.1f},{y:.1f}) scale({hauteur_u / haut:.6f}) {translation}"
+    return [f'  <g transform="{transformation}" stroke-width="28.222">', *chemins, "  </g>"]
 
 
 def construire_cartouche_elements(
@@ -647,7 +704,7 @@ def construire_cartouche_elements(
         r_bas = 0.18 * hc_u
 
     jetons = [j for j in numero.strip().split() if j]
-    gap_jeton = 0.22 * h_txt
+    gap_jeton = 0.45 * h_txt
     pieces: list[tuple[str, float, float]] = []
     larg_txt = 0.0
     for idx, jeton in enumerate(jetons):
@@ -672,7 +729,7 @@ def construire_cartouche_elements(
             f'd="{chemin_rect_arrondi(x0 + ep, y0 + ep, w - 2 * ep, h - 2 * ep, ri_h, ri_h, ri_b, ri_b)}" />'
         )
     elif listel_hex is not None:
-        ep = max(0.06 * hc_u, 16.0)
+        ep = max(0.03 * hc_u, 16.0)
         balises.append(
             f'  <path fill="{listel_hex}" stroke="none" d="{chemin_rect_arrondi(x0, y0, w, h, r_haut, r_haut, r_bas, r_bas)}" />'
         )
@@ -721,70 +778,57 @@ def _mesurer_mention(
     fond: str,
     hc_mm: float,
 ) -> tuple[float, float, str, dict]:
-    """Mesure une ligne de mention (encart éventuel + texte + distance) et prépare ses données."""
+    """Mesure une ligne de mention (encarts, symboles, texte, distance) et prépare ses données."""
     style = STYLES_FOND[fond]
     fond_hex = str(style["fond"])
     hc_ligne_mm = gamme_inferieure(hc_mm) if spec.secondaire else hc_mm
     h_cap_u = hc_ligne_mm * UNITES_PAR_MM_REEL
     hc_ref_u = hc_mm * UNITES_PAR_MM_REEL
     cle_police = str(style["police_italique"] if spec.italique else style["police_droite"])
-    cle_dist = str(style["police_droite"])
-    polices_utilisees = {cle_police}
+    polices_utilisees: set[str] = set()
 
-    encart_d: dict | None = None
-    encart_g_w = 0.0
-    encart_d_w = 0.0
-    gap_encart = 0.42 * hc_ref_u
-
-    if spec.cartouche_debut:
-        b_e, w_e, h_e, _, p_e = construire_cartouche_elements(
-            spec.cartouche_debut,
-            hc_ligne_mm,
-            mode="encart",
-            fond_parent=fond_hex,
-            echelle_texte=0.78,
+    def mesurer(genre: str, valeur: str) -> dict:
+        if genre == "symbole":
+            larg, haut, _, _ = _charger_symbole(valeur)
+            h_sym = 1.50 * h_cap_u
+            return {"type": "symbole", "code": valeur, "w": larg * h_sym / haut, "h": h_sym}
+        _, w_e, h_e, _, p_e = construire_cartouche_elements(
+            valeur, hc_ligne_mm, mode="encart", fond_parent=fond_hex, echelle_texte=0.78
         )
         polices_utilisees.add(p_e)
-        encart_d = {"pos": "debut", "num": spec.cartouche_debut, "w": w_e, "h": h_e, "hc_mm": hc_ligne_mm}
-        encart_g_w = w_e + gap_encart
-    elif spec.cartouche_fin:
-        b_e, w_e, h_e, _, p_e = construire_cartouche_elements(
-            spec.cartouche_fin,
-            hc_ligne_mm,
-            mode="encart",
-            fond_parent=fond_hex,
-            echelle_texte=0.78,
-        )
-        polices_utilisees.add(p_e)
-        encart_d = {"pos": "fin", "num": spec.cartouche_fin, "w": w_e, "h": h_e, "hc_mm": hc_ligne_mm}
-        encart_d_w = w_e + gap_encart
+        return {"type": "encart", "num": valeur, "w": w_e, "h": h_e, "hc_mm": hc_ligne_mm}
 
-    d_txt, (xmin, _, xmax, _), _ = vectoriser_ligne(cle_police, spec.texte, h_cap_u)
-    w_txt = xmax - xmin
+    elements = [mesurer(*e) for e in spec.avant]
+    if spec.texte:
+        d_txt, (xmin, _, xmax, _), _ = vectoriser_ligne(cle_police, spec.texte, h_cap_u)
+        polices_utilisees.add(cle_police)
+        elements.append({"type": "texte", "d": d_txt, "xmin": xmin, "w": xmax - xmin, "h": h_cap_u})
+    elements += [mesurer(*e) for e in spec.apres]
+    if not elements:
+        raise ValueError("Mention vide (ni texte, ni symbole, ni encart).")
 
-    w_dist = 0.0
     info_dist = None
     if spec.distance:
-        polices_utilisees.add(cle_dist)
-        d_dist, (dmin, _, dmax, _), _ = vectoriser_ligne(cle_dist, spec.distance, h_cap_u)
-        w_dist = dmax - dmin
-        info_dist = (d_dist, dmin, w_dist)
+        # La distance d'une mention italique est composée dans la même police L4.
+        polices_utilisees.add(cle_police)
+        d_dist, (dmin, _, dmax, _), _ = vectoriser_ligne(cle_police, spec.distance, h_cap_u)
+        info_dist = (d_dist, dmin, dmax - dmin)
 
-    w_gauche = encart_g_w + w_txt + encart_d_w
-    h_vis = max(h_cap_u, encart_d["h"] if encart_d else 0.0)
+    gap_encart = 0.42 * hc_ref_u
+    largeur = sum(e["w"] for e in elements) + gap_encart * (len(elements) - 1)
+    # Un symbole déborde de part et d'autre de la ligne sans en augmenter la hauteur.
+    h_vis = max([h_cap_u] + [e["h"] for e in elements if e["type"] == "encart"])
     data = {
         "spec": spec,
-        "hc_ligne_mm": hc_ligne_mm,
         "h_cap_u": h_cap_u,
-        "d_txt": d_txt,
-        "xmin": xmin,
-        "w_txt": w_txt,
-        "encart": encart_d,
+        "elements": elements,
+        "largeur": largeur,
         "gap_encart": gap_encart,
+        "a_symbole": any(e["type"] == "symbole" for e in elements),
         "info_dist": info_dist,
         "polices": polices_utilisees,
     }
-    return w_gauche, h_vis, cle_police, data
+    return largeur, h_vis, cle_police, data
 
 
 def _dessiner_ligne_mention(
@@ -798,41 +842,28 @@ def _dessiner_ligne_mention(
     style = STYLES_FOND[fond]
     fond_hex = str(style["fond"])
     texte_hex = str(style["texte"])
-    h_cap_u = float(data["h_cap_u"])
+    ty = centre_y + float(data["h_cap_u"]) / 2.0
     balises: list[str] = []
     x_cur = x_gauche
 
-    enc = data["encart"]
-    if enc and enc["pos"] == "debut":
-        b_e, _, _, _, _ = construire_cartouche_elements(
-            enc["num"],
-            float(enc["hc_mm"]),
-            x0=x_cur,
-            y0=centre_y - float(enc["h"]) / 2.0,
-            mode="encart",
-            fond_parent=fond_hex,
-            echelle_texte=0.78,
-        )
-        balises.extend(b_e)
-        x_cur += float(enc["w"]) + float(data["gap_encart"])
-
-    tx = x_cur - float(data["xmin"])
-    ty = centre_y + h_cap_u / 2.0
-    balises.append(f'  <path fill="{texte_hex}" stroke="none" transform="translate({tx:.1f},{ty:.1f})" d="{data["d_txt"]}" />')
-    x_cur += float(data["w_txt"])
-
-    if enc and enc["pos"] == "fin":
-        x_cur += float(data["gap_encart"])
-        b_e, _, _, _, _ = construire_cartouche_elements(
-            enc["num"],
-            float(enc["hc_mm"]),
-            x0=x_cur,
-            y0=centre_y - float(enc["h"]) / 2.0,
-            mode="encart",
-            fond_parent=fond_hex,
-            echelle_texte=0.78,
-        )
-        balises.extend(b_e)
+    for elem in data["elements"]:
+        if elem["type"] == "texte":
+            tx = x_cur - float(elem["xmin"])
+            balises.append(f'  <path fill="{texte_hex}" stroke="none" transform="translate({tx:.1f},{ty:.1f})" d="{elem["d"]}" />')
+        elif elem["type"] == "symbole":
+            balises.extend(_dessiner_symbole(elem["code"], x_cur, centre_y - elem["h"] / 2.0, elem["h"]))
+        else:
+            b_e, _, _, _, _ = construire_cartouche_elements(
+                elem["num"],
+                float(elem["hc_mm"]),
+                x0=x_cur,
+                y0=centre_y - float(elem["h"]) / 2.0,
+                mode="encart",
+                fond_parent=fond_hex,
+                echelle_texte=0.78,
+            )
+            balises.extend(b_e)
+        x_cur += float(elem["w"]) + float(data["gap_encart"])
 
     if data["info_dist"] and x_droite_dist is not None:
         d_dist, dmin, w_dist = data["info_dist"]
@@ -886,6 +917,23 @@ class LameD21:
     mentions: list[str]
 
 
+def _verifier_ordre_distances(lame: LameD21) -> None:
+    """Refuse des distances qui ne décroissent pas de haut en bas (IISR-5, art. 81-1 § C, p. 44)."""
+    precedente: tuple[float, str] | None = None
+    for brut in lame.mentions:
+        distance = parser_mention(brut).distance
+        if distance is None:
+            continue
+        m = re.fullmatch(r"(\d+(?:[.,]\d+)?)\s*(km|m)?", distance, re.I)
+        km = float(m.group(1).replace(",", ".")) / (1000.0 if (m.group(2) or "").lower() == "m" else 1.0)
+        if precedente is not None and km > precedente[0]:
+            raise ValueError(
+                f"Lame {lame.fond} : distances non décroissantes de haut en bas "
+                f"({precedente[1]} puis {distance}) ; IISR-5, art. 81-1 § C."
+            )
+        precedente = (km, distance)
+
+
 def generer_d21_ensemble(
     lames: list[LameD21],
     sens: str = "droite",
@@ -912,10 +960,11 @@ def generer_d21_ensemble(
     for lame in lames_triees:
         hc_mm = hc_pour_fond(hb_mm, lame.fond)
         hc_u = hc_mm * UNITES_PAR_MM_REEL
-        ep_listel = 0.14 * hc_u
+        ep_listel = 0.125 * hc_u
         marge_h = 0.50 * hc_u
         marge_v = 0.55 * hc_u
         interligne = 0.50 * hc_u
+        _verifier_ordre_distances(lame)
 
         lignes_data = []
         w_gauche_max = 0.0
@@ -934,8 +983,8 @@ def generer_d21_ensemble(
 
         h_lame = 2.0 * ep_listel + 2.0 * marge_v + h_bloc
         gap_dist = 2.00 * hc_u if w_dist_max > 0 else 0.0
-        # Largeur utile minimale pour la zone rectangulaire.
-        w_rect_min = ep_listel + marge_h + w_gauche_max + gap_dist + w_dist_max + 0.35 * hc_u
+        contenu = w_gauche_max + gap_dist + w_dist_max
+        w_min = ep_listel + 2.0 * marge_h + contenu + EPAULE_D21 * h_lame
         infos_lames.append(
             {
                 "lame": lame,
@@ -943,38 +992,36 @@ def generer_d21_ensemble(
                 "hc_u": hc_u,
                 "ep_listel": ep_listel,
                 "marge_h": marge_h,
-                "marge_v": marge_v,
                 "interligne": interligne,
                 "lignes": lignes_data,
                 "h_lame": h_lame,
                 "h_bloc": h_bloc,
-                "w_rect_min": w_rect_min,
+                "w_min": w_min,
             }
         )
 
-    # Profondeur de pointe harmonisée pour aligner à la fois talons et pointes (IISR-5 art. 83 p. 49).
-    h_ref_pointe = min(max(i["h_lame"] for i in infos_lames), 3.9 * hc_ref_u)
-    l_pointe = 0.48 * h_ref_pointe
-    w_rect_commun = max(i["w_rect_min"] for i in infos_lames)
-    w_total = w_rect_commun + l_pointe
+    # Longueur commune : talons et pointes alignés ; les épaules dépendent de la hauteur de chaque lame.
+    w_total = max(i["w_min"] for i in infos_lames)
+    recul_max = EPAULE_D21 * max(i["h_lame"] for i in infos_lames)
 
     # Calcul de la hauteur totale avec cartouche(s) éventuels au-dessus.
     balises_cart: list[str] = []
     h_cart = 0.0
     gap_cart = 0.28 * hc_ref_u if cartouches else 0.0
     if cartouches:
-        centre_rect = w_rect_commun / 2.0 if sens == "droite" else l_pointe + w_rect_commun / 2.0
+        # Cartouches centrés sur la partie rectangulaire commune à toutes les lames.
+        def centre_rect() -> float:
+            centre = (w_total - recul_max) / 2.0
+            return centre if sens == "droite" else recul_max + centre
+
         balises_cart, w_carts, h_cart, p_cart = _dessiner_rangee_cartouches(
-            cartouches, hc_max_mm * 0.85, centre_rect, 0.0
+            cartouches, hc_max_mm * 0.85, centre_rect(), 0.0
         )
         polices.update(p_cart)
-        if w_carts > w_rect_commun:
-            delta = w_carts - w_rect_commun
-            w_rect_commun += delta
-            w_total += delta
-            centre_rect = w_rect_commun / 2.0 if sens == "droite" else l_pointe + w_rect_commun / 2.0
+        if w_carts > w_total - recul_max:
+            w_total = w_carts + recul_max
             balises_cart, _, h_cart, _ = _dessiner_rangee_cartouches(
-                cartouches, hc_max_mm * 0.85, centre_rect, 0.0
+                cartouches, hc_max_mm * 0.85, centre_rect(), 0.0
             )
 
     inter_lames = 0.35 * hc_ref_u
@@ -989,23 +1036,23 @@ def generer_d21_ensemble(
         hc_u = float(info["hc_u"])
         ep = float(info["ep_listel"])
         h_lame = float(info["h_lame"])
-        r_talon = 0.34 * hc_u
-        r_pointe = 0.16 * min(h_lame, 3.9 * hc_ref_u)
-
-        d_ext = chemin_lame_d21(0.0, y_cur, w_total, h_lame, sens, r_talon, r_pointe, 0.0, l_pointe)
-        d_int = chemin_lame_d21(0.0, y_cur, w_total, h_lame, sens, r_talon, r_pointe, ep, l_pointe)
+        d_ext, d_int = chemins_lame_d21(0.0, y_cur, w_total, h_lame, sens, 0.34 * hc_u, ep)
         balises.append(f'  <path fill="{style["listel"]}" stroke="{CONTOUR}" stroke-width="10" d="{d_ext}" />')
         balises.append(f'  <path fill="{style["fond"]}" stroke="none" d="{d_int}" />')
 
-        if sens == "droite":
-            x_texte = ep + float(info["marge_h"])
-            x_dist_d = w_total - l_pointe - 0.35 * hc_u
-        else:
-            x_texte = l_pointe + 0.35 * hc_u
-            x_dist_d = w_total - ep - float(info["marge_h"])
+        marge_h = float(info["marge_h"])
+        recul = EPAULE_D21 * h_lame  # distance de l'épaule à l'extrémité de la pointe
 
         y_ligne = y_cur + (h_lame - float(info["h_bloc"])) / 2.0
         for wg, hv, data in info["lignes"]:
+            w_dist = float(data["info_dist"][2]) if data["info_dist"] else 0.0
+            if sens == "droite":
+                x_texte = ep + marge_h
+                x_dist_d = w_total - recul - 0.50 * hc_u
+            else:
+                # Pointe à gauche : distance côté pointe, mentions alignées à droite contre le talon.
+                x_texte = w_total - ep - marge_h - wg
+                x_dist_d = recul + 0.50 * hc_u + w_dist
             cy_ligne = y_ligne + hv / 2.0
             balises.extend(_dessiner_ligne_mention(data, lame.fond, x_texte, x_dist_d, cy_ligne))
             y_ligne += hv + float(info["interligne"])
@@ -1081,7 +1128,6 @@ def generer_d43(
                 "ep": ep,
                 "marge_h": marge_h,
                 "interligne": interligne,
-                "gap_fleche": gap_fleche,
                 "fw": fw,
                 "fh": fh,
                 "lignes": lignes_data,
@@ -1134,22 +1180,18 @@ def generer_d43(
         fw = float(info["fw"])
         fh = float(info["fh"])
         marge_h = float(info["marge_h"])
-        gap_f = float(info["gap_fleche"])
-        fleche_a_droite = reg.direction in ("droite", "haut-droite")
+        fleche_a_droite = reg.direction in ("haut", "droite", "haut-droite")
 
-        if fleche_a_droite:
-            x_fleche = w_total - ep - marge_h - fw
-            x_texte = ep + marge_h
-        else:
-            x_fleche = ep + marge_h
-            x_texte = ep + marge_h + fw + gap_f
+        x_fleche = w_total - ep - marge_h - fw if fleche_a_droite else ep + marge_h
 
         y_fleche = y_cur + (h_reg - fh) / 2.0
         b_fl, _, _ = chemin_fleche_d43(x_fleche, y_fleche, hc_u, reg.direction, str(style["texte"]))
         balises.append(b_fl)
 
         y_ligne = y_cur + (h_reg - float(info["h_bloc"])) / 2.0
-        for _, hv, data in info["lignes"]:
+        for wg, hv, data in info["lignes"]:
+            # Flèche à droite : texte aligné à gauche ; flèche à gauche : texte aligné à droite.
+            x_texte = ep + marge_h if fleche_a_droite else w_total - ep - marge_h - wg
             balises.extend(_dessiner_ligne_mention(data, reg.fond, x_texte, None, y_ligne + hv / 2.0))
             y_ligne += hv + float(info["interligne"])
 
@@ -1260,6 +1302,7 @@ def _mesurer_pile_blocs_d42(blocs: list[BlocD42], hb_mm: float) -> tuple[list[di
         inter = 0.42 * hc_u
 
         lignes_m = []
+        a_symbole = False
         w_txt = 0.0
         h_txt = 0.0
         for i, l_brut in enumerate(bloc.lignes):
@@ -1267,9 +1310,12 @@ def _mesurer_pile_blocs_d42(blocs: list[BlocD42], hb_mm: float) -> tuple[list[di
             wg, hv, _, data = _mesurer_mention(spec, bloc.fond, hc_mm)
             lignes_m.append((wg, hv, data))
             w_txt = max(w_txt, wg)
+            a_symbole = a_symbole or data["a_symbole"]
             polices.update(data["polices"])
             h_txt += hv + (inter if i > 0 else 0.0)
 
+        if est_encart and a_symbole:
+            pad_v = 0.45 * hc_u
         bw = w_txt + 2.0 * pad_h
         bh = h_txt + 2.0 * pad_v
         infos.append(
@@ -1320,10 +1366,9 @@ def _dessiner_pile_blocs_d42(
             bx = x_ancre
 
         if info["est_encart"]:
-            r_enc = 0.08 * float(info["hc_u"])
             balises.append(
                 f'  <path fill="{style["fond"]}" stroke="none" '
-                f'd="{chemin_rect_arrondi(bx, y_cur, bw, bh, r_enc)}" />'
+                f'd="{chemin_rect_arrondi(bx, y_cur, bw, bh, 0.0)}" />'
             )
 
         y_l = y_cur + (bh - float(info["h_txt"])) / 2.0
@@ -1341,7 +1386,6 @@ def generer_d42(
     est_giratoire: bool,
     hb_mm: float = 100.0,
     distance_m: str = "150 m",
-    encoche_distance: bool = False,
 ) -> tuple[str, dict]:
     """Génère un panneau diagrammatique D42b (giratoire) ou D42a (carrefour plan)."""
     if not branches:
@@ -1451,14 +1495,11 @@ def generer_d42(
 
     # Espace minimal sous le diagramme pour le tronc d'entrée et la distance.
     y_entree_bas = max(max_y + 1.1 * hb_u, (r_ext_gir + 2.6 * hb_u) if est_giratoire else (3.4 * hb_u))
-    if encoche_distance:
-        w_enc = w_dist + 1.15 * hb_u
-        h_enc = h_dist + 0.90 * hb_u
-        min_x = min(min_x, -w_enc - 1.3 * hb_u)
-        h_zone_dist = h_enc + 0.70 * hb_u
-    else:
-        min_x = min(min_x, -w_dist - 1.7 * hb_u)
-        h_zone_dist = h_dist + 2.75 * hb_u
+    # La distance est toujours encadrée dans l'angle bas gauche.
+    w_enc = w_dist + 1.15 * hb_u
+    h_enc = h_dist + 0.90 * hb_u
+    min_x = min(min_x, -w_enc - 1.3 * hb_u)
+    h_zone_dist = h_enc + 0.70 * hb_u
 
     # Évite que la distance d'implantation ne colle sous la mention d'une branche gauche.
     blocs_gauche_bas = [b for b in boites if b["e"]["br"].angle_deg <= -45.0]
@@ -1517,22 +1558,16 @@ def generer_d42(
         )
 
     # Distance d'implantation (bas gauche).
-    if encoche_distance:
-        w_enc = w_dist + 1.15 * hb_u
-        h_enc = h_dist + 0.90 * hb_u
-        ex = ep_listel
-        ey = vh - ep_listel - h_enc
-        ep_enc = 0.18 * hb_u
-        balises.append(
-            f'  <path fill="{NOIR}" stroke="none" '
-            f'd="M {ex:.1f},{ey:.1f} H {ex + w_enc:.1f} V {ey + h_enc:.1f} '
-            f'H {ex + w_enc - ep_enc:.1f} V {ey + ep_enc:.1f} H {ex:.1f} Z" />'
-        )
-        dtx = ex + (w_enc - ep_enc - w_dist) / 2.0 - dxmin
-        dty = ey + ep_enc + (h_enc - ep_enc + h_dist) / 2.0
-    else:
-        dtx = ep_listel + 0.65 * hb_u - dxmin
-        dty = vh - ep_listel - 0.65 * hb_u
+    ex = ep_listel
+    ey = vh - ep_listel - h_enc
+    ep_enc = 0.18 * hb_u
+    balises.append(
+        f'  <path fill="{NOIR}" stroke="none" '
+        f'd="M {ex:.1f},{ey:.1f} H {ex + w_enc:.1f} V {ey + h_enc:.1f} '
+        f'H {ex + w_enc - ep_enc:.1f} V {ey + ep_enc:.1f} H {ex:.1f} Z" />'
+    )
+    dtx = ex + (w_enc - ep_enc - w_dist) / 2.0 - dxmin
+    dty = ey + ep_enc + (h_enc - ep_enc + h_dist) / 2.0
     balises.append(f'  <path fill="{NOIR}" stroke="none" transform="translate({dtx:.1f},{dty:.1f})" d="{d_dist}" />')
 
     larg_mm = vw / UNITES_PAR_MM_REEL
@@ -1610,39 +1645,39 @@ def produire_lot_defaut() -> None:
             "D21a_vert_droite_BEAUNE",
             "d21",
             "direction/d21/D21a_vert_droite_BEAUNE.svg",
-            'd21 --sens droite --hb 100 --lame "vert:BEAUNE:18\\nCHALON S/ SAÔNE:45"',
-            generer_d21_ensemble([LameD21("vert", ["BEAUNE:18", "CHALON S/ SAÔNE:45"])], "droite", 100.0),
+            'd21 --sens droite --hb 100 --lame "vert:CHALON S/ SAÔNE:45\\nBEAUNE:18"',
+            generer_d21_ensemble([LameD21("vert", ["CHALON S/ SAÔNE:45", "BEAUNE:18"])], "droite", 100.0),
         ),
         (
             "D21a_blanc_gauche_NUITS",
             "d21",
             "direction/d21/D21a_blanc_gauche_NUITS.svg",
-            'd21 --sens gauche --hb 100 --lame "blanc:NUITS-ST-GEORGES:6\\n~Zone d\'activités:1,5"',
-            generer_d21_ensemble([LameD21("blanc", ["NUITS-ST-GEORGES:6", "~Zone d'activités:1,5"])], "gauche", 100.0),
+            'd21 --sens gauche --hb 100 --lame "blanc:NUITS S^T GEORGES:6\\n~zone d\'activités:1,5"',
+            generer_d21_ensemble([LameD21("blanc", ["NUITS S^T GEORGES:6", "~zone d'activités:1,5"])], "gauche", 100.0),
         ),
         (
             "D21b_bleu_droite_A31",
             "d21",
             "direction/d21/D21b_bleu_droite_A31.svg",
-            'd21 --sens droite --hb 100 --cartouche "A 31" --lame "bleu:~LYON\\n~DIJON"',
-            generer_d21_ensemble([LameD21("bleu", ["~LYON", "~DIJON"])], "droite", 100.0, ["A 31"]),
+            'd21 --sens droite --hb 100 --cartouche "D 974" --lame "bleu:~A 31 {SC17}"',
+            generer_d21_ensemble([LameD21("bleu", ["~A 31 {SC17}"])], "droite", 100.0, ["D 974"]),
         ),
         (
-            "D21b_jaune_droite_DEVIATION",
+            "D21b_jaune_droite_BIS",
             "d21",
-            "direction/d21/D21b_jaune_droite_DEVIATION.svg",
-            'd21 --sens droite --hb 100 --lame "jaune:AUTUN\\n~Itinéraire Bis"',
-            generer_d21_ensemble([LameD21("jaune", ["AUTUN", "~Itinéraire Bis"])], "droite", 100.0),
+            "direction/d21/D21b_jaune_droite_BIS.svg",
+            'd21 --sens droite --hb 100 --lame "jaune:{SU2} AUTUN"',
+            generer_d21_ensemble([LameD21("jaune", ["{SU2} AUTUN"])], "droite", 100.0),
         ),
         (
             "D21a_ensemble_D974_droite",
             "d21",
             "direction/d21/D21a_ensemble_D974_droite.svg",
-            'd21 --sens droite --hb 100 --cartouche "D 974" --lame "vert:BEAUNE:18\\nCHALON S/ SAÔNE:45" --lame "blanc:NUITS-ST-GEORGES:6\\n~Gevrey-Chambertin:12"',
+            'd21 --sens droite --hb 100 --cartouche "D 974" --lame "vert:CHALON S/ SAÔNE:52\\nBEAUNE:22" --lame "blanc:NUITS S^T GEORGES:6\\nVOSNE-ROMANÉE:3"',
             generer_d21_ensemble(
                 [
-                    LameD21("vert", ["BEAUNE:18", "CHALON S/ SAÔNE:45"]),
-                    LameD21("blanc", ["NUITS-ST-GEORGES:6", "~Gevrey-Chambertin:12"]),
+                    LameD21("vert", ["CHALON S/ SAÔNE:52", "BEAUNE:22"]),
+                    LameD21("blanc", ["NUITS S^T GEORGES:6", "VOSNE-ROMANÉE:3"]),
                 ],
                 "droite",
                 100.0,
@@ -1650,44 +1685,43 @@ def produire_lot_defaut() -> None:
             ),
         ),
         (
-            "D21b_ensemble_A31_E15_gauche",
+            "D21b_ensemble_E23_N57_gauche",
             "d21",
-            "direction/d21/D21b_ensemble_A31_E15_gauche.svg",
-            'd21 --sens gauche --hb 100 --cartouche "E 15" --cartouche "A 31" --lame "bleu:~LYON\\n~Péage" --lame "vert:BEAUNE"',
+            "direction/d21/D21b_ensemble_E23_N57_gauche.svg",
+            'd21 --sens gauche --hb 100 --cartouche "E 23" --cartouche "N 57" --lame "bleu:~A 36 {SC17}" --lame "vert:BESANÇON"',
             generer_d21_ensemble(
                 [
-                    LameD21("bleu", ["~LYON", "~Péage"]),
-                    LameD21("vert", ["BEAUNE"]),
+                    LameD21("bleu", ["~A 36 {SC17}"]),
+                    LameD21("vert", ["BESANÇON"]),
                 ],
                 "gauche",
                 100.0,
-                ["E 15", "A 31"],
+                ["E 23", "N 57"],
             ),
         ),
         # Présignalisation courante D43 (2)
         (
-            "D43_carrefour_D974",
+            "D43_carrefour",
             "d43",
-            "direction/d43/D43_carrefour_D974.svg",
-            'd43 --hb 100 --cartouche "D 974" --registre "vert:haut:DIJON" --registre "blanc:droite:NUITS-ST-GEORGES\\n~Zone artisanale" --registre "blanc:gauche:CHAMBŒUF"',
+            "direction/d43/D43_carrefour.svg",
+            'd43 --hb 100 --registre "vert:haut:DIJON" --registre "blanc:droite:NUITS S^T GEORGES\\n~zone artisanale" --registre "blanc:gauche:CHAMBŒUF"',
             generer_d43(
                 [
                     RegistreD43("vert", "haut", ["DIJON"]),
-                    RegistreD43("blanc", "droite", ["NUITS-ST-GEORGES", "~Zone artisanale"]),
+                    RegistreD43("blanc", "droite", ["NUITS S^T GEORGES", "~zone artisanale"]),
                     RegistreD43("blanc", "gauche", ["CHAMBŒUF"]),
                 ],
                 100.0,
-                ["D 974"],
             ),
         ),
         (
             "D43_rabattement_A31",
             "d43",
             "direction/d43/D43_rabattement_A31.svg",
-            'd43 --hb 100 --registre "bleu:haut-droite:~[A 31] LYON" --registre "vert:haut:BEAUNE"',
+            'd43 --hb 100 --registre "bleu:haut-droite:~A 31 {SC17}" --registre "vert:haut:BEAUNE"',
             generer_d43(
                 [
-                    RegistreD43("bleu", "haut-droite", ["~[A 31] LYON"]),
+                    RegistreD43("bleu", "haut-droite", ["~A 31 {SC17}"]),
                     RegistreD43("vert", "haut", ["BEAUNE"]),
                 ],
                 100.0,
@@ -1698,52 +1732,49 @@ def produire_lot_defaut() -> None:
             "D42b_giratoire_3branches",
             "d42",
             "direction/d42/D42b_giratoire_3branches.svg",
-            'd42b --hb 100 --distance "150 m" --branche="-90:blanc:[D 970] AUTUN" --branche "0:vert:[D 974] DIJON" --branche "90:bleu:~[A 31] LYON" --branche "90:blanc:~Gevrey-Chambertin"',
+            'd42b --hb 100 --distance "150 m" --branche="-90:blanc:AUTUN" --branche "0:vert:DIJON" --branche "90:bleu:~A 31 {SC17}" --branche "90:blanc:GEVREY-CHAMBERTIN"',
             generer_d42(
                 [
-                    BrancheD42(-90.0, [BlocD42("blanc", ["[D 970] AUTUN"])]),
-                    BrancheD42(0.0, [BlocD42("vert", ["[D 974] DIJON"])]),
-                    BrancheD42(90.0, [BlocD42("bleu", ["~[A 31] LYON"]), BlocD42("blanc", ["~Gevrey-Chambertin"])]),
+                    BrancheD42(-90.0, [BlocD42("blanc", ["AUTUN"])]),
+                    BrancheD42(0.0, [BlocD42("vert", ["DIJON"])]),
+                    BrancheD42(90.0, [BlocD42("bleu", ["~A 31 {SC17}"]), BlocD42("blanc", ["GEVREY-CHAMBERTIN"])]),
                 ],
                 True,
                 100.0,
                 "150 m",
-                False,
             ),
         ),
         (
             "D42b_giratoire_4branches",
             "d42",
             "direction/d42/D42b_giratoire_4branches.svg",
-            'd42b --hb 100 --distance "100 m" --encoche-distance --branche="-90:blanc:NOLAY" --branche="-35:vert:BEAUNE" --branche "35:vert:DIJON" --branche "90:blanc:SEURRE\\n~Zone industrielle"',
+            'd42b --hb 100 --distance "100 m" --branche="-90:blanc:NOLAY" --branche="-35:vert:BEAUNE" --branche "35:vert:DIJON" --branche "90:blanc:SEURRE\\n~zone industrielle"',
             generer_d42(
                 [
                     BrancheD42(-90.0, [BlocD42("blanc", ["NOLAY"])]),
                     BrancheD42(-35.0, [BlocD42("vert", ["BEAUNE"])]),
                     BrancheD42(35.0, [BlocD42("vert", ["DIJON"])]),
-                    BrancheD42(90.0, [BlocD42("blanc", ["SEURRE", "~Zone industrielle"])]),
+                    BrancheD42(90.0, [BlocD42("blanc", ["SEURRE", "~zone industrielle"])]),
                 ],
                 True,
                 100.0,
                 "100 m",
-                True,
             ),
         ),
         (
             "D42a_carrefour_croix",
             "d42",
             "direction/d42/D42a_carrefour_croix.svg",
-            'd42a --hb 100 --distance "150 m" --branche="-90:blanc:NOLAY\\n~Hôpital" --branche "0:vert:BEAUNE" --branche "90:blanc:SEURRE"',
+            'd42a --hb 100 --distance "150 m" --branche="-90:blanc:NOLAY\\n~hôpital" --branche "0:vert:BEAUNE" --branche "90:blanc:SEURRE"',
             generer_d42(
                 [
-                    BrancheD42(-90.0, [BlocD42("blanc", ["NOLAY", "~Hôpital"])]),
+                    BrancheD42(-90.0, [BlocD42("blanc", ["NOLAY", "~hôpital"])]),
                     BrancheD42(0.0, [BlocD42("vert", ["BEAUNE"])]),
                     BrancheD42(90.0, [BlocD42("blanc", ["SEURRE"])]),
                 ],
                 False,
                 100.0,
                 "150 m",
-                False,
             ),
         ),
     ]
@@ -1826,7 +1857,6 @@ def main() -> int:
         p_d42 = sub.add_parser(cmd_nom, help=aide)
         p_d42.add_argument("--hb", type=float, default=100.0)
         p_d42.add_argument("--distance", default="150 m")
-        p_d42.add_argument("--encoche-distance", action="store_true")
         p_d42.add_argument("--branche", action="append", required=True, help="Format 'angle:fond:ligne1\\nligne2'.")
         p_d42.add_argument("-o", "--sortie", type=Path, required=True)
 
@@ -1846,7 +1876,7 @@ def main() -> int:
         svg, _ = generer_d43(regs, args.hb, args.cartouche)
     elif args.commande in ("d42b", "d42a"):
         branches = _parser_branches_cli(args.branche)
-        svg, _ = generer_d42(branches, args.commande == "d42b", args.hb, args.distance, args.encoche_distance)
+        svg, _ = generer_d42(branches, args.commande == "d42b", args.hb, args.distance)
     else:
         return 2
 

@@ -88,8 +88,10 @@ def _generer_svg_support(
 def main() -> int:
     specs = [
         ("supports/support-carre-40x40-galva.svg", "40 × 40", 40.0, 40.0, "carrée", False),
+        ("supports/support-rect-40x27-galva.svg", "40 × 27", 40.0, 27.0, "rectangulaire", False),
         ("supports/support-rect-80x40-galva.svg", "80 × 40", 80.0, 40.0, "rectangulaire", False),
         ("supports/support-carre-80x80-galva.svg", "80 × 80", 80.0, 80.0, "carrée", False),
+        ("supports/support-rond-48-galva.svg", "Ø 48,3", 48.3, 48.3, "circulaire", True),
         ("supports/support-rond-60-galva.svg", "Ø 60,3", 60.3, 60.3, "circulaire", True),
         ("supports/support-rond-76-galva.svg", "Ø 76", 76.0, 76.0, "circulaire", True),
     ]

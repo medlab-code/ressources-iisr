@@ -2,7 +2,7 @@
   "description": "Profils vectoriels SVG (vue de face) des supports métalliques d'accotement standards (IISR 1re partie, art. 6 § B.1°).",
   "unite": "1 unité SVG = 1 mm",
   "reference_donnees": "donnees/supports-mats-iisr.json",
-  "nombre_supports": 5,
+  "nombre_supports": 7,
   "supports": [
     {
       "chemin": "supports/support-carre-40x40-galva.svg",
@@ -15,6 +15,18 @@
       "moment_max_reglementaire_daNm": 570,
       "source_iisr": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
       "sha256": "d805d84aab0ec8a5b7c40797d8ee19b81a85eab49de14964007997d2842affc9"
+    },
+    {
+      "chemin": "supports/support-rect-40x27-galva.svg",
+      "section_mm": "40 × 27",
+      "largeur_face_mm": 40.0,
+      "profondeur_mm": 27.0,
+      "forme": "rectangulaire",
+      "hauteur_hors_sol_mm": 3000.0,
+      "finition": "acier galvanisé à chaud",
+      "moment_max_reglementaire_daNm": 570,
+      "source_iisr": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
+      "sha256": "96417976b21f5ecef1191a27fb3ee423013765ce7f03f0910257ab246e7a312c"
     },
     {
       "chemin": "supports/support-rect-80x40-galva.svg",
@@ -39,6 +51,18 @@
       "moment_max_reglementaire_daNm": 570,
       "source_iisr": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
       "sha256": "93dead427293f2568a88eb55d3568153a90e7cea1b5a174cba0bd842feceedca"
+    },
+    {
+      "chemin": "supports/support-rond-48-galva.svg",
+      "section_mm": "Ø 48,3",
+      "largeur_face_mm": 48.3,
+      "profondeur_mm": 48.3,
+      "forme": "circulaire",
+      "hauteur_hors_sol_mm": 3000.0,
+      "finition": "acier galvanisé à chaud",
+      "moment_max_reglementaire_daNm": 570,
+      "source_iisr": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
+      "sha256": "3fca9bf063c58a0c0884d86f2b0c3cc7075d5794c273f25015029bd3a2c6b713"
     },
     {
       "chemin": "supports/support-rond-60-galva.svg",

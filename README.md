@@ -14,7 +14,7 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 | `signaux/` | 832 signaux SVG officiels du Cerema nettoyés (141 fonds blancs pleine page et 57 autres rectangles blancs de fond retirés ; 89 fichiers complétés de fonds absents et 63 fichiers corrigés (dessin, texte ou cadre), signalés dans le catalogue), couleurs d'origine conservées, textes entièrement vectorisés | 7,04 Mo (contre 15,40 Mo bruts, −54,3 %) | `Etalab-2.0` |
 | `signaux-generes/` | 18 signaux, panonceaux et balises SVG vectoriels générés (`AB3a-seul`, `B14_40/60/80`, `B33_40/60/80`, `M1_*`, `M2_*`, `M9z_*`, `EB10`/`EB20`, `J17`), textes entièrement vectorisés | 18 SVG | Voir `LICENCES.md` |
 | `marquage/` | 47 motifs vectoriels de marquage au sol (IISR 7e partie : 13 lignes longitudinales `T1`–`T4` / continue / mixte, flèches `B.1`/`B.2`/`B.3`, triangle `D.7`, lignes transversales, passage piétons, zébra et chevrons `C.3`, figurines vélo, piéton et zones apaisées `D.1`/`E.1`/`E.2`, « 50 » dans un ovale `E.3`, `D.8`, `D.9` et inscriptions vectorisées `7R`/`7U`), échelle réelle `1 unité SVG = 1 cm` | 47 SVG | `Etalab-2.0` / `SIL OFL 1.1` (voir `LICENCES.md`) |
-| `supports/` | 5 profils SVG (vue de face, `1 unité SVG = 1 mm`) de supports d'accotement standards en acier galvanisé (`40×40`, `80×40`, `80×80`, `Ø60,3`, `Ø76`) | 5 SVG | `GPL-2.0-or-later` |
+| `supports/` | 7 profils SVG (vue de face, `1 unité SVG = 1 mm`) de supports d'accotement standards en acier galvanisé (`40×27`, `40×40`, `80×40`, `80×80`, `Ø48,3`, `Ø60,3`, `Ø76`) | 7 SVG | `GPL-2.0-or-later` |
 | `direction/` | 18 panneaux directionnels vectoriels SVG (IISR 5e partie : cartouches `E41`–`E47`, `D21a`/`D21b` et ensembles, `D43`, `D42a`/`D42b`), échelle 1:5 Cerema, textes vectorisés (`L1`, `L2`, `L4`) | 18 SVG | `Etalab-2.0` / `SIL OFL 1.1` (voir `LICENCES.md`) |
 | `polices/typoroute/` | 5 polices TrueType (`Typoroute2002-L1_100`, `L11`, `L12`, `Typoroute88-7R`, `7U`) + dessins `SVG` et `DXF` (commit `d608a3c993f6692312b1b87ecb71d3a4cff1be84`) | 10 fichiers | `SIL OFL 1.1` (`ttf/`) / `CC0-1.0` (`svg/`, `dxf/`) |
 | `polices/provisoires-iisr/` | 4 polices TrueType provisoires (`L2`, `L4` clair, `L4` foncé, `L5`) extraites des planches Annexe I de l'IISR (lissage anti-crénelé, `L2` corrigé ×1,19) | 4 TTF + `LISEZMOI.md` | `Etalab-2.0` |
@@ -53,7 +53,7 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 - **Balises `<text>` et `<image>`** : aucun fichier de `signaux/` n'en contient plus, textes et images de l'original ayant été convertis en tracés, redessinés ou retirés.
 - **Polices Typoroute** : les glyphes occupent 70 % de la hauteur nominale de la police ; pour obtenir une hauteur de lettre donnée `H`, composer en taille `H × 10 / 7` (détails dans [`polices/typoroute/README.md`](polices/typoroute/README.md)). Activer les fonctions OpenType `kern` et `calt` pour `Typoroute2002-L1_100`. Pour les inscriptions au sol (`Typoroute88-7R` hors agglo, `Typoroute88-7U` agglo), voir [`donnees/marquage-chaussees-iisr.json`](donnees/marquage-chaussees-iisr.json) ; l'anamorphose verticale (×3 / ×2) est déjà intégrée dans les fichiers TTF.
 - **Marquage au sol — distinction peinture / thermocollé** : les 47 motifs de `marquage/` sont en vecteur blanc pur à l'échelle réelle (`1 unité SVG = 1 cm`, sens de circulation vers le haut). Le fichier [`donnees/materiaux-marquage.json`](donnees/materiaux-marquage.json) distingue les familles de produits (peinture ~0,3–0,6 mm, préfabriqué thermocollé ~3 mm, enduits à chaud/froid, bande collée à froid), leurs classes `NF EN 1436` et des préréglages indicatifs de rendu photo (masquage de la macrotexture d'enrobé, netteté de bordure, micro-ombre rasante 3 mm, mode d'usure). Les règles et pratiques de supports/mâts figurent dans [`donnees/supports-mats-iisr.json`](donnees/supports-mats-iisr.json).
-- **Signalisation directionnelle (IISR 5e partie)** : les 18 SVG de `direction/` respectent l'échelle 1:5 Cerema (`20 unités SVG = 1 mm réel`, textes intégralement vectorisés). Les règles de hauteur de base `Hb`, hauteur de composition `Hc` (`Hb` sur fond clair, gamme supérieure sur fond foncé), affectation des polices (`L1`, `L2`, `L4`), cartouches `E41`–`E47` et ratios géométriques de référence (mesurés sur les SVG Cerema / usage `NF P 98-532`) sont documentés dans [`donnees/signalisation-directionnelle-iisr.json`](donnees/signalisation-directionnelle-iisr.json).
+- **Signalisation directionnelle (IISR 5e partie)** : les 18 SVG de `direction/` respectent l'échelle 1:5 Cerema (`20 unités SVG = 1 mm réel`, textes intégralement vectorisés). Les règles de hauteur de base `Hb`, hauteur de composition `Hc` (`Hb` sur fond clair, gamme supérieure sur fond foncé), affectation des polices (`L1`, `L2`, `L4`), cartouches `E41`–`E47` et ratios géométriques de référence (mesurés sur les SVG Cerema / usage `NF P 98-532`) sont documentés dans [`donnees/signalisation-directionnelle-iisr.json`](donnees/signalisation-directionnelle-iisr.json). Les mentions acceptent les symboles `{SC17}`, `{SU2}`, `{SU4}`, `{SU5}` (en début ou en fin) et les exposants (`S^T`).
 
 ## Régénérer ou vérifier
 
@@ -95,12 +95,12 @@ python3 outils/generer-supports.py
 /usr/bin/python3 outils/generer-direction.py lot
 /usr/bin/python3 outils/generer-direction.py cartouche "D 974" --hc 100 -o E43_D974.svg
 /usr/bin/python3 outils/generer-direction.py d21 --sens droite --hb 100 --cartouche "D 974" \
-    --lame "vert:BEAUNE:18\nCHALON S/ SAÔNE:45" --lame "blanc:NUITS-ST-GEORGES:6" -o D21_D974.svg
+    --lame "vert:CHALON S/ SAÔNE:52\nBEAUNE:22" --lame "blanc:NUITS S^T GEORGES:6" -o D21_D974.svg
 /usr/bin/python3 outils/generer-direction.py d43 --hb 100 --cartouche "D 974" \
-    --registre "vert:haut:DIJON" --registre "blanc:droite:NUITS-ST-GEORGES\n~Zone artisanale" -o D43.svg
+    --registre "vert:haut:DIJON" --registre "blanc:droite:NUITS S^T GEORGES\n~zone artisanale" -o D43.svg
 /usr/bin/python3 outils/generer-direction.py d42b --hb 100 --distance "150 m" \
     --branche="-90:blanc:[D 970] AUTUN" --branche "0:vert:[D 974] DIJON" \
-    --branche "90:bleu:~[A 31] LYON" -o D42b.svg
+    --branche "90:bleu:~A 31 {SC17}" -o D42b.svg
 ```
 
 Le script de nettoyage vérifie, fichier par fichier, que le nombre de primitives graphiques visibles n'évolue que des retraits et ajouts déclarés : un fond blanc pleine page retiré sur 141 fichiers, 57 autres rectangles blancs de fond, déclarés explicitement, retirés sur 51 fichiers, et 106 fonds absents de l'original Cerema ajoutés sur 89 fichiers (101 blancs et 5 supports gris, `id="complement-…"`, champ `complete_hors_cerema` du catalogue).

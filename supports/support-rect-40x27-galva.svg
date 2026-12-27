@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64.0mm" height="3000.0mm" viewBox="0 0 64.0 3000.0">
+  <title>Support métallique standard 40 × 27 mm — acier galvanisé</title>
+  <desc>Vue de face acier galvanisé (40 × 27 mm). Source : reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16. 1 unité SVG = 1 mm.</desc>
+  <defs>
+    <linearGradient id="galva" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#949a9f"/>
+      <stop offset="10%" stop-color="#c2c8cd"/>
+      <stop offset="88%" stop-color="#a8aeb3"/>
+      <stop offset="100%" stop-color="#7c8287"/>
+    </linearGradient>
+  </defs>
+  <rect x="12.0" y="12.0" width="40.0" height="2988.0" fill="url(#galva)" stroke="#5e6469" stroke-width="0.8"/>
+  <rect x="11.0" y="0.0" width="42.0" height="12.0" rx="2" fill="#3b3e41"/>
+  <rect x="7.0" y="240" width="50.0" height="32" rx="2" fill="#8f959a" stroke="#5d6368" stroke-width="1"/>
+  <circle cx="10.5" cy="256" r="2.2" fill="#4f5458"/>
+  <circle cx="53.5" cy="256" r="2.2" fill="#4f5458"/>
+  <rect x="7.0" y="620" width="50.0" height="32" rx="2" fill="#8f959a" stroke="#5d6368" stroke-width="1"/>
+  <circle cx="10.5" cy="636" r="2.2" fill="#4f5458"/>
+  <circle cx="53.5" cy="636" r="2.2" fill="#4f5458"/>
+</svg>
