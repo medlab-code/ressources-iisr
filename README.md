@@ -11,7 +11,7 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 
 | Dossier / fichier | Contenu | Volume | Licence |
 |---|---|---|---|
-| `signaux/` | 833 signaux SVG officiels du Cerema nettoyés (141 fonds blancs pleine page et 57 autres rectangles blancs de fond retirés ; 90 fichiers complétés de fonds absents et 53 fichiers corrigés (dessin, texte ou cadre), signalés dans le catalogue), couleurs d'origine conservées, textes entièrement vectorisés | 7,06 Mo (contre 15,41 Mo bruts, −54,2 %) | `Etalab-2.0` |
+| `signaux/` | 833 signaux SVG officiels du Cerema nettoyés (141 fonds blancs pleine page et 57 autres rectangles blancs de fond retirés ; 89 fichiers complétés de fonds absents et 55 fichiers corrigés (dessin, texte ou cadre), signalés dans le catalogue), couleurs d'origine conservées, textes entièrement vectorisés | 7,05 Mo (contre 15,41 Mo bruts, −54,3 %) | `Etalab-2.0` |
 | `signaux-generes/` | 18 signaux, panonceaux et balises SVG vectoriels générés (`AB3a-seul`, `B14_40/60/80`, `B33_40/60/80`, `M1_*`, `M2_*`, `M9z_*`, `EB10`/`EB20`, `J17`), textes entièrement vectorisés | 18 SVG | Voir `LICENCES.md` |
 | `marquage/` | 35 motifs vectoriels de marquage au sol (IISR 7e partie : 13 lignes longitudinales `T1`–`T4` / continue / mixte, flèches `B.1`/`B.2`/`B.3`, triangle `D.7`, lignes transversales, passage piétons, zébra `C.3`, `D.8`, `D.9` et inscriptions vectorisées `7R`/`7U`), échelle réelle `1 unité SVG = 1 cm` | 35 SVG | `Etalab-2.0` / `SIL OFL 1.1` (voir `LICENCES.md`) |
 | `supports/` | 5 profils SVG (vue de face, `1 unité SVG = 1 mm`) de supports d'accotement standards en acier galvanisé (`40×40`, `80×40`, `80×80`, `Ø60,3`, `Ø76`) | 5 SVG | `GPL-2.0-or-later` |
@@ -103,9 +103,9 @@ python3 outils/generer-supports.py
     --branche "90:bleu:~[A 31] LYON" -o D42b.svg
 ```
 
-Le script de nettoyage vérifie, fichier par fichier, que le nombre de primitives graphiques visibles n'évolue que des retraits et ajouts déclarés : un fond blanc pleine page retiré sur 141 fichiers, 57 autres rectangles blancs de fond, déclarés explicitement, retirés sur 51 fichiers, et 107 fonds absents de l'original Cerema ajoutés sur 90 fichiers (102 blancs et 5 supports gris, `id="complement-…"`, champ `complete_hors_cerema` du catalogue).
+Le script de nettoyage vérifie, fichier par fichier, que le nombre de primitives graphiques visibles n'évolue que des retraits et ajouts déclarés : un fond blanc pleine page retiré sur 141 fichiers, 57 autres rectangles blancs de fond, déclarés explicitement, retirés sur 51 fichiers, et 106 fonds absents de l'original Cerema ajoutés sur 89 fichiers (101 blancs et 5 supports gris, `id="complement-…"`, champ `complete_hors_cerema` du catalogue).
 
-Les autres corrections sont déclarées dans `outils/corrections_signaux.py` et signalées par le champ `corrige_hors_cerema` : cotes, légendes et débris retirés, cadres ajustés, dessins défectueux repris (`CE29`, `ID21b`, `K14`) et textes convertis en tracés. Aucun fichier de `signaux/` ne contient plus de `<text>`. Quand la police d'origine manquait, les textes ont été recomposés avec Typoroute `L1` ou les polices provisoires `L2`/`L4`/`L5` du dépôt : leur tracé est proche de l'original, sans être identique.
+Les autres corrections sont déclarées dans `outils/corrections_signaux.py` et signalées par le champ `corrige_hors_cerema` : cotes, légendes et débris retirés, cadres ajustés, dessins défectueux repris (`CE29`, `ID21b`, `J7`, `J15b`, `K14`) et textes convertis en tracés. Aucun fichier de `signaux/` ne contient plus de `<text>`. Quand la police d'origine manquait, les textes ont été recomposés avec Typoroute `L1` ou les polices provisoires `L2`/`L4`/`L5` du dépôt : leur tracé est proche de l'original, sans être identique.
 
 ## Avertissement
 

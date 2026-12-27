@@ -148,7 +148,6 @@ CONTOURS_A_REMPLIR: dict[str, tuple[str, ...]] = {
     "balises/J1_bis.svg": ("path15",),
     "balises/J3.svg": ("path16",),
     "balises/J6.svg": ("path14", "path19"),
-    "balises/J7.svg": ("path23",),
     "balises/J10-d.svg": ("path16", "path20", "path23"),
     "balises/J10-g.svg": ("path16", "path17", "path19"),
     "balises/J11.svg": ("path18", "path21"),
@@ -326,6 +325,8 @@ RECTANGLES_A_RETIRER: dict[str, tuple[str, ...]] = {
 # signal après retrait des cotes, légendes et textes débordants.
 # Les dimensions en mm suivent (échelle inchangée : 100 unités = 1 mm).
 CADRES_A_CORRIGER: dict[str, str] = {
+    "balises/J7.svg": "0 -14 17226 13395",
+    "balises/J15b.svg": "2 0 16992 7906",
     "balises/J16.svg": "1306 -1 872 7339",
     "direction/d/D44.svg": "2744 132 7374 10993",
     "direction/d/D45.svg": "4333 286 7053 8621",

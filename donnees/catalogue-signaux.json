@@ -8,7 +8,7 @@
   },
   "nombre_signaux": 833,
   "taille_brute_octets": 15412705,
-  "taille_nettoyee_octets": 7058941,
+  "taille_nettoyee_octets": 7047013,
   "signaux": [
     {
       "code": "J1",
@@ -200,11 +200,10 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J15b.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J15b.svg",
-      "largeur_mm_svg": 170.93,
-      "hauteur_mm_svg": 75.34,
-      "viewbox": "0 0 17092.999 7533.9996",
+      "largeur_mm_svg": 169.92,
+      "hauteur_mm_svg": 79.06,
+      "viewbox": "2 0 16992 7906",
       "couleurs": [
-        "#000000",
         "#1b1918",
         "#b2b2b2",
         "#cccccc",
@@ -212,8 +211,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 11879,
-      "sha256": "c34de4ac96e24d8150b1040356a16a73224c139b6b5d2703b932a6af6a31cfbd"
+      "taille_octets": 884,
+      "sha256": "0a1cccda1821d06da9f9e428efef81d39fbeb96756ebdc73d3b0eec46acbf3ae",
+      "note": "Plot redessiné : retouches de l'original supprimées, socle complété. Cadre corrigé.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "J16",
@@ -380,20 +381,21 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J7.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J7.svg",
-      "largeur_mm_svg": 179.91,
-      "hauteur_mm_svg": 145.45,
-      "viewbox": "0 0 17991.001 14545",
+      "largeur_mm_svg": 172.26,
+      "hauteur_mm_svg": 133.95,
+      "viewbox": "0 -14 17226 13395",
       "couleurs": [
         "#1b1918",
         "#e30016",
+        "#fefefe",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2606,
-      "sha256": "4b3069fd5825cd5838e2bd2bfe00c6be149d53f9028398eeec0ca4438d932bfc",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1).",
-      "complete_hors_cerema": true
+      "taille_octets": 1673,
+      "sha256": "3f07230a18c04d83d2d2eb102b28a7bc87d2e37c27012d24159e308351f6f201",
+      "note": "Manche à air redessinée en tronc de cône d'après l'annexe de l'arrêté du 24 novembre 1967. Cadre corrigé.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "A13a",

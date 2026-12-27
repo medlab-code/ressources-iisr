@@ -34,6 +34,8 @@ def _p(debut: int, fin: int) -> tuple[str, ...]:
 
 
 ELEMENTS_A_RETIRER: dict[str, tuple[str, ...]] = {
+    "balises/J7.svg": _p(13, 26),
+    "balises/J15b.svg": _p(13, 64),
     "balises/J16.svg": ("path13",),
     "direction/d/D44.svg": ("text31",),
     "direction/d/D45.svg": ("text33",),
@@ -192,6 +194,8 @@ REMPLISSAGES: dict[str, dict[str, str]] = {
 }
 
 NOTES: dict[str, str] = {
+    "balises/J7.svg": "Manche à air redessinée en tronc de cône d'après l'annexe de l'arrêté du 24 novembre 1967.",
+    "balises/J15b.svg": "Plot redessiné : retouches de l'original supprimées, socle complété.",
     "ideogrammes/ID21b.svg": "Skieur rempli en noir d'après l'annexe de l'arrêté du 24 novembre 1967.",
     "services/CE29.svg": "Dessins superposés retirés ; version conforme à l'annexe de l'arrêté du 24 novembre 1967.",
     "temporaire/k/K14.svg": "Ruban torsadé, fourni en image, redessiné en vectoriel.",
@@ -238,7 +242,59 @@ def _ruban_k14() -> list[dict[str, str]]:
     ]
 
 
-DESSINS = {"temporaire/k/K14.svg": _ruban_k14}
+def _manche_j7() -> list[dict[str, str]]:
+    """Six sections de la manche (haut, bas, bombé), relevées sur la figure officielle."""
+    def pt(x: float, y: float) -> str:
+        return f"{3000 + 30 * (x - 110):.0f},{7603 + 30 * (y - 105):.0f}"
+
+    hauts = [(262 + 78 * i, 105 + 26 * i) for i in range(6)]
+    bas = [(250 + 79 * i, 327 + 10 * i) for i in range(6)]
+    bombes = [79 - 8.8 * i for i in range(6)]
+
+    def descente(i: int, sens: int = -1) -> str:
+        (xh, yh), (xb, yb), b = hauts[i], bas[i], sens * bombes[i] * 4 / 3
+        return f"C {pt(xh + b, yh)} {pt(xb + b, yb)} {pt(xb, yb)}"
+
+    def montee(i: int) -> str:
+        (xh, yh), (xb, yb), b = hauts[i], bas[i], -bombes[i] * 4 / 3
+        return f"C {pt(xb + b, yb)} {pt(xh + b, yh)} {pt(xh, yh)}"
+
+    noir = {"fill": "#1b1918", "stroke": "none"}
+    trait = {"fill": "none", "stroke": "#1b1918", "stroke-width": "28"}
+    hauban = {"fill": "none", "stroke": "#1b1918", "stroke-width": "110"}
+    contour = f"M {pt(*hauts[0])} L {pt(*hauts[5])} {descente(5, 1)} L {pt(*bas[0])} {montee(0)} Z"
+    return [
+        {**noir, "d": f"M {pt(110, 197)} L {pt(128, 197)} {pt(128, 551)} {pt(110, 551)} Z"},
+        {"fill": "#ffffff", "stroke": "none",
+         "d": f"M {pt(110, 210)} L {pt(128, 210)} {pt(128, 214)} {pt(110, 214)} Z"},
+        {**hauban, "d": f"M {pt(228, 130)} L {pt(129, 212)} {pt(228, 306)}"},
+        {"fill": "#fefefe", "stroke": "none", "d": contour},
+        *({"fill": "#e30016", "stroke": "none",
+           "d": f"M {pt(*hauts[i])} L {pt(*hauts[i + 1])} {descente(i + 1)} L {pt(*bas[i])} {montee(i)} Z"}
+          for i in (0, 2, 4)),
+        {**trait, "d": contour},
+    ]
+
+
+def _plot_j15b() -> list[dict[str, str]]:
+    trait = {"stroke": "#1b1918", "stroke-width": "40"}
+    return [
+        {"fill": "#b2b2b2", **trait,
+         "d": "M 2089,7406 V 9606 A 8475,2125 0 0 0 19039,9606 V 7406 Z"},
+        {"fill": "#cccccc", **trait,
+         "d": "M 2089,7406 A 8475,2125 0 0 1 19039,7406 A 8475,2125 0 0 1 2089,7406 Z"},
+        {"fill": "#ffffff", "stroke": "#1b1918", "stroke-width": "70",
+         "d": "M 5655,7356 C 6361,5237 8340,3882 10564,3882 C 12788,3882 14767,5237 15473,7356 "
+              "C 14790,8566 6338,8566 5655,7356 Z"},
+    ]
+
+
+# {fichier: (identifiant remplacé, fonction de dessin)}
+DESSINS = {
+    "temporaire/k/K14.svg": ("image13", _ruban_k14),
+    "balises/J7.svg": ("path13", _manche_j7),
+    "balises/J15b.svg": ("path13", _plot_j15b),
+}
 
 FICHIERS = set(ELEMENTS_A_RETIRER) | set(TEXTES) | set(REMPLISSAGES) | set(DESSINS)
 PREFIXE_AJOUT = "correction-"
@@ -378,8 +434,8 @@ def appliquer(root: ET.Element, cle: str) -> Counter:
         rang = list(parent).index(elem)
         parent.remove(elem)
         delta[elem.tag.removeprefix(NS)] -= 1
-        if cle in DESSINS and elem.tag == f"{NS}image":
-            ajouter(DESSINS[cle](), parent, rang, "dessin")
+        if cle in DESSINS and ident == DESSINS[cle][0]:
+            ajouter(DESSINS[cle][1](), parent, rang, "dessin")
 
     for ident, couleur in REMPLISSAGES.get(cle, {}).items():
         par_id[ident].set("fill", couleur)
