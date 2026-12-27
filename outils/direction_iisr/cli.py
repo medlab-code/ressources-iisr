@@ -15,6 +15,7 @@ from .d32 import TYPES_D32, generer_d32
 from .d41 import TYPES_D41, generer_d41
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
+from .d50 import TYPES_D51, TYPES_D52, DirectionD52, generer_d51, generer_d52
 from .d60 import TYPES_D60, RegistreD60, generer_d60
 from .da30 import TYPES_DA31, TYPES_DA32, TYPES_DA41, generer_da31, generer_da32, generer_da41
 from .eb import generer_eb
@@ -185,6 +186,40 @@ def main() -> int:
         p_da32.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_da32.add_argument("-o", "--sortie", type=Path, required=True)
 
+    for type_d51, regles in TYPES_D51.items():
+        p_d51 = sub.add_parser(type_d51.lower(), help=f"Avertissement {type_d51}.")
+        p_d51.set_defaults(type_d51=type_d51)
+        p_d51.add_argument("--hb", type=float, default=regles["hb"])
+        p_d51.add_argument("--distance", required=True, help="Distance (« 2000 m », « 1,5 km »).")
+        p_d51.add_argument(
+            "--sortie-numero", action="append", required=True,
+            help="Numéro de sortie (« 19 », « 40b ») ; deux fois, de haut en bas, pour des sorties rapprochées.",
+        )  # fmt: skip
+        if regles["aire"]:
+            p_d51.add_argument("--aire", required=True, help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
+        if regles["aire"] and regles["sorties"] == 2:
+            p_d51.add_argument("--aire-sortie", type=int, choices=(1, 2), default=2, help="Sortie qui porte l'aire.")
+        if regles["extra"]:
+            p_d51.add_argument("--denomination", help="Dénomination de la sortie, en italique sur fond blanc.")
+            p_d51.add_argument("--avant-peage", action="store_true", help="Registre « dernière sortie avant péage ».")
+        p_d51.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
+        p_d51.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_d51.add_argument("-o", "--sortie", type=Path, required=True)
+
+    for type_d52, regles in TYPES_D52.items():
+        p_d52 = sub.add_parser(type_d52.lower(), help=f"Avertissement de bifurcation {type_d52}.")
+        p_d52.set_defaults(type_d52=type_d52)
+        p_d52.add_argument("--hb", type=float, default=regles["hb"])
+        p_d52.add_argument("--distance", required=True, help="Distance (« 2000 m », « 1,5 km »).")
+        for nom in ("principale", "branche"):
+            p_d52.add_argument(f"--{nom}-route", action="append", default=[], help="Route en cartouche (« A 6 »).")
+            p_d52.add_argument(f"--{nom}", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
+        if regles["numero"]:
+            p_d52.add_argument("--sortie-numero", required=True, help="Numéro de la sortie (« 19 », « 40b »).")
+        p_d52.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
+        p_d52.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_d52.add_argument("-o", "--sortie", type=Path, required=True)
+
     for type_e30, aide in (("E31", "Localisation d'un lieu traversé E31."), ("E32", "Localisation d'un cours d'eau E32.")):
         p_e30 = sub.add_parser(type_e30.lower(), help=aide)
         p_e30.set_defaults(type_e30=type_e30)
@@ -240,7 +275,7 @@ def main() -> int:
         p_eb.add_argument("--hb", type=float, default=100.0)
         p_eb.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 68 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 79 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -300,6 +335,34 @@ def main() -> int:
         )
     elif hasattr(args, "type_da32"):
         svg, _ = generer_da32(args.type_da32, args.texte, args.hb, args.fleches, args.entraxe, args.ajuste)
+    elif hasattr(args, "type_d51"):
+        svg, _ = generer_d51(
+            args.type_d51,
+            args.sortie_numero,
+            args.distance,
+            args.hb,
+            getattr(args, "aire", None),
+            getattr(args, "aire_sortie", 2),
+            getattr(args, "denomination", None),
+            getattr(args, "avant_peage", False),
+            args.cote,
+            args.ajuste,
+        )
+    elif hasattr(args, "type_d52"):
+        principale, branche = (
+            DirectionD52(routes, [_parser_registre_d60_cli(s) for s in specs])
+            for routes, specs in ((args.principale_route, args.principale), (args.branche_route, args.branche))
+        )
+        svg, _ = generer_d52(
+            args.type_d52,
+            principale,
+            branche,
+            args.distance,
+            getattr(args, "sortie_numero", None),
+            args.hb,
+            args.cote,
+            args.ajuste,
+        )
     elif hasattr(args, "type_eb"):
         svg, _ = generer_eb(args.type_eb, args.nom, args.hb, args.cartouche, args.commune, args.abrege, args.ajuste)
     elif hasattr(args, "type_e34"):

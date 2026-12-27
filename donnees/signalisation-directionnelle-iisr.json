@@ -344,6 +344,41 @@
     "non_pris_en_charge": "Registre bleu « aire de … » (IISR-5, art. 84-2) : place non précisée quand le registre inférieur porte les flèches.",
     "sortie_a_gauche": "Disposition en miroir avec SE2c, sans modèle officiel."
   },
+  "panneaux_d50": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § F ; IISR-5 art. 83-6 et annexe 13, p. 100 ; art. 99-4 (cartouches)",
+    "panneaux": {
+      "D51c": "Avertissement de sortie simple ; fond blanc, Hb 250 mm.",
+      "D51cr": "Avertissement de sortie simple donnant accès à une aire ; fond blanc, Hb 250 mm.",
+      "D51d": "Avertissement de sorties rapprochées ; fond blanc, Hb 250 mm.",
+      "D51dr": "Avertissement de sorties rapprochées dont l'une donne accès à une aire ; fond blanc, Hb 250 mm.",
+      "D52a": "Avertissement de bifurcation entre deux autoroutes ; fond bleu, Hb 250 mm.",
+      "D52b": "Avertissement de bifurcation entre deux routes à chaussées séparées ; fond blanc, Hb 250 mm.",
+      "D52c": "Avertissement de bifurcation autoroutière et de sorties rapprochées ; fond bleu, Hb 250 mm."
+    },
+    "registres": "De haut en bas : dénomination (D51c, facultative), schéma, « dernière sortie avant péage » (D51c, facultatif), distance.",
+    "distances": "Obligatoire, seule dans le registre inférieur, en italique L4 à la hauteur Hc.",
+    "numero_de_sortie": "Un sur D51c et D51cr, deux sur D51d et D51dr, un sur D52c (branche du bas).",
+    "cartouches": "Aucun cartouche posé. En encart sur D52 : E42 (D52a, D52c) ; E42, E43 ou E44 (D52b) ; E41 en plus, à gauche et jamais seul.",
+    "mentions": "D52a et D52c : sur le fond bleu ; D52b : en encart bleu ou vert. Sans distance.",
+    "disposition": "Tronc à gauche, branches en pointe de flèche, symboles de sortie, aire et directions à droite. Sur D52, direction principale en haut à gauche.",
+    "sortie_a_gauche": "Schéma en miroir avec SE2c, sans modèle officiel."
+  },
+  "panneaux_da50": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § G ; IISR-5 art. 83-7 et annexe 14, p. 101 ; art. 99-4 (cartouches)",
+    "panneaux": {
+      "Da51b": "Avertissement de sortie avec affectation de voies ; fond blanc, Hb 250 mm.",
+      "Da51br": "Comme Da51b, avec accès à une aire.",
+      "Da52a": "Avertissement de bifurcation entre deux autoroutes avec affectation de voies ; fond bleu, Hb 250 mm.",
+      "Da52b": "Avertissement de bifurcation entre deux routes à chaussées séparées avec affectation de voies ; fond blanc, Hb 250 mm."
+    },
+    "registres": "Comme les D50 ; dénomination et « dernière sortie avant péage » facultatives sur Da51b.",
+    "distances": "Obligatoire, seule dans le registre inférieur.",
+    "cartouches": "En encart sur Da52 : E42 (Da52a) ; E42 ou E43 (Da52b) ; E41 en plus, à gauche et jamais seul.",
+    "disposition": "Comme les D50, la branche étant remplacée par une voie séparée du tronc.",
+    "sortie_a_gauche": "Schéma en miroir avec SE2c, sans modèle officiel."
+  },
   "panneaux_d60": {
     "statut": "reglementaire_iisr",
     "sources": "ARRETE-1967 art. 5-3 § H, pp. 38–39 ; IISR-5 art. 83-8, p. 52, art. 81-1 § C et annexe 15, p. 101",

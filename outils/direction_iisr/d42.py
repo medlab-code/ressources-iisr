@@ -88,7 +88,7 @@ def _chemin_anneau_giratoire(cx: float, cy: float, r_int: float, r_ext: float) -
     )
 
 
-def _mesurer_pile_blocs_d42(blocs: list[BlocD42], hb_mm: float) -> tuple[list[dict], float, float, set[str]]:
+def mesurer_pile_blocs_d42(blocs: list[BlocD42], hb_mm: float) -> tuple[list[dict], float, float, set[str]]:
     """Mesure une pile verticale d'encarts/mentions associée à une branche D42."""
     hb_u = hb_mm * UNITES_PAR_MM_REEL
     gap_blocs = 0.25 * hb_u
@@ -143,7 +143,7 @@ def _mesurer_pile_blocs_d42(blocs: list[BlocD42], hb_mm: float) -> tuple[list[di
     return infos, w_max, h_tot, polices
 
 
-def _dessiner_pile_blocs_d42(
+def dessiner_pile_blocs_d42(
     infos: list[dict],
     hb_mm: float,
     x_ancre: float,
@@ -214,7 +214,7 @@ def generer_d42(
     deux_hautes = len(branches_hautes) >= 2
 
     for br in branches:
-        infos, bw, bh, p_b = _mesurer_pile_blocs_d42(br.blocs, hb_mm)
+        infos, bw, bh, p_b = mesurer_pile_blocs_d42(br.blocs, hb_mm)
         polices.update(p_b)
         l_fut = (2.80 if est_giratoire else 3.80) * hb_u
         if est_giratoire and deux_hautes and -45.0 < br.angle_deg < 45.0:
@@ -367,7 +367,7 @@ def generer_d42(
     # Blocs de mentions par branche.
     for b in boites:
         balises.extend(
-            _dessiner_pile_blocs_d42(
+            dessiner_pile_blocs_d42(
                 b["e"]["infos"],
                 hb_mm,
                 float(b["bx"]) + tx,

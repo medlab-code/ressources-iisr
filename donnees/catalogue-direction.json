@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D51, D52, Da51, Da52, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 68,
+  "nombre_panneaux": 79,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -966,6 +966,454 @@
         [
           1300.0,
           500.0
+        ]
+      ]
+    },
+    {
+      "code": "D51c_Nuits",
+      "famille": "d50",
+      "type_iisr": "D51c",
+      "chemin": "direction/d50/D51c_Nuits.svg",
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 373.5,
+      "dimensions_reelles_mm": [
+        2500.0,
+        1867.5
+      ],
+      "viewbox": "0 0 50000.0 37350.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d51c --hb 250 --distance \"2000 m\" --sortie-numero 1",
+      "taille_octets": 16932,
+      "sha256": "db0ae676a424b6314b09dbb4684901ba8d2c991de0aff12f8011b30eb225db25",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          1200.0
+        ],
+        [
+          2500.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "D51cr_Gevrey",
+      "famille": "d50",
+      "type_iisr": "D51cr",
+      "chemin": "direction/d50/D51cr_Gevrey.svg",
+      "largeur_mm_svg": 1080.0,
+      "hauteur_mm_svg": 533.5,
+      "dimensions_reelles_mm": [
+        5400.0,
+        2667.5
+      ],
+      "viewbox": "0 0 108000.0 53350.0",
+      "polices": [
+        "L1",
+        "L4-clair",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d51cr --hb 250 --distance \"2000 m\" --sortie-numero 1 --aire \"aire de\\nGevrey Chambertin\"",
+      "taille_octets": 73229,
+      "sha256": "a6a6ecc7719f7ed6640e983693f4366a0a343f8d6c141d058104de21ff1b7c13",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          5400.0,
+          2000.0
+        ],
+        [
+          5400.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "D51d_Nuits",
+      "famille": "d50",
+      "type_iisr": "D51d",
+      "chemin": "direction/d50/D51d_Nuits.svg",
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 533.5,
+      "dimensions_reelles_mm": [
+        2500.0,
+        2667.5
+      ],
+      "viewbox": "0 0 50000.0 53350.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d51d --hb 250 --distance \"2000 m\" --sortie-numero 2 --sortie-numero 1",
+      "taille_octets": 19506,
+      "sha256": "a3e4990cb1c023d47b18502b1c7bebe308d9dd31080e7c00993a2bc8ea96951c",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          2000.0
+        ],
+        [
+          2500.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "D51dr_Gevrey",
+      "famille": "d50",
+      "type_iisr": "D51dr",
+      "chemin": "direction/d50/D51dr_Gevrey.svg",
+      "largeur_mm_svg": 1080.0,
+      "hauteur_mm_svg": 693.5,
+      "dimensions_reelles_mm": [
+        5400.0,
+        3467.5
+      ],
+      "viewbox": "0 0 108000.0 69350.0",
+      "polices": [
+        "L1",
+        "L4-clair",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d51dr --hb 250 --distance \"2000 m\" --sortie-numero 2 --sortie-numero 1 --aire \"aire de\\nGevrey Chambertin\"",
+      "taille_octets": 75803,
+      "sha256": "a877a67ec60e3f9aa8c24af3f288013559b922eb73e2d60b9c4160e8d882e5ee",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          5400.0,
+          2800.0
+        ],
+        [
+          5400.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "D52a_A6",
+      "famille": "d50",
+      "type_iisr": "D52a",
+      "chemin": "direction/d50/D52a_A6.svg",
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 667.28,
+      "dimensions_reelles_mm": [
+        3500.0,
+        3336.4
+      ],
+      "viewbox": "0 0 70000.0 66728.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d52a --hb 250 --distance \"2000 m\" --principale-route \"A 6\" --principale \"bleu:PARIS\" --branche-route \"E 17\" --branche-route \"A 31\" --branche \"bleu:DIJON\"",
+      "taille_octets": 37983,
+      "sha256": "c9a58e19e8654e08711379347672eba658bbbced58c4ecc3d3885d82681047d7",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3500.0,
+          2500.0
+        ],
+        [
+          3500.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D52b_N274",
+      "famille": "d50",
+      "type_iisr": "D52b",
+      "chemin": "direction/d50/D52b_N274.svg",
+      "largeur_mm_svg": 600.0,
+      "hauteur_mm_svg": 633.5,
+      "dimensions_reelles_mm": [
+        3000.0,
+        3167.5
+      ],
+      "viewbox": "0 0 60000.0 63350.0",
+      "polices": [
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d52b --hb 250 --distance \"2000 m\" --principale-route \"N 274\" --principale \"vert:LANGRES\" --branche-route \"A 38\" --branche \"bleu:PARIS\"",
+      "taille_octets": 34694,
+      "sha256": "878e0843e83d02b91f925ced5efccb8657f59824477fba9e668e16334cb89e4a",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3000.0,
+          2500.0
+        ],
+        [
+          3000.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "D52c_A6",
+      "famille": "d50",
+      "type_iisr": "D52c",
+      "chemin": "direction/d50/D52c_A6.svg",
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 847.28,
+      "dimensions_reelles_mm": [
+        3500.0,
+        4236.4
+      ],
+      "viewbox": "0 0 70000.0 84728.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "d52c --hb 250 --distance \"2000 m\" --sortie-numero 24 --principale-route \"A 6\" --principale \"bleu:PARIS\" --branche-route \"E 17\" --branche-route \"A 31\" --branche \"bleu:DIJON\"",
+      "taille_octets": 40948,
+      "sha256": "6a2d405bacbf31b263a82edd4b426efa51d6b90983ec48d016a8e2de6ffe5762",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3500.0,
+          3400.0
+        ],
+        [
+          3500.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "Da51b_Nuits",
+      "famille": "d50",
+      "type_iisr": "Da51b",
+      "chemin": "direction/d50/Da51b_Nuits.svg",
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 373.5,
+      "dimensions_reelles_mm": [
+        2500.0,
+        1867.5
+      ],
+      "viewbox": "0 0 50000.0 37350.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "da51b --hb 250 --distance \"1000 m\" --sortie-numero 1",
+      "taille_octets": 14511,
+      "sha256": "62dc102036baf313c3f7b6535a3a3f8680a2f05087d1369d565e857655ace2fe",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          1200.0
+        ],
+        [
+          2500.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "Da51br_Gevrey",
+      "famille": "d50",
+      "type_iisr": "Da51br",
+      "chemin": "direction/d50/Da51br_Gevrey.svg",
+      "largeur_mm_svg": 1120.0,
+      "hauteur_mm_svg": 533.5,
+      "dimensions_reelles_mm": [
+        5600.0,
+        2667.5
+      ],
+      "viewbox": "0 0 112000.0 53350.0",
+      "polices": [
+        "L1",
+        "L4-clair",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "da51br --hb 250 --distance \"1000 m\" --sortie-numero 1 --aire \"aire de\\nGevrey Chambertin\"",
+      "taille_octets": 70800,
+      "sha256": "2fa3ad6c5e5f65992cc3a3b27e3f4da3f301508e1ccbab75a7007d8dcecbf159",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          5600.0,
+          2000.0
+        ],
+        [
+          5600.0,
+          600.0
+        ]
+      ]
+    },
+    {
+      "code": "Da52a_A6",
+      "famille": "d50",
+      "type_iisr": "Da52a",
+      "chemin": "direction/d50/Da52a_A6.svg",
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 647.28,
+      "dimensions_reelles_mm": [
+        3500.0,
+        3236.4
+      ],
+      "viewbox": "0 0 70000.0 64728.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "da52a --hb 250 --distance \"1000 m\" --principale-route \"A 6\" --principale \"bleu:PARIS\" --branche-route \"E 17\" --branche-route \"A 31\" --branche \"bleu:DIJON\"",
+      "taille_octets": 35548,
+      "sha256": "f1f58b26f5446c23e63e1c5a631f80c024746b92ec3cbd416327cae9f7cfc344",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3500.0,
+          2400.0
+        ],
+        [
+          3500.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "Da52b_N274",
+      "famille": "d50",
+      "type_iisr": "Da52b",
+      "chemin": "direction/d50/Da52b_N274.svg",
+      "largeur_mm_svg": 600.0,
+      "hauteur_mm_svg": 633.5,
+      "dimensions_reelles_mm": [
+        3000.0,
+        3167.5
+      ],
+      "viewbox": "0 0 60000.0 63350.0",
+      "polices": [
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "da52b --hb 250 --distance \"1000 m\" --principale-route \"N 274\" --principale \"vert:LANGRES\" --branche-route \"A 38\" --branche \"bleu:PARIS\"",
+      "taille_octets": 32264,
+      "sha256": "5bd84dcefa63f5fd908d27e5010d1b425e0b48cadcf088cd7af9006f3dcdd836",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3000.0,
+          2500.0
+        ],
+        [
+          3000.0,
+          600.0
         ]
       ]
     },
