@@ -513,6 +513,71 @@ def _caler_bas(car, contours):
 
 
 # Hauteurs communes des chiffres de la L4, dont les tracés viennent de fichiers différents.
+# Hauteurs communes : sommets plats sur la hauteur d'x, la hampe ou la capitale ; sommets ronds
+# DEBORD_HAUT au-dessus. Les SVG viennent de fichiers différents et variaient de 5 à 7 %.
+DEBORD_HAUT = 17
+SOMMET_X = {"L2": 1020, "L4": 1020, "L5": 1050}
+SOMMET_HAMPE = {"L2": CAPITALE, "L4": CAPITALE, "L5": 1574}
+RONDS_HAUTS = set("CGOQSŒ023689€")
+RONDS_X = set("aceosæœ")
+
+
+def _sommets_x(contours):
+    """Sommet des bords plats et sommet de toutes les parties proches de la hauteur d'x."""
+    plats, tous = [], []
+    for contour in contours:
+        points = []
+        for seg in contour:
+            if len(seg) == 4:
+                points += [_cubique(seg, i / 24) for i in range(24)]
+            else:
+                points.append(seg[0])
+                (x0, y0), (x1, y1) = seg
+                if abs(y1 - y0) < 1 and abs(x1 - x0) > 90 and 940 < y0 < 1120:
+                    plats.append(y0)
+        for i, (_, y) in enumerate(points):
+            if 940 < y < 1120 and points[i - 1][1] <= y >= points[(i + 1) % len(points)][1]:
+                tous.append(y)
+    return max(plats, default=None), max(tous, default=None)
+
+
+def _caler_haut(police, car, contours, pente=0.0):
+    """Amène les sommets aux hauteurs communes, par étirement vertical depuis la ligne de base."""
+    if len(car) > 1:
+        return contours
+    haut = _bornes(contours)[3]
+    x_plat, hampe = SOMMET_X[police], SOMMET_HAMPE[police]
+    plat, sommet = _sommets_x(contours)
+    if car in RONDS_HAUTS:
+        reperes = [(haut, CAPITALE + DEBORD_HAUT)]
+    elif car in RONDS_X:
+        reperes = [(haut, x_plat + DEBORD_HAUT)]
+    elif car in "gmnpqr":
+        reperes = [(plat, x_plat), (haut, x_plat + DEBORD_HAUT)]
+    elif car in "uvwxyz":
+        reperes = [(haut, x_plat)]
+    elif car in "bdh":
+        reperes = [(sommet, x_plat + DEBORD_HAUT), (haut, hampe)]
+    elif car == "l":
+        reperes = [(haut, hampe)]
+    elif car in "fijkt" and plat is not None:
+        reperes = [(plat, x_plat), (haut, {"k": hampe, "f": hampe + DEBORD_HAUT}.get(car, haut))]
+    else:
+        return contours
+    reperes = [(0.0, 0.0), *reperes]
+
+    def caler(p):
+        x, y = p
+        if y <= 0:
+            return p
+        for (a0, b0), (a1, b1) in zip(reperes, reperes[1:]):
+            if y <= a1 or a1 == reperes[-1][0]:
+                y1 = b0 + (y - a0) * (b1 - b0) / (a1 - a0)
+                return x + pente * (y1 - y), y1
+        return p
+    return [_transformer(c, caler) for c in contours]
+
+
 HAUTEURS_CHIFFRES_L4 = {
     "0": (-20, 1453), "1": (0, 1433), "2": (0, 1453), "3": (-20, 1453), "4": (0, 1433),
     "6": (-20, 1453), "8": (-20, 1453), "9": (-20, 1453),
@@ -1094,7 +1159,7 @@ def _ordinal(texte):
     """
     x, contours = 0.0, []
     for car in texte:
-        lettre = _accentuee("L5", "e", "grave") if car == "è" else _cerema("L5", car)
+        lettre = _accentuee("L5", "e", "grave") if car == "è" else _droite("L5", car)
         lettre = _deplacer(lettre, dy=470, ex=0.62, ey=0.62)
         x0, _, x1, _ = _bornes(lettre)
         contours += _deplacer(lettre, x - x0)
@@ -1170,8 +1235,10 @@ GLYPHES_CONSTRUITS = {
 def _droite(police, car):
     """Glyphe de base, redressé pour la L4, à son abscisse d'origine."""
     if car in GLYPHES_CONSTRUITS[police]:
-        return _caler_bas(car, _orienter(GLYPHES_CONSTRUITS[police][car]()))
-    return _droit(car) if police == "L4" else _cerema(police, car)
+        contours = _caler_bas(car, _orienter(GLYPHES_CONSTRUITS[police][car]()))
+    else:
+        contours = _droit(car) if police == "L4" else _cerema(police, car)
+    return _caler_haut(police, car, contours)
 
 
 def _accent(police, nom, bas_de_casse):
@@ -1253,9 +1320,10 @@ def glyphes(police: str) -> dict[str, RecordingPen]:
     pente = PENTE_L4 if police == "L4" else 0.0
     resultat = {}
     for car in GLYPHES_CEREMA[police]:
-        resultat[car] = _cerema(police, car)
+        resultat[car] = _caler_haut(police, car, _cerema(police, car), pente)
     for car, construire in GLYPHES_CONSTRUITS[police].items():
-        resultat[car] = _pencher(_caler_bas(car, _orienter(construire())), pente)
+        contours = _caler_bas(car, _orienter(construire()))
+        resultat[car] = _pencher(_caler_haut(police, car, contours), pente)
     accents = dict(ACCENTUEES)
     if police != "L2":
         accents.update(ACCENTUEES_BAS_DE_CASSE)

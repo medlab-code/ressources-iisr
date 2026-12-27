@@ -40,6 +40,7 @@ Les deux `L4` ont les mêmes contours ; seules les approches diffèrent. Le fût
 - **Lettres accentuées** : toujours lettre de base + accent. Accents grave, aigu, circonflexe et point du `i` (tréma `L4`) repris des SVG ; tréma `L2` et `L5`, et cédille, construits (cédille `L2`/`L4` cotée sur le `Ç` de `D31E.svg` ; celle de la `L5`, détachée de la lettre, sur la planche). Sur les capitales `L5`, les accents sont aplatis comme sur la planche. Toutes les lettres accentuées du français sont disponibles (majuscules seules en `L2`). `Æ` et `æ`, absents des SVG et des planches, sont composés à partir de `A`/`E` et de `a`/`e`.
 - **Lettres redessinées** d'après leur tracé Cerema : `2`, `R` (`L2`), `5`, `7` (`L4`), pour supprimer facettes et bords penchés ; `S`, `V` (`L4`), trop gras.
 - **Alignement `L4`** : bords presque horizontaux remis à l'horizontale ; chiffres ramenés à des hauteurs communes.
+- **Hauteurs communes** : sommets plats sur la capitale (`1433`), la hauteur d'`x` (`1020` en `L2` et `L4`, `1050` en `L5`) ou la hampe (`1433` ; `1574` en `L5`) ; sommets ronds 17 unités au-dessus.
 - **Débord unique** (`L2`, `L4`, `L5`) : le bas de tous les caractères ronds est ramené à 12 unités sous la ligne de base (0,8 % de la capitale). Il variait de +3 à −30 dans les SVG.
 - **Ordinaux `L5`** (« 1er », « 1ère », « 2ème ») : fonction OpenType `ordn` (`ᵉ`, `ʳ` et `ᵐ` sont aussi accessibles directement). Ils partagent une même ligne de base, avec le haut de l'accent au niveau du haut des capitales, comme le « 1ère » de `H32.svg`.
 
@@ -73,12 +74,16 @@ Les planches des pages 42 à 44 sont **comprimées horizontalement** d'environ 1
 - **`L5` proportions** : `u = 0,654`, `v = 0,751`, `a = 0,652`, `n = 0,665`, `t = 0,525` contre Signaux Girod `H13` (*Vouvant*) : `u = 0,661`, `v = 0,742`, `a = 0,613`, `n = 0,661`, `t = 0,516` (écart de 1 à 2 %, sauf `a` : 6 %).
 - **Affectation des caractères** : conforme à l'IISR (1re partie, art. 11 § B) et au tableau récapitulatif de BFC Signaux (catalogue 2025, p. 39), à une réserve près : BFC mentionne `L2` sur fond jaune temporaire, alors que l'IISR impose `L1` sur tout fond clair (blanc et jaune).
 
+### Approches de `L4` et `L5`
+
+Les blancs à gauche et à droite de chaque lettre sont relevés sur les textes d'origine du Cerema (126 lignes pour la `L4`, 21 pour la `L5`), puis arrondis dans [`outils/approches_cerema.py`](../../outils/approches_cerema.py). La `L4` est redressée avant la mesure, sinon l'inclinaison fausse l'encombrement des lettres hautes. Un accent plus large que sa lettre (`î`, `ï`) garde un blanc minimal de 45 unités. Les lettres absentes ou trop rares dans ces textes reprennent les valeurs de lettres de même forme. L'interlettrage varie beaucoup d'un panneau du Cerema à l'autre : le niveau général retenu conserve la largeur moyenne des textes des versions précédentes de ces polices.
+
 ## Limites connues
 
-- Les tracés Cerema viennent de fichiers différents : la mise à l'échelle de chaque lettre dépend des lettres voisines, avec des écarts de 1 à 3 % sur les hauteurs, les débords et l'épaisseur des traits.
+- Les tracés Cerema viennent de fichiers différents : la mise à l'échelle de chaque lettre dépend des lettres voisines, avec de petits écarts d'épaisseur des traits. Les fûts du `M` et du `N` de la `L4` sont environ 15 % plus fins que ceux du `H`. Les hauteurs, elles, sont unifiées.
 - `L5` : `à`, `â`, `é`, `ê` et `ô` sont recomposés comme les autres lettres accentuées.
 - Les caractères construits ne sont pas des tracés officiels. En `L5`, aucun chiffre n'existe dans les SVG du Cerema : ils sont dessinés d'après la planche, un JPEG (`170 × 143` ppi). Ces polices servent aux **simulations visuelles sur photo** (Panoramax 360°), **pas** à la fabrication réglementaire de vrais panneaux.
-- Tables d'espacement et de crénage non officielles (`L2` hérite des approches/paires relatives de `L1` légèrement élargies ; `L4` et `L5` utilisent des approches proportionnelles et des paires usuelles).
+- Tables d'espacement et de crénage non officielles (`L2` hérite des approches/paires relatives de `L1` légèrement élargies ; `L4` et `L5` : voir « Approches » ci-dessus).
 
 ## Régénération
 

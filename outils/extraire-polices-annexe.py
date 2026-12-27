@@ -26,8 +26,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 import subprocess
+import unicodedata
 
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
@@ -40,6 +42,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import _k_e_r_n
 
+import approches_cerema
 import glyphes_cerema
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -53,6 +56,8 @@ DESCENDER_TYPO = -410
 WIN_ASCENT = 1850
 WIN_DESCENT = 550
 LINE_GAP = 184
+HAUTEUR_PIVOT = 515
+BLANC_ACCENT = 45
 
 
 def vers_glyphe_tt(rec: RecordingPen, dx: float = 0.0, dy: float = 0.0) -> object:
@@ -162,6 +167,27 @@ def _construire_kern_table(
     return kern_tbl
 
 
+def _lettre_de_base(car: str) -> str:
+    """« é » → « e » : une lettre accentuée a les approches de sa lettre de base."""
+    return unicodedata.normalize("NFD", car)[0]
+
+
+def _bornes_corps(rec: RecordingPen, pente: float, entier: bool = False) -> tuple[float, float]:
+    """Abscisses extrêmes de la lettre redressée ; sans accent, point ni cédille détachée, sauf si `entier`."""
+    contours: list[RecordingPen] = []
+    for op, args in rec.value:
+        if op == "moveTo":
+            contours.append(RecordingPen())
+        contours[-1].value.append((op, args))
+    bornes = []
+    for contour in contours:
+        bp = BoundsPen(None)
+        contour.replay(TransformPen(bp, (1, 0, -pente, 1, 0, 0)))
+        bornes.append(bp.bounds)
+    corps = [b for b in bornes if entier or (b[1] < 1000 and b[3] > 0)] or bornes
+    return min(b[0] for b in corps), max(b[2] for b in corps)
+
+
 def generer_police(
     mode: str,
     nom_fichier: str,
@@ -233,36 +259,20 @@ def generer_police(
                 lsb, rsb = 120, 120
             else:
                 lsb, rsb = 215, 215
-        elif mode == "L4_clair":
-            if nom in ("’", ".", ",", "(", ")"):
-                lsb, rsb = 75, 75
-            elif nom == "-":
-                lsb, rsb = 110, 110
-            elif nom.islower():
-                lsb, rsb = 85, 85
-            else:
-                lsb, rsb = 115, 115
-        elif mode == "L4_fonce":
-            # Légèrement plus aéré pour fond bleu/vert/noir
-            if nom in ("’", ".", ",", "(", ")"):
-                lsb, rsb = 90, 90
-            elif nom == "-":
-                lsb, rsb = 130, 130
-            elif nom.islower():
-                lsb, rsb = 105, 105
-            else:
-                lsb, rsb = 140, 140
-        else:  # L5
-            if nom.endswith(".ordn"):
-                lsb, rsb = 35, 35
-            elif nom in ("’", ".", ",", ":", ";", "(", ")", "/"):
-                lsb, rsb = 80, 80
-            elif nom in ("«", "»"):
-                lsb, rsb = 95, 95
-            elif nom.islower():
-                lsb, rsb = 95, 95
-            else:
-                lsb, rsb = 125, 125
+        elif nom in ("_sur", "_sous") or nom.endswith(".ordn"):
+            lsb = rsb = 35 if nom.endswith(".ordn") else 95
+        else:  # L4 et L5 : approches relevées sur les panneaux du Cerema
+            pente = math.tan(math.radians(angle_deg))
+            corps0, corps1 = _bornes_corps(rec, pente)
+            gauche, droite = approches_cerema.APPROCHES[base][_lettre_de_base(nom)]
+            complement = approches_cerema.COMPLEMENT[mode]
+            if nom != _lettre_de_base(nom):  # « î », « Ï » : l'accent plus large que le fût garde un blanc
+                total0, total1 = _bornes_corps(rec, pente, entier=True)
+                gauche = max(gauche, corps0 - total0 + BLANC_ACCENT)
+                droite = max(droite, total1 - corps1 + BLANC_ACCENT)
+            # La lettre penchée pivote à mi-hauteur d'x, pour rester centrée dans sa chasse.
+            lsb = gauche + complement + x0 - corps0 - pente * HAUTEUR_PIVOT
+            rsb = droite + complement + corps1 + pente * HAUTEUR_PIVOT - x1
 
         # Recaler le glyphe horizontalement à `lsb`
         dx = lsb - x0
@@ -332,7 +342,8 @@ def generer_police(
             ("’", "E"): -25, ("’", "O"): -30, ("’", "o"): -25,
             ("k", "m"): -20,
         }
-        paires_kern.update(base_kern)
+        # Crénage réduit de moitié : les approches des lettres obliques sont déjà faibles.
+        paires_kern.update({paire: valeur // 2 for paire, valeur in base_kern.items()})
 
     # Construire le TTF via FontBuilder
     fb = FontBuilder(UPM, isTTF=True)

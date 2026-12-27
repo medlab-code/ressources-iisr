@@ -56,8 +56,8 @@
         "#ff0000"
       ],
       "commande_generation": "cartouche \"A 31\" --hc 100",
-      "taille_octets": 3398,
-      "sha256": "7eff15f5a826dbe3e8e07b2085d00cd1eca282f8dbacb77a32efd5e8f6aa407e",
+      "taille_octets": 3397,
+      "sha256": "c439d6c714f44364048980e3221a3e3b9915445e1e20cfad52fddc9e443c8792",
       "hc_mm": 100.0
     },
     {
@@ -181,8 +181,8 @@
         "#fefefe"
       ],
       "commande_generation": "cartouche \"M 974\" --hc 100",
-      "taille_octets": 4132,
-      "sha256": "ed5dfeda33290b2fbb3dbaf66fba1b3b6a27c7eeacececa23e70e2dfeffdabc5",
+      "taille_octets": 4136,
+      "sha256": "c0fada8b415bf08e00767047550e81a021cbd0c57638469f6dbd502cbcf18141",
       "hc_mm": 100.0
     },
     {
@@ -190,13 +190,13 @@
       "famille": "d21",
       "type_iisr": "D21a",
       "chemin": "direction/d21/D21a_blanc_gauche_NUITS.svg",
-      "largeur_mm_svg": 417.76,
+      "largeur_mm_svg": 416.74,
       "hauteur_mm_svg": 77.0,
       "dimensions_reelles_mm": [
-        2088.8,
+        2083.7,
         385.0
       ],
-      "viewbox": "0 0 41775.3 7700.0",
+      "viewbox": "0 0 41673.4 7700.0",
       "polices": [
         "L1",
         "L4-clair"
@@ -207,8 +207,8 @@
         "#fefefe"
       ],
       "commande_generation": "d21 --sens gauche --hb 100 --lame \"blanc:NUITS S^T GEORGES:6\\n~zone d'activités:1,5\"",
-      "taille_octets": 56149,
-      "sha256": "ba9d9ba842061f2384eece9fa599fe566f3726ddcbd5dc8ad1fa153725c26386",
+      "taille_octets": 56286,
+      "sha256": "fa84e7563795a2e339bc3790b7452343bdf7aa17da056eef29c0050dd64518d4",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
@@ -238,8 +238,8 @@
         "#ffec00"
       ],
       "commande_generation": "d21 --sens droite --hb 100 --cartouche \"D 974\" --lame \"vert:CHALON S/ SAÔNE:52\\nBEAUNE:22\" --lame \"blanc:NUITS S^T GEORGES:6\\nVOSNE-ROMANÉE:3\"",
-      "taille_octets": 62818,
-      "sha256": "5452a2c7a93c5f08bfd8c68a03b395aa5dc2c155e3050c8484c00f6b8ae9c54f",
+      "taille_octets": 62821,
+      "sha256": "c3c22459a981b2f40fe8be50d453fa4aef5be1a7221cc12a29028fbb33a3e7d1",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
@@ -267,8 +267,8 @@
         "#fefefe"
       ],
       "commande_generation": "d21 --sens droite --hb 100 --lame \"vert:CHALON S/ SAÔNE:45\\nBEAUNE:18\"",
-      "taille_octets": 23052,
-      "sha256": "147239be097bce98c4de052ad217301bc3545085ce4a6cc9d5ffbe749815dc9a",
+      "taille_octets": 23059,
+      "sha256": "3255f8902da91756e2163e49c1eb6b2f50ff68d9adce9a4c7d5a8790b3912e3d",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
@@ -279,13 +279,13 @@
       "famille": "d21",
       "type_iisr": "D21b",
       "chemin": "direction/d21/D21b_bleu_droite_A31.svg",
-      "largeur_mm_svg": 178.14,
+      "largeur_mm_svg": 178.92,
       "hauteur_mm_svg": 99.76,
       "dimensions_reelles_mm": [
-        890.7,
+        894.6,
         498.8
       ],
-      "viewbox": "0 0 17814.2 9975.0",
+      "viewbox": "0 0 17892.7 9975.0",
       "polices": [
         "L1",
         "L4-fonce"
@@ -298,8 +298,8 @@
         "#ffec00"
       ],
       "commande_generation": "d21 --sens droite --hb 100 --cartouche \"D 974\" --lame \"bleu:~A 31 {SC17}\"",
-      "taille_octets": 10997,
-      "sha256": "edf9f570272788ad7a608212ea53f82b6667550d5f9507d47bff39915d3f0460",
+      "taille_octets": 10985,
+      "sha256": "cf20c06a038e9432fd1f56ec734b7caae0afb88be3a008841d90f233b40ff515",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
@@ -329,8 +329,8 @@
         "#ff0000"
       ],
       "commande_generation": "d21 --sens gauche --hb 100 --cartouche \"E 23\" --cartouche \"N 57\" --lame \"bleu:~A 36 {SC17}\" --lame \"vert:BESANÇON\"",
-      "taille_octets": 24574,
-      "sha256": "3cbf726d9d45eac05df2475de63f09ccd998b5f2fc3525c97f15a8a6ac691dd0",
+      "taille_octets": 24552,
+      "sha256": "676c9bbcbd926fabd18741413a53ac672cd773165c3e32726243c204cef1eabb",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
@@ -388,8 +388,8 @@
         "#fefefe"
       ],
       "commande_generation": "d42a --hb 100 --distance \"150 m\" --branche=\"-90:blanc:NOLAY\\n~hôpital\" --branche \"0:vert:BEAUNE\" --branche \"90:blanc:SEURRE\"",
-      "taille_octets": 34210,
-      "sha256": "a4e4d14701b9b65d628069b413e35d3e3ee932d25989522214a3827d0010305c",
+      "taille_octets": 34540,
+      "sha256": "40eb8a2eb9801ffe0f79fe67042db4f7461244a33938c7d546f98da414e53ced",
       "hb_mm": 100.0
     },
     {
@@ -418,8 +418,8 @@
         "#fefefe"
       ],
       "commande_generation": "d42b --hb 100 --distance \"150 m\" --branche=\"-90:blanc:AUTUN\" --branche \"0:vert:DIJON\" --branche \"90:bleu:~A 31 {SC17}\" --branche \"90:blanc:GEVREY-CHAMBERTIN\"",
-      "taille_octets": 31935,
-      "sha256": "ed16c62b6a69697478a17e84e36542a3139c93c0dc71320e1bba24740315413a",
+      "taille_octets": 32018,
+      "sha256": "f81121e02b2c857cd5fe639a724ad926694c4917889293904baf856ccb1ed2c5",
       "hb_mm": 100.0
     },
     {
@@ -427,13 +427,13 @@
       "famille": "d42",
       "type_iisr": "D42b",
       "chemin": "direction/d42/D42b_giratoire_4branches.svg",
-      "largeur_mm_svg": 666.22,
+      "largeur_mm_svg": 667.7,
       "hauteur_mm_svg": 331.42,
       "dimensions_reelles_mm": [
-        3331.1,
+        3338.5,
         1657.1
       ],
-      "viewbox": "0 0 66621.5 33142.0",
+      "viewbox": "0 0 66769.4 33142.0",
       "polices": [
         "L1",
         "L2",
@@ -446,8 +446,8 @@
         "#fefefe"
       ],
       "commande_generation": "d42b --hb 100 --distance \"100 m\" --branche=\"-90:blanc:NOLAY\" --branche=\"-35:vert:BEAUNE\" --branche \"35:vert:DIJON\" --branche \"90:blanc:SEURRE\\n~zone industrielle\"",
-      "taille_octets": 59919,
-      "sha256": "3e6565996b4c2ae883fcd81618b32072094e03cfecd22368fd530f1ddf92c857",
+      "taille_octets": 60310,
+      "sha256": "4c32d1793900162c2ff86d8f2e288520825b842157076aa3574f123284824bef",
       "hb_mm": 100.0
     },
     {
@@ -474,8 +474,8 @@
         "#fefefe"
       ],
       "commande_generation": "d43 --hb 100 --registre \"vert:haut:DIJON\" --registre \"blanc:droite:NUITS S^T GEORGES\\n~zone artisanale\" --registre \"blanc:gauche:CHAMBŒUF\"",
-      "taille_octets": 66763,
-      "sha256": "217b4a35d2ac11c35c4d0ba42d3e4e5a9449201f85403360f15d60544406839e",
+      "taille_octets": 66972,
+      "sha256": "5e1228a32858e72fc4b901d9996f485b12abecc86d29451a11f7e0d0f83ba926",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
@@ -505,8 +505,8 @@
         "#fefefe"
       ],
       "commande_generation": "d43 --hb 100 --registre \"bleu:haut-droite:~A 31 {SC17}\" --registre \"vert:haut:BEAUNE\"",
-      "taille_octets": 9929,
-      "sha256": "bf2c5e77467d972e327b779884b273cd4845be27dacc18155dedebbac77e4a7c",
+      "taille_octets": 9917,
+      "sha256": "2eccfab4edb63188b5245a418ec4d7ec709726f17094eb3d4de51daa52e4c7a1",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
