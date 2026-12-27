@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31, E32, E33) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31 à E34 et E36) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -8,7 +8,7 @@
     "polices/provisoires-iisr/IISR2002-L4-fonce-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 36,
+  "nombre_panneaux": 42,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -1022,6 +1022,179 @@
       "commande_generation": "e33b \"Commune du\\nPARC NATUREL RÉGIONAL\\n_DU_ MORVAN\" --hb 100 --ideogramme ID15a22",
       "taille_octets": 62053,
       "sha256": "2b4615978e662bad5d61219bd4a836e04ac72d2daf2b4b7777031913690d9037",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        125.0
+      ]
+    },
+    {
+      "code": "E34a_aire_du_Val_Suzon",
+      "famille": "e30",
+      "type_iisr": "E34a",
+      "chemin": "direction/e30/E34a_aire_du_Val_Suzon.svg",
+      "largeur_mm_svg": 307.76,
+      "hauteur_mm_svg": 44.0,
+      "dimensions_reelles_mm": [
+        1538.8,
+        220.0
+      ],
+      "viewbox": "0 0 30776.1 4400.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e34a \"aire du Val Suzon\" --hb 100",
+      "taille_octets": 28823,
+      "sha256": "9cc87fc15ea1e3d5f66da7ceb5f0a2a32674138305cc5d226a60199e0314cc7d",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        125.0
+      ]
+    },
+    {
+      "code": "E34b_aire_du_Val_Suzon",
+      "famille": "e30",
+      "type_iisr": "E34b",
+      "chemin": "direction/e30/E34b_aire_du_Val_Suzon.svg",
+      "largeur_mm_svg": 307.76,
+      "hauteur_mm_svg": 76.5,
+      "dimensions_reelles_mm": [
+        1538.8,
+        382.5
+      ],
+      "viewbox": "0 0 30776.1 7650.0",
+      "polices": [
+        "L1",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffec00"
+      ],
+      "commande_generation": "e34b \"aire du Val Suzon\" --hb 100 --cartouche \"D 971\"",
+      "taille_octets": 34382,
+      "sha256": "e52c38da2c3fd60559a028dc76a87097ccba80c7ef47f174012f60bde16ee845",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        125.0
+      ]
+    },
+    {
+      "code": "E34c_aire_de_Gevrey_Chambertin",
+      "famille": "e30",
+      "type_iisr": "E34c",
+      "chemin": "direction/e30/E34c_aire_de_Gevrey_Chambertin.svg",
+      "largeur_mm_svg": 330.1,
+      "hauteur_mm_svg": 94.24,
+      "dimensions_reelles_mm": [
+        1650.5,
+        471.2
+      ],
+      "viewbox": "0 0 33010.7 9425.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e34c \"aire de\\nGevrey-Chambertin\" --hb 100",
+      "taille_octets": 57133,
+      "sha256": "772fdd134d5c8d454636a2f0ff36699eba1b34fe58a4ed78915dd6101317c794",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        125.0
+      ]
+    },
+    {
+      "code": "E34d_aire_de_Gevrey_Chambertin",
+      "famille": "e30",
+      "type_iisr": "E34d",
+      "chemin": "direction/e30/E34d_aire_de_Gevrey_Chambertin.svg",
+      "largeur_mm_svg": 330.1,
+      "hauteur_mm_svg": 126.76,
+      "dimensions_reelles_mm": [
+        1650.5,
+        633.8
+      ],
+      "viewbox": "0 0 33010.7 12675.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "e34d \"aire de\\nGevrey-Chambertin\" --hb 100 --cartouche \"A 31\"",
+      "taille_octets": 60500,
+      "sha256": "4d4a20bab18c11612cdec83fa9a26a1af5f412d25419bc0eaaa6f0085bdcb65b",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        125.0
+      ]
+    },
+    {
+      "code": "E36a_Cote_d_Or",
+      "famille": "e30",
+      "type_iisr": "E36a",
+      "chemin": "direction/e30/E36a_Cote_d_Or.svg",
+      "largeur_mm_svg": 319.62,
+      "hauteur_mm_svg": 110.38,
+      "dimensions_reelles_mm": [
+        1598.1,
+        551.9
+      ],
+      "viewbox": "0 0 31961.2 11039.0",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#ffec00"
+      ],
+      "commande_generation": "e36a \"département\\nde la Côte d'Or\" --hb 100",
+      "taille_octets": 45806,
+      "sha256": "054a04140e3253640e5dbf780c9c48fe6769f135a3f9e6ccc8c958568b4126d5",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        125.0
+      ]
+    },
+    {
+      "code": "E36b_Bourgogne_Franche_Comte",
+      "famille": "e30",
+      "type_iisr": "E36b",
+      "chemin": "direction/e30/E36b_Bourgogne_Franche_Comte.svg",
+      "largeur_mm_svg": 515.76,
+      "hauteur_mm_svg": 110.38,
+      "dimensions_reelles_mm": [
+        2578.8,
+        551.9
+      ],
+      "viewbox": "0 0 51575.5 11039.0",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#ffec00"
+      ],
+      "commande_generation": "e36b \"région\\nBourgogne-Franche-Comté\" --hb 100",
+      "taille_octets": 62343,
+      "sha256": "36a35520328a1207d9a9bc926edd6062616f3d3f738c27ed8016e721ca366db4",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0

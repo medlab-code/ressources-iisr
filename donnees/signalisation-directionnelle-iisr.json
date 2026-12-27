@@ -1,5 +1,5 @@
 {
-  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, E31, E32, E33).",
+  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, E31 à E34, E36).",
   "avertissement": "Ce fichier distingue strictement les prescriptions réglementaires issues des textes consolidés présents dans reglementation/ (valeur documentaire, seuls les textes publiés au Journal officiel faisant foi) des ratios géométriques mesurés sur les SVG officiels du Cerema et des usages courants de composition (NF P 98-532). Il est destiné à la simulation visuelle et à la cartographie, non à la fabrication réglementaire certifiée.",
   "sources": [
     {
@@ -235,6 +235,17 @@
     "couleurs": "Fond marron, listel et inscriptions blancs, idéogramme de type ID15 correspondant au site.",
     "ideogrammes": {"parc_naturel_regional": "ID15a1 à ID15a47 (Morvan : ID15a22)", "parc_national": "ID15b", "reserve_naturelle": "ID15c", "conservatoire_du_littoral": "ID15d"}
   },
+  "panneaux_e34_e36": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-7 § A, p. 46 ; IISR-5 art. 82-2 (p. 47), art. 99-1 (p. 78), art. 99-3 (p. 79), art. 99-4 (p. 80) et annexe 23, p. 108",
+    "E34a": "Entrée d'une aire sur route ; inscriptions blanches sur fond noir.",
+    "E34b": "Sortie d'une aire sur route ; comme E34a, barre rouge, surmonté d'un cartouche E42, E43 ou E47.",
+    "E34c": "Entrée d'une aire sur autoroute ; inscriptions blanches sur fond bleu.",
+    "E34d": "Sortie d'une aire sur autoroute ; comme E34c, barre rouge, surmonté d'un cartouche E42.",
+    "E36a": "Département, à son entrée ; fond bleu, listel et inscriptions jaunes, logotype facultatif.",
+    "E36b": "Région administrative ; fond bleu, listel et inscriptions jaunes, logotype facultatif.",
+    "hauteur_composition": "Comme les panneaux de type D (gamme supérieure sur fond foncé) ; l'exception de l'art. 99-1 ne vise que E31 et E32."
+  },
   "geometrie_composition_reference": {
     "statut": "mesuree_svg_cerema_et_pratique_nf_p98_532",
     "note": "Ratios relevés sur les SVG officiels Cerema du dépôt (E41-42-43-44-45.svg, D61A.svg, D43a.svg, D42A.svg, D42B_ex1.svg, D42B_ex2.svg) et sur la pratique courante de composition (NF P 98-532-4/5/7). Valeurs de référence pour la génération vectorielle, à ne pas confondre avec des cotes réglementaires de l'IISR.",
@@ -315,6 +326,22 @@
       "rayon_sur_hauteur": 0.095,
       "mots_de_liaison": "réduits de deux gammes, même ligne de base",
       "sources_svg": ["signaux/localisation/e/E33a_ex1.svg", "signaux/localisation/e/E33a_ex2.svg", "signaux/localisation/e/E33b.svg"]
+    },
+    "panneau_e34": {
+      "marge_verticale_sur_hc": {"une_ligne": 0.38, "deux_lignes": 0.55},
+      "marge_laterale_sur_hc": 0.38,
+      "interligne_sur_hc": 0.67,
+      "rayon_sur_hc": 0.16,
+      "barre_rouge_sur_hc": 0.28,
+      "sources_svg": ["signaux/localisation/e/E34A.svg", "signaux/localisation/e/E34B.svg", "signaux/localisation/e/E35A.svg", "signaux/localisation/e/E35B.svg"]
+    },
+    "panneau_e36": {
+      "marge_verticale_sur_hc": 0.705,
+      "marge_laterale_sur_hc": 1.2,
+      "interligne_sur_hc": 0.67,
+      "listel_sur_hauteur": 0.038,
+      "rayon_sur_hauteur": 0.107,
+      "sources_svg": ["signaux/localisation/e/E36a-exemple.svg", "signaux/localisation/e/E36b-exemple.svg"]
     },
     "cartouche_e46": {
       "symbole_sur_hauteur_cartouche": 0.76,

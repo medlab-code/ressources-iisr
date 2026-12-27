@@ -11,7 +11,8 @@ Familles prises en charge :
 - Panneaux de confirmation `D61a`/`D61b` (avec distances) et `D62a` à `D62d` (sans distance,
   flèches d'affectation de voies pour `D62c` et `D62d`)
 - Panneaux de localisation `E31` (lieu traversé), `E32` (cours d'eau), `E33a` (parc ou espace
-  protégé) et `E33b` (commune d'un parc)
+  protégé), `E33b` (commune d'un parc), `E34a` à `E34d` (entrée et sortie d'une aire), `E36a`
+  (département) et `E36b` (région)
 - Panneaux de présignalisation diagrammatique `D42a` (carrefour plan) et `D42b` (giratoire)
 
 Toutes les mentions sont composées avec `Typoroute2002-L1_100.ttf` (fonds clairs) et les
@@ -49,6 +50,8 @@ Exemples :
     /usr/bin/python3 outils/generer-direction.py e32 "La Saône" -o E32.svg
     /usr/bin/python3 outils/generer-direction.py e33a "PARC NATUREL RÉGIONAL\\n_DU_ MORVAN" \\
         --ideogramme ID15a22 -o E33a.svg
+    /usr/bin/python3 outils/generer-direction.py e34d "aire de\\nGevrey-Chambertin" --cartouche "A 31" -o E34d.svg
+    /usr/bin/python3 outils/generer-direction.py e36a "département\\nde la Côte d'Or" --logo logo.svg -o E36a.svg
 """
 
 from __future__ import annotations
@@ -81,6 +84,7 @@ CHEMINS_POLICES: dict[str, Path] = {
     "L2": DOSSIER_POLICES_PROV / "IISR2002-L2-provisoire.ttf",
     "L4-clair": DOSSIER_POLICES_PROV / "IISR2002-L4-clair-provisoire.ttf",
     "L4-fonce": DOSSIER_POLICES_PROV / "IISR2002-L4-fonce-provisoire.ttf",
+    "L5": DOSSIER_POLICES_PROV / "IISR2002-L5-provisoire.ttf",
 }
 
 # Échelle 1:5 Cerema : 100 unités SVG = 1 mm sur le SVG = 5 mm réels.
@@ -287,7 +291,7 @@ def detecter_type_cartouche(numero: str, force: str | None = None) -> str:
 def normaliser_texte(texte: str, police: str) -> str:
     """Normalise apostrophes/espaces ; met en majuscules L1/L2 sauf unités après un chiffre."""
     texte = texte.replace("'", "’").replace("\u00a0", " ").replace("\u202f", " ")
-    if police in ("L4-clair", "L4-fonce"):
+    if police in ("L4-clair", "L4-fonce", "L5"):
         return texte
 
     morceaux = re.split(r"(\s+)", texte)
@@ -1572,6 +1576,28 @@ def _charger_ideogramme_e33(code: str) -> tuple[float, tuple[float, float], list
     return echelle, (larg / 2.0 - tx, haut / 2.0 - ty), [t for t in traces if not _est_cadre_id15(t)]
 
 
+def _habiller_panneau_a_case(
+    w: float, h: float, ep: float, rayon: float, fond: str, listel: str, contenu: list[str] | None
+) -> list[str]:
+    """Fond et listel d'un panneau E33 ou E36, avec sa case carrée à gauche quand `contenu` est fourni."""
+    r_int = rayon - ep
+    balises = [
+        f'  <path fill="{listel}" stroke="{CONTOUR}" stroke-width="10" d="{chemin_rect_arrondi(0.0, 0.0, w, h, rayon)}" />'
+    ]
+    if contenu is None:
+        d = chemin_rect_arrondi(ep, ep, w - 2.0 * ep, h - 2.0 * ep, r_int)
+        return [*balises, f'  <path fill="{fond}" stroke="none" d="{d}" />']
+    return [
+        *balises,
+        f'  <path fill="{fond}" stroke="none" '
+        f'd="{chemin_rect_arrondi(ep, ep, h - 2.0 * ep, h - 2.0 * ep, r_int, 0.0, 0.0, r_int)}" />',
+        f'  <path fill="{BLANC}" stroke="none" d="{chemin_rect_arrondi(0.08 * h, 0.08 * h, 0.84 * h, 0.84 * h, 0.0)}" />',
+        *contenu,
+        f'  <path fill="{fond}" stroke="none" '
+        f'd="{chemin_rect_arrondi(h, ep, w - h - ep, h - 2.0 * ep, 0.0, r_int, r_int, 0.0)}" />',
+    ]
+
+
 def generer_e33(
     type_iisr: str,
     lignes: list[str],
@@ -1607,19 +1633,12 @@ def generer_e33(
     w_texte = max(c[0] for c in composees)
     w = h + w_texte + hc_u + ep
     rayon = 0.095 * h
-    r_int = rayon - ep
-    balises = [
-        f'  <path fill="{BLANC}" stroke="{CONTOUR}" stroke-width="10" d="{chemin_rect_arrondi(0.0, 0.0, w, h, rayon)}" />',
-        f'  <path fill="{MARRON}" stroke="none" '
-        f'd="{chemin_rect_arrondi(ep, ep, h - 2.0 * ep, h - 2.0 * ep, r_int, 0.0, 0.0, r_int)}" />',
-        f'  <path fill="{BLANC}" stroke="none" d="{chemin_rect_arrondi(0.08 * h, 0.08 * h, 0.84 * h, 0.84 * h, 0.0)}" />',
+    balises = _habiller_panneau_a_case(w, h, ep, rayon, MARRON, BLANC, [
         f'  <g transform="translate({h / 2.0:.1f},{h / 2.0:.1f}) scale({echelle * h:.6f}) '
         f'translate({-cx:g},{-cy:g})" stroke-width="28.222">',
         *traces,
         "  </g>",
-        f'  <path fill="{MARRON}" stroke="none" '
-        f'd="{chemin_rect_arrondi(h, ep, w - h - ep, h - 2.0 * ep, 0.0, r_int, r_int, 0.0)}" />',
-    ]
+    ])
     y = ep + 0.50 * hc_u + hc_u
     for largeur, morceaux in composees:
         x0 = h + (w - h - ep - largeur) / 2.0
@@ -1633,6 +1652,152 @@ def generer_e33(
         "type_iisr": type_iisr,
         "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
         "polices": ["L4-fonce"],
+        "hb_mm": hb_mm,
+        "hc_mm": [hc_mm],
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
+# Aires E34 : fond, et cartouches dont l'un doit surmonter le panneau de sortie (IISR-5, art. 99-3 et 99-4).
+TYPES_E34: dict[str, tuple[str, tuple[str, ...]]] = {
+    "E34a": ("noir", ()),
+    "E34b": ("noir", ("E42", "E43", "E47")),
+    "E34c": ("bleu", ()),
+    "E34d": ("bleu", ("E42",)),
+}
+
+
+def generer_e34(
+    type_iisr: str,
+    lignes: list[str],
+    hb_mm: float = 100.0,
+    cartouche: str | None = None,
+) -> tuple[str, dict]:
+    """Génère un panneau d'entrée (E34a, E34c) ou de sortie barrée (E34b, E34d) d'une aire."""
+    if not lignes:
+        raise ValueError(f"Un panneau {type_iisr} porte au moins une ligne de texte.")
+    fond, admis = TYPES_E34[type_iisr]
+    if admis and cartouche is None:
+        raise ValueError(f"Un {type_iisr} est surmonté d'un cartouche {' ou '.join(admis)} (IISR-5, art. 99-4).")
+    if cartouche is not None and detecter_type_cartouche(cartouche) not in admis:
+        raise ValueError(
+            f"Cartouche {cartouche!r} non admis sur un {type_iisr} "
+            f"({' ou '.join(admis) if admis else 'aucun cartouche'} ; IISR-5, art. 99-4)."
+        )
+
+    # L'exception Hc = Hb de l'art. 99-1 ne vise que E31 et E32.
+    hc_mm = hc_pour_fond(hb_mm, fond)
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    composees = [vectoriser_ligne("L4-fonce", ligne, hc_u) for ligne in lignes]
+
+    # Proportions relevées sur `E34A.svg` (une ligne) et `E35A.svg` (deux lignes, ancien nom du E34c).
+    marge_v = (0.38 if len(lignes) == 1 else 0.55) * hc_u
+    w = max(b[2] - b[0] for _, b, _ in composees) + 0.76 * hc_u
+    h = (len(lignes) + 0.67 * (len(lignes) - 1)) * hc_u + 2.0 * marge_v
+    rayon = 0.16 * hc_u
+    polices = {"L4-fonce"}
+    balises: list[str] = []
+    x_p, y_p, w_total = 0.0, 0.0, w
+    if cartouche is not None:
+        hc_cart_mm = gamme_inferieure(hc_mm)
+        _, w_cart, _, _ = _dessiner_rangee_cartouches([cartouche], hc_cart_mm, 0.0, 0.0)
+        w_total = max(w, w_cart)
+        x_p = (w_total - w) / 2.0
+        balises, _, h_cart, p_cart = _dessiner_rangee_cartouches([cartouche], hc_cart_mm, w_total / 2.0, 0.0)
+        polices |= p_cart
+        y_p = h_cart + 0.02 * hc_u
+
+    balises.append(
+        f'  <path fill="{STYLES_FOND[fond]["fond"]}" stroke="{CONTOUR}" stroke-width="10" '
+        f'd="{chemin_rect_arrondi(x_p, y_p, w, h, rayon)}" />'
+    )
+    y = y_p + marge_v + hc_u
+    for d, (xmin, _, xmax, _), _ in composees:
+        x = x_p + (w - (xmax - xmin)) / 2.0 - xmin
+        balises.append(f'  <path fill="{BLANC}" stroke="none" transform="translate({x:.1f},{y:.1f})" d="{d}" />')
+        y += 1.67 * hc_u
+    if admis:
+        # Barre de sortie : du coin bas gauche au coin haut droit, arrondie comme le panneau.
+        b, r = 0.28 * hc_u, rayon
+        balises.append(
+            f'  <path fill="{ROUGE}" stroke="none" transform="translate({x_p:.1f},{y_p:.1f})" '
+            f'd="M 0,{h - b:.1f} L {w - b:.1f},0 H {w - r:.1f} A {r:.1f},{r:.1f} 0 0 1 {w:.1f},{r:.1f} V {b:.1f} '
+            f'L {b:.1f},{h:.1f} H {r:.1f} A {r:.1f},{r:.1f} 0 0 1 0,{h - r:.1f} Z" />'
+        )
+
+    larg_mm = w_total / UNITES_PAR_MM_REEL
+    haut_mm = (y_p + h) / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": sorted(polices),
+        "hb_mm": hb_mm,
+        "hc_mm": [hc_mm],
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
+ESPACE_SVG = "http://www.w3.org/2000/svg"
+BALISES_LOGO_REFUSEES = {"text", "image", "script", "foreignObject"}
+
+
+def _inserer_logo(chemin: Path, x: float, y: float, cote: float) -> str:
+    """Insère un logotype SVG fourni par l'utilisateur, centré dans un carré, sans le déformer."""
+    try:
+        racine = ET.parse(chemin).getroot()
+    except (OSError, ET.ParseError) as err:
+        raise ValueError(f"Logotype SVG illisible : {chemin} ({err}).") from err
+    if racine.tag != f"{{{ESPACE_SVG}}}svg":
+        raise ValueError(f"Le logotype {chemin.name} n'est pas un fichier SVG.")
+    refusees = {e.tag.rsplit("}", 1)[-1] for e in racine.iter() if isinstance(e.tag, str)} & BALISES_LOGO_REFUSEES
+    if refusees:
+        raise ValueError(f"Logotype {chemin.name} : tracés vectoriels seulement (trouvé : {', '.join(sorted(refusees))}).")
+    if "viewBox" not in racine.attrib:
+        try:
+            larg, haut = (float(racine.attrib[k].removesuffix("px")) for k in ("width", "height"))
+        except (KeyError, ValueError) as err:
+            raise ValueError(f"Logotype {chemin.name} : attribut viewBox absent.") from err
+        racine.set("viewBox", f"0 0 {larg:g} {haut:g}")
+    for nom, valeur in (("x", x), ("y", y), ("width", cote), ("height", cote)):
+        racine.set(nom, f"{valeur:.1f}")
+    racine.set("preserveAspectRatio", "xMidYMid meet")
+    ET.register_namespace("", ESPACE_SVG)
+    return "  " + ET.tostring(racine, encoding="unicode").strip()
+
+
+def generer_e36(
+    type_iisr: str,
+    lignes: list[str],
+    hb_mm: float = 100.0,
+    logo: Path | None = None,
+) -> tuple[str, dict]:
+    """Génère un panneau E36a (département) ou E36b (région), jaune sur fond bleu, logotype facultatif."""
+    if not lignes:
+        raise ValueError(f"Un panneau {type_iisr} porte au moins une ligne de texte.")
+    hc_mm = hc_pour_fond(hb_mm, "bleu")
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    composees = [vectoriser_ligne("L5", ligne, hc_u) for ligne in lignes]
+
+    # Proportions relevées sur `E36a-exemple.svg` et `E36b-exemple.svg` ; la case du logotype est carrée.
+    n = len(lignes)
+    h = (n + 0.67 * (n - 1) + 1.41) * hc_u / 0.924
+    ep = 0.038 * h
+    x_zone = h if logo else ep
+    w = x_zone + max(b[2] - b[0] for _, b, _ in composees) + 2.40 * hc_u + ep
+    contenu = [_inserer_logo(logo, 0.12 * h, 0.12 * h, 0.76 * h)] if logo else None
+    balises = _habiller_panneau_a_case(w, h, ep, 0.107 * h, BLEU, JAUNE, contenu)
+    y = ep + 1.705 * hc_u
+    for d, (xmin, _, xmax, _), _ in composees:
+        x = x_zone + (w - x_zone - ep - (xmax - xmin)) / 2.0 - xmin
+        balises.append(f'  <path fill="{JAUNE}" stroke="none" transform="translate({x:.1f},{y:.1f})" d="{d}" />')
+        y += 1.67 * hc_u
+
+    larg_mm = w / UNITES_PAR_MM_REEL
+    haut_mm = h / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": ["L5"],
         "hb_mm": hb_mm,
         "hc_mm": [hc_mm],
     }
@@ -2061,7 +2226,7 @@ def ecrire_svg(chemin: Path, contenu: str) -> None:
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 36 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 42 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -2264,6 +2429,24 @@ def produire_lot_defaut() -> None:
         cmd = f'{type_e33.lower()} "' + "\\n".join(textes) + f'" --hb 100 --ideogramme {ideo}'
         taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e33(type_e33, textes, ideo, 100.0)))
 
+    # Aires E34 (4), département et région E36 (2)
+    exemples_e34: list[tuple[str, str, list[str], str | None]] = [
+        ("E34a_aire_du_Val_Suzon", "E34a", ["aire du Val Suzon"], None),
+        ("E34b_aire_du_Val_Suzon", "E34b", ["aire du Val Suzon"], "D 971"),
+        ("E34c_aire_de_Gevrey_Chambertin", "E34c", ["aire de", "Gevrey-Chambertin"], None),
+        ("E34d_aire_de_Gevrey_Chambertin", "E34d", ["aire de", "Gevrey-Chambertin"], "A 31"),
+    ]
+    for code, type_e34, textes, cart in exemples_e34:
+        cmd = f'{type_e34.lower()} "' + "\\n".join(textes) + '" --hb 100' + (f' --cartouche "{cart}"' if cart else "")
+        taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e34(type_e34, textes, 100.0, cart)))
+    exemples_e36: list[tuple[str, str, list[str]]] = [
+        ("E36a_Cote_d_Or", "E36a", ["département", "de la Côte d'Or"]),
+        ("E36b_Bourgogne_Franche_Comte", "E36b", ["région", "Bourgogne-Franche-Comté"]),
+    ]
+    for code, type_e36, textes in exemples_e36:
+        cmd = f'{type_e36.lower()} "' + "\\n".join(textes) + '" --hb 100'
+        taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e36(type_e36, textes, 100.0)))
+
     if dossier.exists():
         shutil.rmtree(dossier)
 
@@ -2298,7 +2481,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31, E32, E33) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31 à E34 et E36) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -2376,7 +2559,29 @@ def main() -> int:
         p_e33.add_argument("--hb", type=float, default=100.0)
         p_e33.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 36 fichiers du lot directionnel par défaut dans direction/.")
+    for type_e34, aide in (
+        ("E34a", "Entrée d'une aire sur route E34a."),
+        ("E34b", "Sortie d'une aire sur route E34b."),
+        ("E34c", "Entrée d'une aire sur autoroute E34c."),
+        ("E34d", "Sortie d'une aire sur autoroute E34d."),
+    ):
+        p_e34 = sub.add_parser(type_e34.lower(), help=aide)
+        p_e34.set_defaults(type_e34=type_e34)
+        p_e34.add_argument("texte", help="Lignes séparées par \\n.")
+        if TYPES_E34[type_e34][1]:
+            p_e34.add_argument("--cartouche", help=f"Obligatoire : {' ou '.join(TYPES_E34[type_e34][1])}.")
+        p_e34.add_argument("--hb", type=float, default=100.0)
+        p_e34.add_argument("-o", "--sortie", type=Path, required=True)
+
+    for type_e36, aide in (("E36a", "Département E36a."), ("E36b", "Région E36b.")):
+        p_e36 = sub.add_parser(type_e36.lower(), help=aide)
+        p_e36.set_defaults(type_e36=type_e36)
+        p_e36.add_argument("texte", help="Lignes séparées par \\n.")
+        p_e36.add_argument("--logo", type=Path, help="Logotype SVG facultatif, placé dans une case blanche à gauche.")
+        p_e36.add_argument("--hb", type=float, default=100.0)
+        p_e36.add_argument("-o", "--sortie", type=Path, required=True)
+
+    sub.add_parser("lot", help="Génère les 42 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -2390,6 +2595,12 @@ def main() -> int:
     elif args.commande == "d43":
         regs = [_parser_registre_cli(s) for s in args.registre]
         svg, _ = generer_d43(regs, args.hb, args.cartouche)
+    elif hasattr(args, "type_e34"):
+        textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
+        svg, _ = generer_e34(args.type_e34, textes, args.hb, getattr(args, "cartouche", None))
+    elif hasattr(args, "type_e36"):
+        textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
+        svg, _ = generer_e36(args.type_e36, textes, args.hb, args.logo)
     elif hasattr(args, "type_e33"):
         textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
         svg, _ = generer_e33(args.type_e33, textes, args.ideogramme, args.hb)
