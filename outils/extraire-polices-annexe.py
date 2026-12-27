@@ -825,18 +825,18 @@ def vectoriser_glyphe_potrace(
     dossier_tmp: Path,
     cle: str,
 ) -> tuple[RecordingPen, tuple[float, float, float, float]]:
-    """Trace un glyphe niveaux de gris via `mkbitmap -n -s 2 -b 1 -t 0.48` puis `potrace -O 0.6`."""
-    agrandi = 2
+    """Trace un glyphe niveaux de gris via `mkbitmap -n -s 3 -t 0.50` (sans flou) puis `potrace -a 0.60 -O 0.50`."""
+    agrandi = 3
     pgm = dossier_tmp / f"{cle}.pgm"
     pbm = dossier_tmp / f"{cle}.pbm"
     svg = dossier_tmp / f"{cle}.svg"
     masque.convert("L").save(pgm)
     subprocess.run(
-        ["mkbitmap", "-n", "-s", str(agrandi), "-b", "1", "-t", "0.48", "-o", str(pbm), str(pgm)],
+        ["mkbitmap", "-n", "-s", str(agrandi), "-t", "0.50", "-o", str(pbm), str(pgm)],
         check=True,
     )
     subprocess.run(
-        ["potrace", "-b", "svg", "-a", "1.0", "-O", "0.6", "-t", "8", "-o", str(svg), str(pbm)],
+        ["potrace", "-b", "svg", "-a", "0.60", "-O", "0.50", "-t", "6", "-o", str(svg), str(pbm)],
         check=True,
     )
     root = ET.parse(svg).getroot()
@@ -883,7 +883,7 @@ def vers_glyphe_tt(rec: RecordingPen, dx: float = 0.0, dy: float = 0.0) -> objec
     tt_pen = TTGlyphPen(None)
     # potrace émet des contours extérieurs antihoraires en Y-up ;
     # TrueType exige des contours extérieurs horaires (reverse_direction=True).
-    c2q = Cu2QuPen(tt_pen, max_err=4.0, reverse_direction=True)
+    c2q = Cu2QuPen(tt_pen, max_err=2.5, reverse_direction=True)
     if dx != 0.0 or dy != 0.0:
         tr = TransformPen(c2q, (1, 0, 0, 1, dx, dy))
         rec.replay(tr)

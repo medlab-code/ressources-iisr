@@ -12,7 +12,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 - **Document source** : [`reglementation/iisr/iisr-1-generalites-2025-09-04.pdf`](../../reglementation/iisr/iisr-1-generalites-2025-09-04.pdf) (IISR 1re partie — Généralités, version consolidée du 4 septembre 2025, SHA-256 `57bf32725ecfde11f584c9302d0008b4160ad187a38f32df6827fc0ef82a86fc`).
 - **Planches vectorisées** : Annexe I — Caractères, pages 42 (`L2`), 43 (`L4` fond clair), 44 (`L4` fond foncé) et 45 (`L5`).
-- **Pipeline anti-crénelé** : extraction des planches en **niveaux de gris continus** (préservation de l'anti-crénelage source, halo dilaté de 2 px par attribution au glyphe le plus proche) → `mkbitmap -n -s 2 -b 1 -t 0.48` → `potrace -b svg -a 1.0 -O 0.6 -t 8` → `Cu2QuPen(max_err=4.0)` → assemblage TrueType (`fontTools`). Ce lissage a ramené les courbes de `O`/`S`/`A` de ~230 nœuds crénelés à **24–65 nœuds lisses**.
+- **Pipeline vectoriel (angles nets sans crénelage)** : extraction des planches en **niveaux de gris continus** (préservation de l'anti-crénelage source, halo dilaté de 2 px par attribution au glyphe le plus proche) → `mkbitmap -n -s 3 -t 0.50` (**sans flou** `-b` pour préserver les angles droits) → `potrace -b svg -a 0.60 -O 0.50 -t 6` → `Cu2QuPen(max_err=2.5)` → assemblage TrueType (`fontTools`).
 - **Licence** : Licence Ouverte 2.0 (`Etalab-2.0`) — dérivé des planches officielles du Cerema / DSR / DGITM.
 - **Script reproductible** : [`outils/extraire-polices-annexe.py`](../../outils/extraire-polices-annexe.py).
 
@@ -22,10 +22,10 @@ Toutes les polices reprennent la convention de hauteur de [`Typoroute2002-L1_100
 
 | Fichier | Usage IISR (1re partie, art. 11) | Glyphes (Unicode) | Inclinaison | `xHeight / capH` | Épaisseur fût `H` / `capH` | Glyphes composés | Taille |
 |---|---|---:|---:|---:|---:|---|---:|
-| `IISR2002-L2-provisoire.ttf` | Majuscules droites sur fond foncé (vert, bleu, `B29`…) | 67 (66) | `0,00°` | — | `0,155` | `Ù`, `Û`, `Ü` | 20 Ko |
-| `IISR2002-L4-clair-provisoire.ttf` | Italique sur fond clair (`Dc`, mentions secondaires `D`/`EB`, `H31`–`H33`, `C14`…) | 105 (104) | `8,88°` | `0,707` | `0,143` | `Ù`, `Û`, `Ü`, `ù`, `û`, `ü` | 21 Ko |
-| `IISR2002-L4-fonce-provisoire.ttf` | Italique sur fond foncé (aires, péages, mentions secondaires sur bleu/vert/noir) | 105 (104) | `8,65°` | `0,697` | `0,148` | `Ù`, `Û`, `Ü`, `ù`, `û`, `ü` | 21 Ko |
-| `IISR2002-L5-provisoire.ttf` | Droite avec minuscules (`H10`, `H20`, `E36`…) | 109 (108) | `0,00°` | `0,719` | `0,170` | `À`, `Ä`, `Ù`, `Û`, `Ü` | 20 Ko |
+| `IISR2002-L2-provisoire.ttf` | Majuscules droites sur fond foncé (vert, bleu, `B29`…) | 67 (66) | `0,00°` | — | `0,157` | `Ù`, `Û`, `Ü` | 26 Ko |
+| `IISR2002-L4-clair-provisoire.ttf` | Italique sur fond clair (`Dc`, mentions secondaires `D`/`EB`, `H31`–`H33`, `C14`…) | 105 (104) | `8,88°` | `0,707` | `0,144` | `Ù`, `Û`, `Ü`, `ù`, `û`, `ü` | 39 Ko |
+| `IISR2002-L4-fonce-provisoire.ttf` | Italique sur fond foncé (aires, péages, mentions secondaires sur bleu/vert/noir) | 105 (104) | `8,65°` | `0,699` | `0,147` | `Ù`, `Û`, `Ü`, `ù`, `û`, `ü` | 40 Ko |
+| `IISR2002-L5-provisoire.ttf` | Droite avec minuscules (`H10`, `H20`, `E36`…) | 109 (108) | `0,00°` | `0,722` | `0,171` | `À`, `Ä`, `Ù`, `Û`, `Ü` | 37 Ko |
 
 Les apostrophes droites (`'`) et tirets demi-cadratin (`–`) sont aliasés respectivement vers `’` (U+2019) et `-` (U+002D). Les symboles `s/` et `s/s` sont conservés dans les polices sous les noms de glyphes internes `sur_symbol` et `sous_symbol`.
 
@@ -45,14 +45,14 @@ Les 4 polices ont été comparées aux SVG vectoriels officiels du Cerema déjà
 ### Correction horizontale appliquée à `L2` (`×1,19`)
 
 La planche `L2` brute de l'Annexe I (PDF p. 42) est **compressée horizontalement** : `H = 0,488`, `O = 0,525`, `A = 0,551`, `M = 0,678`.
-Comparée aux panneaux `D41b`, `D41c` et `D43` de Signaux Girod (400 dpi), la médiane des rapports `Girod / PDF p. 42` vaut **`1,19`** (plage `1,13`–`1,22` sur `A`, `E`, `H`, `I`, `M`, `N`, `O`, `S`, `T`). Une fois le facteur `1,19` appliqué (version finale lissée) :
+Comparée aux panneaux `D41b`, `D41c` et `D43` de Signaux Girod (400 dpi), la médiane des rapports `Girod / PDF p. 42` vaut **`1,19`** (plage `1,13`–`1,22` sur `A`, `E`, `H`, `I`, `M`, `N`, `O`, `S`, `T`). Une fois le facteur `1,19` appliqué :
 
 | Lettre (`largeur / capH`) | `A` | `E` | `H` | `I` | `M` | `N` | `O` | `S` | `T` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `IISR2002-L2-provisoire.ttf` (`×1,19`) | `0,645` | `0,512` | `0,584` | `0,156` | `0,801` | `0,575` | `0,628` | `0,619` | `0,523` |
+| `IISR2002-L2-provisoire.ttf` (`×1,19`) | `0,664` | `0,514` | `0,584` | `0,161` | `0,800` | `0,585` | `0,624` | `0,629` | `0,525` |
 | Signaux Girod `D41b/D41c/D43` (moy.) | `0,662` | `0,504` | `0,596` | `0,154` | `0,801` | `0,581` | `0,634` | `0,614` | `0,521` |
 
-- **Épaisseur de fût `H`** : `0,155 × capH` pour `L2` corrigé et lissé, contre `0,190 × capH` pour `L1` Typoroute (fût plus fin cohérent avec le halo du blanc rétroréfléchissant sur fond vert/bleu).
+- **Épaisseur de fût `H`** : `0,157 × capH` pour `L2` corrigé, contre `0,190 × capH` pour `L1` Typoroute (fût plus fin cohérent avec le halo du blanc rétroréfléchissant sur fond vert/bleu).
 
 ### `L4` (fond clair et fond foncé) et `L5`
 
@@ -64,7 +64,6 @@ Comparée aux panneaux `D41b`, `D41c` et `D43` de Signaux Girod (400 dpi), la m�
 ## Limites connues
 
 - Vectorisation automatique à partir d'images matricielles de 48 à 61 px de hauteur capitale (`L5` issue d'un JPEG à 170 × 143 ppi) : adaptée aux **simulations visuelles sur photo** (Panoramax 360°), **pas** à la fabrication réglementaire de vrais panneaux.
-- Le lissage `mkbitmap -b 1` adoucit très légèrement les coins vifs (2 à 3 % de la hauteur de fût), ce qui supprime le crénelage tout en restant réaliste à l'échelle photographique.
 - Tables d'espacement et de crénage non officielles (`L2` hérite des approches/paires relatives de `L1` légèrement élargies ; `L4` et `L5` utilisent des approches proportionnelles et des paires usuelles).
 - `L4` présente une inclinaison légèrement plus faible (~`1,5°`) que les SVG Cerema.
 - Les ordinaux de la planche `L5` (`e`, `er`, `ère`, `ème`) ne sont pas inclus dans la table Unicode.
