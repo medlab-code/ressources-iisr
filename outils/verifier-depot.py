@@ -10,7 +10,8 @@ Contrôles réalisés :
 1. Validité syntaxique de tous les fichiers JSON dans `donnees/`.
 2. Cohérence exacte entre `signaux/**/*.svg` et `donnees/catalogue-signaux.json`
    (présence, SHA-256, XML valide, `version="1.1"`, `viewBox`, au moins 1 primitive,
-   absence de résidus LibreOffice / Inkscape / Sodipodi / BoundingBox).
+   absence de résidus LibreOffice / Inkscape / Sodipodi / BoundingBox), aucun espace
+   d'indentation dans les `<text>`, fonds blancs ajoutés conformes aux tables et au catalogue.
 3. Validité `%PDF-` et empreintes SHA-256 de tous les PDF listés dans
    `reglementation/SOURCES.md`.
 4. Présence des fichiers attendus dans `polices/typoroute/`.
@@ -142,6 +143,55 @@ def _controler_svg_commun(chemin: Path, rel: str, sha_attendu: str, interdire_te
     return root
 
 
+def texte_indente(root: ET.Element) -> bool:
+    """Indique si un `<text>` contient des nœuds d'espaces avec retour à la ligne (indentation)."""
+
+    def parasite(contenu: str | None) -> bool:
+        return contenu is not None and "\n" in contenu and not contenu.strip()
+
+    return any(
+        parasite(noeud.text) or (noeud is not texte and parasite(noeud.tail))
+        for texte in root.iter()
+        if nom_local(texte.tag) == "text"
+        for noeud in texte.iter()
+    )
+
+
+def controler_complements(root: ET.Element, entree: dict, erreurs: list[str]) -> bool:
+    """Compare les fonds blancs ajoutés d'un SVG aux tables de nettoyage et au catalogue."""
+    rel = entree["chemin"]
+    cle = rel.removeprefix("signaux/")
+    attendu = len(_NETTOYER.CONTOURS_A_REMPLIR.get(cle, ())) + len(_NETTOYER.TRACES_A_REMPLIR.get(cle, ()))
+    trouve = sum(e.get("id", "").startswith(_NETTOYER.PREFIXE_COMPLEMENT) for e in root.iter())
+    signale = entree.get("complete_hors_cerema", False)
+    ids = {e.get("id") for e in root.iter()}
+    restants = [i for i in _NETTOYER.RECTANGLES_A_RETIRER.get(cle, ()) if i in ids]
+    if restants:
+        erreurs.append(f"Rectangle(s) de fond parasite(s) restant(s) dans {rel} : {restants}")
+        return False
+    if any(nom_local(e.tag) == "text" for e in root.iter()):
+        erreurs.append(f"<text> non converti en tracés dans {rel}")
+        return False
+    a_retirer = _NETTOYER.corrections_signaux.ELEMENTS_A_RETIRER.get(cle, ())
+    if any(i in ids for i in a_retirer):
+        erreurs.append(f"Élément(s) à retirer encore présent(s) dans {rel}")
+        return False
+    if entree.get("corrige_hors_cerema", False) != (cle in _NETTOYER.CLES_CORRIGEES):
+        erreurs.append(f"corrige_hors_cerema incohérent dans {rel}")
+        return False
+    cadre = _NETTOYER.CADRES_A_CORRIGER.get(cle)
+    if cadre is not None and root.attrib.get("viewBox") != cadre:
+        erreurs.append(f"Cadre inattendu dans {rel} : {root.attrib.get('viewBox')!r}, attendu {cadre!r}")
+        return False
+    if trouve != attendu or signale != (attendu > 0):
+        erreurs.append(
+            f"Compléments incohérents dans {rel} : attendu={attendu}, trouvé={trouve}, "
+            f"complete_hors_cerema={signale}"
+        )
+        return False
+    return True
+
+
 def verifier_signaux(catalogue: dict | None, erreurs: list[str]) -> None:
     dossier_signaux = RACINE / "signaux"
     svg_disque = sorted(p.relative_to(RACINE).as_posix() for p in dossier_signaux.rglob("*.svg"))
@@ -172,9 +222,15 @@ def verifier_signaux(catalogue: dict | None, erreurs: list[str]) -> None:
         root = _controler_svg_commun(chemin, e["chemin"], e["sha256"], False, erreurs)
         if root is None:
             continue
-        if _NETTOYER.est_fond_blanc_parasite(root) is not None:
+        declare = e["chemin"].removeprefix("signaux/") in _NETTOYER.RECTANGLES_A_RETIRER
+        if not declare and _NETTOYER.est_fond_blanc_parasite(root) is not None:
             nb_fonds_blancs += 1
             erreurs.append(f"Fond blanc rectangulaire parasite restant dans {e['chemin']}")
+            continue
+        if texte_indente(root):
+            erreurs.append(f"Espaces d'indentation dans un <text> de {e['chemin']}")
+            continue
+        if not controler_complements(root, e, erreurs):
             continue
         nb_ok += 1
 

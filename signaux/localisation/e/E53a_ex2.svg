@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="78.800003mm" height="65.650002mm" viewBox="0 0 7880.0005 6565.0002" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg31">
   <g class="SlideGroup" id="g31" transform="translate(-4819,-7727)">
-    <path fill="#ffffff" stroke="none" d="m 4819,7727 v 6564 h 7879 V 7727 Z" id="path13" />
     <path fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="miter" d="m 9177,9510 h 3502" id="path14" />
     <path fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="miter" d="m 9177,9510 h 3502" id="path15" />
     <path fill="#ffff00" stroke="none" d="m 12681,9511 c 0,-964 -788,-1751 -1752,-1751 -965,0 -1752,787 -1752,1751 z" id="path16" />

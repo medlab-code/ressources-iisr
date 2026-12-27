@@ -1,51 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="92.730003mm" height="149.06999mm" viewBox="0 0 9273.0003 14906.999" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg63">
-  <defs id="defs12">
-    <font id="EmbeddedFont_1" horiz-adv-x="2048" horiz-origin-x="0" horiz-origin-y="0" vert-origin-x="512" vert-origin-y="768" vert-adv-y="1024">
-      <font-face font-family="AvantGarde Md BT embedded" units-per-em="2048" font-weight="normal" font-style="normal" ascent="1879" descent="476" id="font-face2" />
-      <missing-glyph horiz-adv-x="2048" d="M 0,0 L 2047,0 2047,2047 0,2047 0,0 Z" id="missing-glyph2" />
-      <glyph unicode="x" horiz-adv-x="1086" d="M 1124,1120 L 719,575 1145,0 928,0 602,440 276,0 59,0 494,586 96,1120 313,1120 610,721 907,1120 1124,1120 Z" id="glyph2" />
-      <glyph unicode="p" horiz-adv-x="1007" d="M 371,168 L 371,-426 186,-426 186,1120 371,1120 371,950 C 410,1017 459,1066 518,1099 577,1131 647,1147 729,1147 865,1147 976,1093 1061,985 1146,877 1188,735 1188,559 1188,383 1146,241 1061,133 976,25 865,-29 729,-29 647,-29 577,-13 518,20 459,52 410,101 371,168 Z M 997,559 C 997,694 969,801 914,878 858,955 781,993 684,993 587,993 510,955 455,878 399,801 371,694 371,559 371,424 399,318 455,241 510,164 587,125 684,125 781,125 858,164 914,241 969,318 997,424 997,559 Z" id="glyph3" />
-      <glyph unicode="m" horiz-adv-x="1642" d="M 1065,905 C 1111,988 1166,1049 1230,1088 1294,1127 1369,1147 1456,1147 1573,1147 1663,1106 1726,1025 1789,943 1821,827 1821,676 L 1821,0 1636,0 1636,670 C 1636,777 1617,857 1579,909 1541,961 1483,987 1405,987 1310,987 1234,955 1179,892 1124,829 1096,742 1096,633 L 1096,0 911,0 911,670 C 911,778 892,858 854,910 816,961 757,987 678,987 584,987 509,955 454,892 399,828 371,742 371,633 L 371,0 186,0 186,1120 371,1120 371,946 C 413,1015 463,1065 522,1098 581,1131 650,1147 731,1147 812,1147 882,1126 939,1085 996,1044 1038,984 1065,905 Z" id="glyph4" />
-      <glyph unicode="l" horiz-adv-x="212" d="M 193,1556 L 377,1556 377,0 193,0 193,1556 Z" id="glyph5" />
-      <glyph unicode="e" horiz-adv-x="1059" d="M 1151,606 L 1151,516 305,516 C 313,389 351,293 420,227 488,160 583,127 705,127 776,127 844,136 911,153 977,170 1043,196 1108,231 L 1108,57 C 1042,29 974,8 905,-7 836,-22 765,-29 694,-29 515,-29 374,23 270,127 165,231 113,372 113,549 113,732 163,878 262,986 361,1093 494,1147 662,1147 813,1147 932,1099 1020,1002 1107,905 1151,773 1151,606 Z M 967,660 C 966,761 938,841 883,901 828,961 755,991 664,991 561,991 479,962 418,904 356,846 320,764 311,659 L 967,660 Z" id="glyph6" />
-      <glyph unicode="S" horiz-adv-x="1060" d="M 1096,1444 L 1096,1247 C 1019,1284 947,1311 879,1329 811,1347 745,1356 682,1356 572,1356 487,1335 428,1292 368,1249 338,1189 338,1110 338,1044 358,994 398,961 437,927 512,900 623,879 L 745,854 C 896,825 1007,775 1079,703 1150,630 1186,533 1186,412 1186,267 1138,158 1041,83 944,8 801,-29 614,-29 543,-29 468,-21 389,-5 309,11 226,35 141,66 L 141,274 C 223,228 303,193 382,170 461,147 538,135 614,135 729,135 818,158 881,203 944,248 975,313 975,397 975,470 953,528 908,569 863,610 789,641 686,662 L 563,686 C 412,716 303,763 236,827 169,891 135,980 135,1094 135,1226 182,1330 275,1406 368,1482 496,1520 659,1520 729,1520 800,1514 873,1501 946,1488 1020,1469 1096,1444 Z" id="glyph7" />
-      <glyph unicode="R" horiz-adv-x="1165" d="M 909,700 C 952,685 995,654 1036,606 1077,558 1118,492 1159,408 L 1364,0 1147,0 956,383 C 907,483 859,549 813,582 766,615 703,631 623,631 L 403,631 403,0 201,0 201,1493 657,1493 C 828,1493 955,1457 1039,1386 1123,1315 1165,1207 1165,1063 1165,969 1143,891 1100,829 1056,767 992,724 909,700 Z M 403,1327 L 403,797 657,797 C 754,797 828,820 878,865 927,910 952,976 952,1063 952,1150 927,1216 878,1261 828,1305 754,1327 657,1327 L 403,1327 Z" id="glyph8" />
-      <glyph unicode="4" horiz-adv-x="1113" d="M 774,1317 L 264,520 774,520 774,1317 Z M 721,1493 L 975,1493 975,520 1188,520 1188,352 975,352 975,0 774,0 774,352 100,352 100,547 721,1493 Z" id="glyph9" />
-      <glyph unicode="2" horiz-adv-x="980" d="M 393,170 L 1098,170 1098,0 150,0 150,170 C 227,249 331,356 464,490 596,623 679,709 713,748 778,821 823,882 849,933 874,983 887,1032 887,1081 887,1160 859,1225 804,1275 748,1325 675,1350 586,1350 523,1350 456,1339 386,1317 315,1295 240,1262 160,1217 L 160,1421 C 241,1454 317,1478 388,1495 459,1512 523,1520 582,1520 737,1520 860,1481 952,1404 1044,1327 1090,1223 1090,1094 1090,1033 1079,975 1056,920 1033,865 991,800 930,725 913,706 860,650 771,558 682,465 556,336 393,170 Z" id="glyph10" />
-      <glyph unicode="1" horiz-adv-x="900" d="M 254,170 L 584,170 584,1309 225,1237 225,1421 582,1493 784,1493 784,170 1114,170 1114,0 254,0 254,170 Z" id="glyph11" />
-      <glyph unicode=" " horiz-adv-x="635" id="glyph12" />
-    </font>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="49.02mm" height="78.82mm" viewBox="20 24 4902 7882" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg63">
   <g class="SlideGroup" id="g63" transform="translate(-7754,-14793)">
-    <path fill="#ffffff" stroke="none" d="m 7754,14793 v 2310 h 4934 v -2310 z" id="path23" />
-    <path fill="#ffffff" stroke="none" d="m 7754,20414 v 2302 h 4934 v -2302 z" id="path24" />
-    <text class="SVGTextShape" id="text30">
-      <tspan class="TextParagraph" font-family="'AvantGarde Md BT'" font-size="2646px" font-weight="400" id="tspan30">
-        <tspan class="TextPosition" x="8000" y="20049" id="tspan25">
-          <tspan fill="#1b1918" stroke="none" style="white-space:pre" id="tspan24">SR4 </tspan>
-        </tspan>
-        <tspan class="TextPosition" x="8000" y="23127" id="tspan27">
-          <tspan fill="#1b1918" stroke="none" style="white-space:pre" id="tspan26">exem</tspan>
-        </tspan>
-        <tspan class="TextPosition" x="8000" y="26205" id="tspan29">
-          <tspan fill="#1b1918" stroke="none" style="white-space:pre" id="tspan28">ple 1</tspan>
-        </tspan>
-      </tspan>
-    </text>
-    <text class="SVGTextShape" id="text37">
-      <tspan class="TextParagraph" font-family="'AvantGarde Md BT'" font-size="2646px" font-weight="400" id="tspan37">
-        <tspan class="TextPosition" x="7957" y="25664" id="tspan32">
-          <tspan fill="#1b1918" stroke="none" style="white-space:pre" id="tspan31">SR4 </tspan>
-        </tspan>
-        <tspan class="TextPosition" x="7957" y="28742" id="tspan34">
-          <tspan fill="#1b1918" stroke="none" style="white-space:pre" id="tspan33">exemp</tspan>
-        </tspan>
-        <tspan class="TextPosition" x="7957" y="31820" id="tspan36">
-          <tspan fill="#1b1918" stroke="none" style="white-space:pre" id="tspan35">le 2</tspan>
-        </tspan>
-      </tspan>
-    </text>
     <path fill="#ffff00" stroke="none" d="m 7778,20595 v 1938 c 0,107 53,161 160,161 h 4572 c 107,0 161,-54 161,-161 v -1938 c 0,-107 -54,-160 -161,-160 H 7938 c -107,0 -160,53 -160,160 z" id="path37" />
     <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 7778,20595 v 1938 c 0,107 53,161 160,161 h 4572 c 107,0 161,-54 161,-161 v -1938 c 0,-107 -54,-160 -161,-160 H 7938 c -107,0 -160,53 -160,160 z" id="path38" />
     <path fill="#757575" stroke="none" d="m 7854,20622 v 1883 c 0,75 39,113 117,113 h 4509 c 78,0 117,-38 117,-113 v -1883 c 0,-75 -39,-112 -117,-112 H 7971 c -78,0 -117,37 -117,112 z" id="path39" />

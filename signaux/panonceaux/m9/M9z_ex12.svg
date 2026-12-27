@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="140.00999mm" height="40.07mm" viewBox="0 0 14001 4007" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg38">
   <g class="SlideGroup" id="g38" transform="translate(-3526,-9012)">
+    <path fill="#ffffff" stroke="none" d="m 3528,10018 v 1994 c 0,669 334,1004 1003,1004 h 11990 c 669,0 1003,-335 1003,-1004 v -1994 c 0,-669 -334,-1004 -1003,-1004 H 4531 c -669,0 -1003,335 -1003,1004 z" id="complement-blanc-1" />
     <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="m 3528,10018 v 1994 c 0,669 334,1004 1003,1004 h 11990 c 669,0 1003,-335 1003,-1004 v -1994 c 0,-669 -334,-1004 -1003,-1004 H 4531 c -669,0 -1003,335 -1003,1004 z" id="path13" />
     <path fill="#1b1918" stroke="none" d="m 13064,11830 v -1601 h 980 v 304 h -675 v 336 h 498 v 305 h -498 v 351 h 699 v 305 z" id="path14" />
     <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="m 13064,11830 v -1601 h 980 v 304 h -675 v 336 h 498 v 305 h -498 v 351 h 699 v 305 z" id="path15" />

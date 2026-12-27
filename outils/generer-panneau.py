@@ -23,6 +23,7 @@ Exemples :
     /usr/bin/python3 outils/generer-panneau.py eb10 "DIJON" -o EB10_DIJON.svg
     /usr/bin/python3 outils/generer-panneau.py eb20 "DIJON" -o EB20_DIJON.svg
     /usr/bin/python3 outils/generer-panneau.py ab3a-seul -o AB3a-seul.svg
+    /usr/bin/python3 outils/generer-panneau.py j17 -o J17.svg
 """
 
 from __future__ import annotations
@@ -633,6 +634,73 @@ def generer_ab3a_seul() -> tuple[str, tuple[float, float]]:
     return svg, (925.915, 815.4)
 
 
+# Couleurs relevées sur la figure officielle J17 (annexe de l'arrêté du 24/11/1967, p. 47).
+J17_DESSUS = "#d6d5d5"
+J17_FLANC = "#929292"
+J17_FEU = "#ee220c"
+J17_FEU_ARRIERE = "#df8d84"
+
+
+def _feu_j17(cx: float, cy: float, pente: float, couleur: str) -> str:
+    """Feu du plot J17 : carré très arrondi, incliné verticalement pour suivre le flanc."""
+
+    def pt(dx: float, dy: float) -> str:
+        return f"{cx + dx:g},{cy + dy + pente * dx:.2f}"
+
+    d = (
+        f"M {pt(-5.5, -9.5)} L {pt(5.5, -9.5)} "
+        f"C {pt(9, -9.5)} {pt(11.5, -5)} {pt(11.5, 0)} "
+        f"C {pt(11.5, 5)} {pt(9, 9.5)} {pt(5.5, 9.5)} "
+        f"L {pt(-5.5, 9.5)} "
+        f"C {pt(-9, 9.5)} {pt(-11.5, 5)} {pt(-11.5, 0)} "
+        f"C {pt(-11.5, -5)} {pt(-9, -9.5)} {pt(-5.5, -9.5)} Z"
+    )
+    return f'    <path fill="{couleur}" d="{d}" />'
+
+
+def generer_j17() -> tuple[str, tuple[float, float]]:
+    """Balise J17 (plot lumineux) : redessin en vue 3/4 d'après la figure officielle.
+
+    Le Cerema ne fournit pas ce SVG. La vue en perspective n'est pas à l'échelle
+    (hauteur réglementaire de 20 mm au plus) ; la largeur retenue, 150 mm, correspond
+    à un trait T1 de largeur 2u avec u = 7,5 cm (diamètre maximal du plot).
+    """
+    # Coordonnées du dessin : grille 152 × 89 de la figure officielle.
+    larg_dessin, haut_dessin = 152.0, 89.0
+    larg_mm = 150.0
+    haut_mm = larg_mm * haut_dessin / larg_dessin
+    echelle = larg_mm * UNITES_PAR_MM_REEL / larg_dessin
+
+    corps = [
+        f'  <g transform="scale({echelle:.6f})">',
+        # Flanc puis face supérieure.
+        f'    <path fill="{J17_FLANC}" d="M 0,32 L 0,57 A 76,32 0 0 0 152,57 L 152,32 Z" />',
+        f'    <ellipse fill="{J17_DESSUS}" cx="76" cy="32" rx="76" ry="32" />',
+        # Arête arrière du dessous, vue par transparence.
+        f'    <path fill="none" stroke="{J17_FLANC}" stroke-width="0.8" stroke-dasharray="1.8 1.8" '
+        f'd="M 6.5,43.2 A 76,32 0 0 1 145.5,43.2" />',
+        # Feux arrière (par transparence) puis feux avant.
+        _feu_j17(47.8, 15.5, -0.17, J17_FEU_ARRIERE),
+        _feu_j17(77.2, 12.8, 0.0, J17_FEU_ARRIERE),
+        _feu_j17(107.8, 16.0, 0.17, J17_FEU_ARRIERE),
+        _feu_j17(46.3, 73.8, 0.17, J17_FEU),
+        _feu_j17(77.2, 76.2, 0.0, J17_FEU),
+        _feu_j17(108.0, 73.8, -0.17, J17_FEU),
+        "  </g>",
+    ]
+    return assembler_svg(larg_mm, haut_mm, corps), (larg_mm, haut_mm)
+
+
+# Champs de catalogue propres aux signaux redessinés (sans glyphe Typoroute).
+METADONNEES_REDESSINS = {
+    "J17": {
+        "source": "Arrêté du 24/11/1967, annexe, p. 47 ; arrêté IOMS2401910A du 15 mars 2024",
+        "licence": "Etalab-2.0",
+        "note": "Redessin d'après la figure officielle (SVG non fourni par le Cerema) ; vue en perspective, non à l'échelle.",
+    },
+}
+
+
 def ecrire_svg(chemin: Path, contenu: str) -> None:
     chemin.parent.mkdir(parents=True, exist_ok=True)
     chemin.write_text(contenu, encoding="utf-8")
@@ -644,6 +712,7 @@ def produire_lot_defaut(font: TTFont) -> None:
     catalogue_path = RACINE / "donnees" / "catalogue-signaux-generes.json"
 
     taches: list[tuple[str, str, str, str, tuple[str, tuple[float, float]]]] = [
+        ("J17", "balises", "signaux-generes/balises/J17.svg", "j17", generer_j17()),
         ("AB3a-seul", "intersections-priorite", "signaux-generes/intersections-priorite/AB3a-seul.svg", "ab3a-seul", generer_ab3a_seul()),
         ("B14_40", "prescription", "signaux-generes/prescription/B14_40.svg", "b14 40", generer_b14(font, "40")),
         ("B14_60", "prescription", "signaux-generes/prescription/B14_60.svg", "b14 60", generer_b14(font, "60")),
@@ -686,6 +755,7 @@ def produire_lot_defaut(font: TTFont) -> None:
                 "commande_generation": cmd,
                 "taille_octets": len(octets),
                 "sha256": hashlib.sha256(octets).hexdigest(),
+                **METADONNEES_REDESSINS.get(code, {}),
             }
         )
 
@@ -742,7 +812,10 @@ def main() -> int:
     p_ab3a = sub.add_parser("ab3a-seul", help="Triangle AB3a extrait sans son panonceau M9c.")
     p_ab3a.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot-defaut", help="Génère les 17 fichiers du lot par défaut dans signaux-generes/.")
+    p_j17 = sub.add_parser("j17", help="Balise J17 (plot lumineux), redessin.")
+    p_j17.add_argument("-o", "--sortie", type=Path, required=True)
+
+    sub.add_parser("lot-defaut", help="Génère les 18 fichiers du lot par défaut dans signaux-generes/.")
 
     args = parser.parse_args()
     font = TTFont(str(POLICE_L1))
@@ -766,6 +839,8 @@ def main() -> int:
         svg, _ = generer_eb(font, args.commune, True, parser_taille(args.taille))
     elif args.commande == "ab3a-seul":
         svg, _ = generer_ab3a_seul()
+    elif args.commande == "j17":
+        svg, _ = generer_j17()
     else:
         return 2
 

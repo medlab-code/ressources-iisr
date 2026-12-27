@@ -3,8 +3,32 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 17,
+  "nombre_signaux": 18,
   "signaux": [
+    {
+      "code": "J17",
+      "categorie": "balises",
+      "chemin": "signaux-generes/balises/J17.svg",
+      "largeur_mm_svg": 30.0,
+      "hauteur_mm_svg": 17.566,
+      "dimensions_reelles_mm": [
+        150.0,
+        87.8
+      ],
+      "viewbox": "0 0 3000 1756.58",
+      "couleurs": [
+        "#929292",
+        "#d6d5d5",
+        "#df8d84",
+        "#ee220c"
+      ],
+      "commande_generation": "j17",
+      "taille_octets": 1817,
+      "sha256": "6b56f89a0f0532222f765a0a249516277cd86ef8aa99fefd80ff2913311b1aa0",
+      "source": "Arrêté du 24/11/1967, annexe, p. 47 ; arrêté IOMS2401910A du 15 mars 2024",
+      "licence": "Etalab-2.0",
+      "note": "Redessin d'après la figure officielle (SVG non fourni par le Cerema) ; vue en perspective, non à l'échelle."
+    },
     {
       "code": "AB3a-seul",
       "categorie": "intersections-priorite",
