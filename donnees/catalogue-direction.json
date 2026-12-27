@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D51, D52, Da51, Da52, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 79,
+  "nombre_panneaux": 90,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -966,6 +966,462 @@
         [
           1300.0,
           500.0
+        ]
+      ]
+    },
+    {
+      "code": "D44_Pouilly",
+      "famille": "d44",
+      "type_iisr": "D44",
+      "chemin": "direction/d44/D44_Pouilly.svg",
+      "largeur_mm_svg": 760.0,
+      "hauteur_mm_svg": 938.5,
+      "dimensions_reelles_mm": [
+        3800.0,
+        4692.5
+      ],
+      "viewbox": "0 0 76000.0 93850.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "d44 \"POUILLY EN AUXOIS\" --hb 250 --sortie-numero 24 --distance \"1500 m\" --ce CE16 --ce CE17 --ce CE3a --ce CE23 --ce CE25 --ce CE24",
+      "taille_octets": 78729,
+      "sha256": "53d8ab77ee91a6cd88d1f820dfe1273a73e48c519ac931e988dd79c759f83914",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3800.0,
+          900.0
+        ],
+        [
+          3800.0,
+          1200.0
+        ],
+        [
+          1200.0,
+          1200.0
+        ],
+        [
+          1200.0,
+          1200.0
+        ],
+        [
+          1200.0,
+          1200.0
+        ],
+        [
+          1200.0,
+          1200.0
+        ],
+        [
+          1200.0,
+          1200.0
+        ],
+        [
+          1200.0,
+          1200.0
+        ]
+      ]
+    },
+    {
+      "code": "D45_Pouilly",
+      "famille": "d44",
+      "type_iisr": "D45",
+      "chemin": "direction/d44/D45_Pouilly.svg",
+      "largeur_mm_svg": 760.0,
+      "hauteur_mm_svg": 728.4,
+      "dimensions_reelles_mm": [
+        3800.0,
+        3642.0
+      ],
+      "viewbox": "0 0 76000.0 72840.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffffff"
+      ],
+      "commande_generation": "d45 \"POUILLY EN AUXOIS\" --hb 250 --cartouche \"A 6\" --distance \"20 km\" --ce CE16 --ce CE17 --ce CE3a",
+      "taille_octets": 71751,
+      "sha256": "6752b58e3c1ce3d1f05f4287c5e0d846bc0d0ee13314c249ad366d0c9ad4e3d0",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3800.0,
+          1200.0
+        ],
+        [
+          3800.0,
+          600.0
+        ],
+        [
+          1200.0,
+          1200.0
+        ],
+        [
+          1200.0,
+          1200.0
+        ],
+        [
+          1200.0,
+          1200.0
+        ]
+      ]
+    },
+    {
+      "code": "D46a_Gevrey",
+      "famille": "d44",
+      "type_iisr": "D46a",
+      "chemin": "direction/d44/D46a_Gevrey.svg",
+      "largeur_mm_svg": 880.0,
+      "hauteur_mm_svg": 407.28,
+      "dimensions_reelles_mm": [
+        4400.0,
+        2036.4
+      ],
+      "viewbox": "0 0 88000.0 40728.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d46a \"aire de\\nGevrey Chambertin\" --hb 250 --distance \"2000 m\"",
+      "taille_octets": 71380,
+      "sha256": "5dae44b57f053b7329b78157f836a333373ab7d81a149a8d7672c460a28fedd3",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          4400.0,
+          1200.0
+        ],
+        [
+          4400.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D46b_Val_Suzon",
+      "famille": "d44",
+      "type_iisr": "D46b",
+      "chemin": "direction/d44/D46b_Val_Suzon.svg",
+      "largeur_mm_svg": 160.0,
+      "hauteur_mm_svg": 135.4,
+      "dimensions_reelles_mm": [
+        800.0,
+        677.0
+      ],
+      "viewbox": "0 0 16000.0 13540.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d46b \"aire du\\nVal Suzon\" --hb 100 --distance \"1500 m\"",
+      "taille_octets": 39548,
+      "sha256": "a9db4e9a11df0eca776a88e0e6871acbb0770a41e7d6aed0c12cdceee8742940",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          800.0,
+          400.0
+        ],
+        [
+          800.0,
+          250.0
+        ]
+      ]
+    },
+    {
+      "code": "D47a_flux_libre",
+      "famille": "d44",
+      "type_iisr": "D47a",
+      "chemin": "direction/d44/D47a_flux_libre.svg",
+      "largeur_mm_svg": 740.0,
+      "hauteur_mm_svg": 407.28,
+      "dimensions_reelles_mm": [
+        3700.0,
+        2036.4
+      ],
+      "viewbox": "0 0 74000.0 40728.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d47a --hb 250 --mode \"en flux libre\" --distance \"2500 m\"",
+      "taille_octets": 80685,
+      "sha256": "dd7e97025a9434015c3a4b431bec86ac48526169fd4fa9caa574acabc14c6964",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3700.0,
+          1200.0
+        ],
+        [
+          3700.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D47b_Dijon",
+      "famille": "d44",
+      "type_iisr": "D47b",
+      "chemin": "direction/d44/D47b_Dijon.svg",
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 407.28,
+      "dimensions_reelles_mm": [
+        3500.0,
+        2036.4
+      ],
+      "viewbox": "0 0 70000.0 40728.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d47b --hb 250 --nom \"de Dijon sud\" --distance \"2000 m\"",
+      "taille_octets": 88169,
+      "sha256": "491cc53b9b532e7a4f543fa25bc0429492f0f15265c4f02bfed871c8b6ed2a68",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3500.0,
+          1200.0
+        ],
+        [
+          3500.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D47c",
+      "famille": "d44",
+      "type_iisr": "D47c",
+      "chemin": "direction/d44/D47c.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 317.28,
+      "dimensions_reelles_mm": [
+        1900.0,
+        1586.4
+      ],
+      "viewbox": "0 0 38000.0 31728.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d47c --hb 250 --distance \"1000 m\"",
+      "taille_octets": 37553,
+      "sha256": "ae75d6f18e6b44596995e8f5899e780a0602b02a74d217d32c7bd5123fcb85bf",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          750.0
+        ],
+        [
+          1900.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D47d",
+      "famille": "d44",
+      "type_iisr": "D47d",
+      "chemin": "direction/d44/D47d.svg",
+      "largeur_mm_svg": 740.0,
+      "hauteur_mm_svg": 340.0,
+      "dimensions_reelles_mm": [
+        3700.0,
+        1700.0
+      ],
+      "viewbox": "0 0 74000.0 34000.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d47d --hb 250",
+      "taille_octets": 79727,
+      "sha256": "7c79fe150d30efadb5738f4abbc836cdf75036edd71705ead81b8703dff0b8ca",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3700.0,
+          1700.0
+        ]
+      ]
+    },
+    {
+      "code": "D48a",
+      "famille": "d48",
+      "type_iisr": "D48a",
+      "chemin": "direction/d48/D48a.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 540.0,
+      "dimensions_reelles_mm": [
+        3900.0,
+        2700.0
+      ],
+      "viewbox": "0 0 78000.0 54000.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "d48a --hb 250 --ligne \"2 km|1|2\" --ligne \"30 km|1|2\"",
+      "taille_octets": 19573,
+      "sha256": "b570f1aca49ce7bf37a49687070d1cd3dad268e86be30f446ed6f7fe0e38201e",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          2700.0
+        ]
+      ]
+    },
+    {
+      "code": "D48b_A6",
+      "famille": "d48",
+      "type_iisr": "D48b",
+      "chemin": "direction/d48/D48b_A6.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 720.0,
+      "dimensions_reelles_mm": [
+        3900.0,
+        3600.0
+      ],
+      "viewbox": "0 0 78000.0 72000.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffffff"
+      ],
+      "commande_generation": "d48b --hb 250 --ligne \"2 km|1|2\" --ligne \"30 km|1|2|A 6\" --ligne \"33 km|1|2|A 31\"",
+      "taille_octets": 41504,
+      "sha256": "c6f1ce66d5ca0282e6c815b4e807cd098fe54e3a998e34239470dfa84b0ccf0e",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          3600.0
+        ]
+      ]
+    },
+    {
+      "code": "D48c_A31",
+      "famille": "d48",
+      "type_iisr": "D48c",
+      "chemin": "direction/d48/D48c_A31.svg",
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 380.0,
+      "dimensions_reelles_mm": [
+        3900.0,
+        1900.0
+      ],
+      "viewbox": "0 0 78000.0 38000.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffffff"
+      ],
+      "commande_generation": "d48c --hb 250 --ligne \"49 km|1|2|A 31\"",
+      "taille_octets": 14222,
+      "sha256": "36fc52bc669b2c25040a7b852684e25e7baaaeaae63390aa4189357cc29354a3",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          1900.0
         ]
       ]
     },

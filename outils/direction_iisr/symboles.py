@@ -33,8 +33,9 @@ _CACHE_SYMBOLES: dict[str, tuple[float, float, str, list[str]]] = {}
 def lire_symbole(chemin: Path) -> tuple[float, float, str, list[str]]:
     """Lit (largeur, hauteur, translation du groupe, balises <path>) d'un symbole SVG du dépôt."""
     racine = ET.parse(chemin).getroot()
-    _, _, larg, haut = (float(v) for v in racine.attrib["viewBox"].split())
-    translations: list[str] = []
+    xmin, ymin, larg, haut = (float(v) for v in racine.attrib["viewBox"].split())
+    # Une origine de `viewBox` non nulle (CE29) est ramenée en (0, 0).
+    translations: list[str] = [f"translate({-xmin:g},{-ymin:g})"] if xmin or ymin else []
     traces: list[str] = []
     for elem in list(racine.iter())[1:]:
         balise = elem.tag.rsplit("}", 1)[-1]
@@ -51,6 +52,20 @@ def lire_symbole(chemin: Path) -> tuple[float, float, str, list[str]]:
         else:
             raise ValueError(f"Élément <{balise}> non pris en charge dans {chemin.name}.")
     return larg, haut, " ".join(translations), traces
+
+
+def charger_fichier(chemin: str) -> tuple[float, float, str, list[str]]:
+    """Fichier SVG de `signaux/` désigné par son chemin relatif, avec cache."""
+    if chemin not in _CACHE_SYMBOLES:
+        _CACHE_SYMBOLES[chemin] = lire_symbole(DOSSIER_SIGNAUX / chemin)
+    return _CACHE_SYMBOLES[chemin]
+
+
+def dessiner_fichier(chemin: str, x: float, y: float, largeur_u: float) -> list[str]:
+    """Dessine un fichier de `signaux/` de largeur `largeur_u` dont le coin haut-gauche est en (x, y)."""
+    larg, _, translation, chemins = charger_fichier(chemin)
+    transformation = f"translate({x:.1f},{y:.1f}) scale({largeur_u / larg:.6f}) {translation}"
+    return [f'  <g transform="{transformation}" stroke-width="28.222">', *chemins, "  </g>"]
 
 
 def charger_symbole(code: str) -> tuple[float, float, str, list[str]]:

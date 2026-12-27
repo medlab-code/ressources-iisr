@@ -11,6 +11,9 @@ Familles prises en charge :
 - Panneaux de signalisation avancée d'aire `D32a` (route) et `D32b` (autoroute)
 - Panneaux d'affectation de voie `Da31a` à `Da31f`, `Da32a` (aire sur route) et `Da32b` (aire sur autoroute)
 - Panneaux de présignalisation `D41a` à `D41c` et de présignalisation d'affectation de voie `Da41a` à `Da41f`
+- Signalisation d'un village étape `D44` et `D45`, présignalisation d'aire annexe `D46a` et `D46b`, péage
+  `D47a` à `D47d`, avec panneaux `CE` insérés
+- Présignalisation des aires de service `D48a` à `D48c` (logotypes en carrés blancs, à remplir)
 - Panneaux d'avertissement `D51c`, `D51cr`, `D51d`, `D51dr`, `D52a` à `D52c`, et avec affectation de voies
   `Da51b`, `Da51br`, `Da52a`, `Da52b`
 - Panneaux de présignalisation courante `D43` (registres superposés et flèches normalisées)
@@ -59,6 +62,14 @@ Exemples :
         --registre "vert:LANGRES" --registre "blanc:NORGES LA VILLE" -o D41b.svg
     /usr/bin/python3 outils/generer-direction.py da41c --cartouche "A 31" --distance "500 m" \\
         --registre "bleu:NANCY\\nDIJON" --fleches 2 -o Da41c.svg
+    /usr/bin/python3 outils/generer-direction.py d44 "POUILLY EN AUXOIS" --sortie-numero 24 --distance "1500 m" \\
+        --ce CE16 --ce CE17 --ce CE3a -o D44.svg
+    /usr/bin/python3 outils/generer-direction.py d45 "POUILLY EN AUXOIS" --cartouche "A 6" --distance "20 km" \\
+        --ce CE16 --ce CE17 --ce CE3a -o D45.svg
+    /usr/bin/python3 outils/generer-direction.py d46a "aire de\\nGevrey Chambertin" --distance "2000 m" -o D46a.svg
+    /usr/bin/python3 outils/generer-direction.py d47a --mode "en flux libre" --distance "2500 m" -o D47a.svg
+    /usr/bin/python3 outils/generer-direction.py d48b --ligne "2 km|1|2" --ligne "30 km|1|2|A 6" \\
+        --ligne "33 km|1|2|A 31" -o D48b.svg
     /usr/bin/python3 outils/generer-direction.py d51dr --sortie-numero 2 --sortie-numero 1 --distance "2000 m" \\
         --aire "aire de\\nGevrey Chambertin" --aire-sortie 2 -o D51dr.svg
     /usr/bin/python3 outils/generer-direction.py d52b --distance "2000 m" \\

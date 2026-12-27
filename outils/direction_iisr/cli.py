@@ -15,6 +15,16 @@ from .d32 import TYPES_D32, generer_d32
 from .d41 import TYPES_D41, generer_d41
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
+from .d44 import (
+    OUVRAGES_D47A,
+    TYPES_D46,
+    TYPES_D47,
+    generer_d44,
+    generer_d45,
+    generer_d46,
+    generer_d47,
+)
+from .d48 import TYPES_D48, LigneD48, generer_d48
 from .d50 import TYPES_D51, TYPES_D52, DirectionD52, generer_d51, generer_d52
 from .d60 import TYPES_D60, RegistreD60, generer_d60
 from .da30 import TYPES_DA31, TYPES_DA32, TYPES_DA41, generer_da31, generer_da32, generer_da41
@@ -65,6 +75,14 @@ def _parser_branches_cli(specs: list[str]) -> list[BrancheD42]:
         br = par_angle.setdefault(angle, BrancheD42(angle_deg=angle))
         br.blocs.append(BlocD42(fond=fond, lignes=lignes))
     return sorted(par_angle.values(), key=lambda b: b.angle_deg)
+
+
+def _parser_ligne_d48_cli(spec: str) -> LigneD48:
+    champs = [c.strip() for c in spec.split("|")]
+    if len(champs) not in (3, 4) or not champs[1].isdigit() or not champs[2].isdigit():
+        raise ValueError(f"Ligne D48 invalide {spec!r} (attendu : « 2 km|1|2 » ou « 30 km|1|2|A 6 »).")
+    route = champs[3] if len(champs) == 4 and champs[3] else None
+    return LigneD48(champs[0], int(champs[1]), int(champs[2]), route)
 
 
 def main() -> int:
@@ -220,6 +238,50 @@ def main() -> int:
         p_d52.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d52.add_argument("-o", "--sortie", type=Path, required=True)
 
+    p_d44 = sub.add_parser("d44", help="Signalisation avancée d'un village étape D44.")
+    p_d44.add_argument("nom", help="Nom du village étape.")
+    p_d44.add_argument("--sortie-numero", help="Numéro de la sortie (« 19 », « 40b »).")
+    p_d45 = sub.add_parser("d45", help="Présignalisation d'un village étape D45.")
+    p_d45.add_argument("nom", help="Nom du village étape.")
+    p_d45.add_argument("--cartouche", action="append", required=True, help="Autoroute (« A 6 ») ; E41 en plus admis.")
+    for p_village in (p_d44, p_d45):
+        p_village.add_argument("--distance", required=True, help="Distance (« 1500 m », « 20 km »).")
+        p_village.add_argument("--ce", action="append", required=True, help="Panneau CE (« CE16 »), répétable.")
+        p_village.add_argument("--hb", type=float, default=250.0)
+    for type_d46, regles in TYPES_D46.items():
+        p_d46 = sub.add_parser(type_d46.lower(), help=f"Présignalisation d'une aire annexe {type_d46}.")
+        p_d46.set_defaults(type_d46=type_d46)
+        p_d46.add_argument("texte", help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
+        p_d46.add_argument("--distance", required=True, help="Distance (« 2000 m »).")
+        p_d46.add_argument("--ce", action="append", default=[], help="Panneau CE (« CE16 »), répétable.")
+        p_d46.add_argument("--hb", type=float, default=regles["hb"])
+    for type_d47, regles in TYPES_D47.items():
+        p_d47 = sub.add_parser(type_d47.lower(), help=f"Signalisation du péage {type_d47}.")
+        p_d47.set_defaults(type_d47=type_d47)
+        if type_d47 == "D47a":
+            p_d47.add_argument("--ouvrage", choices=OUVRAGES_D47A, default="section")
+            p_d47.add_argument("--mode", help="Mode de péage, en deuxième ligne (« en flux libre »).")
+        if type_d47 == "D47b":
+            p_d47.add_argument("--nom", help="Nom de la gare, en deuxième ligne (« de Lussat »).")
+        if type_d47 != "D47d":
+            p_d47.add_argument("--distance", required=True, help="Distance (« 2000 m »).")
+        p_d47.add_argument(
+            "--fond", choices=("bleu", "blanc"), default="bleu", help="Blanc : hors voiries à statut autoroutier."
+        )
+        p_d47.add_argument("--hb", type=float, default=regles["hb"])
+    for type_d48, regles in TYPES_D48.items():
+        p_d48 = sub.add_parser(type_d48.lower(), help=f"Présignalisation des aires de service {type_d48}.")
+        p_d48.set_defaults(type_d48=type_d48)
+        p_d48.add_argument(
+            "--ligne", action="append", required=True,
+            help="« distance|logos carburant|logos restauration|route » (« 30 km|1|2|A 6 »), répétable.",
+        )  # fmt: skip
+        p_d48.add_argument("--hb", type=float, default=regles["hb"])
+    for nom in ("d44", "d45", *(t.lower() for t in (*TYPES_D46, *TYPES_D47, *TYPES_D48))):
+        p_lot = sub.choices[nom]
+        p_lot.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_lot.add_argument("-o", "--sortie", type=Path, required=True)
+
     for type_e30, aide in (("E31", "Localisation d'un lieu traversé E31."), ("E32", "Localisation d'un cours d'eau E32.")):
         p_e30 = sub.add_parser(type_e30.lower(), help=aide)
         p_e30.set_defaults(type_e30=type_e30)
@@ -275,7 +337,7 @@ def main() -> int:
         p_eb.add_argument("--hb", type=float, default=100.0)
         p_eb.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 79 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 90 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -363,6 +425,24 @@ def main() -> int:
             args.cote,
             args.ajuste,
         )
+    elif args.commande == "d44":
+        svg, _ = generer_d44(args.nom, args.distance, args.ce, args.sortie_numero, args.hb, args.ajuste)
+    elif args.commande == "d45":
+        svg, _ = generer_d45(args.nom, args.cartouche, args.distance, args.ce, args.hb, args.ajuste)
+    elif hasattr(args, "type_d46"):
+        svg, _ = generer_d46(args.type_d46, args.texte, args.distance, args.ce, args.hb, args.ajuste)
+    elif hasattr(args, "type_d47"):
+        svg, _ = generer_d47(
+            args.type_d47,
+            getattr(args, "distance", None),
+            args.fond,
+            getattr(args, "ouvrage", "section"),
+            getattr(args, "mode", None) or getattr(args, "nom", None),
+            args.hb,
+            args.ajuste,
+        )
+    elif hasattr(args, "type_d48"):
+        svg, _ = generer_d48(args.type_d48, [_parser_ligne_d48_cli(s) for s in args.ligne], args.hb, args.ajuste)
     elif hasattr(args, "type_eb"):
         svg, _ = generer_eb(args.type_eb, args.nom, args.hb, args.cartouche, args.commune, args.abrege, args.ajuste)
     elif hasattr(args, "type_e34"):

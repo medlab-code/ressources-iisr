@@ -18,6 +18,8 @@ from .d32 import generer_d32
 from .d41 import generer_d41
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
+from .d44 import generer_d44, generer_d45, generer_d46, generer_d47
+from .d48 import LigneD48, generer_d48
 from .d50 import DirectionD52, generer_d51, generer_d52
 from .d60 import RegistreD60, generer_d60
 from .da30 import generer_da31, generer_da32, generer_da41
@@ -29,7 +31,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 79 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 90 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -320,6 +322,53 @@ def produire_lot_defaut() -> None:
         svg_meta = generer_d52(type_d52, principale, branche, distance, numero, 250.0)
         taches.append((code, "d50", f"direction/d50/{code}.svg", cmd, svg_meta))
 
+    # Village étape D44 et D45 (2), aires D46 (2) et péage D47 (4)
+    services = ["CE16", "CE17", "CE3a", "CE23", "CE25", "CE24"]
+    cmd_ce = [f" --ce {c}" for c in services]
+    taches.append((
+        "D44_Pouilly", "d44", "direction/d44/D44_Pouilly.svg",
+        'd44 "POUILLY EN AUXOIS" --hb 250 --sortie-numero 24 --distance "1500 m"' + "".join(cmd_ce),
+        generer_d44("POUILLY EN AUXOIS", "1500 m", services, "24", 250.0),
+    ))  # fmt: skip
+    taches.append((
+        "D45_Pouilly", "d44", "direction/d44/D45_Pouilly.svg",
+        'd45 "POUILLY EN AUXOIS" --hb 250 --cartouche "A 6" --distance "20 km"' + "".join(cmd_ce[:3]),
+        generer_d45("POUILLY EN AUXOIS", ["A 6"], "20 km", services[:3], 250.0),
+    ))  # fmt: skip
+    for code, type_d46, texte, distance, hb in (
+        ("D46a_Gevrey", "D46a", "aire de\nGevrey Chambertin", "2000 m", 250.0),
+        ("D46b_Val_Suzon", "D46b", "aire du\nVal Suzon", "1500 m", 100.0),
+    ):
+        cmd = f'{type_d46.lower()} "' + texte.replace("\n", "\\n") + f'" --hb {hb:g} --distance "{distance}"'
+        svg_meta = generer_d46(type_d46, texte, distance, hb_mm=hb)
+        taches.append((code, "d44", f"direction/d44/{code}.svg", cmd, svg_meta))
+    exemples_d47: list[tuple[str, str, str | None, str | None, str]] = [
+        ("D47a_flux_libre", "D47a", "2500 m", "en flux libre", "mode"),
+        ("D47b_Dijon", "D47b", "2000 m", "de Dijon sud", "nom"),
+        ("D47c", "D47c", "1000 m", None, ""),
+        ("D47d", "D47d", None, None, ""),
+    ]
+    for code, type_d47, distance, complement, option in exemples_d47:
+        cmd = f"{type_d47.lower()} --hb 250" + (f' --{option} "{complement}"' if complement else "")
+        cmd += f' --distance "{distance}"' if distance else ""
+        svg_meta = generer_d47(type_d47, distance, complement=complement, hb_mm=250.0)
+        taches.append((code, "d44", f"direction/d44/{code}.svg", cmd, svg_meta))
+
+    # Aires de service D48a à D48c (3)
+    exemples_d48: list[tuple[str, str, list[LigneD48]]] = [
+        ("D48a", "D48a", [LigneD48("2 km", 1, 2), LigneD48("30 km", 1, 2)]),
+        ("D48b_A6", "D48b",
+         [LigneD48("2 km", 1, 2), LigneD48("30 km", 1, 2, "A 6"), LigneD48("33 km", 1, 2, "A 31")]),
+        ("D48c_A31", "D48c", [LigneD48("49 km", 1, 2, "A 31")]),
+    ]  # fmt: skip
+    for code, type_d48, lignes in exemples_d48:
+        cmd = f"{type_d48.lower()} --hb 250" + "".join(
+            f' --ligne "{l.distance}|{l.carburant}|{l.restauration}' + (f"|{l.route}" if l.route else "") + '"'
+            for l in lignes
+        )
+        svg_meta = generer_d48(type_d48, lignes, 250.0)
+        taches.append((code, "d48", f"direction/d48/{code}.svg", cmd, svg_meta))
+
     # Panneaux de localisation E31 / E32 (6)
     exemples_e30: list[tuple[str, str, list[str], str | None]] = [
         ("E31_combe_Lavaux", "E31", ["combe Lavaux"], None),
@@ -411,7 +460,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D51, D52, Da51, Da52, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",

@@ -22,7 +22,7 @@ from .cartouches import construire_cartouche_elements, detecter_type_cartouche, 
 from .constantes import BLANC, BLEU, ORDRE_COULEURS, STYLES_FOND, UNITES_PAR_MM_REEL
 from .d31 import controler_cartouches, registre_italique
 from .d32 import registre_aire
-from .d41 import dessiner_distance, mesurer_distance
+from .d41 import dessiner_registre_distance, mesurer_registre_distance
 from .d42 import BlocD42, dessiner_pile_blocs_d42, mesurer_pile_blocs_d42
 from .d60 import RegistreD60, controler_registres, dessiner_cadre, dessiner_registre, mesurer_registre
 from .dimensions import dimensions_panneaux, hc_pour_fond, normaliser_panneaux
@@ -282,11 +282,7 @@ def _composer(
     h_int = max(dernier.y + dernier.h + 0.5 * hc_u, dernier.y + dernier.t + sous_t * hc_u)
 
     schema = {"w_min": w_schema, "h_reg": 2.0 * ep + h_int, "ajout": 0.0, "hc_mm": hc_mm}
-    mesure_dist = mesurer_distance(type_iisr, distance, fond, hc_mm)
-    polices.update(mesure_dist["polices"])
-    registre_distance = {
-        "w_min": 2.0 * ep + hc_u + mesure_dist["w"], "h_reg": 2.0 * ep + 2.0 * hc_u, "ajout": 0.0, "hc_mm": hc_mm,
-    }  # fmt: skip
+    registre_distance = mesurer_registre_distance(type_iisr, distance, fond, hc_mm, ep, polices)
     infos = [schema]
     if denomination is not None:
         reg = registre_italique(type_iisr, "blanc", denomination, REFERENCE)
@@ -332,9 +328,7 @@ def _composer(
             for bloc, x in places:
                 balises.extend(bloc.dessiner(w_total - x - bloc.w if gauche else x, y0 + bloc.y))
         elif info is registre_distance:
-            balises.extend(dessiner_cadre(fond, y_cur, w_total, info["h_reg"], ep, r_ext))
-            base = y_cur + (info["h_reg"] + mesure_dist["h"]) / 2.0
-            balises.append(dessiner_distance(mesure_dist, fond, (w_total - mesure_dist["w"]) / 2.0, base))
+            balises.extend(dessiner_registre_distance(info, y_cur, w_total, ep, r_ext))
         else:
             balises.extend(dessiner_registre(info, y_cur, w_total, ep, r_ext, centre=True))
         y_cur += info["h_reg"]

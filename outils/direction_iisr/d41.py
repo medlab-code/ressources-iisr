@@ -18,7 +18,7 @@ from .cartouches import construire_cartouche_elements, ordonner_cartouches
 from .constantes import STYLES_FOND, UNITES_PAR_MM_REEL
 from .d31 import ENCARTS_D31, TYPES_D31, assembler_registres, controler_cartouches, ordonner_registres
 from .d60 import RegistreD60, controler_registres, dessiner_cadre
-from .dimensions import hc_pour_fond
+from .dimensions import gamme_inferieure, hc_pour_fond
 from .sortie import dessiner_sortie, mesurer_sortie
 from .texte import vectoriser_ligne
 
@@ -31,31 +31,76 @@ REFERENCE = "arrêté du 24/11/1967, art. 5-3 § D ; IISR-5, art. 83-4, annexe 1
 DISTANCE_RE = re.compile(r"([0-9]+(?:[.,][0-9]+)?) ?(m|km)")
 
 
-def mesurer_distance(type_iisr: str, distance: str, fond: str, hc_mm: float) -> dict:
-    """Contrôle et mesure une distance (« 1000 m », « 1,5 km »), composée en italique à la hauteur `hc_mm`."""
+def mesurer_distance(
+    type_iisr: str, distance: str, fond: str, hc_mm: float, unite_reduite: bool = False
+) -> dict:
+    """Contrôle et mesure une distance (« 1000 m », « 1,5 km »), composée en italique à la hauteur `hc_mm`.
+
+    `unite_reduite` : l'unité est composée à la gamme inférieure, sur la même ligne de base, à 0,35 Hc du nombre.
+    """
     m = DISTANCE_RE.fullmatch(distance.strip())
     if not m:
         raise ValueError(f"{type_iisr} : distance invalide {distance!r} (attendu : « 1000 m », « 2 km » ou « 1,5 km »).")
     police = STYLES_FOND[fond]["police_italique"]
     h_cap_u = hc_mm * UNITES_PAR_MM_REEL
-    texte = f"{m.group(1).replace('.', ',')} {m.group(2)}"
+    nombre = m.group(1).replace(".", ",")
+    texte = nombre if unite_reduite else f"{nombre} {m.group(2)}"
     d, (xmin, _, xmax, _), _ = vectoriser_ligne(police, texte, h_cap_u)
-    return {"d": d, "xmin": xmin, "w": xmax - xmin, "h": h_cap_u, "hc_mm": hc_mm, "polices": {police}}
+    mesure = {"d": d, "xmin": xmin, "w": xmax - xmin, "h": h_cap_u, "hc_mm": hc_mm, "polices": {police}}
+    if unite_reduite:
+        h_unite_u = gamme_inferieure(hc_mm) * UNITES_PAR_MM_REEL
+        d_u, (umin, _, umax, _), _ = vectoriser_ligne(police, m.group(2), h_unite_u)
+        decalage = mesure["w"] + 0.35 * h_cap_u
+        mesure["unite"] = (d_u, umin, decalage)
+        mesure["w"] = decalage + umax - umin
+    return mesure
 
 
 def dessiner_distance(mesure: dict, fond: str, x: float, base: float) -> str:
     """Dessine la distance mesurée : bord gauche en `x`, ligne de base en `base`."""
-    return (
-        f'  <path fill="{STYLES_FOND[fond]["texte"]}" stroke="none" '
-        f'transform="translate({x - mesure["xmin"]:.1f},{base:.1f})" d="{mesure["d"]}" />'
+    morceaux = [(mesure["d"], x - mesure["xmin"])]
+    if "unite" in mesure:
+        d, umin, decalage = mesure["unite"]
+        morceaux.append((d, x + decalage - umin))
+    return "\n".join(
+        f'  <path fill="{STYLES_FOND[fond]["texte"]}" stroke="none" transform="translate({tx:.1f},{base:.1f})" d="{d}" />'
+        for d, tx in morceaux
     )
 
 
-def _mesurer_tete(
-    type_iisr: str, hb_mm: float, distance: str | None, sortie: str | None, encarts: list[str], ep: float,
+def mesurer_registre_distance(
+    type_iisr: str,
+    distance: str,
+    fond: str,
+    hc_mm: float,
+    ep: float,
     polices: set[str],
+    unite_reduite: bool = False,
 ) -> dict:
-    fond = TYPES_D41[type_iisr]["tete"]
+    """Mesure un registre qui ne porte qu'une distance centrée (hauteur intérieure de 2,0 Hc)."""
+    mesure = mesurer_distance(type_iisr, distance, fond, hc_mm, unite_reduite)
+    polices.update(mesure["polices"])
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    return {
+        "fond": fond, "distance": mesure, "w_min": 2.0 * ep + hc_u + mesure["w"],
+        "h_reg": 2.0 * ep + 2.0 * hc_u, "ajout": 0.0, "hc_mm": hc_mm,
+    }  # fmt: skip
+
+
+def dessiner_registre_distance(info: dict, y: float, w: float, ep: float, r_ext: float) -> list[str]:
+    """Dessine le registre de distance dont le bord haut est à l'ordonnée `y`."""
+    fond, mesure = info["fond"], info["distance"]
+    balises = dessiner_cadre(fond, y, w, info["h_reg"], ep, r_ext)
+    base = y + (info["h_reg"] + mesure["h"]) / 2.0
+    balises.append(dessiner_distance(mesure, fond, (w - mesure["w"]) / 2.0, base))
+    return balises
+
+
+def mesurer_tete_d41(
+    type_iisr: str, fond: str, hb_mm: float, distance: str | None, sortie: str | None, encarts: list[str],
+    ep: float, polices: set[str], unite_reduite: bool = False,
+) -> dict:
+    """Mesure le registre de tête d'un D41 (aussi registre supérieur du D44)."""
     hc_mm = hc_pour_fond(hb_mm, fond)
     hc_u = hc_mm * UNITES_PAR_MM_REEL
     h_contenu = 2.0 * hc_u
@@ -74,7 +119,7 @@ def _mesurer_tete(
     w_elements = sum(e["w"] for e in elements) + 0.5 * hb_mm * UNITES_PAR_MM_REEL * max(len(elements) - 1, 0)
     mesure_dist = None
     if distance is not None:
-        mesure_dist = mesurer_distance(type_iisr, distance, fond, hc_mm)
+        mesure_dist = mesurer_distance(type_iisr, distance, fond, hc_mm, unite_reduite)
         polices.update(mesure_dist["polices"])
     # Bords de 0,5 Hc et au moins 1,0 Hc entre les éléments de gauche et la distance.
     w_min = 2.0 * ep + hc_u + w_elements + (mesure_dist["w"] if mesure_dist else 0.0)
@@ -86,7 +131,10 @@ def _mesurer_tete(
     }  # fmt: skip
 
 
-def _dessiner_tete(info: dict, hb_mm: float, y: float, w: float, ep: float, r_ext: float, gauche: bool) -> list[str]:
+def dessiner_tete_d41(
+    info: dict, hb_mm: float, y: float, w: float, ep: float, r_ext: float, gauche: bool
+) -> list[str]:
+    """Dessine le registre de tête mesuré par `mesurer_tete_d41`."""
     fond, hc_u = info["fond"], info["hc_u"]
     balises = dessiner_cadre(fond, y, w, info["h_reg"], ep, r_ext)
     centre = y + info["h_reg"] / 2.0
@@ -146,8 +194,10 @@ def generer_d41(
         hb_mm,
         regles["tete"],
         mentions,
-        lambda ep, polices: _mesurer_tete(type_iisr, hb_mm, distance, sortie, encarts, ep, polices),
-        lambda info, y, w, ep, r_ext: _dessiner_tete(info, hb_mm, y, w, ep, r_ext, cote == "gauche"),
+        lambda ep, polices: mesurer_tete_d41(
+            type_iisr, regles["tete"], hb_mm, distance, sortie, encarts, ep, polices
+        ),
+        lambda info, y, w, ep, r_ext: dessiner_tete_d41(info, hb_mm, y, w, ep, r_ext, cote == "gauche"),
         [],
         ajuste,
     )

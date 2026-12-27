@@ -344,6 +344,36 @@
     "non_pris_en_charge": "Registre bleu « aire de … » (IISR-5, art. 84-2) : place non précisée quand le registre inférieur porte les flèches.",
     "sortie_a_gauche": "Disposition en miroir avec SE2c, sans modèle officiel."
   },
+  "panneaux_d44": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 ; IISR-5 art. 77, 84-2, 84-3, 84-6 et annexe 11, p. 99 ; IISR-1 art. 5-3 (côtés des CE)",
+    "panneaux": {
+      "D44": "Signalisation avancée d'un village étape ; fond blanc, Hb 250 mm.",
+      "D45": "Présignalisation d'un village étape ; fond blanc, Hb 250 mm.",
+      "D46a": "Présignalisation d'une aire annexe sur autoroute ; fond bleu, Hb 250 mm.",
+      "D46b": "Présignalisation d'une aire annexe sur route à chaussées séparées ; fond blanc, Hb 100 mm.",
+      "D47a": "Présignalisation d'une section, d'un pont, d'un tunnel ou d'une route à péage ; Hb 250 mm.",
+      "D47b": "Présignalisation d'une gare de péage ; Hb 250 mm.",
+      "D47c": "Présignalisation du paiement du péage ; Hb 250 mm.",
+      "D47d": "Fin d'une section à péage en flux libre ; Hb 250 mm."
+    },
+    "registres": "D44 : tête du D41a, puis village. D45 : cartouche, village, distance en km. D46 : aire, distance. D47 : texte, distance (aucune sur D47d). Village : nom en capitales, puis ID28 et « village étape ».",
+    "fonds": "D47 : bleu sur les voiries à statut autoroutier, blanc ailleurs.",
+    "distances": "Unité composée à la gamme inférieure, à 0,35 Hc du nombre.",
+    "cartouches": "Posé sur le D45 seulement : E42 obligatoire, E41 en plus admis ; composé à la gamme supérieure à Hc.",
+    "panneaux_ce": "D44 : 3 ou 6 ; D45 : 3 ; D46 : de 0 à 8, quatre par rangée au plus. CE15 (carburant) exclu des D44 et D45. Côté pris dans la série 350 à 1500 mm, ou exact avec la composition ajustée."
+  },
+  "panneaux_d48": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 ; IISR-5 art. 84-2 et annexe 11, p. 99",
+    "panneaux": {
+      "D48a": "Deux prochaines aires de service : deux lignes sans cartouche, distances croissantes.",
+      "D48b": "En présence d'une bifurcation : trois lignes, cartouche E42 sur les deux dernières.",
+      "D48c": "Complément du D48b : une ou deux lignes, cartouche E42 sur chacune."
+    },
+    "disposition": "Fond bleu, Hb 250 mm. ID14a et ID26a en tête des colonnes ; une ligne par aire : distance en km puis de 1 à 3 logotypes, carburant à gauche, restauration à droite.",
+    "non_pris_en_charge": "Logotypes des marques (carrés blancs vides, à remplir) et mention de direction qui peut compléter le cartouche."
+  },
   "panneaux_d50": {
     "statut": "reglementaire_iisr",
     "sources": "ARRETE-1967 art. 5-3 § F ; IISR-5 art. 83-6 et annexe 13, p. 100 ; art. 99-4 (cartouches)",
