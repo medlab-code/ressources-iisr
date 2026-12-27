@@ -92,6 +92,11 @@ ATTRIBUTS_GROUPE_SIGNIFICATIFS = {
     "text-anchor",
 }
 
+# Fichiers du Cerema ignorés : {fichier: original dont il est la copie exacte}.
+DOUBLONS_IGNORES: dict[str, str] = {
+    "Panneaux_A/auou.svg": "Panneaux_A/A13a.svg",
+}
+
 CLASSEMENT_DOSSIERS: dict[str, str] = {
     "Panneaux_A": "danger",
     "Panneaux_AB": "intersections-priorite",
@@ -939,7 +944,10 @@ def main() -> int:
         }
         taille_brute_totale = 0
 
-        fichiers_svg = sorted(p for p in dossier_entree.rglob("*.svg") if p.is_file())
+        fichiers_svg = sorted(
+            p for p in dossier_entree.rglob("*.svg")
+            if p.is_file() and p.relative_to(dossier_entree).as_posix() not in DOUBLONS_IGNORES
+        )
         if not fichiers_svg:
             raise RuntimeError(f"Aucun SVG trouvé dans {dossier_entree}")
 
@@ -1038,12 +1046,8 @@ def main() -> int:
         contient_texte = apres.get("text", 0) > 0
         contient_image = apres.get("image", 0) > 0
 
-        note = None
-        if cible.name == "auou.svg":
-            note = "Nom d'origine Cerema conservé dans le dossier Panneaux_A ; identité visuelle à vérifier."
-
         complete, corrige = cle in CLES_COMPLETEES, cle in CLES_CORRIGEES
-        note = " ".join(filter(None, (note, note_corrections(cle)))) or None
+        note = note_corrections(cle) or None
 
         entree: dict = {
             "code": cible.stem,

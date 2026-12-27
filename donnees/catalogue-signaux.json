@@ -6,9 +6,9 @@
     "licence": "Etalab-2.0",
     "date_recuperation": "2026-12-27"
   },
-  "nombre_signaux": 833,
-  "taille_brute_octets": 15412705,
-  "taille_nettoyee_octets": 7044743,
+  "nombre_signaux": 832,
+  "taille_brute_octets": 15403035,
+  "taille_nettoyee_octets": 7041308,
   "signaux": [
     {
       "code": "J1",
@@ -1019,28 +1019,6 @@
       "contient_image_matricielle": false,
       "taille_octets": 5423,
       "sha256": "91454f23b3fd4d9ee18d2297343dd83b76b7b05a639e2260a79234b80dee7e5b"
-    },
-    {
-      "code": "auou",
-      "categorie": "danger",
-      "sous_categorie": null,
-      "chemin": "signaux/danger/auou.svg",
-      "source_cerema": "Panneaux_A/auou.svg",
-      "largeur_mm_svg": 185.183,
-      "hauteur_mm_svg": 163.08,
-      "viewbox": "0 0 18518.297 16308",
-      "couleurs": [
-        "#000000",
-        "#1b1918",
-        "#e30016",
-        "#fefefe",
-        "#ff0000"
-      ],
-      "contient_texte": false,
-      "contient_image_matricielle": false,
-      "taille_octets": 3435,
-      "sha256": "ecb2b6af0643f95836bc3a6d00b3c149839a82bdddcffc3938c07c4a6ff2c701",
-      "note": "Nom d'origine Cerema conservé dans le dossier Panneaux_A ; identité visuelle à vérifier."
     },
     {
       "code": "D31B_ex1",
