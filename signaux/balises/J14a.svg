@@ -1,21 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="200.10001mm" height="153.67mm" viewBox="0 0 20010.001 15367" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg24">
   <g class="SlideGroup" id="g24" transform="translate(-3405,-3671)">
-    <defs id="defs13">
-      <linearGradient id="gradient1" x1="13405" y1="11354" x2="23411" y2="11354" gradientUnits="userSpaceOnUse">
-        <stop offset="0" style="stop-color:rgb(203,229,205)" id="stop12" />
-        <stop offset="1" style="stop-color:rgb(0,144,53)" id="stop13" />
-      </linearGradient>
-    </defs>
-    <path style="fill:url(#gradient1)" d="m 13406,19033 h 10004 v -7857 l -8399,-6752 -381,-298 -182,-128 -184,-109 -94,-48 -96,-42 -100,-37 -104,-30 -107,-25 -113,-17 -119,-11 -125,-4 z" id="path13" />
-    <defs id="defs15">
-      <linearGradient id="gradient2" x1="3408" y1="11354" x2="13408" y2="11354" gradientUnits="userSpaceOnUse">
-        <stop offset="0" style="stop-color:rgb(0,144,53)" id="stop14" />
-        <stop offset="1" style="stop-color:rgb(203,229,205)" id="stop15" />
-      </linearGradient>
-    </defs>
-    <path style="fill:url(#gradient2)" d="M 13407,19033 H 3409 v -7857 l 8395,-6752 379,-298 182,-128 184,-109 94,-48 96,-42 100,-37 103,-30 108,-25 113,-17 119,-11 125,-4 z" id="path15" />
-    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 3409,19033 v -7857 l 8395,-6752 c 534,-429 920,-749 1605,-749 686,0 1067,320 1603,749 l 8398,6752 v 7857 z" id="path16" />
+    <path fill="#009035" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 3409,19033 v -7857 l 8395,-6752 c 534,-429 920,-749 1605,-749 686,0 1067,320 1603,749 l 8398,6752 v 7857 z" id="path16" />
     <path fill="#ffffff" stroke="none" d="M 4308,12082 11810,6035 V 18134 Z" id="path17" />
     <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="M 4308,12082 11810,6035 V 18134 Z" id="path18" />
     <path fill="#ffffff" stroke="none" d="m 15009,6035 7502,6047 -7502,6052 z" id="path19" />

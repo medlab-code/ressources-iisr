@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="189.59mm" height="73.370003mm" viewBox="0 0 18959 7337.0003" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg43">
   <g class="SlideGroup" id="g43" transform="translate(-6080,-7258)">
-    <path fill="#35b135" stroke="none" d="m 10631,8926 -1334,833 v 4835 h 1334 z" id="path14" />
-    <path fill="#35b135" stroke="none" d="m 6097,14593 v 0 -3168 l 1334,-833 v 4001 z" id="path15" />
-    <path fill="#35b135" stroke="none" d="m 7697,10592 1334,-833 v 4834 H 7697 Z" id="path16" />
-    <path fill="#35b135" stroke="none" d="m 12231,8092 v 6501 H 10897 V 8925 Z" id="path17" />
-    <path fill="#35b135" stroke="none" d="m 12497,8092 v 0 l 1334,-833 v 7335 h -1334 z" id="path18" />
-    <path fill="#35b135" stroke="none" d="m 14097,7259 v 0 h 1334 v 7335 h -1334 z" id="path19" />
+    <path fill="#009035" stroke="none" d="m 10631,8926 -1334,833 v 4835 h 1334 z" id="path14" />
+    <path fill="#009035" stroke="none" d="m 6097,14593 v 0 -3168 l 1334,-833 v 4001 z" id="path15" />
+    <path fill="#009035" stroke="none" d="m 7697,10592 1334,-833 v 4834 H 7697 Z" id="path16" />
+    <path fill="#009035" stroke="none" d="m 12231,8092 v 6501 H 10897 V 8925 Z" id="path17" />
+    <path fill="#009035" stroke="none" d="m 12497,8092 v 0 l 1334,-833 v 7335 h -1334 z" id="path18" />
+    <path fill="#009035" stroke="none" d="m 14097,7259 v 0 h 1334 v 7335 h -1334 z" id="path19" />
     <path fill="#fefefe" stroke="none" d="m 6097,11693 1334,-734 v 1468 z" id="path20" />
     <path fill="#fefefe" stroke="none" d="m 12497,11427 v 0 -2501 l 1334,-1000 v 1610 l -750,637 750,650 v 1604 z" id="path21" />
     <path fill="#fefefe" stroke="none" d="m 14687,10008 h 1 l 743,-641 V 7592 l -1334,1000 v 2834 l 1334,1000 v -1775 z" id="path22" />
     <path fill="#fefefe" stroke="none" d="m 12231,9718 -746,624 746,653 v 1432 L 10897,11427 V 9259 l 1334,-1000 z" id="path23" />
     <path fill="#fefefe" stroke="none" d="m 9297,10025 v 1401 l 1335,1000 v -1065 l -755,-642 755,-668 V 9025 Z" id="path24" />
     <path fill="#fefefe" stroke="none" d="m 9031,12427 v -1268 l -841,-626 -493,375 v 518 z" id="path25" />
-    <path fill="#35b135" stroke="none" d="m 20497,8926 1334,833 v 4835 h -1334 z" id="path26" />
-    <path fill="#35b135" stroke="none" d="m 25031,14593 v 0 -3168 l -1334,-833 v 4001 z" id="path27" />
-    <path fill="#35b135" stroke="none" d="m 23431,10592 -1334,-833 v 4834 h 1334 z" id="path28" />
-    <path fill="#35b135" stroke="none" d="m 18897,8092 v 6501 h 1334 V 8925 Z" id="path29" />
-    <path fill="#35b135" stroke="none" d="m 18631,8092 v 0 l -1334,-833 v 7335 h 1334 z" id="path30" />
-    <path fill="#35b135" stroke="none" d="m 17031,7259 v 0 h -1334 v 7335 h 1334 z" id="path31" />
+    <path fill="#009035" stroke="none" d="m 20497,8926 1334,833 v 4835 h -1334 z" id="path26" />
+    <path fill="#009035" stroke="none" d="m 25031,14593 v 0 -3168 l -1334,-833 v 4001 z" id="path27" />
+    <path fill="#009035" stroke="none" d="m 23431,10592 -1334,-833 v 4834 h 1334 z" id="path28" />
+    <path fill="#009035" stroke="none" d="m 18897,8092 v 6501 h 1334 V 8925 Z" id="path29" />
+    <path fill="#009035" stroke="none" d="m 18631,8092 v 0 l -1334,-833 v 7335 h 1334 z" id="path30" />
+    <path fill="#009035" stroke="none" d="m 17031,7259 v 0 h -1334 v 7335 h 1334 z" id="path31" />
     <path fill="#fefefe" stroke="none" d="m 25031,11693 -1334,-734 v 1468 z" id="path32" />
     <path fill="#fefefe" stroke="none" d="m 18631,11427 v 0 -2501 L 17297,7926 v 1610 l 749,637 -749,650 v 1604 z" id="path33" />
     <path fill="#fefefe" stroke="none" d="m 16441,10008 h -2 l -742,-641 V 7592 l 1334,1000 v 2834 l -1334,1000 v -1775 z" id="path34" />

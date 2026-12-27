@@ -8,7 +8,7 @@
   },
   "nombre_signaux": 833,
   "taille_brute_octets": 15412705,
-  "taille_nettoyee_octets": 7045774,
+  "taille_nettoyee_octets": 7044743,
   "signaux": [
     {
       "code": "J1",
@@ -150,15 +150,16 @@
       "hauteur_mm_svg": 153.67,
       "viewbox": "0 0 20010.001 15367",
       "couleurs": [
+        "#009035",
         "#1b1918",
-        "#ffffff",
-        "rgb(0,144,53)",
-        "rgb(203,229,205)"
+        "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2070,
-      "sha256": "65e4042b48459c57f87c14da5dca74fccbdc7cca737a161241809e1ef9ddfffb"
+      "taille_octets": 1039,
+      "sha256": "01b753b615f48cca844656b6344fb5e4c9ece8153bec7b69734137f74a9e7925",
+      "note": "Dégradé de vert de l'original remplacé par un vert uni.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "J14b",
@@ -170,14 +171,15 @@
       "hauteur_mm_svg": 73.37,
       "viewbox": "0 0 18959 7337.0003",
       "couleurs": [
-        "#35b135",
+        "#009035",
         "#fefefe"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 3015,
-      "sha256": "a08426a55d01525d03bea7b6f2e79d13b58ca9be87e136a950f8027e30e83d06",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "sha256": "dde6f0282494131ffec3a687bf6df6a78aef26ffd227a40149e111c5ca7ca97a",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Vert aligné sur celui des balises J12 et J14a.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "J15a",

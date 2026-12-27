@@ -42,6 +42,7 @@ ELEMENTS_A_RETIRER: dict[str, tuple[str, ...]] = {
     "balises/J12.svg": ("path13",),
     "balises/J13.svg": ("path13", "path26"),
     "balises/J7.svg": _p(13, 26),
+    "balises/J14a.svg": ("defs13", "path13", "defs15", "path15"),
     "balises/J15b.svg": _p(13, 64),
     "balises/J16.svg": ("path13",),
     "direction/d/D44.svg": ("text31",),
@@ -197,6 +198,8 @@ REMPLISSAGES: dict[str, dict[str, str]] = {
     "balises/J1.svg": {"path17": "#c6cace"},
     "balises/J1_bis.svg": {"path16": "#c6cace"},
     "balises/J11.svg": {"path18": "#c6cace", "path21": "#c6cace"},
+    "balises/J14a.svg": {"path16": "#009035"},
+    "balises/J14b.svg": {f"path{n}": "#009035" for n in (14, 15, 16, 17, 18, 19, 26, 27, 28, 29, 30, 31)},
     "localisation/e/E34B_dc.svg": {"path22": "#ff0000"},
     "ideogrammes/ID21b.svg": {
         "path20": "#000000", "path22": "#000000", "path24": "#000000", "path26": "#000000",
@@ -212,6 +215,8 @@ NOTES: dict[str, str] = {
     "balises/J13.svg": "Trait de sol retiré.",
     "balises/J11.svg": "Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps. Trait de sol retiré.",
     "balises/J7.svg": "Manche à air redessinée en tronc de cône d'après l'annexe de l'arrêté du 24 novembre 1967.",
+    "balises/J14a.svg": "Dégradé de vert de l'original remplacé par un vert uni.",
+    "balises/J14b.svg": "Vert aligné sur celui des balises J12 et J14a.",
     "balises/J15b.svg": "Plot redessiné : retouches de l'original supprimées, socle complété.",
     "localisation/e/E34B_dc.svg": "Fond du cartouche N 89 remis en rouge d'après l'annexe de l'arrêté du 24 novembre 1967.",
     "ideogrammes/ID21b.svg": "Skieur rempli en noir d'après l'annexe de l'arrêté du 24 novembre 1967.",
@@ -453,7 +458,8 @@ def appliquer(root: ET.Element, cle: str) -> Counter:
         parent = parents[elem]
         rang = list(parent).index(elem)
         parent.remove(elem)
-        delta[elem.tag.removeprefix(NS)] -= 1
+        if elem.tag != f"{NS}defs":  # les définitions ne sont pas des primitives
+            delta[elem.tag.removeprefix(NS)] -= 1
         if cle in DESSINS and ident == DESSINS[cle][0]:
             ajouter(DESSINS[cle][1](), parent, rang, "dessin")
 
