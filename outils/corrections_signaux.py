@@ -81,8 +81,10 @@ ELEMENTS_A_RETIRER: dict[str, tuple[str, ...]] = {
     "temporaire/kr/KR41.svg": _p(26, 28),
 }
 
-# Interlettrage, en fraction de la hauteur de capitale.
-_E4, _E5 = 0.10, 0.05
+# Interlettrage, en fraction de la hauteur de capitale. Les chasses de la L4 (tracés
+# Cerema) se passent d'interlettrage ; les valeurs négatives tiennent la largeur
+# d'origine sur les lignes serrées.
+_E4, _E5 = 0.0, 0.05
 
 
 def _t(police, texte, cap, ancre, x, base, couleur="#ffffff", espace=None):
@@ -132,15 +134,15 @@ TEXTES: dict[str, dict[str, tuple | str]] = {
     },
     "indication/C23.svg": {
         "text51": (
-            _t("L4", "stationnement réglementé", 740, "milieu", 10015, 11480, espace=0.04),
-            _t("L4", "s’adresser à la mairie", 740, "milieu", 10015, 12720, espace=0.04),
+            _t("L4", "stationnement réglementé", 740, "milieu", 10015, 11480, espace=-0.064),
+            _t("L4", "s’adresser à la mairie", 740, "milieu", 10015, 12720, espace=-0.046),
         ),
-        "text54": (_t("L4", "commune", 740, "milieu", 10015, 2450),),
+        "text54": (_t("L4", "commune", 740, "milieu", 10015, 2450, espace=-0.049),),
         "text59": (_t("L2", "FONTAINE-LA-RIVIÈRE", 780, "milieu", 10015, 4050),),
     },
     "localisation/e/E31a.svg": {
         "text46": (_t("L4", "Pont de pierres", 1240, "milieu", 7656, 5560),),
-        "text50": (_t("L4", "LES SALINS", 1240, "milieu", 6519, 14790),),
+        "text50": (_t("L4", "LES SALINS", 1240, "milieu", 6519, 14790, espace=-0.023),),
         "text54": (_t("L4", "Forêt de", 1140, "debut", 1200, 17640),),
         "text57": (_t("L4", "Fontainebleau", 1140, "debut", 1200, 19540),),
         "text61": (_t("L4", "Vallée de", 1240, "debut", 5127, 9010),),
@@ -152,10 +154,10 @@ TEXTES: dict[str, dict[str, tuple | str]] = {
         "text54": (_t("L5", "bonne route", 729, "milieu", 8569, 14740),),
     },
     "localisation/e/E34A_dc.svg": {
-        "text25": (_t("L4", "aire des Sapins", 1230, "milieu", 6420, 1700, espace=0.0),),
+        "text25": (_t("L4", "aire des Sapins", 1230, "milieu", 6420, 1700, espace=-0.095),),
     },
     "localisation/e/E34B_dc.svg": {
-        "text27": (_t("L4", "aire des Sapins", 1230, "milieu", 6420, 3527, espace=0.0),),
+        "text27": (_t("L4", "aire des Sapins", 1230, "milieu", 6420, 3527, espace=-0.095),),
     },
     "localisation/e/E35A_dc.svg": {
         "text24": (_t("L4", "aire de", 1240, "milieu", 4836, 1950),),

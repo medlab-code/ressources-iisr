@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Cédric COCHART
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Génère 4 polices TrueType provisoires (L2, L4 clair, L4 foncé, L5)
-à partir des planches officielles de l'Annexe I de l'IISR (1re partie).
+"""Génère 4 polices TrueType provisoires (L2, L4 clair, L4 foncé, L5).
 
-Source unique :
-    reglementation/iisr/iisr-1-generalites-2025-09-04.pdf (pp. 42–45).
+Sources :
+    - L2 et L4 : tracés vectoriels des SVG du Cerema de `signaux/`, complétés par
+      des lettres construites (module `glyphes_cerema.py`) ;
+    - L5 : planche de l'Annexe I de l'IISR, vectorisée ici
+      (reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, p. 45).
 
 Sorties (sans utiliser le nom réservé « Typoroute ») :
     polices/provisoires-iisr/IISR2002-L2-provisoire.ttf
@@ -28,7 +30,6 @@ import argparse
 from collections import deque
 from dataclasses import dataclass
 import json
-import math
 from pathlib import Path
 import re
 import subprocess
@@ -45,6 +46,8 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import _g_l_y_f, _k_e_r_n
+
+import glyphes_cerema
 
 RACINE = Path(__file__).resolve().parent.parent
 PDF_IISR1 = RACINE / "reglementation" / "iisr" / "iisr-1-generalites-2025-09-04.pdf"
@@ -135,38 +138,28 @@ def trouver_bandes(masque: list[bool], min_h: int = 1, merge_gap: int = 0) -> li
     return [(a, b) for a, b in bandes]
 
 
-def extraire_images_planches(dossier_tmp: Path) -> dict[str, Path]:
-    """Extrait les 4 planches raster principales des pages 42–45 de l'IISR 1re partie."""
+def extraire_image_planche(dossier_tmp: Path, page: int = 45) -> Path:
+    """Extrait la planche raster principale de la L5 (p. 45 de l'IISR 1re partie)."""
     if not PDF_IISR1.exists():
         raise FileNotFoundError(f"PDF source introuvable : {PDF_IISR1}")
-    correspondance = {
-        "L2": 42,
-        "L4_clair": 43,
-        "L4_fonce": 44,
-        "L5": 45,
-    }
-    resultat: dict[str, Path] = {}
-    for cle, page in correspondance.items():
-        prefixe = dossier_tmp / f"p{page}"
-        subprocess.run(
-            ["pdfimages", "-png", "-f", str(page), "-l", str(page), str(PDF_IISR1), str(prefixe)],
-            check=True,
-        )
-        candidates = []
-        for img_path in sorted(dossier_tmp.glob(f"p{page}-*.png")):
-            with Image.open(img_path) as im:
-                if im.width > 500:
-                    candidates.append((im.width * im.height, img_path))
-        if not candidates:
-            raise RuntimeError(f"Aucune planche raster > 500 px trouvée page {page} ({cle}).")
-        candidates.sort(reverse=True)
-        resultat[cle] = candidates[0][1]
-    return resultat
+    prefixe = dossier_tmp / f"p{page}"
+    subprocess.run(
+        ["pdfimages", "-png", "-f", str(page), "-l", str(page), str(PDF_IISR1), str(prefixe)],
+        check=True,
+    )
+    candidates = []
+    for img_path in sorted(dossier_tmp.glob(f"p{page}-*.png")):
+        with Image.open(img_path) as im:
+            if im.width > 500:
+                candidates.append((im.width * im.height, img_path))
+    if not candidates:
+        raise RuntimeError(f"Aucune planche raster > 500 px trouvée page {page}.")
+    candidates.sort(reverse=True)
+    return candidates[0][1]
 
 
 def binariser_panneau(
     im: Image.Image,
-    mode: str,
     y0: int,
     y1: int,
     x0: int,
@@ -179,57 +172,26 @@ def binariser_panneau(
         ligne: list[bool] = []
         for x in range(x0, x1):
             r, g, b = px[x, y]
-            lum = (r + g + b) / 3.0
-            if mode == "L2":
-                est_encre = r > 140 and g > 140 and b > 140
-            elif mode == "L4_clair":
-                est_encre = lum < 140
-            elif mode == "L4_fonce":
-                est_encre = lum > 128
-            elif mode == "L5":
-                # Fond marron médian ≈ (133, 104, 46) ; les lettres blanches ont
-                # une forte luminance et une faible saturation (R - B faible).
-                est_encre = lum > 168 and (r - b) < 55
-            else:
-                raise ValueError(f"Mode inconnu : {mode}")
-            ligne.append(est_encre)
+            # Fond marron médian ≈ (133, 104, 46) ; les lettres blanches ont
+            # une forte luminance et une faible saturation (R - B faible).
+            ligne.append((r + g + b) / 3.0 > 168 and (r - b) < 55)
         grille.append(ligne)
     return grille
 
 
-def detecter_panneaux(im: Image.Image, mode: str) -> list[tuple[int, int, int, int]]:
+def detecter_panneaux(im: Image.Image) -> list[tuple[int, int, int, int]]:
     """Détecte les zones (x0, y0, x1, y1) des deux panneaux utiles (alphabet + unités)."""
     w, h = im.size
     px = im.load()
-    if mode == "L2":
-        bg = [sum(1 for x in range(w) if px[x, y][2] > px[x, y][0] + 40) > w * 0.5 for y in range(h)]
-        bandes = trouver_bandes(bg, min_h=30)
-        panneaux = [(4, y0 + 4, 730, y1 - 4) for y0, y1 in bandes]
-    elif mode == "L4_clair":
-        bord = [sum(1 for x in range(w) if sum(px[x, y]) / 3.0 < 200) > w * 0.8 for y in range(h)]
-        hlines = trouver_bandes(bord, min_h=1)
-        if len(hlines) < 4:
-            raise RuntimeError(f"L4_clair : attendu ≥ 4 lignes horizontales, trouvé {hlines}")
-        panneaux = [
-            (5, hlines[0][1] + 4, w - 5, hlines[1][0] - 4),
-            (5, hlines[2][1] + 4, w - 5, hlines[3][0] - 4),
-        ]
-    elif mode == "L4_fonce":
-        bg = [sum(1 for x in range(w) if sum(px[x, y]) / 3.0 < 80) > w * 0.4 for y in range(h)]
-        bandes = trouver_bandes(bg, min_h=30)
-        panneaux = [(5, y0 + 4, w - 5, y1 - 4) for y0, y1 in bandes]
-    elif mode == "L5":
-        bg = [
-            sum(1 for x in range(w) if px[x, y][0] > px[x, y][2] + 20 and sum(px[x, y]) / 3.0 < 170)
-            > w * 0.5
-            for y in range(h)
-        ]
-        bandes = trouver_bandes(bg, min_h=30)
-        panneaux = [(4, y0 + 4, 720, y1 - 4) for y0, y1 in bandes]
-    else:
-        raise ValueError(mode)
+    bg = [
+        sum(1 for x in range(w) if px[x, y][0] > px[x, y][2] + 20 and sum(px[x, y]) / 3.0 < 170)
+        > w * 0.5
+        for y in range(h)
+    ]
+    bandes = trouver_bandes(bg, min_h=30)
+    panneaux = [(4, y0 + 4, 720, y1 - 4) for y0, y1 in bandes]
     if len(panneaux) != 2:
-        raise RuntimeError(f"{mode} : attendu 2 panneaux, trouvé {len(panneaux)} ({panneaux})")
+        raise RuntimeError(f"L5 : attendu 2 panneaux, trouvé {len(panneaux)} ({panneaux})")
     return panneaux
 
 
@@ -269,74 +231,10 @@ def composantes_connexes(grille: list[list[bool]]) -> list[Composante]:
     return comps
 
 
-def estimer_inclinaison_deg(im: Image.Image, mode: str) -> float:
-    """Estime l'angle d'inclinaison italique (en degrés) à partir des lettres droites."""
-    if not mode.startswith("L4"):
-        return 0.0
-    panneaux = detecter_panneaux(im, mode)
-    x0, y0, x1, y1 = panneaux[0]
-    grille = binariser_panneau(im, mode, y0, y1, x0, x1)
-    proj = [any(ligne) for ligne in grille]
-    rangees = trouver_bandes(proj, min_h=1, merge_gap=15)
-    # Utiliser les 3 premières rangées (majuscules) : pente médiane du bord gauche
-    # sur les lettres à fût vertical droit (E, F, H, I, L, M, N, P, R).
-    indices_futs = {
-        0: [4, 7, 8],          # B, D, E (premier trait vertical net)
-        1: [0, 2, 3, 6, 7, 8], # F, H, I, K, L, M (à partir des fûts)
-    }
-    pentes: list[float] = []
-    for r_idx, cible_idx in indices_futs.items():
-        ry0, ry1 = rangees[r_idx]
-        sous = grille[ry0:ry1]
-        comps = [c for c in composantes_connexes(sous) if c.hauteur >= 35]
-        comps.sort(key=lambda c: c.x0)
-        for ci in cible_idx:
-            if ci >= len(comps):
-                continue
-            comp = comps[ci]
-            # Extraire le pixel le plus à gauche par ligne entre 25 % et 75 % de la hauteur
-            h_c = comp.hauteur
-            pts_y: list[float] = []
-            pts_x: list[float] = []
-            par_y: dict[int, list[int]] = {}
-            for px, py in comp.pixels:
-                if comp.y0 + int(h_c * 0.25) <= py <= comp.y0 + int(h_c * 0.78):
-                    par_y.setdefault(py, []).append(px)
-            for py, xs in sorted(par_y.items()):
-                xs.sort()
-                # Ignorer d'éventuelles barres horizontales (ex. E/F)
-                pts_x.append(float(xs[0]))
-                pts_y.append(float(py))
-            if len(pts_x) >= 15:
-                mx = sum(pts_x) / len(pts_x)
-                my = sum(pts_y) / len(pts_y)
-                num = sum((px - mx) * (py - my) for px, py in zip(pts_x, pts_y))
-                den = sum((py - my) ** 2 for py in pts_y)
-                if den > 0:
-                    # En coordonnées image (y vers le bas), une italique penche à droite :
-                    # dx/dy < 0. On retourne un angle positif en degrés.
-                    pente = -num / den
-                    if 0.05 < pente < 0.45:
-                        pentes.append(math.degrees(math.atan(pente)))
-    if not pentes:
-        return 12.0
-    pentes.sort()
-    return pentes[len(pentes) // 2]
-
-
-def redresser_x_intervalle(c: Composante, y_ref: float, tan_angle: float) -> tuple[float, float]:
-    """Projette l'emprise horizontale d'une composante sur `y_ref` selon l'inclinaison."""
-    if tan_angle == 0.0:
-        return float(c.x0), float(c.x1)
-    xs = [px + (py - y_ref) * tan_angle for px, py in c.pixels]
-    return min(xs), max(xs)
-
-
 def regrouper_en_glyphes(
     comps: list[Composante],
     h_rangee: int,
     nb_attendu: int,
-    tan_angle: float,
     est_ponctuation: bool = False,
 ) -> list[list[Composante]]:
     """Regroupe les composantes connexes en exactement `nb_attendu` glyphes de gauche à droite."""
@@ -382,7 +280,6 @@ def regrouper_en_glyphes(
 
     # Rangées alphabétiques/numériques : distinguer corps principaux et petits éléments
     # (accents, trémas, points de i/j, cédilles).
-    y_ref = h_rangee * 0.5
     seuil_h = h_rangee * 0.34
     principaux = [c for c in comps if c.hauteur >= seuil_h]
     secondaires = [c for c in comps if c.hauteur < seuil_h]
@@ -392,7 +289,7 @@ def regrouper_en_glyphes(
         # Fusionner les éventuels morceaux d'une même lettre (ex. glyphe cassé par JPEG)
         principaux.sort(key=lambda c: c.x0)
         while len(principaux) > nb_attendu:
-            p_proj = [redresser_x_intervalle(c, y_ref, tan_angle) for c in principaux]
+            p_proj = [(c.x0, c.x1) for c in principaux]
             meilleur_i = min(
                 range(len(principaux) - 1),
                 key=lambda i: p_proj[i + 1][0] - p_proj[i][1],
@@ -404,13 +301,13 @@ def regrouper_en_glyphes(
         principaux = tous_tri[:nb_attendu]
         secondaires = tous_tri[nb_attendu:]
 
-    principaux.sort(key=lambda c: redresser_x_intervalle(c, y_ref, tan_angle)[0])
+    principaux.sort(key=lambda c: c.x0)
     groupes = [[c] for c in principaux]
-    proj_groupes = [redresser_x_intervalle(c, y_ref, tan_angle) for c in principaux]
+    proj_groupes = [(c.x0, c.x1) for c in principaux]
 
-    # Rattacher chaque accent/point/cédille au glyphe principal le plus aligné après redressement.
+    # Rattacher chaque accent/point/cédille au glyphe principal le plus aligné.
     for s in secondaires:
-        sx0, sx1 = redresser_x_intervalle(s, y_ref, tan_angle)
+        sx0, sx1 = s.x0, s.x1
         scx = 0.5 * (sx0 + sx1)
         meilleur_idx = 0
         meilleur_score = -1e9
@@ -430,7 +327,6 @@ def regrouper_en_glyphes(
 
 def image_encre_gris(
     im: Image.Image,
-    mode: str,
     y0: int,
     y1: int,
     x0: int,
@@ -445,25 +341,13 @@ def image_encre_gris(
     for y in range(h):
         for x in range(w):
             r, g, b = px[x0 + x, y0 + y]
-            if mode == "L2":
-                # Fond bleu ≈ (50, 76, 150), encre blanche = (255, 255, 255).
-                # Le canal rouge a la plus grande dynamique sans saturation.
-                t = max(0.0, min(1.0, (r - 50.0) / 205.0))
-                opx[x, y] = int(round((1.0 - t) * 255.0))
-            elif mode == "L4_clair":
-                opx[x, y] = int(round((r + g + b) / 3.0))
-            elif mode == "L4_fonce":
-                opx[x, y] = 255 - int(round((r + g + b) / 3.0))
-            elif mode == "L5":
-                # Fond marron JPEG ≈ (133, 104, 46), encre blanche = (255, 255, 255).
-                # Le canal bleu maximise le contraste ; ignorer le bruit de compression marron.
-                if (r - b) > 60 and (r + g + b) / 3.0 < 165:
-                    opx[x, y] = 255
-                else:
-                    t = max(0.0, min(1.0, (b - 46.0) / 209.0))
-                    opx[x, y] = int(round((1.0 - t) * 255.0))
+            # Fond marron JPEG ≈ (133, 104, 46), encre blanche = (255, 255, 255).
+            # Le canal bleu maximise le contraste ; ignorer le bruit de compression marron.
+            if (r - b) > 60 and (r + g + b) / 3.0 < 165:
+                opx[x, y] = 255
             else:
-                raise ValueError(f"Mode inconnu : {mode}")
+                t = max(0.0, min(1.0, (b - 46.0) / 209.0))
+                opx[x, y] = int(round((1.0 - t) * 255.0))
     return out
 
 
@@ -534,63 +418,38 @@ def construire_masque_groupe(
     return im, x0, y0, x1, y1
 
 
-def segmenter_planche(im: Image.Image, mode: str, tan_angle: float) -> tuple[list[GlypheSegment], dict[str, tuple[int, int]]]:
-    """Segmente toutes les rangées d'une planche en glyphes nommés et mesure les métriques de rangée."""
-    panneaux = detecter_panneaux(im, mode)
-    merge_gap = 8 if mode == "L5" else 15
+def segmenter_planche(im: Image.Image) -> tuple[list[GlypheSegment], dict[str, tuple[int, int]]]:
+    """Segmente toutes les rangées de la planche L5 en glyphes nommés et mesure les métriques de rangée."""
+    panneaux = detecter_panneaux(im)
+    merge_gap = 8
 
-    # Définition exacte des rangées des 4 planches (Annexe I, pp. 42–45).
-    if mode == "L2":
-        specs_p0 = [
-            (["A", "Â", "À", "Ä", "B", "C", "Ç", "D", "E", "É", "È", "Ê", "Ë"], False),
-            (["F", "G", "H", "I", "Î", "Ï", "J", "K", "L", "M", "N", "O", "Ô", "Ö", "Œ"], False),
-            (["P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], False),
-            (["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"], False),
-            (["-", "’", ".", ",", "_sous", "_sur"], True),
-        ]
-        spec_unites = ["t", "k", "m", "_m_skip", "_m_skip2", "i", "n", "h", "€"]
-    elif mode in ("L4_clair", "L4_fonce"):
-        specs_p0 = [
-            (["A", "Â", "À", "Ä", "B", "C", "Ç", "D", "E", "É", "È", "Ê", "Ë"], False),
-            (["F", "G", "H", "I", "Î", "Ï", "J", "K", "L", "M", "N", "O", "Ô", "Ö", "Œ"], False),
-            (["P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], False),
-            (["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"], False),
-            (["-", "’", ".", ",", "(", ")", "_sous", "_sur"], True),
-            (["a", "â", "à", "ä", "b", "c", "ç", "d", "e", "é", "è", "ê", "ë"], False),
-            (["f", "g", "h", "i", "î", "ï", "j", "k", "l", "m", "n", "o", "ô", "ö", "œ"], False),
-            (["p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"], False),
-        ]
-        spec_unites = ["t", "k", "m", "_m_skip", "_m_skip2", "i", "n", "h", "€"]
-    elif mode == "L5":
-        specs_p0 = [
-            (["A", "Â", "a", "à", "â", "B", "b", "C", "Ç", "c", "ç"], False),
-            (["D", "d", "E", "É", "È", "Ê", "Ë", "e", "é", "è", "ê", "ë"], False),
-            (["F", "f", "G", "g", "H", "h", "I", "Î", "Ï", "i", "î", "ï"], False),
-            (["J", "j", "K", "k", "L", "l", "M", "m", "N", "n"], False),
-            (["O", "Ô", "Ö", "Œ", "o", "ô", "ö", "œ", "P", "p"], False),
-            (["Q", "q", "R", "r", "S", "s", "T", "t"], False),
-            (["U", "u", "ù", "û", "ü", "V", "v", "W", "w"], False),
-            (["X", "x", "Y", "y", "Z", "z"], False),
-            (["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"], False),
-            (["_ord_e", "_ord_er", "_ord_ere", "_ord_eme"], True),
-            (["-", "’", ".", ":", ",", ";", "(", ")", "/", "_sur", "_sous", "«", "»"], True),
-        ]
-        spec_unites = ["t", "k", "m", "_m_skip", "_m_skip2", "i", "n", "h", "€"]
-    else:
-        raise ValueError(mode)
-
+    # Définition exacte des rangées de la planche (Annexe I, p. 45).
+    specs_p0 = [
+        (["A", "Â", "a", "à", "â", "B", "b", "C", "Ç", "c", "ç"], False),
+        (["D", "d", "E", "É", "È", "Ê", "Ë", "e", "é", "è", "ê", "ë"], False),
+        (["F", "f", "G", "g", "H", "h", "I", "Î", "Ï", "i", "î", "ï"], False),
+        (["J", "j", "K", "k", "L", "l", "M", "m", "N", "n"], False),
+        (["O", "Ô", "Ö", "Œ", "o", "ô", "ö", "œ", "P", "p"], False),
+        (["Q", "q", "R", "r", "S", "s", "T", "t"], False),
+        (["U", "u", "ù", "û", "ü", "V", "v", "W", "w"], False),
+        (["X", "x", "Y", "y", "Z", "z"], False),
+        (["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"], False),
+        (["_ord_e", "_ord_er", "_ord_ere", "_ord_eme"], True),
+        (["-", "’", ".", ":", ",", ";", "(", ")", "/", "_sur", "_sous", "«", "»"], True),
+    ]
+    spec_unites = ["t", "k", "m", "_m_skip", "_m_skip2", "i", "n", "h", "€"]
     segments: list[GlypheSegment] = []
     metriques_rangees: dict[str, tuple[int, int]] = {}  # cle -> (y_base, y_top) en coords panneau
 
     def traiter_panneau(panel_idx: int, specs_rangees: list[tuple[list[str], bool]], gap: int) -> None:
         x0, y0, x1, y1 = panneaux[panel_idx]
-        grille = binariser_panneau(im, mode, y0, y1, x0, x1)
-        encre_gris = image_encre_gris(im, mode, y0, y1, x0, x1)
+        grille = binariser_panneau(im, y0, y1, x0, x1)
+        encre_gris = image_encre_gris(im, y0, y1, x0, x1)
         proj = [any(ligne) for ligne in grille]
         bandes = trouver_bandes(proj, min_h=1, merge_gap=gap)
         if len(bandes) != len(specs_rangees):
             raise RuntimeError(
-                f"{mode} panneau {panel_idx} : attendu {len(specs_rangees)} rangées, "
+                f"L5 panneau {panel_idx} : attendu {len(specs_rangees)} rangées, "
                 f"trouvé {len(bandes)} ({bandes})"
             )
         for r_idx, ((ry0, ry1), (noms, est_ponct)) in enumerate(zip(bandes, specs_rangees)):
@@ -600,7 +459,6 @@ def segmenter_planche(im: Image.Image, mode: str, tan_angle: float) -> tuple[lis
                 comps,
                 ry1 - ry0,
                 len(noms),
-                0.0 if est_ponct else tan_angle,
                 est_ponctuation=est_ponct,
             )
             carte_halo = _carte_propriete_halo(groupes, x1 - x0, ry1 - ry0, rayon=2)
@@ -616,7 +474,7 @@ def segmenter_planche(im: Image.Image, mode: str, tan_angle: float) -> tuple[lis
                     y_tops_cap.append(ry0 + gy0)
                 if nom.startswith("_ord_") or nom.startswith("_m_skip"):
                     continue
-                if mode in ("L4_clair", "L4_fonce", "L5") and panel_idx == 1 and nom != "€":
+                if panel_idx == 1 and nom != "€":
                     # On garde les minuscules issues des rangées alphabet
                     continue
                 if nom in ("_sous", "_sur"):
@@ -651,7 +509,6 @@ def segmenter_planche(im: Image.Image, mode: str, tan_angle: float) -> tuple[lis
 
 def _estimer_reference_glyphe(
     segments: list[GlypheSegment],
-    mode: str,
 ) -> tuple[dict[str, tuple[float, float]], float]:
     """Calcule (y_base, h_cap) pour chaque glyphe et la hauteur capitale médiane globale."""
     # Regrouper par proximité verticale de y_rangee
@@ -680,7 +537,7 @@ def _estimer_reference_glyphe(
     bases_plates_maj = ("A", "B", "D", "E", "F", "H", "I", "K", "L", "M", "N", "P", "R", "T", "V", "W", "X", "Y", "Z")
     bases_plates_min = ("b", "d", "h", "k", "l", "m", "n", "r", "v", "w", "x", "z")
 
-    # Définir la ligne de base des rangées sans capitale plate (chiffres, ponctuation, minuscules L4, mixtes L5, €)
+    # Définir la ligne de base des rangées sans capitale plate (chiffres, ponctuation, rangées mixtes, €)
     for yr, segs in par_rangee.items():
         if yr in ref_rangee:
             continue
@@ -713,7 +570,7 @@ def _estimer_reference_glyphe(
                 yb = 0.5 * (tiret.y0 + tiret.y1) + 0.5 * h_cap_global
             ref_rangee[yr] = (yb, h_cap_global)
         else:
-            # Toutes les rangées alphabétiques restantes (L4 minuscules a..e, f..o, p..z ; L5 A..ç, O..p, etc.)
+            # Toutes les rangées alphabétiques restantes (A..ç, O..p, etc.)
             bases = [noms_map[k].y1 for k in bases_plates_maj if k in noms_map]
             if not bases:
                 bases = [noms_map[k].y1 for k in bases_plates_min if k in noms_map]
@@ -917,7 +774,6 @@ def _composer_glyphe_accentue(
     rec_base: RecordingPen,
     rec_modele: RecordingPen,
     y_seuil_diac: float,
-    tan_angle: float,
 ) -> tuple[RecordingPen, tuple[float, float, float, float]]:
     """Compose une lettre accentuée manquante (ex. Ù, Û, Ü) depuis une base et un diacritique."""
     rec_diac = _extraire_diacritique(rec_modele, y_seuil_diac)
@@ -928,7 +784,7 @@ def _composer_glyphe_accentue(
     if not bp_base.bounds or not bp_diac.bounds:
         raise RuntimeError("Impossible d'extraire le diacritique pour la composition.")
 
-    # Centrer le diacritique sur la partie haute de la lettre de base (en tenant compte de l'italique)
+    # Centrer le diacritique sur la lettre de base
     bx0, _, bx1, by1 = bp_base.bounds
     dx0, dy0, dx1, dy1 = bp_diac.bounds
     cx_base = 0.5 * (bx0 + bx1)
@@ -938,21 +794,7 @@ def _composer_glyphe_accentue(
     if by1 < 1200 and dy0 > 1350:
         # Diacritique de majuscule posé sur une minuscule : descendre juste au-dessus de l'œil
         dy_decal = (by1 + 115.0) - dy0
-    dx_decal = cx_base - cx_diac + dy_decal * tan_angle
-    # Petite correction optique : pour U/u italique, le haut du glyphe penche déjà vers la droite
-    # par rapport au centre de la boîte englobante, donc rester aligné sur la moitié haute.
-    if tan_angle > 0.0:
-        # Mesurer le centre moyen de la moitié supérieure de la lettre de base
-        y_haut = by1 * 0.7
-        pts_haut = []
-        for op, args in rec_base.value:
-            for pt in args:
-                if isinstance(pt, tuple) and len(pt) == 2 and pt[1] >= y_haut:
-                    pts_haut.append(pt[0])
-        if pts_haut:
-            cx_haut = 0.5 * (min(pts_haut) + max(pts_haut))
-            cx_diac_haut = cx_diac
-            dx_decal = cx_haut - cx_diac_haut
+    dx_decal = cx_base - cx_diac
 
     out = RecordingPen()
     rec_base.replay(out)
@@ -1064,27 +906,19 @@ def _verifier_sens_contours(glyphe_tt, nom: str) -> None:
     _ = nom
 
 
-def generer_police(
-    mode: str,
-    nom_fichier: str,
-    nom_famille: str,
-    nom_style: str,
+def _vectoriser_l5(
     chemin_image: Path,
     dossier_tmp: Path,
-    marges_l1: dict[str, tuple[int, int]],
-    kern_l1: dict[tuple[str, str], int],
-) -> dict:
-    """Construit une police TrueType complète depuis une image de planche Annexe I."""
+    recs: dict[str, RecordingPen],
+    bornes: dict[str, tuple[float, float, float, float]],
+    ajoutes_composes: list[str],
+) -> float:
+    """Vectorise la planche L5 dans `recs` / `bornes` ; rend la hauteur capitale en pixels."""
     im = Image.open(chemin_image).convert("RGB")
-    angle_deg = estimer_inclinaison_deg(im, mode)
-    tan_angle = math.tan(math.radians(angle_deg))
-    segments, _ = segmenter_planche(im, mode, tan_angle)
-    refs, h_cap_global = _estimer_reference_glyphe(segments, mode)
-    facteur_font = CAP_HEIGHT / h_cap_global
+    segments, _ = segmenter_planche(im)
+    refs, h_cap_global = _estimer_reference_glyphe(segments)
 
     # Vectoriser chaque segment via potrace
-    recs: dict[str, RecordingPen] = {}
-    bornes: dict[str, tuple[float, float, float, float]] = {}
     marge_orig = 4
     for idx, seg in enumerate(segments):
         y_base_rangee, h_cap_rangee = refs[seg.nom]
@@ -1097,9 +931,9 @@ def generer_police(
             y_base_local,
             facteur_loc,
             dossier_tmp,
-            f"{mode}_{idx}",
+            f"L5_{idx}",
         )
-        # Pour L4_clair/fonce, certains signes (ex. « . » « , ») peuvent être trop bas/haut :
+        # Certains signes (ex. « . » « , ») peuvent être trop bas/haut :
         # assurer que la base du point est proche de 0.
         if seg.nom == "." and bb[1] != 0.0:
             dy = -bb[1]
@@ -1119,59 +953,57 @@ def generer_police(
             bp = BoundsPen(None)
             rec.replay(bp)
             bb = bp.bounds
-        # La planche L2 de l'Annexe I (PDF p. 42) est compressée horizontalement
-        # par rapport aux panneaux réels (vérifié sur Signaux Girod D41b, D41c et D43 :
-        # médiane des rapports largeur/hauteur = 1,19 sur A, E, H, I, M, N, O, S, T).
-        if mode == "L2":
-            facteur_x_l2 = 1.19
-            rec_x = RecordingPen()
-            tr_x = TransformPen(rec_x, (facteur_x_l2, 0, 0, 1, 0, 0))
-            rec.replay(tr_x)
-            rec = rec_x
-            bp_x = BoundsPen(None)
-            rec.replay(bp_x)
-            bb = bp_x.bounds
         recs[seg.nom] = rec
         bornes[seg.nom] = bb
 
-    # Composer les lettres accentuées manquantes sur les planches officielles.
-    compositions: list[tuple[str, str, str, float]] = []
-    if mode == "L2":
-        compositions = [
-            ("Ù", "U", "À", 1448.0),
-            ("Û", "U", "Â", 1448.0),
-            ("Ü", "U", "Ä", 1448.0),
-            ("Ÿ", "Y", "Ä", 1448.0),
-        ]
-    elif mode in ("L4_clair", "L4_fonce"):
-        compositions = [
-            ("Ù", "U", "À", 1448.0),
-            ("Û", "U", "Â", 1448.0),
-            ("Ü", "U", "Ä", 1448.0),
-            ("Ÿ", "Y", "Ä", 1448.0),
-            ("ù", "u", "à", 1040.0),
-            ("û", "u", "â", 1040.0),
-            ("ü", "u", "ä", 1040.0),
-            ("ÿ", "y", "ä", 1040.0),
-        ]
-    elif mode == "L5":
-        compositions = [
-            ("À", "A", "È", 1448.0),
-            ("Ä", "A", "Ë", 1448.0),
-            ("Ù", "U", "È", 1448.0),
-            ("Û", "U", "Â", 1448.0),
-            ("Ü", "U", "Ë", 1448.0),
-            ("Ÿ", "Y", "Ë", 1448.0),
-            ("ä", "a", "ö", 1100.0),
-            ("ÿ", "y", "ü", 1100.0),
-        ]
-    ajoutes_composes: list[str] = []
+    # Composer les lettres accentuées manquantes sur la planche officielle.
+    compositions = [
+        ("À", "A", "È", 1448.0),
+        ("Ä", "A", "Ë", 1448.0),
+        ("Ù", "U", "È", 1448.0),
+        ("Û", "U", "Â", 1448.0),
+        ("Ü", "U", "Ë", 1448.0),
+        ("Ÿ", "Y", "Ë", 1448.0),
+        ("ä", "a", "ö", 1100.0),
+        ("ÿ", "y", "ü", 1100.0),
+    ]
     for cible, base, modele, seuil in compositions:
         if cible not in recs and base in recs and modele in recs:
-            rec_c, bb_c = _composer_glyphe_accentue(recs[base], recs[modele], seuil, tan_angle)
+            rec_c, bb_c = _composer_glyphe_accentue(recs[base], recs[modele], seuil)
             recs[cible] = rec_c
             bornes[cible] = bb_c
             ajoutes_composes.append(cible)
+    return h_cap_global
+
+
+def generer_police(
+    mode: str,
+    nom_fichier: str,
+    nom_famille: str,
+    nom_style: str,
+    chemin_image: Path | None,
+    dossier_tmp: Path,
+    marges_l1: dict[str, tuple[int, int]],
+    kern_l1: dict[tuple[str, str], int],
+) -> dict:
+    """Construit une police TrueType complète.
+
+    L2 et L4 viennent de `glyphes_cerema` ; L5 de la planche `chemin_image`.
+    """
+    recs: dict[str, RecordingPen] = {}
+    bornes: dict[str, tuple[float, float, float, float]] = {}
+    ajoutes_composes: list[str] = []
+    h_cap_global: float | None = None
+    if mode == "L5":
+        angle_deg = 0.0
+        h_cap_global = _vectoriser_l5(chemin_image, dossier_tmp, recs, bornes, ajoutes_composes)
+    else:
+        angle_deg = 0.0 if mode == "L2" else glyphes_cerema.INCLINAISON_L4
+        for nom, rec in glyphes_cerema.glyphes("L2" if mode == "L2" else "L4").items():
+            bp = BoundsPen(None)
+            rec.replay(bp)
+            recs[nom] = rec
+            bornes[nom] = bp.bounds
 
     # Normaliser la position x et calculer les approches (lsb, rsb).
     ordre_glyphes: list[str] = [".notdef", "space"]
@@ -1328,15 +1160,21 @@ def generer_police(
     fb.setupGlyf(glyphes_tt)
     fb.setupHorizontalMetrics(metriques_hmtx)
     fb.setupHorizontalHeader(ascent=WIN_ASCENT, descent=-WIN_DESCENT, lineGap=LINE_GAP)
+    if mode == "L5":
+        source = "vectorisé depuis l'Annexe I de l'IISR (1re partie, Etalab-2.0)"
+        version = "Version 0.1 (modèle provisoire extrait de l'Annexe I IISR)"
+    else:
+        source = "tracé d'après les SVG du Cerema et l'Annexe I de l'IISR (Etalab-2.0)"
+        version = "Version 0.2 (modèle provisoire d'après les tracés Cerema)"
     fb.setupNameTable(
         {
             "familyName": nom_famille,
             "styleName": nom_style,
             "uniqueFontIdentifier": f"ressources-iisr:{nom_fichier}:0.1",
             "fullName": f"{nom_famille} {nom_style}".strip(),
-            "version": "Version 0.1 (modèle provisoire extrait de l'Annexe I IISR)",
+            "version": version,
             "psName": nom_fichier.replace(".ttf", ""),
-            "copyright": "Modèle provisoire vectorisé depuis l'Annexe I de l'IISR (1re partie, Etalab-2.0) — ressources-iisr",
+            "copyright": f"Modèle provisoire {source} — ressources-iisr",
             "licenseDescription": "Licence Ouverte 2.0 (Etalab-2.0) — modèle provisoire non officiel.",
         }
     )
@@ -1368,7 +1206,7 @@ def generer_police(
         "glyphes_total": len(ordre_glyphes),
         "glyphes_composes": ajoutes_composes,
         "inclinaison_deg": round(angle_deg, 2),
-        "h_cap_source_px": round(h_cap_global, 1),
+        "h_cap_source_px": round(h_cap_global, 1) if h_cap_global else None,
         "x_height_ratio": round(x_h / CAP_HEIGHT, 3) if x_h else None,
         "epaisseur_fut_H_ratio": round(epaisseur_H / CAP_HEIGHT, 3) if epaisseur_H else None,
         "taille_octets": sortie.stat().st_size,
@@ -1418,7 +1256,7 @@ def _mesurer_epaisseur_fut_H(rec_h: RecordingPen | None) -> float | None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Extrait 4 polices TTF provisoires depuis l'Annexe I de l'IISR.")
+    parser = argparse.ArgumentParser(description="Génère les 4 polices TTF provisoires (L2, L4 clair, L4 foncé, L5).")
     parser.add_argument("--rapport", type=Path, help="Chemin optionnel d'un rapport JSON.")
     args = parser.parse_args()
 
@@ -1432,9 +1270,12 @@ def main() -> None:
     rapport: list[dict] = []
     with tempfile.TemporaryDirectory() as td:
         dossier_tmp = Path(td)
-        images = extraire_images_planches(dossier_tmp)
+        image_l5 = extraire_image_planche(dossier_tmp)
         for mode, nom_fichier, famille, style in specs:
-            info = generer_police(mode, nom_fichier, famille, style, images[mode], dossier_tmp, marges_l1, kern_l1)
+            info = generer_police(
+                mode, nom_fichier, famille, style, image_l5 if mode == "L5" else None,
+                dossier_tmp, marges_l1, kern_l1,
+            )
             rapport.append(info)
             print(
                 f"[OK] {info['fichier']} : {info['glyphes_total']} glyphes, "
