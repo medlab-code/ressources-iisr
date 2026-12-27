@@ -34,6 +34,12 @@ def _p(debut: int, fin: int) -> tuple[str, ...]:
 
 
 ELEMENTS_A_RETIRER: dict[str, tuple[str, ...]] = {
+    # Traits de sol et bouts de pied.
+    "balises/J1.svg": ("path13", "path18"),
+    "balises/J1_bis.svg": ("path14", "path17"),
+    "balises/J3.svg": ("path13", "path18"),
+    "balises/J11.svg": ("path13",),
+    "balises/J12.svg": ("path13",),
     "balises/J7.svg": _p(13, 26),
     "balises/J15b.svg": _p(13, 64),
     "balises/J16.svg": ("path13",),
@@ -188,6 +194,7 @@ TEXTES: dict[str, dict[str, tuple | str]] = {
 # Tracés existants à remplir : {fichier: {id: couleur}}
 REMPLISSAGES: dict[str, dict[str, str]] = {
     "balises/J1.svg": {"path17": "#c6cace"},
+    "balises/J1_bis.svg": {"path16": "#c6cace"},
     "balises/J11.svg": {"path18": "#c6cace", "path21": "#c6cace"},
     "ideogrammes/ID21b.svg": {
         "path20": "#000000", "path22": "#000000", "path24": "#000000", "path26": "#000000",
@@ -196,8 +203,11 @@ REMPLISSAGES: dict[str, dict[str, str]] = {
 }
 
 NOTES: dict[str, str] = {
-    "balises/J1.svg": "Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps.",
-    "balises/J11.svg": "Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps.",
+    "balises/J1.svg": "Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré.",
+    "balises/J1_bis.svg": "Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré.",
+    "balises/J3.svg": "Trait de sol retiré.",
+    "balises/J12.svg": "Trait de sol retiré.",
+    "balises/J11.svg": "Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps. Trait de sol retiré.",
     "balises/J7.svg": "Manche à air redessinée en tronc de cône d'après l'annexe de l'arrêté du 24 novembre 1967.",
     "balises/J15b.svg": "Plot redessiné : retouches de l'original supprimées, socle complété.",
     "ideogrammes/ID21b.svg": "Skieur rempli en noir d'après l'annexe de l'arrêté du 24 novembre 1967.",

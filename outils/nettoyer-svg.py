@@ -325,6 +325,11 @@ RECTANGLES_A_RETIRER: dict[str, tuple[str, ...]] = {
 # signal après retrait des cotes, légendes et textes débordants.
 # Les dimensions en mm suivent (échelle inchangée : 100 unités = 1 mm).
 CADRES_A_CORRIGER: dict[str, str] = {
+    "balises/J1.svg": "3459 0 2003 13005",
+    "balises/J1_bis.svg": "3459 0 2003 13005",
+    "balises/J3.svg": "5589 0 2003 13005",
+    "balises/J11.svg": "1307 0 2006 8001",
+    "balises/J12.svg": "1307 0 2006 8001",
     "balises/J7.svg": "0 -14 17226 13395",
     "balises/J15b.svg": "2 0 16992 7906",
     "balises/J16.svg": "1306 -1 872 7339",

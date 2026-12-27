@@ -8,7 +8,7 @@
   },
   "nombre_signaux": 833,
   "taille_brute_octets": 15412705,
-  "taille_nettoyee_octets": 7047022,
+  "taille_nettoyee_octets": 7045992,
   "signaux": [
     {
       "code": "J1",
@@ -16,9 +16,9 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J1.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J1.svg",
-      "largeur_mm_svg": 99.22,
-      "hauteur_mm_svg": 140.08,
-      "viewbox": "0 0 9922.0004 14008",
+      "largeur_mm_svg": 20.03,
+      "hauteur_mm_svg": 130.05,
+      "viewbox": "3459 0 2003 13005",
       "couleurs": [
         "#1b1918",
         "#c6cace",
@@ -26,9 +26,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1283,
-      "sha256": "100ed0e690aa056907e65da7249bfc7deccb2df2aebe175b628efaf388cc019a",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps.",
+      "taille_octets": 1026,
+      "sha256": "0eff519cc31c9acadd7ee54a0a22f20b00b34524489e2cf7333a6a1661063f3b",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré. Cadre corrigé.",
       "complete_hors_cerema": true,
       "corrige_hors_cerema": true
     },
@@ -80,9 +80,9 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J11.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J11.svg",
-      "largeur_mm_svg": 87.03,
-      "hauteur_mm_svg": 80.04,
-      "viewbox": "0 0 8703.0001 8004.0001",
+      "largeur_mm_svg": 20.06,
+      "hauteur_mm_svg": 80.01,
+      "viewbox": "1307 0 2006 8001",
       "couleurs": [
         "#1b1918",
         "#c6cace",
@@ -90,9 +90,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1901,
-      "sha256": "8ae13a15c5001acfa420fba6c70eaf0dbc0964d2b1a76ac1b322c6cebe2a838e",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps.",
+      "taille_octets": 1767,
+      "sha256": "2ea4888acea56b1c23be7f4e81f0422aee02df479385728e31d8503c632c3411",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps. Trait de sol retiré. Cadre corrigé.",
       "complete_hors_cerema": true,
       "corrige_hors_cerema": true
     },
@@ -102,9 +102,9 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J12.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J12.svg",
-      "largeur_mm_svg": 87.03,
-      "hauteur_mm_svg": 80.04,
-      "viewbox": "0 0 8703.0001 8004.0001",
+      "largeur_mm_svg": 20.06,
+      "hauteur_mm_svg": 80.01,
+      "viewbox": "1307 0 2006 8001",
       "couleurs": [
         "#009035",
         "#1b1918",
@@ -112,10 +112,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1895,
-      "sha256": "57c962df647fdc0eefa0161d1890d7f7eff6aedb1e28f095712204681325a8cb",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2).",
-      "complete_hors_cerema": true
+      "taille_octets": 1761,
+      "sha256": "93a9c0d5b834376a22702896f9ff3d9a68f3e943cece1693892f16b70f66afdf",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Trait de sol retiré. Cadre corrigé.",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "J13",
@@ -248,20 +249,22 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J1_bis.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J1_bis.svg",
-      "largeur_mm_svg": 99.22,
-      "hauteur_mm_svg": 140.08,
-      "viewbox": "0 0 9922.0004 14008",
+      "largeur_mm_svg": 20.03,
+      "hauteur_mm_svg": 130.05,
+      "viewbox": "3459 0 2003 13005",
       "couleurs": [
         "#1b1918",
+        "#c6cace",
         "#e30016",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1136,
-      "sha256": "6ae65e92a8834b589c7056b9dba35edf392a75175d81fd7b814518b83c995df8",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1).",
-      "complete_hors_cerema": true
+      "taille_octets": 882,
+      "sha256": "da9423f3398ad8b0e90d203dfe9b8a85a3d9699a1da4adcf22834aec65d6c01a",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré. Cadre corrigé.",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "J3",
@@ -269,9 +272,9 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J3.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J3.svg",
-      "largeur_mm_svg": 146.87,
-      "hauteur_mm_svg": 140.08,
-      "viewbox": "0 0 14687 14008",
+      "largeur_mm_svg": 20.03,
+      "hauteur_mm_svg": 130.05,
+      "viewbox": "5589 0 2003 13005",
       "couleurs": [
         "#1b1918",
         "#e30016",
@@ -279,10 +282,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1233,
-      "sha256": "7a105e6618a044ba5fe90d87e49048d485483766751d873f981e23e2e779ace0",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1).",
-      "complete_hors_cerema": true
+      "taille_octets": 982,
+      "sha256": "fe855c71a7b34d476c9bea9566dad4b6d6565931ed5ae57f0cc4de29553ca30a",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Trait de sol retiré. Cadre corrigé.",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "J4-d",
