@@ -14,6 +14,7 @@ from .cartouches import generer_cartouche
 from .constantes import MM_REEL_PAR_MM_SVG, RACINE
 from .d21 import LameD21, generer_d21_ensemble
 from .d31 import generer_d31
+from .d32 import generer_d32
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
 from .d60 import RegistreD60, generer_d60
@@ -25,7 +26,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 49 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 51 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -218,6 +219,15 @@ def produire_lot_defaut() -> None:
         svg_meta = generer_d31(type_d31, regs, hb, numero, encarts)
         taches.append((code, "d31", f"direction/d31/{code}.svg", cmd, svg_meta))
 
+    # Signalisation avancée d'aire D32a et D32b (2)
+    exemples_d32: list[tuple[str, str, float, str]] = [
+        ("D32a_aire_du_Val_Suzon", "D32a", 100.0, "aire du\nVal Suzon"),
+        ("D32b_aire_de_Gevrey_Chambertin", "D32b", 250.0, "aire de\nGevrey Chambertin"),
+    ]
+    for code, type_d32, hb, texte in exemples_d32:
+        cmd = f'{type_d32.lower()} "' + texte.replace("\n", "\\n") + f'" --hb {hb:g}'
+        taches.append((code, "d32", f"direction/d32/{code}.svg", cmd, generer_d32(type_d32, texte, hb)))
+
     # Panneaux de localisation E31 / E32 (6)
     exemples_e30: list[tuple[str, str, list[str], str | None]] = [
         ("E31_combe_Lavaux", "E31", ["combe Lavaux"], None),
@@ -309,7 +319,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",

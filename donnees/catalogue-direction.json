@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 49,
+  "nombre_panneaux": 51,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -577,6 +577,74 @@
         ],
         [
           3500.0,
+          1200.0
+        ]
+      ]
+    },
+    {
+      "code": "D32a_aire_du_Val_Suzon",
+      "famille": "d32",
+      "type_iisr": "D32a",
+      "chemin": "direction/d32/D32a_aire_du_Val_Suzon.svg",
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 80.0,
+      "dimensions_reelles_mm": [
+        1300.0,
+        400.0
+      ],
+      "viewbox": "0 0 26000.0 8000.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d32a \"aire du\\nVal Suzon\" --hb 100",
+      "taille_octets": 29499,
+      "sha256": "1d2f5d3677f7e9c1f832b8a26ad16017bc167a725e560e5e987a7393904aa695",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1300.0,
+          400.0
+        ]
+      ]
+    },
+    {
+      "code": "D32b_aire_de_Gevrey_Chambertin",
+      "famille": "d32",
+      "type_iisr": "D32b",
+      "chemin": "direction/d32/D32b_aire_de_Gevrey_Chambertin.svg",
+      "largeur_mm_svg": 1100.0,
+      "hauteur_mm_svg": 240.0,
+      "dimensions_reelles_mm": [
+        5500.0,
+        1200.0
+      ],
+      "viewbox": "0 0 110000.0 24000.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#006ab3",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "d32b \"aire de\\nGevrey Chambertin\" --hb 250",
+      "taille_octets": 57436,
+      "sha256": "c4b51be2d603f0977702a74c314806ffd8e5d7a6a129362438329cde38afdd14",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          5500.0,
           1200.0
         ]
       ]

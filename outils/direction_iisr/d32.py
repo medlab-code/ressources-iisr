@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 Cédric COCHART
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Panneaux de signalisation avancée d'aire D32a (route) et D32b (autoroute).
+
+Arrêté du 24/11/1967, art. 5-3 § B ; IISR-5, art. 83-2 et 84-2, annexe 9 (p. 96).
+
+Un seul registre : le texte de l'aire en italique à gauche, la flèche oblique à droite. Ces panneaux
+n'ont ni cartouche ni distance. Seule la sortie à droite est prise en charge (aucun modèle à gauche).
+"""
+
+from __future__ import annotations
+
+from .constantes import STYLES_FOND, UNITES_PAR_MM_REEL
+from .d31 import chemin_fleche_d31, registre_italique
+from .d60 import dessiner_registre, mesurer_registre
+from .dimensions import dimensions_panneaux, hc_pour_fond, normaliser_panneaux
+from .trace import assembler_svg
+
+TYPES_D32: dict[str, dict] = {"D32a": {"fond": "blanc", "hb": 100.0}, "D32b": {"fond": "bleu", "hb": 250.0}}
+REFERENCE = "arrêté du 24/11/1967, art. 5-3 § B ; IISR-5, art. 83-2 et 84-2, annexe 9 (p. 96)"
+
+
+def generer_d32(type_iisr: str, texte: str, hb_mm: float | None = None, ajuste: bool = False) -> tuple[str, dict]:
+    """Génère un panneau D32a ou D32b ; `texte` : texte complet (« aire de … »), une ligne par saut de ligne."""
+    regles = TYPES_D32[type_iisr]
+    fond = regles["fond"]
+    reg = registre_italique(type_iisr, fond, texte, REFERENCE)
+    if reg.mentions[0].lstrip("~").split()[0].casefold() != "aire":
+        raise ValueError(f"{type_iisr} : le texte doit commencer par le mot « aire » ({REFERENCE}).")
+
+    hb_mm = regles["hb"] if hb_mm is None else hb_mm
+    hc_u = hc_pour_fond(hb_mm, fond) * UNITES_PAR_MM_REEL
+    ep = 0.10 * hc_u
+    r_ext = 0.20 * hc_u
+    polices: set[str] = set()
+    info = mesurer_registre(reg, hb_mm, ep, polices)
+    # Blanc de 1,0 Hc avant la flèche, puis flèche de 2,5 Hc.
+    w_total = info["w_min"] + 3.5 * hc_u
+    hauteur_u = 2.0 * ep + hc_u + max(info["h_bloc"], 2.5 * hc_u)
+    # Le supplément sur la hauteur du texte seul centre un texte d'une ligne face à la flèche.
+    info["ajout"] = hauteur_u - info["h_reg"]
+    info["h_reg"] = hauteur_u
+
+    if not ajuste:
+        longueur, (hauteur,) = normaliser_panneaux(
+            [info["h_reg"] / UNITES_PAR_MM_REEL], lambda _: w_total / UNITES_PAR_MM_REEL
+        )
+        w_total = longueur * UNITES_PAR_MM_REEL
+        info["ajout"] += hauteur * UNITES_PAR_MM_REEL - info["h_reg"]
+        info["h_reg"] = hauteur * UNITES_PAR_MM_REEL
+
+    balises = dessiner_registre(info, 0.0, w_total, ep, r_ext)
+    d = chemin_fleche_d31(w_total - ep - 3.0 * hc_u, (info["h_reg"] - 2.5 * hc_u) / 2.0, 2.5 * hc_u, False)
+    balises.append(f'  <path fill="{STYLES_FOND[fond]["texte"]}" stroke="none" d="{d}" />')
+
+    larg_mm = w_total / UNITES_PAR_MM_REEL
+    haut_mm = info["h_reg"] / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": sorted(polices - {""}),
+        "hb_mm": hb_mm,
+        "hc_mm": [info["hc_mm"]],
+        "dimensions_panneaux_mm": dimensions_panneaux([(w_total, info["h_reg"])]),
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta

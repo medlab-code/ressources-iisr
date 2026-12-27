@@ -221,6 +221,19 @@
       "plusieurs_couleurs": 6
     }
   },
+  "panneaux_d32": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-3 § B ; IISR-5 art. 83-2 et 84-2, annexe 9, p. 96",
+    "panneaux": {
+      "D32a": "Signalisation avancée d'une aire sur route ; fond blanc, Hb 100 mm.",
+      "D32b": "Signalisation avancée d'une aire sur autoroute ; fond bleu, Hb 250 mm."
+    },
+    "fonds_admis": {"D32a": ["blanc"], "D32b": ["bleu"]},
+    "texte": "Texte complet en italique, commençant par « aire ».",
+    "distances": "Aucune.",
+    "cartouches": "Aucun.",
+    "disposition": "Un seul registre : texte à gauche, flèche oblique de 2,5 Hc à droite. Sortie à droite seulement (aucun modèle à gauche)."
+  },
   "panneaux_d60": {
     "statut": "reglementaire_iisr",
     "sources": "ARRETE-1967 art. 5-3 § H, pp. 38–39 ; IISR-5 art. 83-8, p. 52, art. 81-1 § C et annexe 15, p. 101",

@@ -8,6 +8,7 @@ Familles prises en charge :
 - Panneaux de position à pointe de flèche `D21a` (avec distance) et `D21b` (sans distance),
   en lame simple ou en ensemble aligné avec cartouche(s) `E40`
 - Panneaux de signalisation avancée `D31d`, `D31e` et `D31f`
+- Panneaux de signalisation avancée d'aire `D32a` (route) et `D32b` (autoroute)
 - Panneaux de présignalisation courante `D43` (registres superposés et flèches normalisées)
 - Panneaux de confirmation `D61a`/`D61b` (avec distances) et `D62a` à `D62d` (sans distance,
   flèches d'affectation de voies pour `D62c` et `D62d`)
@@ -45,6 +46,8 @@ Exemples :
         --registre "blanc:droite:NUITS S^T GEORGES\\n~zone artisanale" -o D43.svg
     /usr/bin/python3 outils/generer-direction.py d31e --encart "D 974" \\
         --registre "vert:LANGRES" --registre "blanc:NORGES LA VILLE" -o D31e.svg
+    /usr/bin/python3 outils/generer-direction.py d32a "aire du\\nVal Suzon" -o D32a.svg
+    /usr/bin/python3 outils/generer-direction.py d32b "aire de\\nGevrey Chambertin" -o D32b.svg
     /usr/bin/python3 outils/generer-direction.py d42b --hb 100 --distance "150 m" \\
         --branche="-90:blanc:[D 970] AUTUN" \\
         --branche "0:vert:[D 974] DIJON" \\

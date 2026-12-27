@@ -11,6 +11,7 @@ from .cartouches import generer_cartouche
 from .constantes import ORDRE_COULEURS
 from .d21 import LameD21, generer_d21_ensemble
 from .d31 import TYPES_D31, generer_d31
+from .d32 import TYPES_D32, generer_d32
 from .d42 import BlocD42, BrancheD42, generer_d42
 from .d43 import RegistreD43, generer_d43
 from .d60 import TYPES_D60, RegistreD60, generer_d60
@@ -128,6 +129,14 @@ def main() -> int:
         p_d31.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d31.add_argument("-o", "--sortie", type=Path, required=True)
 
+    for type_d32, regles in TYPES_D32.items():
+        p_d32 = sub.add_parser(type_d32.lower(), help=f"Signalisation avancée d'aire {type_d32}.")
+        p_d32.set_defaults(type_d32=type_d32)
+        p_d32.add_argument("texte", help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
+        p_d32.add_argument("--hb", type=float, default=regles["hb"])
+        p_d32.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_d32.add_argument("-o", "--sortie", type=Path, required=True)
+
     for type_e30, aide in (("E31", "Localisation d'un lieu traversé E31."), ("E32", "Localisation d'un cours d'eau E32.")):
         p_e30 = sub.add_parser(type_e30.lower(), help=aide)
         p_e30.set_defaults(type_e30=type_e30)
@@ -183,7 +192,7 @@ def main() -> int:
         p_eb.add_argument("--hb", type=float, default=100.0)
         p_eb.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 49 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 51 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -210,6 +219,8 @@ def main() -> int:
             args.cote,
             args.ajuste,
         )
+    elif hasattr(args, "type_d32"):
+        svg, _ = generer_d32(args.type_d32, args.texte, args.hb, args.ajuste)
     elif hasattr(args, "type_eb"):
         svg, _ = generer_eb(args.type_eb, args.nom, args.hb, args.cartouche, args.commune, args.abrege, args.ajuste)
     elif hasattr(args, "type_e34"):

@@ -49,7 +49,7 @@ FLECHE_D31 = (  # pointe vers le bas à droite
 )  # fmt: skip
 
 
-def _chemin_fleche_d31(x: float, y: float, cote_u: float, gauche: bool) -> str:
+def chemin_fleche_d31(x: float, y: float, cote_u: float, gauche: bool) -> str:
     """Flèche oblique de largeur `cote_u`, coin haut-gauche en (x, y)."""
 
     def point(u: float, v: float) -> str:
@@ -69,14 +69,14 @@ def _controler_cartouches(type_iisr: str, numeros: list[str], admis: tuple[str, 
         raise ValueError(f"{type_iisr} : E41 ne peut pas être utilisé seul en {genre} (IISR-5, art. 99-4).")
 
 
-def _registre_italique(type_iisr: str, fond: str, texte: str) -> RegistreD60:
+def registre_italique(type_iisr: str, fond: str, texte: str, reference: str = REFERENCE) -> RegistreD60:
     """Registre de dénomination ou d'aire : chaque ligne est mise en italique, sans distance."""
     lignes = [l.strip().lstrip("~").strip() for l in texte.replace("\\n", "\n").splitlines()]
     mentions = [f"~{l}" for l in lignes if l]
     if not mentions:
-        raise ValueError(f"{type_iisr} : texte de dénomination ou d'aire vide ({REFERENCE}).")
+        raise ValueError(f"{type_iisr} : texte de dénomination ou d'aire vide ({reference}).")
     if any(parser_mention(m).distance for m in mentions):
-        raise ValueError(f"{type_iisr} : ce panneau ne comporte pas de distances ({REFERENCE}).")
+        raise ValueError(f"{type_iisr} : ce panneau ne comporte pas de distances ({reference}).")
     return RegistreD60(fond, mentions)
 
 
@@ -111,7 +111,7 @@ def _dessiner_tete(info: dict, hb_mm: float, y: float, w: float, ep: float, r_ex
     y_int = y + ep + info["ajout"] / 2.0
     y_fleche = y_int + 0.5 * hc_u
     x_fleche = ep + 0.5 * hc_u if gauche else w - ep - 3.0 * hc_u
-    d = _chemin_fleche_d31(x_fleche, y_fleche, 2.5 * hc_u, gauche)
+    d = chemin_fleche_d31(x_fleche, y_fleche, 2.5 * hc_u, gauche)
     balises.append(f'  <path fill="{STYLES_FOND[fond]["texte"]}" stroke="none" d="{d}" />')
 
     centre = y_int + 1.75 * hc_u
@@ -166,9 +166,9 @@ def generer_d31(
     hb_mm = regles["hb"] if hb_mm is None else hb_mm
     mentions = sorted(registres, key=lambda r: ORDRE_COULEURS[r.fond])
     if denomination is not None:
-        mentions.insert(0, _registre_italique(type_iisr, "blanc", denomination))
+        mentions.insert(0, registre_italique(type_iisr, "blanc", denomination))
     if aire is not None:
-        mentions.append(_registre_italique(type_iisr, "bleu", aire))
+        mentions.append(registre_italique(type_iisr, "bleu", aire))
 
     fonds = [regles["tete"], *(r.fond for r in mentions)]
     hc_max_mm = max(hc_pour_fond(hb_mm, f) for f in fonds)
