@@ -428,6 +428,67 @@ def construire_zebra_c3(u_cm: float = 6.0) -> tuple[str, float, float]:
     return "\n".join(elements), largeur_tot, hauteur_tot
 
 
+def construire_chevrons_c3(u_cm: float = 6.0) -> tuple[str, float, float]:
+    """Module de hachures en chevrons, pointe vers le conducteur (art. 117-2 § A, p. 37, annexe C.3, p. 66).
+
+    Mêmes cotes que `construire_zebra_c3` ; deux périodes complètes, répétables bout à bout.
+    """
+    bord = 3.0 * u_cm
+    largeur_tot = 200.0
+    x_min = bord + 2.0 * u_cm
+    x_max = largeur_tot - x_min
+    x_axe = largeur_tot / 2.0
+    bande = 50.0 * math.sqrt(5.0)
+    pas = (50.0 + 135.0) * math.sqrt(5.0)
+    descente = 2.0 * (x_axe - x_min)
+    hauteur_tot = 2.0 * pas
+    elements = [
+        f'  <rect x="{_fmt(x)}" y="0" width="{_fmt(bord)}" height="{_fmt(hauteur_tot)}" fill="{BLANC_PUR}"/>'
+        for x in (0.0, largeur_tot - bord)
+    ]
+    for k in (0, 1):
+        haut = k * pas + (pas - descente - bande) / 2.0
+        chevron = [
+            (x_min, haut),
+            (x_axe, haut + descente),
+            (x_max, haut),
+            (x_max, haut + bande),
+            (x_axe, haut + descente + bande),
+            (x_min, haut + bande),
+        ]
+        elements.append(f'  <path d="{_pts_path(chevron)}" fill="{BLANC_PUR}"/>')
+    return "\n".join(elements), largeur_tot, hauteur_tot
+
+
+def construire_vitesse_50_e3() -> tuple[str, float, float]:
+    """« 50 » dans un ovale (IISR 7e partie, art. 118-7 p. 53, annexe E.3 p. 84).
+
+    Cotes de la planche : ovale 90 × 180 cm, chiffres 45 cm × 1 m. L'épaisseur de l'anneau (7 cm sur les
+    côtés, 14 cm en haut et en bas) et le tracé des chiffres, non cotés, sont relevés sur l'image.
+    """
+
+    def ovale(cx: float, cy: float, rx: float, ry: float, kappa: float) -> str:
+        kx, ky = rx * kappa, ry * kappa
+        return (
+            f"M {_fmt(cx)},{_fmt(cy - ry)} "
+            f"C {_fmt(cx + kx)},{_fmt(cy - ry)} {_fmt(cx + rx)},{_fmt(cy - ky)} {_fmt(cx + rx)},{_fmt(cy)} "
+            f"C {_fmt(cx + rx)},{_fmt(cy + ky)} {_fmt(cx + kx)},{_fmt(cy + ry)} {_fmt(cx)},{_fmt(cy + ry)} "
+            f"C {_fmt(cx - kx)},{_fmt(cy + ry)} {_fmt(cx - rx)},{_fmt(cy + ky)} {_fmt(cx - rx)},{_fmt(cy)} "
+            f"C {_fmt(cx - rx)},{_fmt(cy - ky)} {_fmt(cx - kx)},{_fmt(cy - ry)} {_fmt(cx)},{_fmt(cy - ry)} Z"
+        )
+
+    anneau = f"{ovale(45, 90, 45, 180 / 2, 0.5523)} {ovale(45, 90, 38, 76, 0.5523)}"
+    cinq = (
+        "M 23.1,41 H 38.5 V 51.6 H 29 V 81.3 C 35.6,82.6 39.6,93 39.6,109 "
+        "C 39.6,128 34.6,140 27.7,140 C 25.2,140 23.2,139 21.4,137.4 V 126.4 "
+        "C 23.2,127.8 24.8,128.4 26.6,128.4 C 31.2,128.4 33.9,121 33.9,109 "
+        "C 33.9,97 30,91.1 23.1,91.1 Z"
+    )
+    zero = f"{ovale(57.5, 90, 10.6, 50, 0.6)} {ovale(57.5, 90, 4.25, 39.2, 0.6)}"
+    paths = [f'  <path d="{d}" fill="{BLANC_PUR}" fill-rule="evenodd"/>' for d in (anneau, cinq, zero)]
+    return "\n".join(paths), 90.0, 180.0
+
+
 def construire_triangles_d8() -> tuple[str, float, float]:
     """Ensemble de 3 triangles contigus de ralentisseur dos-d'âne (IISR 7e partie, annexe D.8 p. 80)."""
     base = 70.0
@@ -699,9 +760,27 @@ def generer_lot() -> int:
             "speciaux",
             "C.3",
             "Module de hachures (zébra) pente 2:1 avec bordures 3u (u = 6 cm)",
-            "IISR 7e partie, art. 117-2 § A (p. 37) et annexe C.3 (p. 65)",
+            "IISR 7e partie, art. 117-2 § A (p. 37) et annexe C.3 (p. 66)",
             ["peinture", "enduit_a_chaud", "thermocolle_prefabrique"],
             lambda: construire_zebra_c3(6.0),
+        ),
+        (
+            "marquage/speciaux/C3-zebra-chevrons-module.svg",
+            "speciaux",
+            "C.3",
+            "Module de hachures en chevrons, pointe vers le conducteur, avec bordures 3u (u = 6 cm)",
+            "IISR 7e partie, art. 117-2 § A (p. 37) et annexe C.3 (p. 66)",
+            ["peinture", "enduit_a_chaud", "thermocolle_prefabrique"],
+            lambda: construire_chevrons_c3(6.0),
+        ),
+        (
+            "marquage/inscriptions/E3-vitesse-50-agglo.svg",
+            "inscriptions",
+            "E.3",
+            "Limitation de vitesse à 50 km/h en agglomération (« 50 » dans un ovale 0,90 × 1,80 m)",
+            "IISR 7e partie, art. 118-7 (p. 53) et annexe E.3 (p. 84)",
+            ["thermocolle_prefabrique", "peinture"],
+            construire_vitesse_50_e3,
         ),
         (
             "marquage/speciaux/D8-ralentisseur-3-triangles.svg",

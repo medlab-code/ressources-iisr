@@ -4,7 +4,7 @@
   "unite": "1 unité SVG = 1 cm",
   "sens_circulation": "vers le haut (-y)",
   "materiaux_reference": "donnees/materiaux-marquage.json",
-  "nombre_motifs": 35,
+  "nombre_motifs": 37,
   "motifs": [
     {
       "chemin": "marquage/fleches/B1-rabattement-droite.svg",
@@ -200,13 +200,42 @@
       "designation": "Module de hachures (zébra) pente 2:1 avec bordures 3u (u = 6 cm)",
       "largeur_m": 2.0,
       "hauteur_m": 8.273,
-      "source_iisr": "IISR 7e partie, art. 117-2 § A (p. 37) et annexe C.3 (p. 65)",
+      "source_iisr": "IISR 7e partie, art. 117-2 § A (p. 37) et annexe C.3 (p. 66)",
       "materiaux_recommandes": [
         "peinture",
         "enduit_a_chaud",
         "thermocolle_prefabrique"
       ],
-      "sha256": "3cf7587eb990b574e294551efdb31c35c370294f6ecfd8f3648e4c361248305f"
+      "sha256": "7b05676935449b29cdbc3f64736008876a280300f3fbef706a9b60f8567ba614"
+    },
+    {
+      "chemin": "marquage/speciaux/C3-zebra-chevrons-module.svg",
+      "categorie": "speciaux",
+      "code_annexe": "C.3",
+      "designation": "Module de hachures en chevrons, pointe vers le conducteur, avec bordures 3u (u = 6 cm)",
+      "largeur_m": 2.0,
+      "hauteur_m": 8.273,
+      "source_iisr": "IISR 7e partie, art. 117-2 § A (p. 37) et annexe C.3 (p. 66)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "8e23a0eea5389986aa7f883c3b82e99d710bf890dea6e0d2180e881bf0192caa"
+    },
+    {
+      "chemin": "marquage/inscriptions/E3-vitesse-50-agglo.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "E.3",
+      "designation": "Limitation de vitesse à 50 km/h en agglomération (« 50 » dans un ovale 0,90 × 1,80 m)",
+      "largeur_m": 0.9,
+      "hauteur_m": 1.8,
+      "source_iisr": "IISR 7e partie, art. 118-7 (p. 53) et annexe E.3 (p. 84)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "aa0b142ad8281428287e44775293c353080ecc1178d2ea9eb9c8d30f575e661e"
     },
     {
       "chemin": "marquage/speciaux/D8-ralentisseur-3-triangles.svg",
