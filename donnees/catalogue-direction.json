@@ -5,7 +5,8 @@
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
     "polices/provisoires-iisr/IISR2002-L2-provisoire.ttf (Etalab-2.0)",
     "polices/provisoires-iisr/IISR2002-L4-clair-provisoire.ttf (Etalab-2.0)",
-    "polices/provisoires-iisr/IISR2002-L4-fonce-provisoire.ttf (Etalab-2.0)"
+    "polices/provisoires-iisr/IISR2002-L4-fonce-provisoire.ttf (Etalab-2.0)",
+    "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
   "nombre_panneaux": 46,
@@ -238,13 +239,13 @@
       "famille": "d21",
       "type_iisr": "D21a",
       "chemin": "direction/d21/D21a_blanc_gauche_NUITS.svg",
-      "largeur_mm_svg": 416.74,
-      "hauteur_mm_svg": 77.0,
+      "largeur_mm_svg": 440.0,
+      "hauteur_mm_svg": 80.0,
       "dimensions_reelles_mm": [
-        2083.7,
-        385.0
+        2200.0,
+        400.0
       ],
-      "viewbox": "0 0 41673.4 7700.0",
+      "viewbox": "0 0 44000.0 8000.0",
       "polices": [
         "L1",
         "L4-clair"
@@ -256,10 +257,16 @@
       ],
       "commande_generation": "d21 --sens gauche --hb 100 --lame \"blanc:NUITS S^T GEORGES:6\\n~zone d'activités:1,5\"",
       "taille_octets": 56286,
-      "sha256": "fa84e7563795a2e339bc3790b7452343bdf7aa17da056eef29c0050dd64518d4",
+      "sha256": "e566c3483ef5a7ddbb79de5d0153d80f1b869cccb12c99f306637168f9d56934",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2200.0,
+          400.0
+        ]
       ]
     },
     {
@@ -267,13 +274,13 @@
       "famille": "d21",
       "type_iisr": "Ensemble D21a",
       "chemin": "direction/d21/D21a_ensemble_D974_droite.svg",
-      "largeur_mm_svg": 477.96,
-      "hauteur_mm_svg": 223.0,
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 229.76,
       "dimensions_reelles_mm": [
-        2389.8,
-        1115.0
+        2500.0,
+        1148.8
       ],
-      "viewbox": "0 0 47795.7 22300.0",
+      "viewbox": "0 0 50000.0 22975.0",
       "polices": [
         "L1",
         "L2"
@@ -287,11 +294,21 @@
       ],
       "commande_generation": "d21 --sens droite --hb 100 --cartouche \"D 974\" --lame \"vert:CHALON S/ SAÔNE:52\\nBEAUNE:22\" --lame \"blanc:NUITS S^T GEORGES:6\\nVOSNE-ROMANÉE:3\"",
       "taille_octets": 62779,
-      "sha256": "0c4397bdf45935afcd0955992e04976bcaee047d520af93586997f3cd7775814",
+      "sha256": "c77bc8e312284f175b7ec45c11ff4710cc3626442cf50dbe7cc5f77c70182f2f",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          500.0
+        ],
+        [
+          2500.0,
+          400.0
+        ]
       ]
     },
     {
@@ -299,13 +316,13 @@
       "famille": "d21",
       "type_iisr": "D21a",
       "chemin": "direction/d21/D21a_vert_droite_BEAUNE.svg",
-      "largeur_mm_svg": 478.72,
-      "hauteur_mm_svg": 96.24,
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 100.0,
       "dimensions_reelles_mm": [
-        2393.6,
-        481.2
+        2500.0,
+        500.0
       ],
-      "viewbox": "0 0 47872.8 9625.0",
+      "viewbox": "0 0 50000.0 10000.0",
       "polices": [
         "L2"
       ],
@@ -315,11 +332,17 @@
         "#fefefe"
       ],
       "commande_generation": "d21 --sens droite --hb 100 --lame \"vert:CHALON S/ SAÔNE:45\\nBEAUNE:18\"",
-      "taille_octets": 23044,
-      "sha256": "921da65e4f85f25df04c53d4ace3bec4946415c92fd260f7221138a5b10846b7",
+      "taille_octets": 23048,
+      "sha256": "35696083d4f44df732fca07566ed3e8c80a20016b1a2d15c1fa26922bf1ac45c",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          500.0
+        ]
       ]
     },
     {
@@ -327,13 +350,13 @@
       "famille": "d21",
       "type_iisr": "D21b",
       "chemin": "direction/d21/D21b_bleu_droite_A31.svg",
-      "largeur_mm_svg": 178.92,
-      "hauteur_mm_svg": 99.76,
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 101.0,
       "dimensions_reelles_mm": [
-        894.6,
-        498.8
+        1000.0,
+        505.0
       ],
-      "viewbox": "0 0 17892.7 9975.0",
+      "viewbox": "0 0 20000.0 10100.0",
       "polices": [
         "L1",
         "L4-fonce"
@@ -346,11 +369,17 @@
         "#ffec00"
       ],
       "commande_generation": "d21 --sens droite --hb 100 --cartouche \"D 974\" --lame \"bleu:~A 31 {SC17}\"",
-      "taille_octets": 10985,
-      "sha256": "cf20c06a038e9432fd1f56ec734b7caae0afb88be3a008841d90f233b40ff515",
+      "taille_octets": 10990,
+      "sha256": "573fa30736cbe74b9928b7adb1e0edb4637cdee0a584764865fb6f03408b0e93",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          300.0
+        ]
       ]
     },
     {
@@ -358,13 +387,13 @@
       "famille": "d21",
       "type_iisr": "Ensemble D21b",
       "chemin": "direction/d21/D21b_ensemble_E23_N57_gauche.svg",
-      "largeur_mm_svg": 244.32,
-      "hauteur_mm_svg": 167.24,
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 169.76,
       "dimensions_reelles_mm": [
-        1221.6,
-        836.2
+        1300.0,
+        848.8
       ],
-      "viewbox": "0 0 24431.7 16725.0",
+      "viewbox": "0 0 26000.0 16975.0",
       "polices": [
         "L2",
         "L4-fonce"
@@ -377,11 +406,21 @@
         "#ff0000"
       ],
       "commande_generation": "d21 --sens gauche --hb 100 --cartouche \"E 23\" --cartouche \"N 57\" --lame \"bleu:~A 36 {SC17}\" --lame \"vert:BESANÇON\"",
-      "taille_octets": 24538,
-      "sha256": "f9d4641b890997bdfd1695a957fd24410bca5855aeb30bf3be6cd22621468311",
+      "taille_octets": 24541,
+      "sha256": "61d7f508b97bd2a2eb62b7be5f40416a75b2e97db13cd72fe9fe0c6bdd8c94e6",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1300.0,
+          300.0
+        ],
+        [
+          1300.0,
+          300.0
+        ]
       ]
     },
     {
@@ -389,13 +428,13 @@
       "famille": "d21",
       "type_iisr": "D21b",
       "chemin": "direction/d21/D21b_jaune_droite_BIS.svg",
-      "largeur_mm_svg": 182.08,
-      "hauteur_mm_svg": 47.0,
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 50.0,
       "dimensions_reelles_mm": [
-        910.4,
-        235.0
+        1000.0,
+        250.0
       ],
-      "viewbox": "0 0 18208.4 4700.0",
+      "viewbox": "0 0 20000.0 5000.0",
       "polices": [
         "L1"
       ],
@@ -405,11 +444,17 @@
         "#ffec00"
       ],
       "commande_generation": "d21 --sens droite --hb 100 --lame \"jaune:{SU2} AUTUN\"",
-      "taille_octets": 5501,
-      "sha256": "b329ffc334f0d933d1411a9f4522e5ddeffcfb8396f47027d250c4a318f42d19",
+      "taille_octets": 5504,
+      "sha256": "e5a9ccbd45d7ff31eb8c73fbcad51db7a1883df0ce7f436c87019db1203d3b33",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          250.0
+        ]
       ]
     },
     {
@@ -417,13 +462,13 @@
       "famille": "d42",
       "type_iisr": "D42a",
       "chemin": "direction/d42/D42a_carrefour_croix.svg",
-      "largeur_mm_svg": 483.24,
-      "hauteur_mm_svg": 259.02,
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 260.0,
       "dimensions_reelles_mm": [
-        2416.2,
-        1295.1
+        2500.0,
+        1300.0
       ],
-      "viewbox": "0 0 48323.3 25902.0",
+      "viewbox": "0 0 50000.0 26000.0",
       "polices": [
         "L1",
         "L2",
@@ -437,21 +482,27 @@
       ],
       "commande_generation": "d42a --hb 100 --distance \"150 m\" --branche=\"-90:blanc:NOLAY\\n~hôpital\" --branche \"0:vert:BEAUNE\" --branche \"90:blanc:SEURRE\"",
       "taille_octets": 34542,
-      "sha256": "bc1e0e72c910dad2b66cd2c0428d9c425cba6ddc775f24cb46ddaf8796da5cac",
-      "hb_mm": 100.0
+      "sha256": "08f3a9b91f2aaf4838b8f4d86f49b0b95c36d04ec05830d8eb92b33e430b1f2d",
+      "hb_mm": 100.0,
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          1300.0
+        ]
+      ]
     },
     {
       "code": "D42b_giratoire_3branches",
       "famille": "d42",
       "type_iisr": "D42b",
       "chemin": "direction/d42/D42b_giratoire_3branches.svg",
-      "largeur_mm_svg": 785.9,
-      "hauteur_mm_svg": 351.22,
+      "largeur_mm_svg": 800.0,
+      "hauteur_mm_svg": 360.0,
       "dimensions_reelles_mm": [
-        3929.5,
-        1756.1
+        4000.0,
+        1800.0
       ],
-      "viewbox": "0 0 78590.1 35122.0",
+      "viewbox": "0 0 80000.0 36000.0",
       "polices": [
         "L1",
         "L2",
@@ -467,21 +518,27 @@
       ],
       "commande_generation": "d42b --hb 100 --distance \"150 m\" --branche=\"-90:blanc:AUTUN\" --branche \"0:vert:DIJON\" --branche \"90:bleu:~A 31 {SC17}\" --branche \"90:blanc:GEVREY-CHAMBERTIN\"",
       "taille_octets": 32022,
-      "sha256": "555cc06c0f61725845fbe5f75e1fc1d586276eb48ce71ee4f52210a93d51b08f",
-      "hb_mm": 100.0
+      "sha256": "208bc087d510c39ae2d90d38aebcdc6b91140a3ac04ae6d0c288e6c7480d04c0",
+      "hb_mm": 100.0,
+      "dimensions_panneaux_mm": [
+        [
+          4000.0,
+          1800.0
+        ]
+      ]
     },
     {
       "code": "D42b_giratoire_4branches",
       "famille": "d42",
       "type_iisr": "D42b",
       "chemin": "direction/d42/D42b_giratoire_4branches.svg",
-      "largeur_mm_svg": 667.7,
-      "hauteur_mm_svg": 331.42,
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 340.0,
       "dimensions_reelles_mm": [
-        3338.5,
-        1657.1
+        3500.0,
+        1700.0
       ],
-      "viewbox": "0 0 66769.4 33142.0",
+      "viewbox": "0 0 70000.0 34000.0",
       "polices": [
         "L1",
         "L2",
@@ -495,21 +552,27 @@
       ],
       "commande_generation": "d42b --hb 100 --distance \"100 m\" --branche=\"-90:blanc:NOLAY\" --branche=\"-35:vert:BEAUNE\" --branche \"35:vert:DIJON\" --branche \"90:blanc:SEURRE\\n~zone industrielle\"",
       "taille_octets": 60316,
-      "sha256": "806e5da7b3133357b57bdb1c55896ac65a6c2688310c80643c27e2b860aa7376",
-      "hb_mm": 100.0
+      "sha256": "c915708300ef7d7ce50598b3458dbc72acd87ae7fca02bbe5b7291c9ed6e16e2",
+      "hb_mm": 100.0,
+      "dimensions_panneaux_mm": [
+        [
+          3500.0,
+          1700.0
+        ]
+      ]
     },
     {
       "code": "D43_carrefour",
       "famille": "d43",
       "type_iisr": "D43",
       "chemin": "direction/d43/D43_carrefour.svg",
-      "largeur_mm_svg": 366.24,
-      "hauteur_mm_svg": 243.76,
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 272.5,
       "dimensions_reelles_mm": [
-        1831.2,
-        1218.8
+        1900.0,
+        1362.5
       ],
-      "viewbox": "0 0 36624.9 24375.0",
+      "viewbox": "0 0 38000.0 27250.0",
       "polices": [
         "L1",
         "L2",
@@ -522,12 +585,26 @@
         "#fefefe"
       ],
       "commande_generation": "d43 --hb 100 --registre \"vert:haut:DIJON\" --registre \"blanc:droite:NUITS S^T GEORGES\\n~zone artisanale\" --registre \"blanc:gauche:CHAMBŒUF\"",
-      "taille_octets": 66976,
-      "sha256": "662bcee95b41719d21e12c1dd040598cc92dda1f7d04cf692e8bab66c502fef8",
+      "taille_octets": 66979,
+      "sha256": "3c014c43f4050bfc19af3c36e974762cc73fbfd8b6669afc0fdffc164669281d",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          500.0
+        ],
+        [
+          1900.0,
+          400.0
+        ],
+        [
+          1900.0,
+          300.0
+        ]
       ]
     },
     {
@@ -535,13 +612,13 @@
       "famille": "d43",
       "type_iisr": "D43",
       "chemin": "direction/d43/D43_rabattement_A31.svg",
-      "largeur_mm_svg": 230.66,
-      "hauteur_mm_svg": 168.52,
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 196.24,
       "dimensions_reelles_mm": [
-        1153.3,
-        842.6
+        1300.0,
+        981.2
       ],
-      "viewbox": "0 0 23066.6 16852.5",
+      "viewbox": "0 0 26000.0 19625.0",
       "polices": [
         "L2",
         "L4-fonce"
@@ -553,11 +630,21 @@
         "#fefefe"
       ],
       "commande_generation": "d43 --hb 100 --registre \"bleu:haut-droite:~A 31 {SC17}\" --registre \"vert:haut:BEAUNE\"",
-      "taille_octets": 9919,
-      "sha256": "b54162a6e37c72dd650993603b247a7e48df94379c3c44647812db0b67368ef1",
+      "taille_octets": 9923,
+      "sha256": "e34911ea454988440a8416dbf3f5ba25d62fbeaf8e45499775eee71488372ea4",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1300.0,
+          400.0
+        ],
+        [
+          1300.0,
+          500.0
+        ]
       ]
     },
     {
@@ -565,13 +652,13 @@
       "famille": "d60",
       "type_iisr": "D61a",
       "chemin": "direction/d60/D61a_D974.svg",
-      "largeur_mm_svg": 425.14,
-      "hauteur_mm_svg": 175.0,
+      "largeur_mm_svg": 440.0,
+      "hauteur_mm_svg": 185.0,
       "dimensions_reelles_mm": [
-        2125.7,
-        875.0
+        2200.0,
+        925.0
       ],
-      "viewbox": "0 0 42514.0 17500.0",
+      "viewbox": "0 0 44000.0 18500.0",
       "polices": [
         "L1",
         "L2"
@@ -585,11 +672,21 @@
       ],
       "commande_generation": "d61a --hb 100 --cartouche \"D 974\" --registre \"vert:BEAUNE:38\" --registre \"blanc:NUITS S^T GEORGES:22\\nGEVREY-CHAMBERTIN:12\"",
       "taille_octets": 47766,
-      "sha256": "d9376024b54e9a854823cab84b098b337c4b4b990a1e70a15bd93e8dc0d54261",
+      "sha256": "4c636fda3f64a2b3607307d4bf5e8d22001d71054a5ca4ad5148d7e47b647dcb",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2200.0,
+          300.0
+        ],
+        [
+          2200.0,
+          400.0
+        ]
       ]
     },
     {
@@ -597,13 +694,13 @@
       "famille": "d60",
       "type_iisr": "D61b",
       "chemin": "direction/d60/D61b_A31.svg",
-      "largeur_mm_svg": 910.78,
-      "hauteur_mm_svg": 310.0,
+      "largeur_mm_svg": 920.0,
+      "hauteur_mm_svg": 330.0,
       "dimensions_reelles_mm": [
-        4553.9,
-        1550.0
+        4600.0,
+        1650.0
       ],
-      "viewbox": "0 0 91077.9 31000.0",
+      "viewbox": "0 0 92000.0 33000.0",
       "polices": [
         "L2"
       ],
@@ -616,10 +713,20 @@
       ],
       "commande_generation": "d61b --hb 200 --cartouche \"E 17\" --cartouche \"A 31\" --registre \"bleu:BEAUNE:38\" --registre \"bleu:NUITS S^T GEORGES:22\"",
       "taille_octets": 33254,
-      "sha256": "8bc1a779de564c6019d627c285768f48cadefe96c6b61453d87789fabe8ea0f3",
+      "sha256": "d73306c8be6ff6f876a40159a4fa200e392bc31f630eee526df2beb39386ab22",
       "hb_mm": 200.0,
       "hc_mm": [
         250.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          4600.0,
+          600.0
+        ],
+        [
+          4600.0,
+          600.0
+        ]
       ]
     },
     {
@@ -627,13 +734,13 @@
       "famille": "d60",
       "type_iisr": "D62a",
       "chemin": "direction/d60/D62a_N274.svg",
-      "largeur_mm_svg": 166.92,
-      "hauteur_mm_svg": 175.0,
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 185.0,
       "dimensions_reelles_mm": [
-        834.6,
-        875.0
+        1000.0,
+        925.0
       ],
-      "viewbox": "0 0 16691.6 17500.0",
+      "viewbox": "0 0 20000.0 18500.0",
       "polices": [
         "L1",
         "L2"
@@ -646,12 +753,22 @@
         "#ff0000"
       ],
       "commande_generation": "d62a --hb 100 --cartouche \"N 274\" --cartouche \"{SU4}\" --registre \"vert:BEAUNE\" --registre \"blanc:CHENÔVE\\nLONGVIC\"",
-      "taille_octets": 22993,
-      "sha256": "072306353287af2a4926c03e7488ee6ac40f8211113af76e8d36727456ab8845",
+      "taille_octets": 22998,
+      "sha256": "bc75c3ebe3f22a77a0f11a8d7f48eb3a7f2125a174e92c34465ed3133edd8072",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0,
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          300.0
+        ],
+        [
+          1000.0,
+          400.0
+        ]
       ]
     },
     {
@@ -659,13 +776,13 @@
       "famille": "d60",
       "type_iisr": "D62b",
       "chemin": "direction/d60/D62b_A38.svg",
-      "largeur_mm_svg": 646.6,
-      "hauteur_mm_svg": 394.88,
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 413.28,
       "dimensions_reelles_mm": [
-        3233.0,
-        1974.4
+        3500.0,
+        2066.4
       ],
-      "viewbox": "0 0 64659.2 39488.0",
+      "viewbox": "0 0 70000.0 41328.0",
       "polices": [
         "L2"
       ],
@@ -677,10 +794,20 @@
       ],
       "commande_generation": "d62b --hb 250 --cartouche \"A 38\" --registre \"bleu:DIJON\" --registre \"bleu:SOMBERNON\"",
       "taille_octets": 21746,
-      "sha256": "1a6ff6e1c59aef4b0b09fc8724053b0d5b27f29ddd8933692c3f863deb4db9ba",
+      "sha256": "bffa84cf5bcb6d88cca57abfe7117d34befb6b07c5cd6e0a2d8a1e93aa5c8ca1",
       "hb_mm": 250.0,
       "hc_mm": [
         320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3500.0,
+          750.0
+        ],
+        [
+          3500.0,
+          750.0
+        ]
       ]
     },
     {
@@ -688,13 +815,13 @@
       "famille": "d60",
       "type_iisr": "D62c",
       "chemin": "direction/d60/D62c_A31.svg",
-      "largeur_mm_svg": 936.02,
-      "hauteur_mm_svg": 586.88,
+      "largeur_mm_svg": 940.0,
+      "hauteur_mm_svg": 603.28,
       "dimensions_reelles_mm": [
-        4680.1,
-        2934.4
+        4700.0,
+        3016.4
       ],
-      "viewbox": "0 0 93602.2 58688.0",
+      "viewbox": "0 0 94000.0 60328.0",
       "polices": [
         "L2"
       ],
@@ -707,10 +834,20 @@
       ],
       "commande_generation": "d62c --hb 250 --cartouche \"E 17\" --cartouche \"A 31\" --registre \"bleu:DIJON\" --registre \"bleu:NUITS S^T GEORGES\" --fleches 2",
       "taille_octets": 27478,
-      "sha256": "0800866673b2e892c8a5f8ca4522ef5e4d5f61178a51b2507245c6e60977d24e",
+      "sha256": "b3f3d2e8235d4e185797767f269264446cd02c40d263d174e52a60a142fd0d15",
       "hb_mm": 250.0,
       "hc_mm": [
         320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          4700.0,
+          750.0
+        ],
+        [
+          4700.0,
+          1700.0
+        ]
       ]
     },
     {
@@ -718,13 +855,13 @@
       "famille": "d60",
       "type_iisr": "D62d",
       "chemin": "direction/d60/D62d_A6.svg",
-      "largeur_mm_svg": 773.0,
-      "hauteur_mm_svg": 428.92,
+      "largeur_mm_svg": 780.0,
+      "hauteur_mm_svg": 436.0,
       "dimensions_reelles_mm": [
-        3865.0,
-        2144.6
+        3900.0,
+        2180.0
       ],
-      "viewbox": "0 0 77299.2 42892.8",
+      "viewbox": "0 0 78000.0 43600.0",
       "polices": [
         "L2"
       ],
@@ -737,10 +874,16 @@
       ],
       "commande_generation": "d62d --hb 250 --cartouche \"E 15\" --cartouche \"A 6\" --registre \"bleu:BEAUNE\" --fleches 2 --sens-fleches gauche",
       "taille_octets": 16467,
-      "sha256": "96d27220d895de9b971c9eaac57ff883e155af038c4f5ddd867ed4b838aaa77e",
+      "sha256": "94ec078eddc89df9738ba74d3c86cf2ec7a8750c99d94bb83a5e977fc0000201",
       "hb_mm": 250.0,
       "hc_mm": [
         320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3900.0,
+          1700.0
+        ]
       ]
     },
     {
@@ -748,13 +891,13 @@
       "famille": "e30",
       "type_iisr": "E31",
       "chemin": "direction/e30/E31_Clos_de_Vougeot.svg",
-      "largeur_mm_svg": 220.54,
-      "hauteur_mm_svg": 65.2,
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 80.0,
       "dimensions_reelles_mm": [
-        1102.7,
-        326.0
+        1300.0,
+        400.0
       ],
-      "viewbox": "0 0 22053.1 6520.0",
+      "viewbox": "0 0 26000.0 8000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -767,10 +910,16 @@
       ],
       "commande_generation": "e31 \"Clos\\nde Vougeot\" --hb 100 --symbole ID16a",
       "taille_octets": 41950,
-      "sha256": "1f62bfefac40cea1b18f16f480a93fc6bab705fcb17460c372b89e9d83d7e304",
+      "sha256": "41f1233e62316cdc70e05d382e588b67fa284c924d9c10fcca3e0d14bfedf8d1",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1300.0,
+          400.0
+        ]
       ]
     },
     {
@@ -778,13 +927,13 @@
       "famille": "e30",
       "type_iisr": "E31",
       "chemin": "direction/e30/E31_combe_Lavaux.svg",
-      "largeur_mm_svg": 198.5,
-      "hauteur_mm_svg": 35.2,
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 50.0,
       "dimensions_reelles_mm": [
-        992.5,
-        176.0
+        1000.0,
+        250.0
       ],
-      "viewbox": "0 0 19849.6 3520.0",
+      "viewbox": "0 0 20000.0 5000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -795,10 +944,16 @@
       ],
       "commande_generation": "e31 \"combe Lavaux\" --hb 100",
       "taille_octets": 29518,
-      "sha256": "930654263efa5ad1bc3375b7638b9113af352a701ff56fad1c1ad30ec3567e17",
+      "sha256": "eebf0ea736bf0be426c52d4d8b68c33c50b705a95df8e2d642b1b1aed0e08b12",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          250.0
+        ]
       ]
     },
     {
@@ -806,13 +961,13 @@
       "famille": "e30",
       "type_iisr": "E31",
       "chemin": "direction/e30/E31_foret_de_Citeaux.svg",
-      "largeur_mm_svg": 154.92,
-      "hauteur_mm_svg": 65.2,
+      "largeur_mm_svg": 160.0,
+      "hauteur_mm_svg": 80.0,
       "dimensions_reelles_mm": [
-        774.6,
-        326.0
+        800.0,
+        400.0
       ],
-      "viewbox": "0 0 15492.1 6520.0",
+      "viewbox": "0 0 16000.0 8000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -823,10 +978,16 @@
       ],
       "commande_generation": "e31 \"forêt\\nde Cîteaux\" --hb 100",
       "taille_octets": 34441,
-      "sha256": "a264b56d2807347a14e9b94af4935904fe9022e1ba75a62a94ca3e07a82ad19c",
+      "sha256": "8a0302a01a5364a176825b3e9d6030aee5a1d85801c83aa9bb1345b8cb49da5e",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          800.0,
+          400.0
+        ]
       ]
     },
     {
@@ -834,13 +995,13 @@
       "famille": "e30",
       "type_iisr": "E31",
       "chemin": "direction/e30/E31_mont_Afrique.svg",
-      "largeur_mm_svg": 184.16,
-      "hauteur_mm_svg": 61.2,
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 80.0,
       "dimensions_reelles_mm": [
-        920.8,
-        306.0
+        1000.0,
+        400.0
       ],
-      "viewbox": "0 0 18415.3 6120.0",
+      "viewbox": "0 0 20000.0 8000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -850,11 +1011,17 @@
         "#fefefe"
       ],
       "commande_generation": "e31 \"mont Afrique\\n~~altitude 600 m\" --hb 100",
-      "taille_octets": 49327,
-      "sha256": "b532221bf0dc33133331eb1db58532d3d697a6fba1ae739bc43b8d51e55fa63c",
+      "taille_octets": 49328,
+      "sha256": "ac19b0521a04ee032f08fc769bf8a83c8e828b5c965beccb9dc8356441d9b971",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          400.0
+        ]
       ]
     },
     {
@@ -862,13 +1029,13 @@
       "famille": "e30",
       "type_iisr": "E31",
       "chemin": "direction/e30/E31_rocade_de_Dijon.svg",
-      "largeur_mm_svg": 182.2,
-      "hauteur_mm_svg": 65.2,
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 80.0,
       "dimensions_reelles_mm": [
-        911.0,
-        326.0
+        1000.0,
+        400.0
       ],
-      "viewbox": "0 0 18220.6 6520.0",
+      "viewbox": "0 0 20000.0 8000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -879,10 +1046,16 @@
       ],
       "commande_generation": "e31 \"rocade\\nde Dijon\" --hb 100 --symbole SU4",
       "taille_octets": 38363,
-      "sha256": "6cfeb1763c967f310425447483a241205e1d86baf40c6790cf74f3216082a2f6",
+      "sha256": "2d9b8504e6774a3c65dad72bb32ad684fe805f84475676a48fb5edba440fcb3c",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          400.0
+        ]
       ]
     },
     {
@@ -890,13 +1063,13 @@
       "famille": "e30",
       "type_iisr": "E32",
       "chemin": "direction/e30/E32_La_Saone.svg",
-      "largeur_mm_svg": 176.56,
-      "hauteur_mm_svg": 35.2,
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 50.0,
       "dimensions_reelles_mm": [
-        882.8,
-        176.0
+        1000.0,
+        250.0
       ],
-      "viewbox": "0 0 17655.5 3520.0",
+      "viewbox": "0 0 20000.0 5000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -906,11 +1079,17 @@
         "#fefefe"
       ],
       "commande_generation": "e32 \"La Saône\" --hb 100",
-      "taille_octets": 21723,
-      "sha256": "084806ad64de00d52068e891ff97dcbad0c6149bcb386ebf2a52033fdfbbe0dd",
+      "taille_octets": 21729,
+      "sha256": "b0d7dd647b35148b859fa6769e846ebb14963eb4f7d7c844bb96a309af585390",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          250.0
+        ]
       ]
     },
     {
@@ -918,13 +1097,13 @@
       "famille": "e30",
       "type_iisr": "E33a",
       "chemin": "direction/e30/E33a_PNR_Morvan.svg",
-      "largeur_mm_svg": 535.44,
-      "hauteur_mm_svg": 90.06,
+      "largeur_mm_svg": 600.0,
+      "hauteur_mm_svg": 100.0,
       "dimensions_reelles_mm": [
-        2677.2,
-        450.3
+        3000.0,
+        500.0
       ],
-      "viewbox": "0 0 53544.2 9005.4",
+      "viewbox": "0 0 60000.0 10000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -935,11 +1114,17 @@
         "#ffffff"
       ],
       "commande_generation": "e33a \"PARC NATUREL RÉGIONAL\\n_DU_ MORVAN\" --hb 100 --ideogramme ID15a22",
-      "taille_octets": 36549,
-      "sha256": "bb3329ec9fc2653f65b2393d40ccb893d6cd4a0d16fd0d55ed2b2d338c7e9ecd",
+      "taille_octets": 36554,
+      "sha256": "fe7c310173d7bd6f09dee13d8f93fd1c3b53bcee6e15900659ef30e48c5bc2aa",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3000.0,
+          500.0
+        ]
       ]
     },
     {
@@ -947,13 +1132,13 @@
       "famille": "e30",
       "type_iisr": "E33a",
       "chemin": "direction/e30/E33a_Parc_national_de_forets.svg",
-      "largeur_mm_svg": 377.9,
-      "hauteur_mm_svg": 90.06,
+      "largeur_mm_svg": 440.0,
+      "hauteur_mm_svg": 100.0,
       "dimensions_reelles_mm": [
-        1889.5,
-        450.3
+        2200.0,
+        500.0
       ],
-      "viewbox": "0 0 37790.6 9005.4",
+      "viewbox": "0 0 44000.0 10000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -963,11 +1148,17 @@
         "#fefefe"
       ],
       "commande_generation": "e33a \"PARC NATIONAL\\n_DE_ FORÊTS\" --hb 100 --ideogramme ID15b",
-      "taille_octets": 53720,
-      "sha256": "43921ab7981e593f479c119f2da28dfb0fbf5dada1736c8718b862b0bdb648ab",
+      "taille_octets": 53725,
+      "sha256": "72ecb4018ff00e599009183aa3653324e5f4e54fd726a7ac72981164d36077e4",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2200.0,
+          500.0
+        ]
       ]
     },
     {
@@ -975,13 +1166,13 @@
       "famille": "e30",
       "type_iisr": "E33a",
       "chemin": "direction/e30/E33a_reserve_combe_Lavaux.svg",
-      "largeur_mm_svg": 454.58,
-      "hauteur_mm_svg": 90.06,
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 100.0,
       "dimensions_reelles_mm": [
-        2272.9,
-        450.3
+        2500.0,
+        500.0
       ],
-      "viewbox": "0 0 45458.0 9005.4",
+      "viewbox": "0 0 50000.0 10000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -991,11 +1182,17 @@
         "#fefefe"
       ],
       "commande_generation": "e33a \"RÉSERVE NATURELLE\\n_DE LA_ COMBE LAVAUX\" --hb 100 --ideogramme ID15c",
-      "taille_octets": 31137,
-      "sha256": "1216be384a9423ab6d2239ea2e821a65bcfbedb7a49664971c1c6fd04dc92f81",
+      "taille_octets": 31142,
+      "sha256": "c8c7f44a1a9dc7cdefadc689fc49af411c0970c21f702dbafcda059787173871",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          500.0
+        ]
       ]
     },
     {
@@ -1003,13 +1200,13 @@
       "famille": "e30",
       "type_iisr": "E33b",
       "chemin": "direction/e30/E33b_commune_PNR_Morvan.svg",
-      "largeur_mm_svg": 573.0,
-      "hauteur_mm_svg": 126.34,
+      "largeur_mm_svg": 600.0,
+      "hauteur_mm_svg": 150.0,
       "dimensions_reelles_mm": [
-        2865.0,
-        631.7
+        3000.0,
+        750.0
       ],
-      "viewbox": "0 0 57300.3 12634.4",
+      "viewbox": "0 0 60000.0 15000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -1021,10 +1218,16 @@
       ],
       "commande_generation": "e33b \"Commune du\\nPARC NATUREL RÉGIONAL\\n_DU_ MORVAN\" --hb 100 --ideogramme ID15a22",
       "taille_octets": 62053,
-      "sha256": "2b4615978e662bad5d61219bd4a836e04ac72d2daf2b4b7777031913690d9037",
+      "sha256": "8b252ac17fe54c90a4a003c984f3ee7517893fed608df3ee70cc3fa3aa9ed436",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3000.0,
+          750.0
+        ]
       ]
     },
     {
@@ -1032,13 +1235,13 @@
       "famille": "e30",
       "type_iisr": "E34a",
       "chemin": "direction/e30/E34a_aire_du_Val_Suzon.svg",
-      "largeur_mm_svg": 307.76,
-      "hauteur_mm_svg": 44.0,
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 50.0,
       "dimensions_reelles_mm": [
-        1538.8,
-        220.0
+        1600.0,
+        250.0
       ],
-      "viewbox": "0 0 30776.1 4400.0",
+      "viewbox": "0 0 32000.0 5000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -1048,11 +1251,17 @@
         "#fefefe"
       ],
       "commande_generation": "e34a \"aire du Val Suzon\" --hb 100",
-      "taille_octets": 28823,
-      "sha256": "9cc87fc15ea1e3d5f66da7ceb5f0a2a32674138305cc5d226a60199e0314cc7d",
+      "taille_octets": 28824,
+      "sha256": "9625d7c85084b09ebc2e03b18a0a73d29ba10c2b8a4b5465cac783a730c7a52e",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          250.0
+        ]
       ]
     },
     {
@@ -1060,13 +1269,13 @@
       "famille": "e30",
       "type_iisr": "E34b",
       "chemin": "direction/e30/E34b_aire_du_Val_Suzon.svg",
-      "largeur_mm_svg": 307.76,
-      "hauteur_mm_svg": 76.5,
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 82.5,
       "dimensions_reelles_mm": [
-        1538.8,
-        382.5
+        1600.0,
+        412.5
       ],
-      "viewbox": "0 0 30776.1 7650.0",
+      "viewbox": "0 0 32000.0 8250.0",
       "polices": [
         "L1",
         "L4-fonce"
@@ -1079,11 +1288,17 @@
         "#ffec00"
       ],
       "commande_generation": "e34b \"aire du Val Suzon\" --hb 100 --cartouche \"D 971\"",
-      "taille_octets": 34382,
-      "sha256": "e52c38da2c3fd60559a028dc76a87097ccba80c7ef47f174012f60bde16ee845",
+      "taille_octets": 34383,
+      "sha256": "a068b1b9a37658273067dad3e7ad3a64831435a20e51dae1204eeaa6161e203d",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          250.0
+        ]
       ]
     },
     {
@@ -1091,13 +1306,13 @@
       "famille": "e30",
       "type_iisr": "E34c",
       "chemin": "direction/e30/E34c_aire_de_Gevrey_Chambertin.svg",
-      "largeur_mm_svg": 330.1,
-      "hauteur_mm_svg": 94.24,
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 100.0,
       "dimensions_reelles_mm": [
-        1650.5,
-        471.2
+        1900.0,
+        500.0
       ],
-      "viewbox": "0 0 33010.7 9425.0",
+      "viewbox": "0 0 38000.0 10000.0",
       "polices": [
         "L4-fonce"
       ],
@@ -1107,11 +1322,17 @@
         "#fefefe"
       ],
       "commande_generation": "e34c \"aire de\\nGevrey-Chambertin\" --hb 100",
-      "taille_octets": 57133,
-      "sha256": "772fdd134d5c8d454636a2f0ff36699eba1b34fe58a4ed78915dd6101317c794",
+      "taille_octets": 57137,
+      "sha256": "7b9bcab39832d237beb32eb84e722c05c2ee0b34d138ecc566746b05aee243c7",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          500.0
+        ]
       ]
     },
     {
@@ -1119,13 +1340,13 @@
       "famille": "e30",
       "type_iisr": "E34d",
       "chemin": "direction/e30/E34d_aire_de_Gevrey_Chambertin.svg",
-      "largeur_mm_svg": 330.1,
-      "hauteur_mm_svg": 126.76,
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 132.5,
       "dimensions_reelles_mm": [
-        1650.5,
-        633.8
+        1900.0,
+        662.5
       ],
-      "viewbox": "0 0 33010.7 12675.0",
+      "viewbox": "0 0 38000.0 13250.0",
       "polices": [
         "L2",
         "L4-fonce"
@@ -1137,11 +1358,17 @@
         "#ff0000"
       ],
       "commande_generation": "e34d \"aire de\\nGevrey-Chambertin\" --hb 100 --cartouche \"A 31\"",
-      "taille_octets": 60500,
-      "sha256": "4d4a20bab18c11612cdec83fa9a26a1af5f412d25419bc0eaaa6f0085bdcb65b",
+      "taille_octets": 60502,
+      "sha256": "0d77f58d6d8fd76c7105fefe3736527e97684211e965b10ca485d9054ea0fe07",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          500.0
+        ]
       ]
     },
     {
@@ -1149,13 +1376,13 @@
       "famille": "e30",
       "type_iisr": "E36a",
       "chemin": "direction/e30/E36a_Cote_d_Or.svg",
-      "largeur_mm_svg": 319.62,
-      "hauteur_mm_svg": 110.38,
+      "largeur_mm_svg": 320.0,
+      "hauteur_mm_svg": 120.0,
       "dimensions_reelles_mm": [
-        1598.1,
-        551.9
+        1600.0,
+        600.0
       ],
-      "viewbox": "0 0 31961.2 11039.0",
+      "viewbox": "0 0 32000.0 12000.0",
       "polices": [
         "L5"
       ],
@@ -1165,11 +1392,17 @@
         "#ffec00"
       ],
       "commande_generation": "e36a \"département\\nde la Côte d'Or\" --hb 100",
-      "taille_octets": 45806,
-      "sha256": "054a04140e3253640e5dbf780c9c48fe6769f135a3f9e6ccc8c958568b4126d5",
+      "taille_octets": 45810,
+      "sha256": "6402b99a40b7c04aaffe5cfc7df2f17fdb389bf6c25e9ea7a916ff7380a0fc88",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1600.0,
+          600.0
+        ]
       ]
     },
     {
@@ -1177,13 +1410,13 @@
       "famille": "e30",
       "type_iisr": "E36b",
       "chemin": "direction/e30/E36b_Bourgogne_Franche_Comte.svg",
-      "largeur_mm_svg": 515.76,
-      "hauteur_mm_svg": 110.38,
+      "largeur_mm_svg": 600.0,
+      "hauteur_mm_svg": 120.0,
       "dimensions_reelles_mm": [
-        2578.8,
-        551.9
+        3000.0,
+        600.0
       ],
-      "viewbox": "0 0 51575.5 11039.0",
+      "viewbox": "0 0 60000.0 12000.0",
       "polices": [
         "L5"
       ],
@@ -1193,11 +1426,17 @@
         "#ffec00"
       ],
       "commande_generation": "e36b \"région\\nBourgogne-Franche-Comté\" --hb 100",
-      "taille_octets": 62343,
-      "sha256": "36a35520328a1207d9a9bc926edd6062616f3d3f738c27ed8016e721ca366db4",
+      "taille_octets": 62347,
+      "sha256": "0ec55ef91b5ece7d31865c438b61e0d905aa7780d6c569f7d19b4c0f10443d73",
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3000.0,
+          600.0
+        ]
       ]
     },
     {
@@ -1228,6 +1467,12 @@
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          800.0,
+          300.0
+        ]
       ]
     },
     {
@@ -1259,6 +1504,12 @@
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          800.0,
+          500.0
+        ]
       ]
     },
     {
@@ -1289,6 +1540,12 @@
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          400.0
+        ]
       ]
     },
     {
@@ -1319,6 +1576,12 @@
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2200.0,
+          250.0
+        ]
       ]
     }
   ]

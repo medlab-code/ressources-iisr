@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -37,6 +38,7 @@ import re
 import shutil
 import subprocess
 import sys
+from types import ModuleType
 import xml.etree.ElementTree as ET
 
 from fontTools.pens.boundsPen import BoundsPen
@@ -73,8 +75,8 @@ TAILLES_PANONCEAUX_MM = (
     (700, 700),
 )
 
-# Longueurs standard des panneaux EB10/EB20 : IISR 1re partie, art. 5-3 § 2, p. 11.
-LONGUEURS_EB_MM = (800, 1000, 1300, 1600, 1900, 2200, 2500, 3000, 3500)
+# Hauteurs de base essayées pour un EB10/EB20 de taille imposée, de la plus grande à la plus petite.
+HAUTEURS_BASE_EB_MM = (400.0, 320.0, 250.0, 200.0, 160.0, 125.0, 100.0, 80.0, 62.5, 50.0)
 
 # Chemin exact de la flèche verticale du panonceau d'étendue (extrait de M2_ex1.svg).
 # Dimensions d'origine : largeur 1656, hauteur 3032, centrée horizontalement sur 0.
@@ -504,89 +506,41 @@ def generer_m9z(font: TTFont, texte: str, taille: tuple[float, float] | None = N
     return assembler_svg(larg_mm, haut_mm, corps), (larg_mm, haut_mm)
 
 
-def choisir_longueur_eb(font: TTFont, commune: str, haut_mm: float = 400.0) -> float:
-    """Choisit la plus petite longueur normalisée (IISR art. 5-3 § 2) adaptée au nom de commune."""
-    h_cap = 160.0 * UNITES_PAR_MM_REEL
-    _, (xmin, _, xmax, _) = vectoriser_ligne(font, POLICE_L1, commune, h_cap)
-    besoin_mm = (xmax - xmin) / UNITES_PAR_MM_REEL + 320.0
-    for longueur in LONGUEURS_EB_MM:
-        if longueur >= besoin_mm:
-            return float(longueur)
-    # Au-delà de 3 500 mm, pas réglementaire de 100 mm.
-    return float(math.ceil(besoin_mm / 100.0) * 100)
+def _charger_generateur_direction() -> ModuleType:
+    """Charge `generer-direction.py` (nom à tiret, donc hors `import`), une seule fois."""
+    nom = "generer_direction"
+    if nom not in sys.modules:
+        spec = importlib.util.spec_from_file_location(nom, Path(__file__).with_name("generer-direction.py"))
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[nom] = module  # requis par les `dataclass` du module
+        spec.loader.exec_module(module)
+    return sys.modules[nom]
 
 
 def generer_eb(
-    font: TTFont,
     commune: str,
     est_sortie: bool,
     taille: tuple[float, float] | None = None,
 ) -> tuple[str, tuple[float, float]]:
-    """Génère un panneau d'entrée (EB10) ou de sortie (EB20) d'agglomération."""
-    nom = normaliser_texte_l1(commune.strip(), conserver_unites=False)
-    if taille is not None:
-        larg_mm, haut_mm = taille
+    """Génère un panneau d'entrée (EB10) ou de sortie (EB20) d'agglomération.
+
+    Sans `taille` : Hb de 125 mm, dimensions normalisées. Avec `taille` : plus grande Hb qui tient dedans.
+    """
+    direction = _charger_generateur_direction()
+    type_iisr = "EB20" if est_sortie else "EB10"
+    if taille is None:
+        svg, meta = direction.generer_eb(type_iisr, commune, 125.0)
     else:
-        haut_mm = 400.0
-        larg_mm = max(1300.0, choisir_longueur_eb(font, nom, haut_mm))
-
-    vw = larg_mm * UNITES_PAR_MM_REEL
-    vh = haut_mm * UNITES_PAR_MM_REEL
-    r_ext = min(50.0 * UNITES_PAR_MM_REEL, vh * 0.14)
-    ep_blanc = 16.0 * UNITES_PAR_MM_REEL
-    ep_bord = 22.0 * UNITES_PAR_MM_REEL
-    couleur_bord = NOIR if est_sortie else ROUGE
-    marge_int = ep_blanc + ep_bord
-
-    balises_txt = _ajuster_texte_dans_boite(
-        font,
-        nom,
-        vh * 0.42,
-        vw / 2.0,
-        vh / 2.0,
-        vw - 2.0 * marge_int - vh * 0.25,
-        vh - 2.0 * marge_int - vh * 0.16,
-    )
-
-    corps = [
-        f'  <path fill="{BLANC}" stroke="{CONTOUR}" stroke-width="12" d="{chemin_rect_arrondi(0, 0, vw, vh, r_ext)}" />',
-        f'  <path fill="{couleur_bord}" stroke="none" d="{chemin_rect_arrondi(ep_blanc, ep_blanc, vw - 2 * ep_blanc, vh - 2 * ep_blanc, max(r_ext - ep_blanc, 0))}" />',
-        f'  <path fill="{BLANC}" stroke="none" d="{chemin_rect_arrondi(marge_int, marge_int, vw - 2 * marge_int, vh - 2 * marge_int, max(r_ext - marge_int, 0))}" />',
-        *balises_txt,
-    ]
-
-    if est_sortie:
-        # Barre oblique rouge du bas-gauche au haut-droite (à l'intérieur du listel noir).
-        x1 = marge_int
-        y1 = vh - marge_int
-        x2 = vw - marge_int
-        y2 = marge_int
-        # Bande d'épaisseur ~45 mm réels (900 unités à 1:5)
-        dx = x2 - x1
-        dy = y2 - y1
-        long_seg = math.hypot(dx, dy)
-        nx = -dy / long_seg
-        ny = dx / long_seg
-        demi = 24.0 * UNITES_PAR_MM_REEL
-        r_barre = max(r_ext - marge_int, 0.0)
-        d_barre = (
-            f"M {x1 + nx * demi:.1f},{y1 + ny * demi:.1f} "
-            f"L {x2 + nx * demi:.1f},{y2 + ny * demi:.1f} "
-            f"L {x2 - nx * demi:.1f},{y2 - ny * demi:.1f} "
-            f"L {x1 - nx * demi:.1f},{y1 - ny * demi:.1f} Z"
-        )
-        corps.extend(
-            [
-                "  <defs>",
-                '    <clipPath id="clip_interieur_eb20">',
-                f'      <path d="{chemin_rect_arrondi(marge_int, marge_int, vw - 2 * marge_int, vh - 2 * marge_int, r_barre)}" />',
-                "    </clipPath>",
-                "  </defs>",
-                f'  <path fill="{ROUGE}" stroke="none" clip-path="url(#clip_interieur_eb20)" d="{d_barre}" />',
-            ]
-        )
-
-    return assembler_svg(larg_mm, haut_mm, corps), (larg_mm, haut_mm)
+        for hb_mm in HAUTEURS_BASE_EB_MM:
+            try:
+                svg, meta = direction.generer_eb(type_iisr, commune, hb_mm, taille_mm=taille)
+                break
+            except direction.TailleInsuffisante as err:
+                refus = err
+        else:
+            raise ValueError(str(refus)) from None
+    larg_mm, haut_mm = meta["dimensions_reelles_mm"]
+    return svg, (larg_mm, haut_mm)
 
 
 def generer_ab3a_seul() -> tuple[str, tuple[float, float]]:
@@ -728,8 +682,8 @@ def produire_lot_defaut(font: TTFont) -> None:
         ("M2_1000m", "panonceaux", "signaux-generes/panonceaux/M2_1000m.svg", 'm2 "1 000 m"', generer_m2(font, "1 000 m")),
         ("M9z_RAPPEL", "panonceaux", "signaux-generes/panonceaux/M9z_RAPPEL.svg", 'm9z "RAPPEL"', generer_m9z(font, "RAPPEL")),
         ("M9z_CEDEZ_LE_PASSAGE", "panonceaux", "signaux-generes/panonceaux/M9z_CEDEZ_LE_PASSAGE.svg", 'm9z "CÉDEZ LE\\nPASSAGE"', generer_m9z(font, "CÉDEZ LE\nPASSAGE")),
-        ("EB10_DIJON", "localisation", "signaux-generes/localisation/EB10_DIJON.svg", 'eb10 "DIJON"', generer_eb(font, "DIJON", False)),
-        ("EB20_DIJON", "localisation", "signaux-generes/localisation/EB20_DIJON.svg", 'eb20 "DIJON"', generer_eb(font, "DIJON", True)),
+        ("EB10_DIJON", "localisation", "signaux-generes/localisation/EB10_DIJON.svg", 'eb10 "DIJON"', generer_eb("DIJON", False)),
+        ("EB20_DIJON", "localisation", "signaux-generes/localisation/EB20_DIJON.svg", 'eb20 "DIJON"', generer_eb("DIJON", True)),
     ]
 
     if dossier.exists():
@@ -834,9 +788,9 @@ def main() -> int:
     elif args.commande == "m9z":
         svg, _ = generer_m9z(font, args.texte, parser_taille(args.taille))
     elif args.commande == "eb10":
-        svg, _ = generer_eb(font, args.commune, False, parser_taille(args.taille))
+        svg, _ = generer_eb(args.commune, False, parser_taille(args.taille))
     elif args.commande == "eb20":
-        svg, _ = generer_eb(font, args.commune, True, parser_taille(args.taille))
+        svg, _ = generer_eb(args.commune, True, parser_taille(args.taille))
     elif args.commande == "ab3a-seul":
         svg, _ = generer_ab3a_seul()
     elif args.commande == "j17":

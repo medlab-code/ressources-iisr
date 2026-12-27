@@ -253,11 +253,16 @@
     "EB20": "Sortie d'agglomération ; fond blanc, listel noir, barre oblique rouge, inscriptions noires.",
     "nom": "Orthographe officielle, traits d'union et articles compris ; seules les abréviations courantes sont admises.",
     "commune": "Facultative : « commune de » (ou « cne de ») en L4, suivi du nom de la commune.",
-    "cartouches": ["E42", "E43", "E44", "E47"],
-    "dimensions_mm": {
-      "longueurs": [800, 1000, 1300, 1600, 1900, 2200, 2500, 3000, 3500],
-      "longueurs_extremes_par_hauteur": {"250": [800, 2200], "300": [800, 2500], "400": [800, 3500], "500": [800, 3500], "600": [1000, 3500], "750": [1300, 3500], "900": [1600, 3500], "1200": [1900, 3500]}
-    }
+    "cartouches": ["E42", "E43", "E44", "E47"]
+  },
+  "dimensions_normalisees": {
+    "statut": "reglementaire_iisr",
+    "source": "IISR-1 art. 5-3 § 2, p. 11 ; alignement des ensembles : IISR-5 art. 83, p. 49",
+    "application": "Chaque panneau D, Da, E ou EB, hors cartouches E40 ; dans un ensemble, hauteur propre à chaque panneau et longueur commune.",
+    "longueurs_mm": [800, 1000, 1300, 1600, 1900, 2200, 2500, 3000, 3500],
+    "longueurs_extremes_par_hauteur_mm": {"250": [800, 2200], "300": [800, 2500], "400": [800, 3500], "500": [800, 3500], "600": [1000, 3500], "750": [1300, 3500], "900": [1600, 3500], "1200": [1900, 3500]},
+    "longueurs_mini_a_pointe_mm": {"500": 1000, "600": 1300, "750": 1600, "900": 1900, "1200": 2200},
+    "au_dela": "Pas de 100 mm ou de 150 mm au-delà de 3500 mm de longueur ou de 1200 mm de hauteur (100 mm dans le générateur)."
   },
   "geometrie_composition_reference": {
     "statut": "mesuree_svg_cerema_et_pratique_nf_p98_532",

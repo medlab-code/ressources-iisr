@@ -112,10 +112,12 @@ python3 outils/generer-supports.py
 /usr/bin/python3 outils/generer-direction.py e34d "aire de\nGevrey-Chambertin" --cartouche "A 31" -o E34d.svg
 # Logotype facultatif : fournir son propre fichier SVG (aucun logotype de collectivité dans le dépôt)
 /usr/bin/python3 outils/generer-direction.py e36a "département\nde la Côte d'Or" --logo logo.svg -o E36a.svg
-# EB : nom en orthographe officielle ; dimensions prises dans le tableau de l'IISR (1re partie, art. 5-3),
-# sauf avec --ajuste. Les autres panneaux de direction/ sont ajustés à leur texte, hors tableau.
+# EB : nom en orthographe officielle, traits d'union compris
 /usr/bin/python3 outils/generer-direction.py eb10 "GAMAY" --commune "de SAINT-AUBIN" --cartouche "D 906" -o EB10.svg
 /usr/bin/python3 outils/generer-direction.py eb20 "NUITS-SAINT-GEORGES" --cartouche "D 974" -o EB20.svg
+# Les panneaux D, E et EB prennent leurs dimensions dans le tableau de l'IISR (1re partie, art. 5-3 § 2) ;
+# --ajuste garde les dimensions exactes de la composition
+/usr/bin/python3 outils/generer-direction.py e31 "combe Lavaux" --ajuste -o E31_ajuste.svg
 /usr/bin/python3 outils/generer-direction.py cartouche "{SU4} rocade de Dijon" -o E46.svg
 ```
 

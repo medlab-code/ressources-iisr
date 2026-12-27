@@ -21,6 +21,10 @@ polices provisoires IISR (`L2`, `L4` clair/foncé), puis entièrement vectorisé
 (zéro `<text>`). Échelle physique identique aux SVG officiels du Cerema : 1:5
 (`20 unités SVG = 1 mm réel`, `1 mm SVG = 5 mm réels`).
 
+Les panneaux D, E et EB prennent les dimensions du tableau de l'IISR (1re partie, art. 5-3 § 2) : textes,
+flèches, listels et cartouches gardent leur taille et l'espace en plus entoure le contenu (`--ajuste` pour
+garder les dimensions exactes de la composition). Les cartouches E40 seuls ne sont pas concernés.
+
 Dépendances :
 - Python 3 + `fontTools` (`/usr/bin/python3` si installé via `python3-fonttools`)
 - `hb-shape` (paquet `libharfbuzz-bin`) recommandé pour le crénage OpenType (`kern`, `calt`)
@@ -59,6 +63,7 @@ Exemples :
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 from dataclasses import dataclass, field
 import hashlib
 import json
@@ -124,6 +129,21 @@ SERIE_HC_MM: tuple[float, ...] = (
 
 # Ordre réglementaire vertical des couleurs (IISR 5e partie, art. 81-1 § C, p. 44).
 ORDRE_COULEURS = {"bleu": 0, "vert": 1, "blanc": 2, "jaune": 3}
+
+# Dimensions des panneaux D, E et EB en mm : hauteur -> (longueur mini, longueur maxi) (IISR-1, art. 5-3 § 2, p. 11).
+LONGUEURS_NORMALISEES = (800, 1000, 1300, 1600, 1900, 2200, 2500, 3000, 3500)
+HAUTEURS_NORMALISEES = {
+    250: (800, 2200),
+    300: (800, 2500),
+    400: (800, 3500),
+    500: (800, 3500),
+    600: (1000, 3500),
+    750: (1300, 3500),
+    900: (1600, 3500),
+    1200: (1900, 3500),
+}
+# Longueurs mini d'un panneau à pointe de flèche : les cases « ο » du tableau sont réservées aux rectangles.
+LONGUEURS_MINI_A_POINTE = {250: 800, 300: 800, 400: 800, 500: 1000, 600: 1300, 750: 1600, 900: 1900, 1200: 2200}
 
 STYLES_FOND: dict[str, dict[str, object]] = {
     "bleu": {
@@ -629,6 +649,46 @@ def assembler_svg(larg_mm_reel: float, haut_mm_reel: float, elements: list[str])
     return "\n".join(lignes)
 
 
+def _normaliser_panneaux(
+    hauteurs_mm: list[float], largeur_pour: Callable[[list[float]], float], a_pointe: bool = False
+) -> tuple[float, list[float]]:
+    """Longueur commune et hauteurs normalisées de panneaux superposés (IISR-1, art. 5-3 § 2).
+
+    `largeur_pour(hauteurs)` donne la longueur minimale en mm du contenu pour ces hauteurs. Hors tableau
+    (hauteur au-delà de 1200 mm, longueur au-delà de 3500 mm), les dimensions vont de 100 en 100 mm.
+    """
+
+    def hauteur_au_moins(haut: float) -> float:
+        for hauteur in HAUTEURS_NORMALISEES:
+            if hauteur >= haut - 0.01:
+                return float(hauteur)
+        return math.ceil((haut - 0.01) / 100.0) * 100.0
+
+    def bornes(hauteur: float) -> tuple[float, float]:
+        ligne = min(hauteur, max(HAUTEURS_NORMALISEES))
+        mini, maxi = HAUTEURS_NORMALISEES[ligne]
+        return (LONGUEURS_MINI_A_POINTE[ligne] if a_pointe else mini), maxi
+
+    hauteurs = [hauteur_au_moins(h) for h in hauteurs_mm]
+    while True:
+        besoin = max(largeur_pour(hauteurs), *(bornes(h)[0] for h in hauteurs))
+        longueur = next(
+            (float(v) for v in LONGUEURS_NORMALISEES if v >= besoin - 0.01),
+            math.ceil((besoin - 0.01) / 100.0) * 100.0,
+        )
+        # Lignes 250 et 300 : longueur maxi dépassée, le panneau passe à la hauteur suivante.
+        trop_bas = [i for i, h in enumerate(hauteurs) if min(longueur, max(LONGUEURS_NORMALISEES)) > bornes(h)[1]]
+        if not trop_bas:
+            return longueur, hauteurs
+        for i in trop_bas:
+            hauteurs[i] = hauteur_au_moins(hauteurs[i] + 1.0)
+
+
+def _dimensions_panneaux(panneaux: list[tuple[float, float]]) -> list[list[float]]:
+    """Métadonnée `dimensions_panneaux_mm` à partir des (longueur, hauteur) en unités SVG."""
+    return [[round(w / UNITES_PAR_MM_REEL, 1), round(h / UNITES_PAR_MM_REEL, 1)] for w, h in panneaux]
+
+
 @dataclass
 class MentionSpec:
     texte: str
@@ -1013,6 +1073,7 @@ def generer_d21_ensemble(
     hb_mm: float = 100.0,
     cartouches: list[str] | None = None,
     conserver_ordre: bool = False,
+    ajuste: bool = False,
 ) -> tuple[str, dict]:
     """Génère une lame D21a/D21b ou un ensemble vertical de lames alignées."""
     if not lames:
@@ -1058,7 +1119,8 @@ def generer_d21_ensemble(
         h_lame = 2.0 * ep_listel + 2.0 * marge_v + h_bloc
         gap_dist = 2.00 * hc_u if w_dist_max > 0 else 0.0
         contenu = w_gauche_max + gap_dist + w_dist_max
-        w_min = ep_listel + 2.0 * marge_h + contenu + EPAULE_D21 * h_lame
+        w_sans_pointe = ep_listel + 2.0 * marge_h + contenu
+        w_min = w_sans_pointe + EPAULE_D21 * h_lame
         infos_lames.append(
             {
                 "lame": lame,
@@ -1070,13 +1132,35 @@ def generer_d21_ensemble(
                 "lignes": lignes_data,
                 "h_lame": h_lame,
                 "h_bloc": h_bloc,
+                "w_sans_pointe": w_sans_pointe,
                 "w_min": w_min,
             }
         )
 
+    w_carts = 0.0
+    if cartouches:
+        _, w_carts, _, _ = _dessiner_rangee_cartouches(cartouches, hc_max_mm * 0.85, 0.0, 0.0)
+
+    if not ajuste:
+
+        def largeur_pour(hauteurs: list[float]) -> float:
+            reculs = [EPAULE_D21 * h * UNITES_PAR_MM_REEL for h in hauteurs]
+            largeurs = [i["w_sans_pointe"] + r for i, r in zip(infos_lames, reculs)]
+            if cartouches:
+                largeurs.append(w_carts + max(reculs))
+            return max(largeurs) / UNITES_PAR_MM_REEL
+
+        longueur, hauteurs = _normaliser_panneaux(
+            [i["h_lame"] / UNITES_PAR_MM_REEL for i in infos_lames], largeur_pour, a_pointe=True
+        )
+        for info, hauteur in zip(infos_lames, hauteurs):
+            info["h_lame"] = hauteur * UNITES_PAR_MM_REEL
+
     # Longueur commune : talons et pointes alignés ; les épaules dépendent de la hauteur de chaque lame.
-    w_total = max(i["w_min"] for i in infos_lames)
+    w_total = max(i["w_min"] for i in infos_lames) if ajuste else longueur * UNITES_PAR_MM_REEL
     recul_max = EPAULE_D21 * max(i["h_lame"] for i in infos_lames)
+    if ajuste and cartouches and w_carts > w_total - recul_max:
+        w_total = w_carts + recul_max
 
     # Calcul de la hauteur totale avec cartouche(s) éventuels au-dessus.
     balises_cart: list[str] = []
@@ -1084,19 +1168,11 @@ def generer_d21_ensemble(
     gap_cart = 0.28 * hc_ref_u if cartouches else 0.0
     if cartouches:
         # Cartouches centrés sur la partie rectangulaire commune à toutes les lames.
-        def centre_rect() -> float:
-            centre = (w_total - recul_max) / 2.0
-            return centre if sens == "droite" else recul_max + centre
-
-        balises_cart, w_carts, h_cart, p_cart = _dessiner_rangee_cartouches(
-            cartouches, hc_max_mm * 0.85, centre_rect(), 0.0
+        centre = (w_total - recul_max) / 2.0
+        balises_cart, _, h_cart, p_cart = _dessiner_rangee_cartouches(
+            cartouches, hc_max_mm * 0.85, centre if sens == "droite" else recul_max + centre, 0.0
         )
         polices.update(p_cart)
-        if w_carts > w_total - recul_max:
-            w_total = w_carts + recul_max
-            balises_cart, _, h_cart, _ = _dessiner_rangee_cartouches(
-                cartouches, hc_max_mm * 0.85, centre_rect(), 0.0
-            )
 
     inter_lames = 0.35 * hc_ref_u
     y_cur = h_cart + gap_cart
@@ -1145,6 +1221,7 @@ def generer_d21_ensemble(
         "polices": sorted(polices),
         "hb_mm": hb_mm,
         "hc_mm": sorted({i["hc_mm"] for i in infos_lames}),
+        "dimensions_panneaux_mm": _dimensions_panneaux([(w_total, i["h_lame"]) for i in infos_lames]),
     }
     return svg, meta
 
@@ -1160,6 +1237,7 @@ def generer_d43(
     registres: list[RegistreD43],
     hb_mm: float = 100.0,
     cartouches: list[str] | None = None,
+    ajuste: bool = False,
 ) -> tuple[str, dict]:
     """Génère un panneau ou ensemble rectangulaire de présignalisation courante D43."""
     if not registres:
@@ -1213,19 +1291,25 @@ def generer_d43(
         )
 
     w_total = max(i["w_min"] for i in infos)
+    if cartouches:
+        _, w_carts, _, _ = _dessiner_rangee_cartouches(cartouches, hc_max_mm * 0.85, 0.0, 0.0)
+        w_total = max(w_total, w_carts)
+    if not ajuste:
+        longueur, hauteurs = _normaliser_panneaux(
+            [i["h_reg"] / UNITES_PAR_MM_REEL for i in infos], lambda _: w_total / UNITES_PAR_MM_REEL
+        )
+        w_total = longueur * UNITES_PAR_MM_REEL
+        for info, hauteur in zip(infos, hauteurs):
+            info["h_reg"] = hauteur * UNITES_PAR_MM_REEL
+
     balises_cart: list[str] = []
     h_cart = 0.0
     gap_cart = 0.28 * hc_ref_u if cartouches else 0.0
     if cartouches:
-        balises_cart, w_carts, h_cart, p_cart = _dessiner_rangee_cartouches(
+        balises_cart, _, h_cart, p_cart = _dessiner_rangee_cartouches(
             cartouches, hc_max_mm * 0.85, w_total / 2.0, 0.0
         )
         polices.update(p_cart)
-        if w_carts > w_total:
-            w_total = w_carts
-            balises_cart, _, h_cart, _ = _dessiner_rangee_cartouches(
-                cartouches, hc_max_mm * 0.85, w_total / 2.0, 0.0
-            )
 
     balises: list[str] = [*balises_cart]
     y_cur = h_cart + gap_cart
@@ -1281,6 +1365,7 @@ def generer_d43(
         "polices": sorted(polices),
         "hb_mm": hb_mm,
         "hc_mm": sorted({i["hc_mm"] for i in infos}),
+        "dimensions_panneaux_mm": _dimensions_panneaux([(w_total, i["h_reg"]) for i in infos]),
     }
     return svg, meta
 
@@ -1374,6 +1459,7 @@ def generer_d60(
     nb_fleches: int = 2,
     sens_fleches: str = "droite",
     entraxe_mm: float | None = None,
+    ajuste: bool = False,
 ) -> tuple[str, dict]:
     """Génère un panneau de confirmation D61a, D61b ou D62a à D62d (registres superposés)."""
     regles = TYPES_D60[type_iisr]
@@ -1417,13 +1503,27 @@ def generer_d60(
         infos[-1]["h_reg"] += infos[-1]["h_fleches"]
         w_total = max(w_total, 2.0 * ep + (1.0 + fleche_w) * hc_ref_u + (nb_fleches - 1) * entraxe_u)
 
-    balises: list[str] = []
-    y_cur = 0.0
     if cartouches:
         # Cartouches composés une gamme en dessous du registre le plus haut (modèles D61B à D62D).
         hc_cart_mm = gamme_inferieure(hc_max_mm)
         _, w_carts, _, _ = _dessiner_rangee_cartouches(cartouches, hc_cart_mm, 0.0, 0.0)
         w_total = max(w_total, w_carts)
+
+    # `ajout` : hauteur gagnée par registre, répartie moitié au-dessus et moitié au-dessous du contenu.
+    for info in infos:
+        info["ajout"] = 0.0
+    if not ajuste:
+        longueur, hauteurs = _normaliser_panneaux(
+            [i["h_reg"] / UNITES_PAR_MM_REEL for i in infos], lambda _: w_total / UNITES_PAR_MM_REEL
+        )
+        w_total = longueur * UNITES_PAR_MM_REEL
+        for info, hauteur in zip(infos, hauteurs):
+            info["ajout"] = hauteur * UNITES_PAR_MM_REEL - info["h_reg"]
+            info["h_reg"] = hauteur * UNITES_PAR_MM_REEL
+
+    balises: list[str] = []
+    y_cur = 0.0
+    if cartouches:
         balises, _, h_cart, p_cart = _dessiner_rangee_cartouches(cartouches, hc_cart_mm, w_total / 2.0, 0.0)
         polices.update(p_cart)
         y_cur = h_cart + 0.25 * hc_ref_u
@@ -1441,7 +1541,7 @@ def generer_d60(
             f'  <path fill="{style["fond"]}" stroke="none" '
             f'd="{chemin_rect_arrondi(ep, y_cur + ep, w_total - 2 * ep, h_reg - 2 * ep, r_ext - ep)}" />'
         )
-        y_ligne = y_cur + ep + 0.50 * hc_u
+        y_ligne = y_cur + ep + 0.50 * hc_u + info["ajout"] / 2.0
         for largeur, hauteur, data in info["lignes"]:
             # Mentions centrées avec des flèches d'affectation, alignées à gauche sinon.
             x_texte = (w_total - largeur) / 2.0 if regles["fleches"] else ep + 0.50 * hc_u
@@ -1449,7 +1549,7 @@ def generer_d60(
             balises.extend(_dessiner_ligne_mention(data, reg.fond, x_texte, x_dist, y_ligne + hauteur / 2.0))
             y_ligne += hauteur + 0.50 * hc_u
         if info["h_fleches"]:
-            y_fleche = y_cur + h_reg - ep - (0.50 + fleche_h) * hc_ref_u
+            y_fleche = y_cur + h_reg - ep - (0.50 + fleche_h) * hc_ref_u - info["ajout"] / 2.0
             x_axe = w_total / 2.0 - (nb_fleches - 1) * entraxe_u / 2.0
             sens = "bas" if regles["fleches"] == "verticale" else sens_fleches
             for n in range(nb_fleches):
@@ -1465,6 +1565,7 @@ def generer_d60(
         "polices": sorted(polices),
         "hb_mm": hb_mm,
         "hc_mm": sorted({i["hc_mm"] for i in infos}),
+        "dimensions_panneaux_mm": _dimensions_panneaux([(w_total, i["h_reg"]) for i in infos]),
     }
     return assembler_svg(larg_mm, haut_mm, balises), meta
 
@@ -1483,6 +1584,7 @@ def generer_e30(
     hb_mm: float = 100.0,
     symbole: str | None = None,
     alignement: str | None = None,
+    ajuste: bool = False,
 ) -> tuple[str, dict]:
     """Génère un panneau de localisation E31 (lieu) ou E32 (cours d'eau), blanc sur fond noir."""
     if not lignes:
@@ -1509,24 +1611,42 @@ def generer_e30(
     w_texte = max(m[0] for m in mesures)
     h = h_bloc + 2.0 * marge
 
+    def debut_texte(haut: float) -> float:
+        """Abscisse du bloc de texte, après les vagues ou le symbole, pour un panneau de hauteur `haut`."""
+        if type_iisr == "E32":
+            _, _, l0, h0 = VAGUES_E32[2]
+            return 0.19 * hc_u + l0 * (1.22 * hc_u / h0) + 0.59 * hc_u
+        if symbole:
+            return 0.20 * hc_u + (haut - 0.40 * hc_u) + 0.38 * hc_u
+        return marge
+
+    w = debut_texte(h) + w_texte + marge
+    h_nat = h
+    if not ajuste:
+        longueur, hauteurs = _normaliser_panneaux(
+            [h / UNITES_PAR_MM_REEL],
+            lambda hs: (debut_texte(hs[0] * UNITES_PAR_MM_REEL) + w_texte + marge) / UNITES_PAR_MM_REEL,
+        )
+        w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
+
     balises: list[str] = []
-    x_texte = marge
+    x_texte = debut_texte(h)
+    # Espace ajouté : le contenu reste centré (à droite du symbole quand il y en a un).
+    dx = 0.0 if ajuste else (w - (x_texte + w_texte + marge)) / 2.0
+    dy = (h - h_nat) / 2.0
     if type_iisr == "E32":
         x0, y0, l0, h0 = VAGUES_E32[2]
         ech = 1.22 * hc_u / h0
-        transformation = f"translate({0.19 * hc_u:.1f},{(h - 1.22 * hc_u) / 2.0:.1f}) scale({ech:.6f}) translate({-x0:g},{-y0:g})"
+        transformation = f"translate({0.19 * hc_u + dx:.1f},{(h - 1.22 * hc_u) / 2.0:.1f}) scale({ech:.6f}) translate({-x0:g},{-y0:g})"
         for d in _charger_vagues_e32():
             balises.append(f'  <path fill="{BLANC}" stroke="none" transform="{transformation}" d="{d}" />')
-        x_texte = 0.19 * hc_u + l0 * ech + 0.59 * hc_u
     elif symbole:
-        cote = h - 0.40 * hc_u
-        balises.extend(_dessiner_symbole(symbole, 0.20 * hc_u, 0.20 * hc_u, cote))
-        x_texte = 0.20 * hc_u + cote + 0.38 * hc_u
-    w = x_texte + w_texte + marge
+        balises.extend(_dessiner_symbole(symbole, 0.20 * hc_u, 0.20 * hc_u, h - 0.40 * hc_u))
+    x_texte += dx
 
     # Texte centré, ou aligné à gauche à côté d'un symbole.
     alignement = alignement or ("gauche" if symbole or type_iisr == "E32" else "centre")
-    y = marge
+    y = marge + dy
     for largeur, hauteur, data in mesures:
         x = x_texte + ((w_texte - largeur) / 2.0 if alignement == "centre" else 0.0)
         balises.extend(_dessiner_ligne_mention(data, "noir", x, None, y + hauteur / 2.0))
@@ -1541,6 +1661,7 @@ def generer_e30(
         "polices": sorted(polices),
         "hb_mm": hb_mm,
         "hc_mm": [hb_mm],
+        "dimensions_panneaux_mm": _dimensions_panneaux([(w, h)]),
     }
     return assembler_svg(larg_mm, haut_mm, [fond, *balises]), meta
 
@@ -1605,6 +1726,7 @@ def generer_e33(
     lignes: list[str],
     ideogramme: str,
     hb_mm: float = 100.0,
+    ajuste: bool = False,
 ) -> tuple[str, dict]:
     """Génère un panneau E33a (espace protégé) ou E33b (commune d'un espace protégé), blanc sur fond marron."""
     if not lignes:
@@ -1635,13 +1757,21 @@ def generer_e33(
     w_texte = max(c[0] for c in composees)
     w = h + w_texte + hc_u + ep
     rayon = 0.095 * h
+    h_nat = h
+    if not ajuste:
+        # La case carrée suit la hauteur : la longueur en dépend ; listel et rayon ne changent pas.
+        longueur, hauteurs = _normaliser_panneaux(
+            [h / UNITES_PAR_MM_REEL],
+            lambda hs: (hs[0] * UNITES_PAR_MM_REEL + w_texte + hc_u + ep) / UNITES_PAR_MM_REEL,
+        )
+        w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
     balises = _habiller_panneau_a_case(w, h, ep, rayon, MARRON, BLANC, [
         f'  <g transform="translate({h / 2.0:.1f},{h / 2.0:.1f}) scale({echelle * h:.6f}) '
         f'translate({-cx:g},{-cy:g})" stroke-width="28.222">',
         *traces,
         "  </g>",
     ])
-    y = ep + 0.50 * hc_u + hc_u
+    y = ep + 0.50 * hc_u + hc_u + (h - h_nat) / 2.0
     for largeur, morceaux in composees:
         x0 = h + (w - h - ep - largeur) / 2.0
         for d, dx in morceaux:
@@ -1656,6 +1786,7 @@ def generer_e33(
         "polices": ["L4-fonce"],
         "hb_mm": hb_mm,
         "hc_mm": [hc_mm],
+        "dimensions_panneaux_mm": _dimensions_panneaux([(w, h)]),
     }
     return assembler_svg(larg_mm, haut_mm, balises), meta
 
@@ -1683,6 +1814,7 @@ def generer_e34(
     lignes: list[str],
     hb_mm: float = 100.0,
     cartouche: str | None = None,
+    ajuste: bool = False,
 ) -> tuple[str, dict]:
     """Génère un panneau d'entrée (E34a, E34c) ou de sortie barrée (E34b, E34d) d'une aire."""
     if not lignes:
@@ -1706,6 +1838,10 @@ def generer_e34(
     w = max(b[2] - b[0] for _, b, _ in composees) + 0.76 * hc_u
     h = (len(lignes) + 0.67 * (len(lignes) - 1)) * hc_u + 2.0 * marge_v
     rayon = 0.16 * hc_u
+    h_nat = h
+    if not ajuste:
+        longueur, hauteurs = _normaliser_panneaux([h / UNITES_PAR_MM_REEL], lambda _: w / UNITES_PAR_MM_REEL)
+        w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
     polices = {"L4-fonce"}
     balises: list[str] = []
     x_p, y_p, w_total = 0.0, 0.0, w
@@ -1722,7 +1858,7 @@ def generer_e34(
         f'  <path fill="{STYLES_FOND[fond]["fond"]}" stroke="{CONTOUR}" stroke-width="10" '
         f'd="{chemin_rect_arrondi(x_p, y_p, w, h, rayon)}" />'
     )
-    y = y_p + marge_v + hc_u
+    y = y_p + marge_v + hc_u + (h - h_nat) / 2.0
     for d, (xmin, _, xmax, _), _ in composees:
         x = x_p + (w - (xmax - xmin)) / 2.0 - xmin
         balises.append(f'  <path fill="{BLANC}" stroke="none" transform="translate({x:.1f},{y:.1f})" d="{d}" />')
@@ -1738,6 +1874,7 @@ def generer_e34(
         "polices": sorted(polices),
         "hb_mm": hb_mm,
         "hc_mm": [hc_mm],
+        "dimensions_panneaux_mm": _dimensions_panneaux([(w, h)]),
     }
     return assembler_svg(larg_mm, haut_mm, balises), meta
 
@@ -1775,6 +1912,7 @@ def generer_e36(
     lignes: list[str],
     hb_mm: float = 100.0,
     logo: Path | None = None,
+    ajuste: bool = False,
 ) -> tuple[str, dict]:
     """Génère un panneau E36a (département) ou E36b (région), jaune sur fond bleu, logotype facultatif."""
     if not lignes:
@@ -1788,10 +1926,21 @@ def generer_e36(
     h = (n + 0.67 * (n - 1) + 1.41) * hc_u / 0.924
     ep = 0.038 * h
     x_zone = h if logo else ep
-    w = x_zone + max(b[2] - b[0] for _, b, _ in composees) + 2.40 * hc_u + ep
+    w_texte = max(b[2] - b[0] for _, b, _ in composees)
+    w = x_zone + w_texte + 2.40 * hc_u + ep
+    rayon = 0.107 * h
+    h_nat = h
+    if not ajuste:
+        # La case du logotype suit la hauteur : la longueur en dépend ; listel et rayon ne changent pas.
+        longueur, hauteurs = _normaliser_panneaux(
+            [h / UNITES_PAR_MM_REEL],
+            lambda hs: ((hs[0] * UNITES_PAR_MM_REEL if logo else ep) + w_texte + 2.40 * hc_u + ep) / UNITES_PAR_MM_REEL,
+        )
+        w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
+        x_zone = h if logo else ep
     contenu = [_inserer_logo(logo, 0.12 * h, 0.12 * h, 0.76 * h)] if logo else None
-    balises = _habiller_panneau_a_case(w, h, ep, 0.107 * h, BLEU, JAUNE, contenu)
-    y = ep + 1.705 * hc_u
+    balises = _habiller_panneau_a_case(w, h, ep, rayon, BLEU, JAUNE, contenu)
+    y = ep + 1.705 * hc_u + (h - h_nat) / 2.0
     for d, (xmin, _, xmax, _), _ in composees:
         x = x_zone + (w - x_zone - ep - (xmax - xmin)) / 2.0 - xmin
         balises.append(f'  <path fill="{JAUNE}" stroke="none" transform="translate({x:.1f},{y:.1f})" d="{d}" />')
@@ -1805,36 +1954,17 @@ def generer_e36(
         "polices": ["L5"],
         "hb_mm": hb_mm,
         "hc_mm": [hc_mm],
+        "dimensions_panneaux_mm": _dimensions_panneaux([(w, h)]),
     }
     return assembler_svg(larg_mm, haut_mm, balises), meta
 
 
-# Dimensions des panneaux EB en mm : hauteur -> (longueur mini, longueur maxi) (IISR-1, art. 5-3 § 2, p. 11).
-LONGUEURS_NORMALISEES = (800, 1000, 1300, 1600, 1900, 2200, 2500, 3000, 3500)
-HAUTEURS_NORMALISEES = {
-    250: (800, 2200),
-    300: (800, 2500),
-    400: (800, 3500),
-    500: (800, 3500),
-    600: (1000, 3500),
-    750: (1300, 3500),
-    900: (1600, 3500),
-    1200: (1900, 3500),
-}
 CARTOUCHES_EB = ("E42", "E43", "E44", "E47")
 COMMUNE_EB_RE = re.compile(r"(de la |de l['’]|des |du |de |d['’])(\S.*)")
 
 
-def _dimensions_normalisees(larg_mm: float, haut_mm: float) -> tuple[float, float]:
-    """Plus petites dimensions du tableau qui contiennent le panneau ; au-delà, pas de 100 mm."""
-    for hauteur, (mini, maxi) in HAUTEURS_NORMALISEES.items():
-        if hauteur < haut_mm - 0.01 or maxi < min(larg_mm, 3500.0) - 0.01:
-            continue
-        for longueur in LONGUEURS_NORMALISEES:
-            if mini <= longueur and longueur >= larg_mm - 0.01:
-                return float(longueur), float(hauteur)
-        return math.ceil(larg_mm / 100.0) * 100.0, float(hauteur)
-    raise ValueError(f"Panneau trop haut pour le tableau des dimensions ({haut_mm:.0f} mm, maximum 1200 mm).")
+class TailleInsuffisante(ValueError):
+    """La composition d'un panneau ne tient pas dans la taille imposée."""
 
 
 def generer_eb(
@@ -1845,11 +1975,13 @@ def generer_eb(
     commune: str | None = None,
     abrege: bool = False,
     ajuste: bool = False,
+    taille_mm: tuple[float, float] | None = None,
 ) -> tuple[str, dict]:
     """Génère un panneau d'entrée EB10 ou de sortie EB20 d'agglomération.
 
     `commune` s'écrit avec sa préposition en minuscules (« de SAINT-AUBIN »). `abrege` met « c^ne de » sur la
     même ligne que le nom. `ajuste` garde les dimensions exactes de la composition, hors tableau de l'IISR.
+    `taille_mm` (longueur, hauteur) impose les dimensions du panneau et l'emporte sur `ajuste`.
     """
     if not nom.strip():
         raise ValueError(f"Un {type_iisr} porte le nom de l'agglomération.")
@@ -1895,9 +2027,17 @@ def generer_eb(
     h_texte = sum(c[0] + c[1] for c in composees)
     w = max(c[2] for c in composees) + 2.0 * (marge_l + cadre)
     h = h_texte + 2.0 * (marge_v + cadre)
-    if not ajuste:
-        larg_n, haut_n = _dimensions_normalisees(w / UNITES_PAR_MM_REEL, h / UNITES_PAR_MM_REEL)
-        w, h = larg_n * UNITES_PAR_MM_REEL, haut_n * UNITES_PAR_MM_REEL
+    if taille_mm is not None:
+        larg_t, haut_t = taille_mm
+        if w / UNITES_PAR_MM_REEL > larg_t + 0.01 or h / UNITES_PAR_MM_REEL > haut_t + 0.01:
+            raise TailleInsuffisante(
+                f"Taille {larg_t:g} x {haut_t:g} mm trop petite pour ce {type_iisr} : il faut au moins "
+                f"{w / UNITES_PAR_MM_REEL:.0f} x {h / UNITES_PAR_MM_REEL:.0f} mm avec Hb = {hb_mm:g} mm."
+            )
+        w, h = larg_t * UNITES_PAR_MM_REEL, haut_t * UNITES_PAR_MM_REEL
+    elif not ajuste:
+        longueur, hauteurs = _normaliser_panneaux([h / UNITES_PAR_MM_REEL], lambda _: w / UNITES_PAR_MM_REEL)
+        w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
 
     balises: list[str] = []
     x_p, y_p, w_total = 0.0, 0.0, w
@@ -1940,6 +2080,7 @@ def generer_eb(
         "polices": sorted(polices),
         "hb_mm": hb_mm,
         "hc_mm": [hc_mm],
+        "dimensions_panneaux_mm": _dimensions_panneaux([(w, h)]),
     }
     return assembler_svg(larg_mm, haut_mm, balises), meta
 
@@ -2120,6 +2261,7 @@ def generer_d42(
     est_giratoire: bool,
     hb_mm: float = 100.0,
     distance_m: str = "150 m",
+    ajuste: bool = False,
 ) -> tuple[str, dict]:
     """Génère un panneau diagrammatique D42b (giratoire) ou D42a (carrefour plan)."""
     if not branches:
@@ -2247,6 +2389,21 @@ def generer_d42(
     y_panel_min = min_y - marge_p - ep_listel
     y_panel_max = y_entree_bas + ep_listel
 
+    if not ajuste:
+        # Espace ajouté réparti à parts égales ; le tronc d'entrée descend jusqu'au nouveau bord.
+        larg_nat = x_panel_max - x_panel_min
+        haut_nat = y_panel_max - y_panel_min
+        longueur, hauteurs = _normaliser_panneaux(
+            [haut_nat / UNITES_PAR_MM_REEL], lambda _: larg_nat / UNITES_PAR_MM_REEL
+        )
+        dx = (longueur * UNITES_PAR_MM_REEL - larg_nat) / 2.0
+        dy = (hauteurs[0] * UNITES_PAR_MM_REEL - haut_nat) / 2.0
+        x_panel_min -= dx
+        x_panel_max += dx
+        y_panel_min -= dy
+        y_entree_bas += dy
+        y_panel_max = y_entree_bas + ep_listel
+
     vw = x_panel_max - x_panel_min
     vh = y_panel_max - y_panel_min
     tx = -x_panel_min
@@ -2313,6 +2470,7 @@ def generer_d42(
         "polices": sorted(polices),
         "hb_mm": hb_mm,
         "distance_m": distance_m,
+        "dimensions_panneaux_mm": _dimensions_panneaux([(vw, vh)]),
     }
     return svg, meta
 
@@ -2630,6 +2788,8 @@ def produire_lot_defaut() -> None:
             entree["hb_mm"] = meta["hb_mm"]
         if "hc_mm" in meta:
             entree["hc_mm"] = meta["hc_mm"]
+        if "dimensions_panneaux_mm" in meta:
+            entree["dimensions_panneaux_mm"] = meta["dimensions_panneaux_mm"]
         entrees.append(entree)
 
     entrees.sort(key=lambda e: e["chemin"])
@@ -2641,6 +2801,7 @@ def produire_lot_defaut() -> None:
             "polices/provisoires-iisr/IISR2002-L2-provisoire.ttf (Etalab-2.0)",
             "polices/provisoires-iisr/IISR2002-L4-clair-provisoire.ttf (Etalab-2.0)",
             "polices/provisoires-iisr/IISR2002-L4-fonce-provisoire.ttf (Etalab-2.0)",
+            "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)",
         ],
         "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
         "nombre_panneaux": len(entrees),
@@ -2666,12 +2827,14 @@ def main() -> int:
     p_d21.add_argument("--cartouche", action="append", default=[])
     p_d21.add_argument("--lame", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
     p_d21.add_argument("--conserver-ordre", action="store_true")
+    p_d21.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
     p_d21.add_argument("-o", "--sortie", type=Path, required=True)
 
     p_d43 = sub.add_parser("d43", help="Panneau de présignalisation courante D43.")
     p_d43.add_argument("--hb", type=float, default=100.0)
     p_d43.add_argument("--cartouche", action="append", default=[])
     p_d43.add_argument("--registre", action="append", required=True, help="Format 'fond:direction:mention1\\nmention2'.")
+    p_d43.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
     p_d43.add_argument("-o", "--sortie", type=Path, required=True)
 
     for cmd_nom, aide in (("d42b", "Giratoire diagrammatique D42b."), ("d42a", "Carrefour plan diagrammatique D42a.")):
@@ -2679,6 +2842,7 @@ def main() -> int:
         p_d42.add_argument("--hb", type=float, default=100.0)
         p_d42.add_argument("--distance", default="150 m")
         p_d42.add_argument("--branche", action="append", required=True, help="Format 'angle:fond:ligne1\\nligne2'.")
+        p_d42.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d42.add_argument("-o", "--sortie", type=Path, required=True)
 
     for type_d60, regles in TYPES_D60.items():
@@ -2692,6 +2856,7 @@ def main() -> int:
             p_d60.add_argument("--entraxe", type=float, help="Entraxe des flèches en mm réels (défaut : 8,7 × Hc).")
         if regles["fleches"] == "coudee":
             p_d60.add_argument("--sens-fleches", choices=("droite", "gauche"), default="droite")
+        p_d60.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d60.add_argument("-o", "--sortie", type=Path, required=True)
 
     for type_e30, aide in (("E31", "Localisation d'un lieu traversé E31."), ("E32", "Localisation d'un cours d'eau E32.")):
@@ -2702,6 +2867,7 @@ def main() -> int:
         if type_e30 == "E31":
             p_e30.add_argument("--symbole", help="SU4 (rocade), ID16a, ID16b, ID16d ou ID16e.")
         p_e30.add_argument("--alignement", choices=("gauche", "centre"))
+        p_e30.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_e30.add_argument("-o", "--sortie", type=Path, required=True)
 
     for type_e33, aide in (("E33a", "Parc ou espace protégé E33a."), ("E33b", "Commune d'un parc ou espace protégé E33b.")):
@@ -2710,6 +2876,7 @@ def main() -> int:
         p_e33.add_argument("texte", help="Lignes séparées par \\n ; petit mot de liaison entre soulignés (« _DU_ MORVAN »).")
         p_e33.add_argument("--ideogramme", required=True, help="ID15a1 à ID15a47, ID15b, ID15c ou ID15d.")
         p_e33.add_argument("--hb", type=float, default=100.0)
+        p_e33.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_e33.add_argument("-o", "--sortie", type=Path, required=True)
 
     for type_e34, aide in (
@@ -2724,6 +2891,7 @@ def main() -> int:
         if TYPES_E34[type_e34][1]:
             p_e34.add_argument("--cartouche", help=f"Obligatoire : {' ou '.join(TYPES_E34[type_e34][1])}.")
         p_e34.add_argument("--hb", type=float, default=100.0)
+        p_e34.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_e34.add_argument("-o", "--sortie", type=Path, required=True)
 
     for type_e36, aide in (("E36a", "Département E36a."), ("E36b", "Région E36b.")):
@@ -2732,6 +2900,7 @@ def main() -> int:
         p_e36.add_argument("texte", help="Lignes séparées par \\n.")
         p_e36.add_argument("--logo", type=Path, help="Logotype SVG facultatif, placé dans une case blanche à gauche.")
         p_e36.add_argument("--hb", type=float, default=100.0)
+        p_e36.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_e36.add_argument("-o", "--sortie", type=Path, required=True)
 
     for type_eb, aide in (("EB10", "Entrée d'agglomération EB10."), ("EB20", "Sortie d'agglomération EB20.")):
@@ -2755,24 +2924,26 @@ def main() -> int:
         svg, _ = generer_cartouche(args.numero, args.hc, args.type_cart)
     elif args.commande == "d21":
         lames = [_parser_lame_cli(s) for s in args.lame]
-        svg, _ = generer_d21_ensemble(lames, args.sens, args.hb, args.cartouche, args.conserver_ordre)
+        svg, _ = generer_d21_ensemble(lames, args.sens, args.hb, args.cartouche, args.conserver_ordre, args.ajuste)
     elif args.commande == "d43":
         regs = [_parser_registre_cli(s) for s in args.registre]
-        svg, _ = generer_d43(regs, args.hb, args.cartouche)
+        svg, _ = generer_d43(regs, args.hb, args.cartouche, args.ajuste)
     elif hasattr(args, "type_eb"):
         svg, _ = generer_eb(args.type_eb, args.nom, args.hb, args.cartouche, args.commune, args.abrege, args.ajuste)
     elif hasattr(args, "type_e34"):
         textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
-        svg, _ = generer_e34(args.type_e34, textes, args.hb, getattr(args, "cartouche", None))
+        svg, _ = generer_e34(args.type_e34, textes, args.hb, getattr(args, "cartouche", None), args.ajuste)
     elif hasattr(args, "type_e36"):
         textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
-        svg, _ = generer_e36(args.type_e36, textes, args.hb, args.logo)
+        svg, _ = generer_e36(args.type_e36, textes, args.hb, args.logo, args.ajuste)
     elif hasattr(args, "type_e33"):
         textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
-        svg, _ = generer_e33(args.type_e33, textes, args.ideogramme, args.hb)
+        svg, _ = generer_e33(args.type_e33, textes, args.ideogramme, args.hb, args.ajuste)
     elif hasattr(args, "type_e30"):
         textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
-        svg, _ = generer_e30(args.type_e30, textes, args.hb, getattr(args, "symbole", None), args.alignement)
+        svg, _ = generer_e30(
+            args.type_e30, textes, args.hb, getattr(args, "symbole", None), args.alignement, args.ajuste
+        )
     elif hasattr(args, "type_d60"):
         svg, _ = generer_d60(
             args.type_d60,
@@ -2782,10 +2953,11 @@ def main() -> int:
             getattr(args, "fleches", 2),
             getattr(args, "sens_fleches", "droite"),
             getattr(args, "entraxe", None),
+            args.ajuste,
         )
     elif args.commande in ("d42b", "d42a"):
         branches = _parser_branches_cli(args.branche)
-        svg, _ = generer_d42(branches, args.commande == "d42b", args.hb, args.distance)
+        svg, _ = generer_d42(branches, args.commande == "d42b", args.hb, args.distance, args.ajuste)
     else:
         return 2
 

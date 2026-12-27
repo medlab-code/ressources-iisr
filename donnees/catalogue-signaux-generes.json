@@ -54,13 +54,13 @@
       "code": "EB10_DIJON",
       "categorie": "localisation",
       "chemin": "signaux-generes/localisation/EB10_DIJON.svg",
-      "largeur_mm_svg": 260.0,
+      "largeur_mm_svg": 160.0,
       "hauteur_mm_svg": 80.0,
       "dimensions_reelles_mm": [
-        1300.0,
+        800.0,
         400.0
       ],
-      "viewbox": "0 0 26000 8000",
+      "viewbox": "0 0 16000.0 8000.0",
       "couleurs": [
         "#000000",
         "#1b1918",
@@ -68,20 +68,20 @@
         "#ff0000"
       ],
       "commande_generation": "eb10 \"DIJON\"",
-      "taille_octets": 6025,
-      "sha256": "0408bd7758cee67d89633d06ead676c3d231105f1e51ef9b423dc9b00d420560"
+      "taille_octets": 5883,
+      "sha256": "487a26c0d0a3fa500ad96ba2f74d503fe11bffdf88037f38a994252cfa7864b9"
     },
     {
       "code": "EB20_DIJON",
       "categorie": "localisation",
       "chemin": "signaux-generes/localisation/EB20_DIJON.svg",
-      "largeur_mm_svg": 260.0,
-      "hauteur_mm_svg": 80.0,
+      "largeur_mm_svg": 160.0,
+      "hauteur_mm_svg": 60.0,
       "dimensions_reelles_mm": [
-        1300.0,
-        400.0
+        800.0,
+        300.0
       ],
-      "viewbox": "0 0 26000 8000",
+      "viewbox": "0 0 16000.0 6000.0",
       "couleurs": [
         "#000000",
         "#1b1918",
@@ -89,8 +89,8 @@
         "#ff0000"
       ],
       "commande_generation": "eb20 \"DIJON\"",
-      "taille_octets": 6456,
-      "sha256": "92b571437da1f6c65d7bf7759aba741a5dd7c7b449ead59bda1d22855e453643"
+      "taille_octets": 5992,
+      "sha256": "b20d0dd6a90075b30cd7768796ba97353e850a9424d8199a5b56657445ce7015"
     },
     {
       "code": "M1_150m",
