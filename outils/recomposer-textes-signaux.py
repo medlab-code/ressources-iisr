@@ -60,18 +60,24 @@ def recomposer(contenu: str, cle: str, textes: dict) -> str:
     return contenu
 
 
+def fichiers_perimes() -> dict[str, bytes]:
+    """Fichiers dont les textes ne correspondent plus aux polices, avec leur contenu recomposé."""
+    changes = {}
+    for cle, textes in textes_a_recomposer().items():
+        ancien = (RACINE / "signaux" / cle).read_text(encoding="utf-8")
+        neuf = recomposer(ancien, cle, textes)
+        if neuf != ancien:
+            changes[f"signaux/{cle}"] = neuf.encode()
+    return changes
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--verifier", action="store_true", help="signaler les fichiers périmés sans écrire")
     args = parser.parse_args()
 
     textes = textes_a_recomposer()
-    changes: dict[str, bytes] = {}
-    for cle, a_refaire in textes.items():
-        ancien = (RACINE / "signaux" / cle).read_text(encoding="utf-8")
-        neuf = recomposer(ancien, cle, a_refaire)
-        if neuf != ancien:
-            changes[f"signaux/{cle}"] = neuf.encode()
+    changes = fichiers_perimes()
 
     if args.verifier:
         for chemin in changes:

@@ -537,6 +537,27 @@ def verifier_polices_provisoires(erreurs: list[str]) -> None:
     print(f"[Polices provisoires] {nb_ok}/{len(FICHIERS_PROVISOIRES_ATTENDUS)} fichiers valides{detail}.")
 
 
+def verifier_textes_signaux(erreurs: list[str]) -> None:
+    """Les textes recomposés de `signaux/` doivent correspondre aux polices actuelles."""
+    try:
+        import fontTools  # type: ignore[import-not-found]  # noqa: F401
+    except ImportError:
+        print("[Textes de signaux/] non contrôlés (fontTools absent).")
+        return
+    sys.path.insert(0, str(RACINE / "outils"))
+    spec = importlib.util.spec_from_file_location("recomposer", RACINE / "outils" / "recomposer-textes-signaux.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    try:
+        perimes = module.fichiers_perimes()
+    except (OSError, RuntimeError, ET.ParseError) as exc:
+        erreurs.append(f"Textes de signaux/ non contrôlables : {exc}")
+        return
+    for chemin in perimes:
+        erreurs.append(f"Texte périmé dans {chemin} : lancer outils/recomposer-textes-signaux.py")
+    print(f"[Textes de signaux/] {len(module.textes_a_recomposer())} fichiers contrôlés, {len(perimes)} périmé(s).")
+
+
 def main() -> int:
     erreurs: list[str] = []
     jsons = verifier_json(erreurs)
@@ -550,6 +571,7 @@ def main() -> int:
     verifier_pdf(erreurs)
     verifier_polices(erreurs)
     verifier_polices_provisoires(erreurs)
+    verifier_textes_signaux(erreurs)
 
     if erreurs:
         print(f"\nÉCHEC : {len(erreurs)} erreur(s) détectée(s) :", file=sys.stderr)

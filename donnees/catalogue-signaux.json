@@ -8,7 +8,7 @@
   },
   "nombre_signaux": 832,
   "taille_brute_octets": 15403035,
-  "taille_nettoyee_octets": 6831510,
+  "taille_nettoyee_octets": 6831504,
   "signaux": [
     {
       "code": "J1",
@@ -5924,8 +5924,8 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 39300,
-      "sha256": "a352a992397202520e14bdeb2b6e44f9d5b53b9ea1ffa2e6fad40e9d401fa3a2",
+      "taille_octets": 39294,
+      "sha256": "bc95339f0aa6ae7a77ca60cee308f45c7881b645bbe28d4969fa021f196e9024",
       "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
       "corrige_hors_cerema": true
     },

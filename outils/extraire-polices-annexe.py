@@ -58,6 +58,7 @@ WIN_DESCENT = 550
 LINE_GAP = 184
 HAUTEUR_PIVOT = 515
 BLANC_ACCENT = 45
+ELARGISSEMENT_L2 = 20
 
 
 def vers_glyphe_tt(rec: RecordingPen, dx: float = 0.0, dy: float = 0.0) -> object:
@@ -247,18 +248,21 @@ def generer_police(
         x0, y0, x1, y1 = bb
         largeur = x1 - x0
         if mode == "L2":
-            # Reprendre l'approche de L1 en l'élargissant légèrement (+35 u de chaque côté)
-            # pour compenser l'effet de halo du texte blanc sur fond bleu/vert.
-            m = marges_l1.get(nom)
-            if m and nom.isupper() and nom.isascii():
-                lsb = max(140, m[0] + 35)
-                rsb = max(140, m[1] + 35)
+            # Approches de la L1 élargies : espacement courant des textes L2 du Cerema.
+            lettres = {"Œ": "OE", "Æ": "AE"}.get(nom, _lettre_de_base(nom))
+            if nom.isupper():
+                lsb = marges_l1[lettres[0]][0] + ELARGISSEMENT_L2
+                rsb = marges_l1[lettres[-1]][1] + ELARGISSEMENT_L2
+                if nom not in lettres:  # « Î », « Ï » : l'accent garde un blanc
+                    corps0, corps1 = _bornes_corps(rec, 0.0)
+                    lsb = max(lsb + x0 - corps0, BLANC_ACCENT)
+                    rsb = max(rsb + corps1 - x1, BLANC_ACCENT)
             elif nom in ("’", ".", ",", "-"):
                 lsb, rsb = 110, 110
             elif nom.islower():
                 lsb, rsb = 120, 120
             else:
-                lsb, rsb = 215, 215
+                lsb, rsb = 200, 200
         elif nom in ("_sur", "_sous") or nom.endswith(".ordn"):
             lsb = rsb = 35 if nom.endswith(".ordn") else 95
         else:  # L4 et L5 : approches relevées sur les panneaux du Cerema
@@ -320,6 +324,13 @@ def generer_police(
     paires_kern: dict[tuple[str, str], int] = {}
     if mode == "L2":
         paires_kern.update(kern_l1)
+        # Une capitale accentuée est crénée comme sa lettre de base
+        accentuees = [c for c in recs if len(c) == 1 and c != _lettre_de_base(c)]
+        for a in [*"ABCDEFGHIJKLMNOPQRSTUVWXYZ-’", *accentuees]:
+            for b in [*"ABCDEFGHIJKLMNOPQRSTUVWXYZ-’", *accentuees]:
+                valeur = kern_l1.get((_lettre_de_base(a), _lettre_de_base(b)))
+                if valeur:
+                    paires_kern[(a, b)] = valeur
         # Replier vers les apostrophes droites également
         for (a, b), val in list(kern_l1.items()):
             if a == "’":

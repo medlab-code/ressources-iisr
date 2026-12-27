@@ -74,8 +74,11 @@ Les planches des pages 42 à 44 sont **comprimées horizontalement** d'environ 1
 - **`L5` proportions** : `u = 0,654`, `v = 0,751`, `a = 0,652`, `n = 0,665`, `t = 0,525` contre Signaux Girod `H13` (*Vouvant*) : `u = 0,661`, `v = 0,742`, `a = 0,613`, `n = 0,661`, `t = 0,516` (écart de 1 à 2 %, sauf `a` : 6 %).
 - **Affectation des caractères** : conforme à l'IISR (1re partie, art. 11 § B) et au tableau récapitulatif de BFC Signaux (catalogue 2025, p. 39), à une réserve près : BFC mentionne `L2` sur fond jaune temporaire, alors que l'IISR impose `L1` sur tout fond clair (blanc et jaune).
 
-### Approches de `L4` et `L5`
+### Approches
 
+**`L2`** : approches et crénage de la `L1`, élargis de 20 unités de chaque côté. C'est l'espacement courant des textes `L2` du Cerema (119 lignes comparées : la moitié suit cette valeur à quelques unités près, les autres sont resserrées d'un panneau à l'autre). Une capitale accentuée a les approches et le crénage de sa lettre de base.
+
+**`L4` et `L5`** :
 Les blancs à gauche et à droite de chaque lettre sont relevés sur les textes d'origine du Cerema (126 lignes pour la `L4`, 21 pour la `L5`), puis arrondis dans [`outils/approches_cerema.py`](../../outils/approches_cerema.py). La `L4` est redressée avant la mesure, sinon l'inclinaison fausse l'encombrement des lettres hautes. Un accent plus large que sa lettre (`î`, `ï`) garde un blanc minimal de 45 unités. Les lettres absentes ou trop rares dans ces textes reprennent les valeurs de lettres de même forme. L'interlettrage varie beaucoup d'un panneau du Cerema à l'autre : le niveau général retenu conserve la largeur moyenne des textes des versions précédentes de ces polices.
 
 ## Limites connues
@@ -83,7 +86,7 @@ Les blancs à gauche et à droite de chaque lettre sont relevés sur les textes 
 - Les tracés Cerema viennent de fichiers différents : la mise à l'échelle de chaque lettre dépend des lettres voisines, avec de petits écarts d'épaisseur des traits. En `L4`, les fûts du `M` et du `N` sont environ 15 % plus fins que ceux du `H`, et le `l` un peu plus épais que le `i` : la planche officielle (p. 43) montre les mêmes écarts, ils sont donc conservés. Les hauteurs, elles, sont unifiées.
 - `L5` : `à`, `â`, `é`, `ê` et `ô` sont recomposés comme les autres lettres accentuées.
 - Les caractères construits ne sont pas des tracés officiels. En `L5`, aucun chiffre n'existe dans les SVG du Cerema : ils sont dessinés d'après la planche, un JPEG (`170 × 143` ppi). Ces polices servent aux **simulations visuelles sur photo** (Panoramax 360°), **pas** à la fabrication réglementaire de vrais panneaux.
-- Tables d'espacement et de crénage non officielles (`L2` hérite des approches/paires relatives de `L1` légèrement élargies ; `L4` et `L5` : voir « Approches » ci-dessus).
+- Tables d'espacement et de crénage non officielles (voir « Approches » ci-dessus).
 
 ## Régénération
 
