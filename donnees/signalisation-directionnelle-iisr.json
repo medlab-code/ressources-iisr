@@ -1,5 +1,5 @@
 {
-  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, E31 à E34, E36).",
+  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43, D61, D62, E31 à E34, E36, EB10, EB20).",
   "avertissement": "Ce fichier distingue strictement les prescriptions réglementaires issues des textes consolidés présents dans reglementation/ (valeur documentaire, seuls les textes publiés au Journal officiel faisant foi) des ratios géométriques mesurés sur les SVG officiels du Cerema et des usages courants de composition (NF P 98-532). Il est destiné à la simulation visuelle et à la cartographie, non à la fabrication réglementaire certifiée.",
   "sources": [
     {
@@ -246,6 +246,19 @@
     "E36b": "Région administrative ; fond bleu, listel et inscriptions jaunes, logotype facultatif.",
     "hauteur_composition": "Comme les panneaux de type D (gamme supérieure sur fond foncé) ; l'exception de l'art. 99-1 ne vise que E31 et E32."
   },
+  "panneaux_eb": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-8, p. 49 ; IISR-1 art. 5-3 § 2 (p. 11) et art. 11 § B (p. 31) ; IISR-5 art. 81 § B (p. 36), art. 99-2 (pp. 78–79), art. 99-4 (p. 80) et annexe 22, p. 107",
+    "EB10": "Entrée d'agglomération ; fond blanc, bordure rouge, liseré blanc, inscriptions noires.",
+    "EB20": "Sortie d'agglomération ; fond blanc, listel noir, barre oblique rouge, inscriptions noires.",
+    "nom": "Orthographe officielle, traits d'union et articles compris ; seules les abréviations courantes sont admises.",
+    "commune": "Facultative : « commune de » (ou « cne de ») en L4, suivi du nom de la commune.",
+    "cartouches": ["E42", "E43", "E44", "E47"],
+    "dimensions_mm": {
+      "longueurs": [800, 1000, 1300, 1600, 1900, 2200, 2500, 3000, 3500],
+      "longueurs_extremes_par_hauteur": {"250": [800, 2200], "300": [800, 2500], "400": [800, 3500], "500": [800, 3500], "600": [1000, 3500], "750": [1300, 3500], "900": [1600, 3500], "1200": [1900, 3500]}
+    }
+  },
   "geometrie_composition_reference": {
     "statut": "mesuree_svg_cerema_et_pratique_nf_p98_532",
     "note": "Ratios relevés sur les SVG officiels Cerema du dépôt (E41-42-43-44-45.svg, D61A.svg, D43a.svg, D42A.svg, D42B_ex1.svg, D42B_ex2.svg) et sur la pratique courante de composition (NF P 98-532-4/5/7). Valeurs de référence pour la génération vectorielle, à ne pas confondre avec des cotes réglementaires de l'IISR.",
@@ -342,6 +355,12 @@
       "listel_sur_hauteur": 0.038,
       "rayon_sur_hauteur": 0.107,
       "sources_svg": ["signaux/localisation/e/E36a-exemple.svg", "signaux/localisation/e/E36b-exemple.svg"]
+    },
+    "panneau_eb": {
+      "EB10": {"lisere_sur_hc": 0.126, "bordure_sur_hc": 0.333, "marge_sur_hc": 0.48},
+      "EB20": {"listel_sur_hc": 0.16, "marge_verticale_sur_hc": 0.42, "marge_laterale_sur_hc": 0.8, "barre_rouge_sur_hc": 0.28},
+      "commune": "réduite de deux gammes",
+      "sources_svg": ["signaux/localisation/eb/EB10.svg", "signaux/localisation/eb/EB20.svg"]
     },
     "cartouche_e46": {
       "symbole_sur_hauteur_cartouche": 0.76,

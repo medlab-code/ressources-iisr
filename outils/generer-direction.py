@@ -13,6 +13,7 @@ Familles prises en charge :
 - Panneaux de localisation `E31` (lieu traversé), `E32` (cours d'eau), `E33a` (parc ou espace
   protégé), `E33b` (commune d'un parc), `E34a` à `E34d` (entrée et sortie d'une aire), `E36a`
   (département) et `E36b` (région)
+- Entrée et sortie d'agglomération `EB10` et `EB20`, avec cartouche et mention de la commune
 - Panneaux de présignalisation diagrammatique `D42a` (carrefour plan) et `D42b` (giratoire)
 
 Toutes les mentions sont composées avec `Typoroute2002-L1_100.ttf` (fonds clairs) et les
@@ -52,6 +53,7 @@ Exemples :
         --ideogramme ID15a22 -o E33a.svg
     /usr/bin/python3 outils/generer-direction.py e34d "aire de\\nGevrey-Chambertin" --cartouche "A 31" -o E34d.svg
     /usr/bin/python3 outils/generer-direction.py e36a "département\\nde la Côte d'Or" --logo logo.svg -o E36a.svg
+    /usr/bin/python3 outils/generer-direction.py eb10 "GAMAY" --commune "de SAINT-AUBIN" --cartouche "D 906" -o EB10.svg
 """
 
 from __future__ import annotations
@@ -1667,6 +1669,15 @@ TYPES_E34: dict[str, tuple[str, tuple[str, ...]]] = {
 }
 
 
+def _barre_de_sortie(x: float, y: float, w: float, h: float, b: float, r: float) -> str:
+    """Barre rouge du coin bas gauche au coin haut droit, arrondie comme le cadre qu'elle traverse."""
+    return (
+        f'  <path fill="{ROUGE}" stroke="none" transform="translate({x:.1f},{y:.1f})" '
+        f'd="M 0,{h - b:.1f} L {w - b:.1f},0 H {w - r:.1f} A {r:.1f},{r:.1f} 0 0 1 {w:.1f},{r:.1f} V {b:.1f} '
+        f'L {b:.1f},{h:.1f} H {r:.1f} A {r:.1f},{r:.1f} 0 0 1 0,{h - r:.1f} Z" />'
+    )
+
+
 def generer_e34(
     type_iisr: str,
     lignes: list[str],
@@ -1717,13 +1728,7 @@ def generer_e34(
         balises.append(f'  <path fill="{BLANC}" stroke="none" transform="translate({x:.1f},{y:.1f})" d="{d}" />')
         y += 1.67 * hc_u
     if admis:
-        # Barre de sortie : du coin bas gauche au coin haut droit, arrondie comme le panneau.
-        b, r = 0.28 * hc_u, rayon
-        balises.append(
-            f'  <path fill="{ROUGE}" stroke="none" transform="translate({x_p:.1f},{y_p:.1f})" '
-            f'd="M 0,{h - b:.1f} L {w - b:.1f},0 H {w - r:.1f} A {r:.1f},{r:.1f} 0 0 1 {w:.1f},{r:.1f} V {b:.1f} '
-            f'L {b:.1f},{h:.1f} H {r:.1f} A {r:.1f},{r:.1f} 0 0 1 0,{h - r:.1f} Z" />'
-        )
+        balises.append(_barre_de_sortie(x_p, y_p, w, h, 0.28 * hc_u, rayon))
 
     larg_mm = w_total / UNITES_PAR_MM_REEL
     haut_mm = (y_p + h) / UNITES_PAR_MM_REEL
@@ -1798,6 +1803,141 @@ def generer_e36(
         "type_iisr": type_iisr,
         "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
         "polices": ["L5"],
+        "hb_mm": hb_mm,
+        "hc_mm": [hc_mm],
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
+# Dimensions des panneaux EB en mm : hauteur -> (longueur mini, longueur maxi) (IISR-1, art. 5-3 § 2, p. 11).
+LONGUEURS_NORMALISEES = (800, 1000, 1300, 1600, 1900, 2200, 2500, 3000, 3500)
+HAUTEURS_NORMALISEES = {
+    250: (800, 2200),
+    300: (800, 2500),
+    400: (800, 3500),
+    500: (800, 3500),
+    600: (1000, 3500),
+    750: (1300, 3500),
+    900: (1600, 3500),
+    1200: (1900, 3500),
+}
+CARTOUCHES_EB = ("E42", "E43", "E44", "E47")
+COMMUNE_EB_RE = re.compile(r"(de la |de l['’]|des |du |de |d['’])(\S.*)")
+
+
+def _dimensions_normalisees(larg_mm: float, haut_mm: float) -> tuple[float, float]:
+    """Plus petites dimensions du tableau qui contiennent le panneau ; au-delà, pas de 100 mm."""
+    for hauteur, (mini, maxi) in HAUTEURS_NORMALISEES.items():
+        if hauteur < haut_mm - 0.01 or maxi < min(larg_mm, 3500.0) - 0.01:
+            continue
+        for longueur in LONGUEURS_NORMALISEES:
+            if mini <= longueur and longueur >= larg_mm - 0.01:
+                return float(longueur), float(hauteur)
+        return math.ceil(larg_mm / 100.0) * 100.0, float(hauteur)
+    raise ValueError(f"Panneau trop haut pour le tableau des dimensions ({haut_mm:.0f} mm, maximum 1200 mm).")
+
+
+def generer_eb(
+    type_iisr: str,
+    nom: str,
+    hb_mm: float = 100.0,
+    cartouche: str | None = None,
+    commune: str | None = None,
+    abrege: bool = False,
+    ajuste: bool = False,
+) -> tuple[str, dict]:
+    """Génère un panneau d'entrée EB10 ou de sortie EB20 d'agglomération.
+
+    `commune` s'écrit avec sa préposition en minuscules (« de SAINT-AUBIN »). `abrege` met « c^ne de » sur la
+    même ligne que le nom. `ajuste` garde les dimensions exactes de la composition, hors tableau de l'IISR.
+    """
+    if not nom.strip():
+        raise ValueError(f"Un {type_iisr} porte le nom de l'agglomération.")
+    if cartouche is not None and detecter_type_cartouche(cartouche) not in CARTOUCHES_EB:
+        raise ValueError(f"Cartouche {cartouche!r} non admis sur un {type_iisr} ({', '.join(CARTOUCHES_EB)} ; IISR-5, art. 99-2).")
+    if abrege and commune is None:
+        raise ValueError("L'abréviation « c^ne » suppose une commune (--commune).")
+
+    hc_mm = hc_pour_fond(hb_mm, "blanc")
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    petit_u = gamme_inferieure(gamme_inferieure(hc_mm)) * UNITES_PAR_MM_REEL
+    polices = {"L1"}
+
+    # Lignes : (écart au-dessus, hauteur, [(police, texte)]) ; proportions relevées sur `EB10.svg`.
+    lignes: list[tuple[float, float, list[tuple[str, str]]]] = [(0.0, hc_u, [("L1", nom.strip())])]
+    if commune is not None:
+        trouve = COMMUNE_EB_RE.fullmatch(commune.strip())
+        if trouve is None:
+            raise ValueError("La commune s'écrit avec sa préposition en minuscules : « de SAINT-AUBIN », « d'ARCEAU »…")
+        preposition, nom_commune = trouve[1].strip(), trouve[2]
+        polices.add("L4-clair")
+        if abrege:
+            lignes.append((0.48 * hc_u, petit_u, [("L4-clair", f"c^ne {preposition}"), ("L1", nom_commune)]))
+        else:
+            lignes.append((0.36 * hc_u, petit_u, [("L4-clair", f"commune {preposition}")]))
+            lignes.append((0.31 * hc_u, petit_u, [("L1", nom_commune)]))
+    composees = []
+    for ecart, hauteur, morceaux in lignes:
+        traces, x = [], 0.0
+        for cle, texte in morceaux:
+            d, (xmin, _, xmax, _), _ = vectoriser_ligne(cle, texte, hauteur)
+            if traces:
+                x += (0.20 if morceaux[0][1][-1] in "'’" else 0.75) * hauteur
+            traces.append((d, x - xmin))
+            x += xmax - xmin
+        composees.append((ecart, hauteur, x, traces))
+
+    # Cadre : liseré blanc et bordure rouge (EB10) ou listel noir jusqu'au bord (EB20).
+    entree = type_iisr == "EB10"
+    lisere, bord = (0.126 * hc_u, 0.333 * hc_u) if entree else (0.0, 0.16 * hc_u)
+    marge_v, marge_l = (0.48 * hc_u, 0.48 * hc_u) if entree else (0.42 * hc_u, 0.80 * hc_u)
+    cadre = lisere + bord
+    h_texte = sum(c[0] + c[1] for c in composees)
+    w = max(c[2] for c in composees) + 2.0 * (marge_l + cadre)
+    h = h_texte + 2.0 * (marge_v + cadre)
+    if not ajuste:
+        larg_n, haut_n = _dimensions_normalisees(w / UNITES_PAR_MM_REEL, h / UNITES_PAR_MM_REEL)
+        w, h = larg_n * UNITES_PAR_MM_REEL, haut_n * UNITES_PAR_MM_REEL
+
+    balises: list[str] = []
+    x_p, y_p, w_total = 0.0, 0.0, w
+    if cartouche is not None:
+        _, w_cart, _, _ = _dessiner_rangee_cartouches([cartouche], hc_mm, 0.0, 0.0)
+        w_total = max(w, w_cart)
+        x_p = (w_total - w) / 2.0
+        balises, _, h_cart, p_cart = _dessiner_rangee_cartouches([cartouche], hc_mm, w_total / 2.0, 0.0)
+        polices |= p_cart
+        y_p = h_cart + 0.02 * hc_u
+
+    def cadre_plein(retrait: float, rayon: float, couleur: str, contour: str = 'stroke="none"') -> str:
+        d = chemin_rect_arrondi(x_p + retrait, y_p + retrait, w - 2.0 * retrait, h - 2.0 * retrait, rayon)
+        return f'  <path fill="{couleur}" {contour} d="{d}" />'
+
+    filet = f'stroke="{CONTOUR}" stroke-width="10"'
+    if entree:
+        balises.append(cadre_plein(0.0, 0.40 * hc_u, BLANC, filet))
+        balises.append(cadre_plein(lisere, 0.28 * hc_u, ROUGE))
+        balises.append(cadre_plein(cadre, 0.0, BLANC))
+    else:
+        balises.append(cadre_plein(0.0, 0.44 * hc_u, NOIR, filet))
+        balises.append(cadre_plein(cadre, 0.28 * hc_u, BLANC))
+    y = y_p + (h - h_texte) / 2.0
+    for ecart, hauteur, largeur, traces in composees:
+        y += ecart + hauteur
+        x0 = x_p + (w - largeur) / 2.0
+        for d, dx in traces:
+            balises.append(f'  <path fill="{NOIR}" stroke="none" transform="translate({x0 + dx:.1f},{y:.1f})" d="{d}" />')
+    if not entree:
+        balises.append(
+            _barre_de_sortie(x_p + cadre, y_p + cadre, w - 2.0 * cadre, h - 2.0 * cadre, 0.28 * hc_u, 0.28 * hc_u)
+        )
+
+    larg_mm = w_total / UNITES_PAR_MM_REEL
+    haut_mm = (y_p + h) / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": sorted(polices),
         "hb_mm": hb_mm,
         "hc_mm": [hc_mm],
     }
@@ -2226,7 +2366,7 @@ def ecrire_svg(chemin: Path, contenu: str) -> None:
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 42 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 46 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -2447,6 +2587,19 @@ def produire_lot_defaut() -> None:
         cmd = f'{type_e36.lower()} "' + "\\n".join(textes) + '" --hb 100'
         taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e36(type_e36, textes, 100.0)))
 
+    # Entrée et sortie d'agglomération EB10 / EB20 (4)
+    exemples_eb: list[tuple[str, str, str, dict]] = [
+        ("EB10_Beaune", "EB10", "BEAUNE", {"cartouche": "D 974"}),
+        ("EB10_Gamay", "EB10", "GAMAY", {"cartouche": "D 906", "commune": "de SAINT-AUBIN"}),
+        ("EB10_Orches", "EB10", "ORCHES", {"commune": "de BAUBIGNY", "abrege": True}),
+        ("EB20_Nuits_Saint_Georges", "EB20", "NUITS-SAINT-GEORGES", {"cartouche": "D 974"}),
+    ]
+    for code, type_eb, nom, options in exemples_eb:
+        cmd = f'{type_eb.lower()} "{nom}" --hb 100' + "".join(
+            f" --{cle}" if valeur is True else f' --{cle} "{valeur}"' for cle, valeur in options.items()
+        )
+        taches.append((code, "eb", f"direction/eb/{code}.svg", cmd, generer_eb(type_eb, nom, 100.0, **options)))
+
     if dossier.exists():
         shutil.rmtree(dossier)
 
@@ -2481,7 +2634,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31 à E34 et E36) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -2581,7 +2734,18 @@ def main() -> int:
         p_e36.add_argument("--hb", type=float, default=100.0)
         p_e36.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 42 fichiers du lot directionnel par défaut dans direction/.")
+    for type_eb, aide in (("EB10", "Entrée d'agglomération EB10."), ("EB20", "Sortie d'agglomération EB20.")):
+        p_eb = sub.add_parser(type_eb.lower(), help=aide)
+        p_eb.set_defaults(type_eb=type_eb)
+        p_eb.add_argument("nom", help="Nom officiel de l'agglomération, traits d'union compris.")
+        p_eb.add_argument("--cartouche", help="Numéro de la route (E42, E43, E44 ou E47).")
+        p_eb.add_argument("--commune", help="Commune de rattachement avec sa préposition (« de SAINT-AUBIN »).")
+        p_eb.add_argument("--abrege", action="store_true", help="Écrit « cne de » sur la même ligne que la commune.")
+        p_eb.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
+        p_eb.add_argument("--hb", type=float, default=100.0)
+        p_eb.add_argument("-o", "--sortie", type=Path, required=True)
+
+    sub.add_parser("lot", help="Génère les 46 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -2595,6 +2759,8 @@ def main() -> int:
     elif args.commande == "d43":
         regs = [_parser_registre_cli(s) for s in args.registre]
         svg, _ = generer_d43(regs, args.hb, args.cartouche)
+    elif hasattr(args, "type_eb"):
+        svg, _ = generer_eb(args.type_eb, args.nom, args.hb, args.cartouche, args.commune, args.abrege, args.ajuste)
     elif hasattr(args, "type_e34"):
         textes = [t.strip() for t in args.texte.replace("\\n", "\n").splitlines() if t.strip()]
         svg, _ = generer_e34(args.type_e34, textes, args.hb, getattr(args, "cartouche", None))

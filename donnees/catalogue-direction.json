@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31 à E34 et E36) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -8,7 +8,7 @@
     "polices/provisoires-iisr/IISR2002-L4-fonce-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 42,
+  "nombre_panneaux": 46,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -1198,6 +1198,127 @@
       "hb_mm": 100.0,
       "hc_mm": [
         125.0
+      ]
+    },
+    {
+      "code": "EB10_Beaune",
+      "famille": "eb",
+      "type_iisr": "EB10",
+      "chemin": "direction/eb/EB10_Beaune.svg",
+      "largeur_mm_svg": 160.0,
+      "hauteur_mm_svg": 92.4,
+      "dimensions_reelles_mm": [
+        800.0,
+        462.0
+      ],
+      "viewbox": "0 0 16000.0 9240.0",
+      "polices": [
+        "L1"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffec00"
+      ],
+      "commande_generation": "eb10 \"BEAUNE\" --hb 100 --cartouche \"D 974\"",
+      "taille_octets": 9565,
+      "sha256": "9f9a0604dface7a43b95071e8b0ca968b2fa13975177258870947b2c1d1bd81f",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ]
+    },
+    {
+      "code": "EB10_Gamay",
+      "famille": "eb",
+      "type_iisr": "EB10",
+      "chemin": "direction/eb/EB10_Gamay.svg",
+      "largeur_mm_svg": 160.0,
+      "hauteur_mm_svg": 132.4,
+      "dimensions_reelles_mm": [
+        800.0,
+        662.0
+      ],
+      "viewbox": "0 0 16000.0 13240.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffec00"
+      ],
+      "commande_generation": "eb10 \"GAMAY\" --hb 100 --cartouche \"D 906\" --commune \"de SAINT-AUBIN\"",
+      "taille_octets": 50111,
+      "sha256": "46fe44e723a5a7e3ae87f972e7075f9feb66d5ed36892fb724a8fc687b66037a",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ]
+    },
+    {
+      "code": "EB10_Orches",
+      "famille": "eb",
+      "type_iisr": "EB10",
+      "chemin": "direction/eb/EB10_Orches.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 80.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        400.0
+      ],
+      "viewbox": "0 0 20000.0 8000.0",
+      "polices": [
+        "L1",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "eb10 \"ORCHES\" --hb 100 --commune \"de BAUBIGNY\" --abrege",
+      "taille_octets": 37177,
+      "sha256": "81744964ce4c582b61b3195f28044a1e09d6208a61b4d6e4f4e21e0e923bb748",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
+      ]
+    },
+    {
+      "code": "EB20_Nuits_Saint_Georges",
+      "famille": "eb",
+      "type_iisr": "EB20",
+      "chemin": "direction/eb/EB20_Nuits_Saint_Georges.svg",
+      "largeur_mm_svg": 440.0,
+      "hauteur_mm_svg": 82.4,
+      "dimensions_reelles_mm": [
+        2200.0,
+        412.0
+      ],
+      "viewbox": "0 0 44000.0 8240.0",
+      "polices": [
+        "L1"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffec00"
+      ],
+      "commande_generation": "eb20 \"NUITS-SAINT-GEORGES\" --hb 100 --cartouche \"D 974\"",
+      "taille_octets": 24507,
+      "sha256": "3c83e4469d23367a9a0ca438cd365393fd0d1c2646912a716daca1ac32d6c463",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        100.0
       ]
     }
   ]
