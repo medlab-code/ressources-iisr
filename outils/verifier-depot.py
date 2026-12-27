@@ -300,6 +300,39 @@ def verifier_donnees_lot2(jsons: dict[str, dict], erreurs: list[str]) -> None:
     print("[Données Lot 2] Structure de materiaux-marquage.json et supports-mats-iisr.json contrôlée.")
 
 
+def verifier_direction(catalogue: dict | None, erreurs: list[str]) -> None:
+    _verifier_catalogue_svg(
+        "direction",
+        catalogue,
+        "catalogue-direction.json",
+        "panneaux",
+        "nombre_panneaux",
+        "Direction",
+        erreurs,
+    )
+
+
+def verifier_donnees_lot3(jsons: dict[str, dict], erreurs: list[str]) -> None:
+    direction = jsons.get("signalisation-directionnelle-iisr.json")
+    if not direction:
+        erreurs.append("Fichier donnees/signalisation-directionnelle-iisr.json absent ou invalide.")
+    else:
+        for cle in (
+            "sources",
+            "gammes_hauteurs_caracteres",
+            "couleurs_fonds_et_polices",
+            "cartouches_e40",
+            "geometrie_composition_reference",
+        ):
+            if cle not in direction:
+                erreurs.append(f"Clé manquante dans donnees/signalisation-directionnelle-iisr.json : {cle}")
+        types = direction.get("cartouches_e40", {}).get("types", {})
+        for attendu in ("E41", "E42", "E43", "E44", "E45", "E46", "E47"):
+            if attendu not in types:
+                erreurs.append(f"Cartouche manquant dans signalisation-directionnelle-iisr.json : {attendu}")
+    print("[Données Lot 3] Structure de signalisation-directionnelle-iisr.json contrôlée.")
+
+
 def verifier_pdf(erreurs: list[str]) -> None:
     sources_md = RACINE / "reglementation" / "SOURCES.md"
     if not sources_md.exists():
@@ -415,6 +448,8 @@ def main() -> int:
     verifier_marquage(jsons.get("catalogue-marquage.json"), erreurs)
     verifier_supports(jsons.get("catalogue-supports.json"), erreurs)
     verifier_donnees_lot2(jsons, erreurs)
+    verifier_direction(jsons.get("catalogue-direction.json"), erreurs)
+    verifier_donnees_lot3(jsons, erreurs)
     verifier_pdf(erreurs)
     verifier_polices(erreurs)
     verifier_polices_provisoires(erreurs)

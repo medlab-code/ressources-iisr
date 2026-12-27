@@ -34,6 +34,13 @@
       "reference_indicative": "proche RAL 5005 / bleu signalisation"
     },
     {
+      "role": "Cyan métropolitain (cartouches E47, bornes E57)",
+      "svg_cerema": ["#0099cc"],
+      "rendu_srgb_indicatif": "#0086b3",
+      "reference_indicative": "indicatif, proche cyan signalisation métropolitaine (E47)",
+      "note": "Teinte #0099cc relevée sur annexe-panneaux-2025-09.pdf p. 38 et iisr-5-indication-services-reperage-2025-09-04.pdf p. 109 (absente des 833 SVG bruts)."
+    },
+    {
       "role": "Vert direction / jalonnement cyclable",
       "svg_cerema": ["#009035", "#35b135", "#008000", "rgb(0,144,53)"],
       "rendu_srgb_indicatif": "#0f7a43",

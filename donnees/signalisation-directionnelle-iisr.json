@@ -1,0 +1,230 @@
+{
+  "description": "Règles réglementaires (IISR 1re et 5e parties, Arrêté du 24 novembre 1967) et cotes géométriques de référence (mesurées sur SVG Cerema et usage NF P 98-532-4/5/7) pour la signalisation directionnelle française (cartouches E40, D21, D42, D43).",
+  "avertissement": "Ce fichier distingue strictement les prescriptions réglementaires issues des textes consolidés présents dans reglementation/ (valeur documentaire, seuls les textes publiés au Journal officiel faisant foi) des ratios géométriques mesurés sur les SVG officiels du Cerema et des usages courants de composition (NF P 98-532). Il est destiné à la simulation visuelle et à la cartographie, non à la fabrication réglementaire certifiée.",
+  "sources": [
+    {
+      "id": "IISR-1",
+      "document": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf",
+      "intitule": "IISR — 1re partie : Généralités (version consolidée au 04/09/2025)",
+      "references": "art. 11 § A–F, pp. 30–32 (types de caractères L1, L2, L4, L5, diacritiques, unités, série des hauteurs, mentions secondaires, distances d'implantation)"
+    },
+    {
+      "id": "IISR-5",
+      "document": "reglementation/iisr/iisr-5-indication-services-reperage-2025-09-04.pdf",
+      "intitule": "IISR — 5e partie : Signalisation d'indication, des services et de repérage (version consolidée au 04/09/2025)",
+      "references": "art. 81-1 (pp. 42–45 : écriture, couleurs, ordre et nombre de mentions, distances), art. 83 (pp. 47–49 : Hb, Hc, majorations D20, alignements), art. 83-1 (p. 49 : D20), art. 83-4 (pp. 50–51 : D40 dont D42a, D42b, D43), art. 99-4 (p. 80 : cartouches E40), annexes 8 (p. 96), 11 (p. 98) et 24 (p. 109)"
+    },
+    {
+      "id": "ARRETE-1967",
+      "document": "reglementation/arrete-1967/arrete-1967-consolide-2026-11-06.pdf",
+      "intitule": "Arrêté du 24 novembre 1967 consolidé (06/11/2026)",
+      "references": "art. 5-2 (p. 29 : couleurs de fond), art. 5-3 § A (pp. 29–30 : D21a, D21b, D29a, D29b), art. 5-3 § D (pp. 32–34 : D42a, D42b, D43), art. 5-7 § B (p. 47 : cartouches E41 à E47)"
+    },
+    {
+      "id": "ANNEXE-PANNEAUX",
+      "document": "reglementation/arrete-1967/annexe-panneaux-2025-09.pdf",
+      "intitule": "Annexe panneaux de l'arrêté du 24 novembre 1967 (09/2025)",
+      "references": "p. 25 (D21), p. 27 (D42, D43), p. 38 (E41 à E47)"
+    }
+  ],
+  "gammes_hauteurs_caracteres": {
+    "statut": "reglementaire_iisr",
+    "source_serie": "IISR-1, art. 11 § C, p. 31",
+    "serie_mm": [400, 320, 250, 200, 160, 125, 100, 80, 62.5, 50, 40, 30, 25, 20],
+    "source_hb": "IISR-5, art. 83, p. 48",
+    "hb_par_vitesse_kmh": {
+      "autoroute_ou_assimilee": {
+        "70": 160,
+        "90": 200,
+        "110": 250,
+        "130": 320
+      },
+      "autres_voiries": {
+        "50": 100,
+        "70": 100,
+        "90": 125
+      },
+      "portique_potence_haut_mat_min_mm": 250,
+      "tunnel_gabarit_reduit_min_mm": 160
+    },
+    "source_hc": "IISR-5, art. 83, p. 49",
+    "regle_hc": {
+      "fond_clair": "Hc = Hb (fonds blanc et jaune)",
+      "fond_fonce": "Hc = gamme directement supérieure à Hb (Hb + 1) pour les fonds noir, bleu, vert, rouge et marron"
+    },
+    "majorations_d20": {
+      "source": "IISR-5, art. 83, p. 48",
+      "absence_presignalisation_gammes": 1,
+      "eloignement_inferieur_15_m_gammes": 0,
+      "eloignement_15_a_50_m_gammes": 1,
+      "eloignement_superieur_50_m_gammes": 2
+    }
+  },
+  "couleurs_fonds_et_polices": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-2 p. 29 ; IISR-1 art. 11 § B–C pp. 31–32 ; IISR-5 art. 81-1 § A–C pp. 42–44",
+    "ordre_vertical_haut_vers_bas": ["bleu", "vert", "blanc", "jaune"],
+    "fonds": {
+      "bleu": {
+        "hex_cerema": "#006ab3",
+        "listel_et_texte_hex": "#fefefe",
+        "police_droite": "L2",
+        "police_italique": "L4-fonce",
+        "est_fonce": true,
+        "usage": "Domaine autoroutier (filante) et rabattement vers l'autoroute."
+      },
+      "vert": {
+        "hex_cerema": "#009035",
+        "listel_et_texte_hex": "#fefefe",
+        "police_droite": "L2",
+        "police_italique": "L4-fonce",
+        "est_fonce": true,
+        "usage": "Pôles verts sur le réseau routier principal, rocades et mentions de sortie d'autoroute vers pôles verts."
+      },
+      "blanc": {
+        "hex_cerema": "#fefefe",
+        "listel_et_texte_hex": "#000000",
+        "police_droite": "L1",
+        "police_italique": "L4-clair",
+        "est_fonce": false,
+        "usage": "Autres cas (liaisons blanches, points de passage, pôles d'intérêt local, rabattement hors autoroute)."
+      },
+      "jaune": {
+        "hex_cerema": "#ffec00",
+        "listel_et_texte_hex": "#000000",
+        "police_droite": "L1",
+        "police_italique": "L4-clair",
+        "est_fonce": false,
+        "usage": "Indications directionnelles temporaires / exploitation (itinéraires « S » et « Bis », déviations)."
+      }
+    },
+    "regles_caracteres_mentions": {
+      "agglomeration": "Majuscules droites L1 (fond clair) ou L2 (fond foncé).",
+      "pole_classe_hors_agglomeration_ou_rabattement_autoroute": "Majuscules italiques L4.",
+      "mention_secondaire_agglomeration": "Majuscules italiques L4, d'une hauteur inférieure d'une gamme à la mention principale (IISR-1, art. 11 § C, p. 32).",
+      "autres_mentions": "Minuscules italiques L4 avec majuscule initiale aux noms propres (IISR-5, art. 81-1 § A c, p. 43).",
+      "diacritiques": "Accents, trémas et cédilles obligatoires sur minuscules et majuscules ; pas de point sur I et J majuscules (IISR-1, art. 11 § A.2, p. 31)."
+    },
+    "regles_distances": {
+      "directionnelles_d21a_d61": {
+        "unite_affichee": false,
+        "exprimee_en": "km",
+        "arrondi": "au km si > 5 km ; au demi-kilomètre ou km le plus voisin entre 1 et 5 km ; à l'hectomètre si < 1 km ; virgule décimale.",
+        "source": "IISR-5, art. 81-1 § C, p. 44 ; IISR-1, art. 11 § A.4, p. 31"
+      },
+      "implantation_d42": {
+        "unite_affichee": true,
+        "exprimee_en": "m",
+        "police": "L4 (italique)",
+        "source": "IISR-1, art. 11 § E, p. 32 ; ARRETE-1967, art. 5-3 § D, p. 33"
+      }
+    }
+  },
+  "cartouches_e40": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-7 § B, p. 47 ; IISR-5 art. 99-4, p. 80 ; ANNEXE-PANNEAUX p. 38",
+    "regles_generales": "Placés au-dessus des panneaux concernés. Le cartouche E41 ne peut être utilisé seul et est toujours placé à gauche des autres cartouches.",
+    "types": {
+      "E41": {
+        "reseau": "Européen",
+        "fond_hex": "#009035",
+        "texte_hex": "#fefefe",
+        "police": "L2",
+        "prefixes": ["E"],
+        "est_fonce": true
+      },
+      "E42": {
+        "reseau": "National (routes et autoroutes)",
+        "fond_hex": "#ff0000",
+        "texte_hex": "#fefefe",
+        "police": "L2",
+        "prefixes": ["A", "N", "T"],
+        "est_fonce": true
+      },
+      "E43": {
+        "reseau": "Départemental",
+        "fond_hex": "#ffec00",
+        "texte_hex": "#000000",
+        "police": "L1",
+        "prefixes": ["D"],
+        "est_fonce": false
+      },
+      "E44": {
+        "reseau": "Communal ou rural",
+        "fond_hex": "#fefefe",
+        "texte_hex": "#000000",
+        "listel_hex": "#1b1918",
+        "police": "L1",
+        "prefixes": ["C", "V", "R"],
+        "est_fonce": false
+      },
+      "E45": {
+        "reseau": "Forestier",
+        "fond_hex": "#009035",
+        "texte_hex": "#fefefe",
+        "police": "L2",
+        "prefixes": ["F"],
+        "est_fonce": true
+      },
+      "E46": {
+        "reseau": "Rocade (symbole SU4)",
+        "fond_hex": "#fefefe",
+        "texte_hex": "#000000",
+        "listel_hex": "#1b1918",
+        "police": "L1",
+        "prefixes": [],
+        "est_fonce": false,
+        "note": "Composition symbolique spécifique SU4 (non paramétrée dans le générateur texte simple)."
+      },
+      "E47": {
+        "reseau": "Métropolitain",
+        "fond_hex": "#0099cc",
+        "texte_hex": "#fefefe",
+        "police": "L2",
+        "prefixes": ["M"],
+        "est_fonce": true,
+        "note_couleur": "Teinte #0099cc relevée sur annexe-panneaux-2025-09.pdf p. 38 et iisr-5 p. 109 (indicatif sRGB)."
+      }
+    }
+  },
+  "geometrie_composition_reference": {
+    "statut": "mesuree_svg_cerema_et_pratique_nf_p98_532",
+    "note": "Ratios relevés sur les SVG officiels Cerema du dépôt (E41-42-43-44-45.svg, D61A.svg, D43a.svg, D42A.svg, D42B_ex1.svg, D42B_ex2.svg) et sur la pratique courante de composition (NF P 98-532-4/5/7). Valeurs de référence pour la génération vectorielle, à ne pas confondre avec des cotes réglementaires de l'IISR.",
+    "cartouche": {
+      "hauteur_sur_hc": 1.60,
+      "marge_h_sur_hc": 0.35,
+      "largeur_min_sur_hc": 3.10,
+      "rayon_haut_sur_hc": 0.25,
+      "rayon_bas_pose": 0.0,
+      "rayon_encart_sur_hc": 0.20,
+      "sources_svg": ["signaux/localisation/e/E41-42-43-44-45.svg", "signaux/direction/d/D61A.svg"]
+    },
+    "panneau_d21_d43": {
+      "marge_interieure_listel_sur_hc": 0.50,
+      "interligne_sur_hc": 0.50,
+      "espace_mention_fleche_d43_sur_hc": 1.00,
+      "espace_mention_distance_min_sur_hc": 2.00,
+      "listel_d43_sur_hc": 0.125,
+      "listel_d21_sur_hc": 0.14,
+      "rayon_ext_sur_hc": 0.34,
+      "interdistance_meme_direction_sur_hc": 0.38,
+      "interdistance_direction_differente_sur_hc": 0.65,
+      "fleche_d43_verticale_l_x_h_sur_hc": [1.50, 2.00],
+      "fleche_d43_fut_sur_hc": 0.50,
+      "fleche_d43_oblique_cote_sur_hc": 1.60,
+      "pointe_d21_profondeur_sur_h": 0.48,
+      "sources_svg": ["signaux/direction/d/D43a.svg", "signaux/temporaire/kd/KD21a.svg"]
+    },
+    "panneau_d42": {
+      "listel_sur_hb": 0.25,
+      "giratoire_rayon_int_sur_hb": 2.00,
+      "giratoire_rayon_ext_sur_hb": 3.50,
+      "giratoire_ouverture_bas_gauche_deg": [22.5, 67.5],
+      "largeur_branche_sur_hb": 0.70,
+      "tete_fleche_u_sur_hb": [-0.70, 0.233, 1.166],
+      "tete_fleche_demi_largeur_sur_hb": 1.05,
+      "encart_hauteur_1ligne_sur_hc": 1.80,
+      "sources_svg": ["signaux/direction/d/D42A.svg", "signaux/direction/d/D42B_ex1.svg", "signaux/direction/d/D42B_ex2.svg"]
+    }
+  }
+}
