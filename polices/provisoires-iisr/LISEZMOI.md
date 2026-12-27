@@ -5,14 +5,13 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 # Polices provisoires IISR 2002 (`L2`, `L4`, `L5`)
 
-> **Statut : modèles provisoires non officiels** tracés d'après les SVG du Cerema (`L2`, `L4`) et les planches officielles de l'Annexe I de l'IISR (1re partie, `L5`), en attendant la publication éventuelle de `L2`, `L4` et `L5` dans la collection [Typoroute](../typoroute/README.md).
+> **Statut : modèles provisoires non officiels** tracés d'après les SVG du Cerema et, pour les caractères absents de ces fichiers, les planches officielles de l'Annexe I de l'IISR (1re partie), en attendant la publication éventuelle de `L2`, `L4` et `L5` dans la collection [Typoroute](../typoroute/README.md).
 > Conformément à la clause *Reserved Font Name* de la licence SIL OFL 1.1 de Typoroute, ces fichiers **n'utilisent pas** le nom « Typoroute ».
 
 ## Provenance et licence
 
 - **Document source** : [`reglementation/iisr/iisr-1-generalites-2025-09-04.pdf`](../../reglementation/iisr/iisr-1-generalites-2025-09-04.pdf) (IISR 1re partie — Généralités, version consolidée du 4 septembre 2025, SHA-256 `57bf32725ecfde11f584c9302d0008b4160ad187a38f32df6827fc0ef82a86fc`).
-- **`L2` et `L4`** : tracés vectoriels des signaux officiels du Cerema de [`signaux/`](../../signaux/), courbes conservées, mis à l'échelle (capitale = 1433) d'après la ligne de base et la hauteur des lettres de la même ligne de texte. La table des fichiers et des `<path>` repris est dans [`outils/glyphes_cerema.py`](../../outils/glyphes_cerema.py) (`GLYPHES_CEREMA`, `ACCENTS_CEREMA`) ; les tracés ajoutés par ce dépôt (id `correction…` ou `complement…`) ne sont jamais repris. La planche (pages 42 à 44) ne sert plus que de modèle pour les caractères construits.
-- **`L5`** : planche de la page 45, vectorisée en niveaux de gris (halo de 2 px) → `mkbitmap -n -s 3 -t 0.50` → `potrace -b svg -a 0.60 -O 0.50 -t 6` → `Cu2QuPen(max_err=2.5)`.
+- **`L2`, `L4` et `L5`** : tracés vectoriels des signaux officiels du Cerema de [`signaux/`](../../signaux/), courbes conservées, mis à l'échelle (capitale = 1433) d'après la ligne de base et la hauteur des lettres de la même ligne de texte. La table des fichiers et des `<path>` repris est dans [`outils/glyphes_cerema.py`](../../outils/glyphes_cerema.py) (`GLYPHES_CEREMA`, `ACCENTS_CEREMA`) ; les tracés ajoutés par ce dépôt (id `correction…` ou `complement…`) ne sont jamais repris. Les planches (pages 42 à 45) ne servent plus que de modèle pour les caractères construits.
 - **Licence** : Licence Ouverte 2.0 (`Etalab-2.0`) — dérivé des signaux et planches officiels du Cerema / DSR / DGITM.
 - **Script reproductible** : [`outils/extraire-polices-annexe.py`](../../outils/extraire-polices-annexe.py).
 
@@ -25,19 +24,20 @@ Toutes les polices reprennent la convention de hauteur de [`Typoroute2002-L1_100
 | `IISR2002-L2-provisoire.ttf` | Majuscules droites sur fond foncé (vert, bleu, `B29`…) | 68 (67) | `0,00°` | — | `0,160` | 16 Ko |
 | `IISR2002-L4-clair-provisoire.ttf` | Italique sur fond clair (`Dc`, mentions secondaires `D`/`EB`, `H31`–`H33`, `C14`…) | 107 (106) | `10,50°` | `0,704` | `0,170` | 20 Ko |
 | `IISR2002-L4-fonce-provisoire.ttf` | Italique sur fond foncé (aires, péages, mentions secondaires sur bleu/vert/noir) | 107 (106) | `10,50°` | `0,704` | `0,170` | 20 Ko |
-| `IISR2002-L5-provisoire.ttf` | Droite avec minuscules (`H10`, `H20`, `E36`…) | 112 (111) | `0,00°` | `0,722` | `0,171` | 38 Ko |
+| `IISR2002-L5-provisoire.ttf` | Droite avec minuscules (`H10`, `H20`, `E36`…) | 112 (111) | `0,00°` | `0,731` | `0,164` | 15 Ko |
 
 Les deux `L4` ont les mêmes contours ; seules les approches diffèrent. Le fût `L4` est mesuré horizontalement sur la lettre penchée.
 
-### Origine des caractères `L2` et `L4`
+### Origine des caractères
 
 | Police | Tracés Cerema | Caractères construits |
 |---|---|---|
 | `L2` | `A`–`I`, `L`–`Z`, `1`–`9`, `-`, `.`, `’` | `0`, `J`, `K`, `Œ`, `,`, `€`, `S/`, `/S`, `h i k m n t` (`h`, `i`, `m`, `n` : minuscules Cerema de la `L4` redressées) |
 | `L4` | `A`–`I`, `L`–`P`, `R`–`V`, `0`–`9`, `a c d e g h k l m n o p q r s t u v x y z`, `Œ`, `-` | `K`, `Q`, `W`, `X`, `Y`, `Z`, `J`, `b`, `f`, `i`, `j`, `w`, `œ`, `.`, `,`, `’`, `(`, `)`, `€`, `S/`, `/S` |
+| `L5` | `A`, `B`, `D`, `F`, `L`–`N`, `P`, `R`, `S`, `a`–`e`, `g`–`i`, `l`–`v`, `y`, `z`, `-`, `’` | `C`, `E`, `G`–`K`, `O`, `Q`, `T`–`Z`, `f`, `j`, `k`, `w`, `x`, `Œ`, `œ`, **tous les chiffres**, `. , : ; ( ) / « » €`, `S/`, `/S` |
 
-- **Construits** : contours droits et courbes lisses, cotés sur la planche (chasses `L4` × 1,2) ou assemblés à partir de lettres Cerema (`0` d'après `O`, `J` `L2` d'après `U`, `b` = `q` retourné, `Q`, `œ`). `J` et `f` `L4` existent dans les SVG sous forme de polygones : mêmes cotes, crosses redessinées en courbes. Les autres caractères construits sont absents des SVG, ou n'y sont qu'en gras (`X`, `Z` de la `L4`).
-- **Lettres accentuées** : toujours lettre de base + accent. Accents grave, aigu, circonflexe et point du `i` (tréma `L4`) repris des SVG ; tréma `L2` et cédille construits (cédille cotée sur le `Ç` de `D31E.svg`). Toutes les lettres accentuées du français sont disponibles (majuscules seules en `L2`) ; `Æ` et `æ` manquent.
+- **Construits** : contours droits et courbes lisses, cotés sur la planche (chasses `L4` × 1,2 ; `L5` sans correction) ou assemblés à partir de lettres Cerema (`0` d'après `O`, `J` `L2` d'après `U`, `b` = `q` retourné, `Q`, `œ`). `J` et `f` `L4` existent dans les SVG sous forme de polygones : mêmes cotes, crosses redessinées en courbes. Les autres caractères construits sont absents des SVG, ou n'y sont qu'en gras (`X`, `Z` de la `L4`).
+- **Lettres accentuées** : toujours lettre de base + accent. Accents grave, aigu, circonflexe et point du `i` (tréma `L4`) repris des SVG ; tréma `L2` et `L5`, et cédille, construits (cédille `L2`/`L4` cotée sur le `Ç` de `D31E.svg` ; celle de la `L5`, détachée de la lettre, sur la planche). Sur les capitales `L5`, les accents sont aplatis comme sur la planche. Toutes les lettres accentuées du français sont disponibles (majuscules seules en `L2`) ; `Æ` et `æ` manquent.
 
 Les apostrophes droites (`'`) et tirets demi-cadratin (`–`) sont aliasés respectivement vers `’` (U+2019) et `-` (U+002D). Les symboles `s/` et `s/s` sont conservés dans les polices sous les noms de glyphes internes `sur_symbol` et `sous_symbol`.
 
@@ -66,20 +66,21 @@ Les planches des pages 42 à 44 sont **comprimées horizontalement** d'environ 1
 - **`L2` fût `H`** : `0,160 × capH`, contre `0,190` pour `L1` Typoroute.
 - **`L4`** (largeurs redressées) : `R = 0,673`, `a = 0,531`, `o = 0,560` contre Signaux Girod `D29a` : `R = 0,673`, `a = 0,509`, `o = 0,509`.
 - **`L4` inclinaison** : `10,5°`, médiane des fûts des tracés Cerema (`10,1°` à `10,9°` d'un fichier à l'autre ; la planche de l'IISR n'indiquait que `8,9°`).
-- **`L5` proportions** : `u = 0,643`, `v = 0,708`, `a = 0,648`, `n = 0,666`, `t = 0,529` contre Signaux Girod `H13` (*Vouvant*) : `u = 0,661`, `v = 0,742`, `a = 0,613`, `n = 0,661`, `t = 0,516` (écart typique de 2 à 3 %).
+- **`L5` proportions** : `u = 0,654`, `v = 0,751`, `a = 0,652`, `n = 0,665`, `t = 0,525` contre Signaux Girod `H13` (*Vouvant*) : `u = 0,661`, `v = 0,742`, `a = 0,613`, `n = 0,661`, `t = 0,516` (écart de 1 à 2 %, sauf `a` : 6 %).
 - **Affectation des caractères** : conforme à l'IISR (1re partie, art. 11 § B) et au tableau récapitulatif de BFC Signaux (catalogue 2025, p. 39), à une réserve près : BFC mentionne `L2` sur fond jaune temporaire, alors que l'IISR impose `L1` sur tout fond clair (blanc et jaune).
 
 ## Limites connues
 
 - Les tracés Cerema viennent de fichiers différents : la mise à l'échelle de chaque lettre dépend des lettres voisines, avec des écarts de 1 à 3 % sur les hauteurs, les débords et l'épaisseur des traits. Certains tracés rendent leurs courbes par quelques facettes (`2` et `R` de la `L2`, par exemple).
+- `L5` : `e`, `o` et `s` sont descendus d'environ 25 unités, car leurs fichiers sources les posent sur la ligne de base sans débord, contrairement aux autres SVG et à la planche. `à`, `â`, `é`, `ê` et `ô` sont recomposés comme les autres lettres accentuées.
 - `L4` : `V` et `S` paraissent un peu plus gras que leurs voisines.
-- Les caractères construits ne sont pas des tracés officiels. `L5` reste une vectorisation d'un JPEG (`170 × 143` ppi). Ces polices servent aux **simulations visuelles sur photo** (Panoramax 360°), **pas** à la fabrication réglementaire de vrais panneaux.
+- Les caractères construits ne sont pas des tracés officiels. En `L5`, aucun chiffre n'existe dans les SVG du Cerema : ils sont dessinés d'après la planche, un JPEG (`170 × 143` ppi). Ces polices servent aux **simulations visuelles sur photo** (Panoramax 360°), **pas** à la fabrication réglementaire de vrais panneaux.
 - Tables d'espacement et de crénage non officielles (`L2` hérite des approches/paires relatives de `L1` légèrement élargies ; `L4` et `L5` utilisent des approches proportionnelles et des paires usuelles).
 - Les ordinaux de la planche `L5` (`e`, `er`, `ère`, `ème`) ne sont pas inclus dans la table Unicode.
 
 ## Régénération
 
 ```bash
-# Prérequis (Debian/Ubuntu) : poppler-utils, potrace (fournit aussi mkbitmap), python3-pil, python3-fonttools, libharfbuzz-bin
+# Prérequis (Debian/Ubuntu) : python3-fonttools, libharfbuzz-bin
 /usr/bin/python3 outils/extraire-polices-annexe.py
 ```

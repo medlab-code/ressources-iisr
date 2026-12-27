@@ -1,16 +1,16 @@
 # SPDX-FileCopyrightText: 2026 Cédric COCHART
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Glyphes des polices provisoires L2 et L4, repris des SVG officiels du Cerema.
+"""Glyphes des polices provisoires L2, L4 et L5, repris des SVG officiels du Cerema.
 
 Trois origines :
     - `GLYPHES_CEREMA` : tracés lus dans les fichiers de `signaux/` ;
     - `GLYPHES_CONSTRUITS` : caractères absents (ou seulement en gras) dans ces
-      fichiers, dessinés ici à partir de la planche de l'Annexe I de l'IISR et de
+      fichiers, dont tous les chiffres de la L5, dessinés ici à partir de la planche de l'Annexe I de l'IISR et de
       parties de lettres Cerema ;
     - les lettres accentuées : lettre de base + accent (`ACCENTS_CEREMA`, cédille
       et tréma construits).
 
-`glyphes("L2")` et `glyphes("L4")` rendent {nom: RecordingPen} en unités de police
+`glyphes("L2")`, `glyphes("L4")` et `glyphes("L5")` rendent {nom: RecordingPen} en unités de police
 (capitale = 1433, ligne de base y = 0, axe Y vers le haut, contours extérieurs
 antihoraires, contreformes horaires, aucun contour superposé).
 
@@ -134,6 +134,43 @@ GLYPHES_CEREMA = {
         "z": ("direction/da/DA32B.svg", (("path31", 0),), 11413.0, 1334.0),
         "-": ("localisation/e/E33a_ex2.svg", (("path18", 72),), 12013.0, 808.0),
     },
+    # « e », « o » et « s » : ces fichiers les posent sur la ligne ; leur débord inférieur
+    # (23 à 27 unités) est celui des autres SVG (E36a, E36b, H22) et de la planche.
+    "L5": {
+        "A": ("localisation/e/E36b-exemple.svg", (("path17", 6), ("path17", 8),), 13963.0, 1008.0),
+        "B": ("information/H21.svg", (("path27", 22), ("path27", 24), ("path27", 26),), 11443.0, 1001.0),
+        "D": ("localisation/e/E36a-exemple.svg", (("path16", 24), ("path16", 22),), 14257.0, 1009.0),
+        "F": ("localisation/e/E32.svg", (("path32", 96),), 5360.0, 866.0),
+        "L": ("information/H11.svg", (("path18", 26),), 12563.0, 1598.0),
+        "M": ("information/H11.svg", (("path17", 16),), 10233.0, 1595.0),
+        "N": ("information/H12_ex.svg", (("path16", 0),), 19516.0, 1573.0),
+        "P": ("localisation/e/E36a-exemple.svg", (("path16", 6), ("path16", 8),), 14257.0, 1009.0),
+        "R": ("localisation/e/E32.svg", (("path74", 28), ("path74", 30),), 22832.0, 870.0),
+        "S": ("localisation/e/E32.svg", (("path32", 74),), 3942.0, 874.0),
+        "a": ("information/H13.svg", (("path158", 20), ("path158", 18),), 20917.0, 1865.0),
+        "b": ("localisation/e/E32.svg", (("path39", 0), ("path39", 2),), 8268.0, 872.0),
+        "c": ("information/H13.svg", (("path159", 20),), 18307.0, 1865.0),
+        "d": ("information/H13.svg", (("path158", 8), ("path158", 6),), 20917.0, 1865.0),
+        "e": ("information/H13.svg", (("path158", 32), ("path158", 30),), 20882.0, 1865.0),
+        "g": ("localisation/e/E36b-exemple.svg", (("path17", 20), ("path17", 22),), 13963.0, 1008.0),
+        "h": ("information/H13.svg", (("path159", 18),), 18307.0, 1865.0),
+        "i": ("information/H13.svg", (("path158", 12), ("path158", 10),), 20917.0, 1865.0),
+        "l": ("information/H24.svg", (("path21", 0),), 6279.0, 976.0),
+        "m": ("localisation/e/E36a-exemple.svg", (("path16", 32),), 14257.0, 1009.0),
+        "n": ("information/H11.svg", (("path17", 10),), 10233.0, 1595.0),
+        "o": ("information/H11.svg", (("path18", 8), ("path18", 6),), 12540.5, 1598.0),
+        "p": ("localisation/e/E36a-exemple.svg", (("path17", 10), ("path17", 12),), 12570.0, 1008.0),
+        "q": ("localisation/e/E32.svg", (("path73", 26), ("path73", 24),), 20001.0, 872.0),
+        "r": ("information/H11.svg", (("path18", 18),), 12563.0, 1598.0),
+        "s": ("information/H13.svg", (("path158", 28),), 20883.0, 1865.0),
+        "t": ("information/H13.svg", (("path158", 14),), 20917.0, 1865.0),
+        "u": ("information/H13.svg", (("path159", 0),), 18307.0, 1865.0),
+        "v": ("information/H11.svg", (("path18", 20),), 12563.0, 1598.0),
+        "y": ("localisation/e/E36a-exemple.svg", (("path16", 12),), 14257.0, 1009.0),
+        "z": ("localisation/e/E32.svg", (("path73", 8),), 20001.0, 872.0),
+        "-": ("localisation/e/E32.svg", (("path74", 2),), 22832.0, 870.0),
+        "’": ("localisation/e/E36b-exemple.svg", (("path17", 4),), 13963.0, 1008.0),
+    },
 }
 
 # Accents et point du « i » (la forme seule est reprise ; la pose est calculée).
@@ -148,6 +185,11 @@ ACCENTS_CEREMA = {
         "circonflexe": ("information/H32.svg", (("path20", 12),), 17845.0, 993.0),
         "grave": ("information/H32.svg", (("path16", 18),), 21994.0, 994.0),
         "point": ("direction/d/D32A.svg", (("path23", 0),), 9467.0, 1069.0),
+    },
+    "L5": {
+        "aigu": ("localisation/e/E36a-exemple.svg", (("path17", 4),), 12570.0, 1008.0),
+        "circonflexe": ("information/H13.svg", (("path159", 12),), 18307.0, 1865.0),
+        "grave": ("localisation/e/E32.svg", (("path68", 4),), 25786.0, 872.0),
     },
 }
 
@@ -489,9 +531,9 @@ def _barre_oblique(x0, x1, y0, y1, largeur):
     return _poly((x0, y0), (x0 + largeur, y0), (x1, y1), (x1 - largeur, y1))
 
 
-def _petit_s(dx, dy, ex, ey):
+def _petit_s(dx, dy, ex, ey, police="L4"):
     """« s » Cerema (fût proportionné à la petite taille) dans la boîte (ex, ey) en (dx, dy)."""
-    s = _droit("s")
+    s = _droit("s") if police == "L4" else _cerema(police, "s")
     x0, y0, x1, y1 = _bornes(s)
     return _deplacer(_deplacer(s, -x0, -y0), dx, dy, ex / (x1 - x0), ey / (y1 - y0))
 
@@ -518,7 +560,7 @@ def _euro(police):
     )
     for bas, haut, fin in ((780, 925, 1000), (490, 635, 945)):
         arc, = _unir(arc, _rect(0, bas, fin, haut))
-    return [arc] if police == "L4" else _deplacer([arc], ex=1035 / 1130)
+    return _deplacer([arc], ex={"L2": 1035, "L4": 1130, "L5": 1070}[police] / 1130)
 
 
 def _l2_oe():
@@ -664,10 +706,272 @@ def _l4_oe():
     return boucles[:1] + [o_int, e_int] + boucles[1:]
 
 
+# --- L5 : cotes de la planche, non comprimée ; fûts (235) et barres (≈ 207) des
+# capitales Cerema, fûts (225) des bas de casse. Les ronds débordent de 20.
+
+def _ovale(x0, y0, x1, y1, k=0.56):
+    cx, cy, kx, ky = (x0 + x1) / 2, (y0 + y1) / 2, k * (x1 - x0) / 2, k * (y1 - y0) / 2
+    return _trace((x1, cy), ((x1, cy + ky), (cx + kx, y1), (cx, y1)),
+                  ((cx - kx, y1), (x0, cy + ky), (x0, cy)),
+                  ((x0, cy - ky), (cx - kx, y0), (cx, y0)),
+                  ((cx + kx, y0), (x1, cy - ky), (x1, cy)))
+
+
+def _miroir(contours, largeur):
+    return [_transformer(c, lambda p: (largeur - p[0], p[1])) for c in contours]
+
+
+def _l5_c_cap():
+    return [_trace(
+        (1035, 1390), ((940, 1420), (840, 1433), (730, 1433)), ((290, 1433), (0, 1130), (0, 715)),
+        ((0, 300), (290, 0), (740, 0)), ((850, 0), (955, 12), (1050, 42)), (1035, 265),
+        ((950, 228), (860, 208), (750, 208)), ((430, 208), (245, 410), (245, 715)),
+        ((245, 1020), (430, 1225), (750, 1225)), ((850, 1225), (940, 1210), (1022, 1178)),
+    )]
+
+
+def _l5_e_cap(x=0, droite=816):
+    """« F » Cerema (mêmes barres) et barre basse du « L »."""
+    f = x + 235
+    return [_poly((x, 0), (droite, 0), (droite, 207), (f, 207), (f, 622), (droite, 622), (droite, 836),
+                  (f, 836), (f, 1234), (droite, 1234), (droite, 1433), (x, 1433))]
+
+
+def _l5_g_cap():
+    return [_trace(
+        (1192, 1390), ((1080, 1432), (960, 1453), (820, 1453)), ((340, 1453), (0, 1130), (0, 705)),
+        ((0, 270), (340, -20), (850, -20)), ((990, -20), (1110, 0), (1223, 35)),
+        (1223, 810), (725, 810), (725, 605), (990, 605), (990, 220),
+        ((940, 205), (895, 198), (845, 198)), ((480, 198), (262, 405), (262, 705)),
+        ((262, 1030), (490, 1243), (830, 1243)), ((960, 1243), (1075, 1222), (1172, 1185)),
+    )]
+
+
+def _l5_h_cap():
+    return [_poly((0, 0), (235, 0), (235, 625), (924, 625), (924, 0), (1159, 0), (1159, 1433),
+                  (924, 1433), (924, 836), (235, 836), (235, 1433), (0, 1433))]
+
+
+def _l5_j_cap():
+    return [_trace(
+        (592, 1433), (592, 350), ((592, 110), (470, -10), (265, -10)), ((170, -10), (80, -6), (0, 6)),
+        (0, 220), ((80, 206), (150, 200), (215, 200)), ((315, 200), (357, 255), (357, 370)), (357, 1433),
+    )]
+
+
+def _l5_k_cap():
+    return [_poly((0, 0), (0, 1433), (235, 1433), (235, 850), (790, 1433), (1085, 1433),
+                  (500, 752), (1123, 0), (845, 0), (235, 670), (235, 0))]
+
+
+def _l5_o_cap():
+    return [_ovale(0, -20, 1343, 1453), _ovale(262, 190, 1081, 1243)]
+
+
+def _l5_q_cap():
+    exterieur, interieur = _l5_o_cap()
+    contour, = _unir(exterieur, _poly((680, 60), (1025, -405), (1285, -405), (975, 60)))
+    return [contour, interieur]
+
+
+def _l5_t_cap():
+    return [_poly((469, 0), (704, 0), (704, 1229), (1173, 1229), (1173, 1433), (0, 1433),
+                  (0, 1229), (469, 1229))]
+
+
+def _l5_u_cap():
+    return [_trace(
+        (0, 1433), (0, 500), ((0, 165), (195, -20), (547, -20)), ((900, -20), (1095, 165), (1095, 500)),
+        (1095, 1433), (860, 1433), (860, 505), ((860, 300), (755, 195), (547, 195)),
+        ((340, 195), (235, 300), (235, 505)), (235, 1433),
+    )]
+
+
+def _l5_v_cap():
+    return [_poly((0, 1433), (255, 1433), (690, 330), (1120, 1433), (1375, 1433), (790, 0), (585, 0))]
+
+
+def _l5_w_cap():
+    return [_poly((0, 1433), (250, 1433), (630, 360), (975, 1433), (1217, 1433), (1562, 360),
+                  (1942, 1433), (2192, 1433), (1690, 0), (1455, 0), (1096, 1075), (737, 0), (502, 0))]
+
+
+def _l5_x_cap():
+    return [_poly((0, 0), (525, 730), (60, 1433), (345, 1433), (693, 925), (1070, 1433),
+                  (1355, 1433), (853, 730), (1397, 0), (1115, 0), (693, 575), (275, 0))]
+
+
+def _l5_y_cap():
+    return [_poly((540, 0), (775, 0), (775, 595), (1317, 1433), (1055, 1433), (657, 820),
+                  (265, 1433), (0, 1433), (540, 605))]
+
+
+def _l5_z_cap():
+    return [_poly((0, 0), (1104, 0), (1104, 207), (305, 207), (1094, 1215), (1094, 1433),
+                  (0, 1433), (0, 1226), (755, 1226), (0, 215))]
+
+
+def _l5_oe_cap():
+    boucles = _unir(_ovale(0, -20, 1290, 1453), _l5_e_cap(1078, 1888)[0])
+    return boucles[:1] + [_ovale(262, 190, 1068, 1243)] + boucles[1:]
+
+
+def _l5_f():
+    return [_trace(
+        (240, 0), (465, 0), (465, 879), (755, 879), (755, 1050), (465, 1050), (465, 1190),
+        ((465, 1325), (520, 1385), (640, 1385)), ((680, 1385), (715, 1381), (750, 1373)), (769, 1558),
+        ((715, 1571), (655, 1577), (600, 1577)), ((375, 1577), (240, 1445), (240, 1220)),
+        (240, 1050), (0, 1050), (0, 879), (240, 879),
+    )]
+
+
+def _l5_j():
+    return [_trace(
+        (218, 1047), (218, -165), ((218, -225), (190, -255), (130, -255)), ((80, -255), (40, -253), (0, -248)),
+        (0, -428), ((55, -435), (115, -438), (170, -438)), ((350, -438), (441, -335), (441, -160)),
+        (441, 1047),
+    ), _rect(218, 1320, 441, 1551)]
+
+
+def _l5_k():
+    return [_poly((0, 0), (0, 1574), (225, 1574), (225, 660), (590, 1047), (872, 1047),
+                  (470, 575), (922, 0), (645, 0), (225, 530), (225, 0))]
+
+
+def _l5_w():
+    return [_poly((0, 1047), (230, 1047), (500, 320), (758, 1047), (999, 1047), (1257, 320),
+                  (1527, 1047), (1757, 1047), (1360, 0), (1150, 0), (878, 695), (607, 0), (397, 0))]
+
+
+def _l5_x():
+    return [_poly((0, 0), (365, 530), (40, 1047), (300, 1047), (520, 705), (740, 1047), (995, 1047),
+                  (670, 535), (1044, 0), (785, 0), (518, 370), (250, 0))]
+
+
+def _l5_oe():
+    """« o » légèrement resserré et « e » Cerema, fût commun, chasse de la planche."""
+    o_ext, o_int = _deplacer(_cerema("L5", "o"), ex=0.965)
+    e_ext, e_int = _deplacer(_cerema("L5", "e"), 818)
+    boucles = _unir(o_ext, e_ext)
+    return boucles[:1] + [o_int, e_int] + boucles[1:]
+
+
+def _l5_0():
+    return [_ovale(0, -20, 1075, 1453), _ovale(245, 185, 830, 1248)]
+
+
+def _l5_1():
+    return [_poly((254, 0), (489, 0), (489, 1433), (258, 1433), (0, 1205), (125, 1040), (254, 1145))]
+
+
+def _l5_2():
+    return [_trace(
+        (0, 0), (925, 0), (925, 207), (328, 207), (775, 670), ((865, 765), (910, 900), (910, 1060)),
+        ((910, 1310), (740, 1453), (470, 1453)), ((310, 1453), (170, 1425), (40, 1380)), (70, 1160),
+        ((200, 1217), (320, 1243), (435, 1243)), ((585, 1243), (662, 1175), (662, 1045)),
+        ((662, 915), (615, 815), (510, 715)), (0, 225),
+    )]
+
+
+def _l5_3():
+    return [_trace(
+        (30, 1415), ((120, 1440), (220, 1453), (310, 1453)), ((650, 1453), (872, 1305), (872, 1075)),
+        ((872, 905), (795, 785), (655, 730)), ((800, 685), (884, 560), (884, 405)),
+        ((884, 135), (670, -20), (365, -20)), ((230, -20), (110, -5), (0, 35)), (18, 240),
+        ((120, 200), (230, 180), (340, 180)), ((535, 180), (640, 265), (640, 400)),
+        ((640, 545), (490, 622), (200, 625)), (200, 825), ((490, 830), (632, 905), (632, 1050)),
+        ((632, 1172), (530, 1248), (370, 1248)), ((260, 1248), (160, 1235), (58, 1205)),
+    )]
+
+
+def _l5_4():
+    return [
+        _poly((660, 0), (895, 0), (895, 302), (1076, 302), (1076, 509), (895, 509), (895, 1433),
+              (570, 1433), (0, 520), (0, 302), (660, 302)),
+        _poly((262, 509), (660, 509), (660, 1160)),
+    ]
+
+
+def _l5_5():
+    return [_trace(
+        (18, 1433), (816, 1433), (816, 1226), (240, 1226), (240, 915), (400, 915),
+        ((680, 915), (843, 745), (843, 470)), ((843, 155), (640, -20), (310, -20)),
+        ((190, -20), (90, -8), (0, 25)), (0, 235), ((90, 202), (180, 185), (275, 185)),
+        ((485, 185), (598, 285), (598, 455)), ((598, 620), (500, 705), (320, 705)), (18, 705),
+    )]
+
+
+def _l5_6():
+    return [_trace(
+        (920, 1415), ((820, 1443), (730, 1453), (640, 1453)), ((230, 1453), (0, 1130), (0, 620)),
+        ((0, 215), (175, -20), (490, -20)), ((790, -20), (978, 175), (978, 455)),
+        ((978, 740), (805, 920), (555, 920)), ((420, 920), (310, 880), (236, 800)),
+        ((255, 1080), (400, 1250), (650, 1250)), ((735, 1250), (820, 1237), (905, 1208)),
+    ), _ovale(238, 185, 735, 732)]
+
+
+def _l5_7():
+    return [_poly((170, 0), (418, 0), (917, 1240), (917, 1433), (0, 1433), (0, 1226), (650, 1226))]
+
+
+def _l5_8():
+    return [
+        _trace(
+            (506, 1453), ((235, 1453), (32, 1305), (32, 1085)), ((32, 930), (110, 815), (245, 755)),
+            ((90, 690), (0, 565), (0, 395)), ((0, 130), (210, -20), (506, -20)),
+            ((803, -20), (1013, 130), (1013, 395)), ((1013, 565), (923, 690), (768, 755)),
+            ((903, 815), (981, 930), (981, 1085)), ((981, 1305), (778, 1453), (506, 1453)),
+        ),
+        _trace(
+            (506, 1262), ((355, 1262), (262, 1185), (262, 1070)), ((262, 960), (360, 885), (506, 838)),
+            ((653, 885), (751, 960), (751, 1070)), ((751, 1185), (658, 1262), (506, 1262)),
+        ),
+        _trace(
+            (506, 655), ((350, 615), (245, 525), (245, 405)), ((245, 260), (350, 175), (506, 175)),
+            ((663, 175), (768, 260), (768, 405)), ((768, 525), (663, 615), (506, 655)),
+        ),
+    ]
+
+
+def _l5_9():
+    return [_transformer(c, lambda p: (978 - p[0], 1433 - p[1])) for c in _l5_6()]
+
+
+def _l5_virgule(dx=0):
+    """Apostrophe Cerema descendue sous la ligne de base."""
+    return _deplacer(_cerema("L5", "’"), dx, -1367)
+
+
+def _l5_parenthese_ouvrante():
+    return [_trace(
+        (516, 1483), (335, 1483), ((110, 1160), (0, 870), (0, 592)), ((0, 314), (110, 24), (335, -299)),
+        (516, -299), ((330, 24), (243, 314), (243, 592)), ((243, 870), (330, 1160), (516, 1483)),
+    )]
+
+
+def _l5_guillemet_ouvrant():
+    return [_poly((x, 502), (x + 358, 45), (x + 524, 45), (x + 240, 502), (x + 524, 960), (x + 358, 960))
+            for x in (0, 434)]
+
+
+def _l5_barre_s(sous):
+    g = _petit_s(0, 697, 465, 697, "L5") + [_barre_oblique(250, 871, 0, 1394, 158)]
+    return g + (_petit_s(680, -5, 474, 690, "L5") if sous else [])
+
+
 def _cedille(cx, echelle=1.0):
     """Cédille relevée sur le Ç de D31E.svg ; (cx, 0) = axe de la lettre."""
     points = ((-175, 60), (-282, -152), (48, -152), (121, 40))
     return _poly(*[(cx + x * echelle, y * echelle) for x, y in points])
+
+
+def _l5_cedille(cx, bas_de_casse):
+    """Cédille de la L5 : parallélogramme détaché de la lettre (planche)."""
+    if bas_de_casse:
+        points = ((-50, -306), (125, -306), (225, -45), (60, -45))
+    else:
+        points = ((-130, -348), (125, -348), (250, -45), (45, -45))
+    return _poly(*[(cx + x, y) for x, y in points])
 
 
 GLYPHES_CONSTRUITS = {
@@ -687,6 +991,22 @@ GLYPHES_CONSTRUITS = {
         "’": _l4_apostrophe, "(": _l4_parenthese_ouvrante, ")": _l4_parenthese_fermante,
         "€": lambda: _euro("L4"), "œ": _l4_oe,
         "_sur": lambda: _barre_s("L4", False), "_sous": lambda: _barre_s("L4", True),
+    },
+    "L5": {
+        "C": _l5_c_cap, "E": _l5_e_cap, "G": _l5_g_cap, "H": _l5_h_cap, "I": lambda: [_rect(0, 0, 235, 1433)],
+        "J": _l5_j_cap, "K": _l5_k_cap, "O": _l5_o_cap, "Q": _l5_q_cap, "T": _l5_t_cap, "U": _l5_u_cap,
+        "V": _l5_v_cap, "W": _l5_w_cap, "X": _l5_x_cap, "Y": _l5_y_cap, "Z": _l5_z_cap, "Œ": _l5_oe_cap,
+        "f": _l5_f, "j": _l5_j, "k": _l5_k, "w": _l5_w, "x": _l5_x, "œ": _l5_oe,
+        "0": _l5_0, "1": _l5_1, "2": _l5_2, "3": _l5_3, "4": _l5_4,
+        "5": _l5_5, "6": _l5_6, "7": _l5_7, "8": _l5_8, "9": _l5_9,
+        ".": lambda: [_rect(0, 0, 225, 231)], ",": _l5_virgule,
+        ":": lambda: [_rect(0, 0, 225, 231), _rect(0, 770, 225, 1001)],
+        ";": lambda: _l5_virgule() + [_rect(132, 770, 357, 1001)],
+        "(": _l5_parenthese_ouvrante, ")": lambda: _miroir(_l5_parenthese_ouvrante(), 516),
+        "/": lambda: [_barre_oblique(0, 799, -269, 1513, 200)],
+        "«": _l5_guillemet_ouvrant, "»": lambda: _miroir(_l5_guillemet_ouvrant(), 958),
+        "€": lambda: _euro("L5"),
+        "_sur": lambda: _l5_barre_s(False), "_sous": lambda: _l5_barre_s(True),
     },
 }
 
@@ -711,6 +1031,9 @@ def _accent(police, nom, bas_de_casse):
         else:
             point, ecart = _point_i(), 95 if bas_de_casse else 110
             bas = 1205 if bas_de_casse else 1593
+        if police == "L5":  # carrés de la planche, à la hauteur du point du « i » Cerema
+            hauteur, ecart, bas = (231, 80, 1320) if bas_de_casse else (210, 130, 1540)
+            point = [_rect(0, 0, 225, hauteur)]
         x0, _, x1, _ = _bornes(point)
         return (_deplacer(point, -x1 - ecart / 2, bas) + _deplacer(point, ecart / 2, bas))
     forme = _orienter(_lire(ACCENTS_CEREMA[police][nom]))
@@ -718,6 +1041,11 @@ def _accent(police, nom, bas_de_casse):
         forme = _pencher(forme, -PENTE_L4)
     x0, y0, x1, _ = _bornes(forme)
     jeu = 92 if bas_de_casse else 68
+    if police == "L5":  # hauteur des SVG (« é », « ê ») ; capitales : planche
+        haut_lettre, jeu = (1050, 130) if bas_de_casse else (CAPITALE, 65)
+        if not bas_de_casse:  # accents aplatis sur les capitales (planche)
+            forme = _deplacer(forme, ex=0.95, ey=0.72)
+            x0, y0, x1, _ = _bornes(forme)
     return _deplacer(forme, -(x0 + x1) / 2, haut_lettre + jeu - y0)
 
 
@@ -728,7 +1056,9 @@ def _accentuee(police, base, nom):
         lettre = [c for c in lettre if _bornes([c])[1] < 500]
     x0, _, x1, _ = _bornes(lettre)
     cx = (x0 + x1) / 2
-    if nom == "cedille":
+    if nom == "cedille" and police == "L5":
+        resultat = lettre + [_l5_cedille(cx, bas_de_casse)]
+    elif nom == "cedille":
         cedille = _cedille(cx, 0.85 if bas_de_casse else 1.0)
         contour, = _unir(lettre[0], cedille)
         resultat = [contour] + lettre[1:]
@@ -767,7 +1097,7 @@ def _enregistrer(contours) -> RecordingPen:
 
 
 def glyphes(police: str) -> dict[str, RecordingPen]:
-    """Tous les glyphes de la police « L2 » ou « L4 », par caractère (ou `_sur`, `_sous`)."""
+    """Tous les glyphes de la police « L2 », « L4 » ou « L5 », par caractère (ou `_sur`, `_sous`)."""
     pente = PENTE_L4 if police == "L4" else 0.0
     resultat = {}
     for car in GLYPHES_CEREMA[police]:
@@ -775,7 +1105,7 @@ def glyphes(police: str) -> dict[str, RecordingPen]:
     for car, construire in GLYPHES_CONSTRUITS[police].items():
         resultat[car] = _pencher(_orienter(construire()), pente)
     accents = dict(ACCENTUEES)
-    if police == "L4":
+    if police != "L2":
         accents.update(ACCENTUEES_BAS_DE_CASSE)
     for car, (base, nom) in accents.items():
         resultat[car] = _pencher(_orienter(_accentuee(police, base, nom)), pente)

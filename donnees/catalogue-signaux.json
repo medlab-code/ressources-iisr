@@ -8,7 +8,7 @@
   },
   "nombre_signaux": 832,
   "taille_brute_octets": 15403035,
-  "taille_nettoyee_octets": 6897469,
+  "taille_nettoyee_octets": 6830765,
   "signaux": [
     {
       "code": "J1",
@@ -7326,8 +7326,8 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 93460,
-      "sha256": "449150e99cc48a2ad3a1ef7d64376e936aee9a3239018ce7e02909f3817d68d1",
+      "taille_octets": 72532,
+      "sha256": "d27a0d69f1701aa549b3d61b9be5265d20f75809233c081bc5404dc5a57eaf41",
       "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
@@ -7613,8 +7613,8 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 32089,
-      "sha256": "124ffe2f2bf0f165486aeb800c432179607399fec7d82ebc5f87994259ef3a6f",
+      "taille_octets": 15288,
+      "sha256": "612a3ca94243d6b4afedad8dc1a64c488161431734bc6de155f8951ce8ba30e8",
       "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
@@ -7634,8 +7634,8 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 31688,
-      "sha256": "442243a4114f470ed4303a376d30edc69cf4983155465638b28f43742afcd47b",
+      "taille_octets": 14887,
+      "sha256": "0838d8ea0d69b76c87b0f58ca167544e4ade497c94ce9d1b5a4ad15bf6829cb1",
       "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
@@ -7656,8 +7656,8 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 13580,
-      "sha256": "062262f5d7c20d7af07dfceccaf79a348da9de4fd627ee6fcf299c71fb9ecf47",
+      "taille_octets": 7493,
+      "sha256": "6ee0429acfb8ad5e0a1a2595ef11cacedf036e66077c216318a549b8fcfea190",
       "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
@@ -7677,8 +7677,8 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 13274,
-      "sha256": "1468fd162c0335fd3f5c6c267cd12da9a78091d7825a9a4f6c0bc482902ed13a",
+      "taille_octets": 7187,
+      "sha256": "a088e744cdc480f9ecd599de9faa4bab55924ab12a7c01b4cfa0460be8ef0471",
       "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
