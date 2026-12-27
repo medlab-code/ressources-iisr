@@ -8,7 +8,7 @@
   },
   "nombre_signaux": 833,
   "taille_brute_octets": 15412705,
-  "taille_nettoyee_octets": 7045992,
+  "taille_nettoyee_octets": 7045774,
   "signaux": [
     {
       "code": "J1",
@@ -124,20 +124,21 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J13.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J13.svg",
-      "largeur_mm_svg": 59.03,
-      "hauteur_mm_svg": 124.65,
-      "viewbox": "0 0 5903 12465",
+      "largeur_mm_svg": 25.05,
+      "hauteur_mm_svg": 119.2,
+      "viewbox": "1854 0 2505 11920",
       "couleurs": [
         "#0000ff",
         "#102a83",
         "#1b1918",
-        "#eceded",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2365,
-      "sha256": "244968b982e93c10d45ea8b3c921202e73e5a2ceb4a0b43b2a55e55e21e5495c"
+      "taille_octets": 2147,
+      "sha256": "7e58557730349a3b42cb7e3d432e03189a5844ba37c77bc1934decf32b6740a0",
+      "note": "Trait de sol retiré. Cadre corrigé.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "J14a",

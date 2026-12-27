@@ -330,6 +330,7 @@ CADRES_A_CORRIGER: dict[str, str] = {
     "balises/J3.svg": "5589 0 2003 13005",
     "balises/J11.svg": "1307 0 2006 8001",
     "balises/J12.svg": "1307 0 2006 8001",
+    "balises/J13.svg": "1854 0 2505 11920",
     "balises/J7.svg": "0 -14 17226 13395",
     "balises/J15b.svg": "2 0 16992 7906",
     "balises/J16.svg": "1306 -1 872 7339",
