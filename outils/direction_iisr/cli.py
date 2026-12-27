@@ -40,6 +40,8 @@ from .d70 import (
     generer_d79b,
 )
 from .da30 import TYPES_DA31, TYPES_DA32, TYPES_DA41, generer_da31, generer_da32, generer_da41
+from .dc import TYPES_LOCAUX, generer_local, lire_panneau
+from .dp import TYPES_DP, generer_dp
 from .eb import generer_eb
 from .localisation import TYPES_E34, generer_e30, generer_e33, generer_e34, generer_e36
 from .lot import produire_lot_defaut
@@ -391,7 +393,29 @@ def main() -> int:
         p_eb.add_argument("--hb", type=float, default=100.0)
         p_eb.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot", help="Génère les 101 fichiers du lot directionnel par défaut dans direction/.")
+    for type_local, regles in TYPES_LOCAUX.items():
+        aide = "Information locale" if type_local.startswith("Dc") else "Jalonnement piétonnier"
+        p_loc = sub.add_parser(type_local.lower(), help=f"{aide} {type_local} (ensemble de 1 à 6 panneaux).")
+        p_loc.set_defaults(type_local=type_local)
+        p_loc.add_argument(
+            "--panneau",
+            action="append",
+            required=True,
+            help=f"Format 'direction:mention|ID1a|fond=violet|etoiles=3|temps=10 min|non-accessible' ; directions : "
+            f"{', '.join(regles['directions'])}. Étoiles sur les Dc ; temps (ou distance=) et non-accessible sur les Dp.",
+        )
+        p_loc.add_argument("--hb", type=float, default=regles["hb"], help=f"{', '.join(f'{v:g}' for v in regles['hbs'])}.")
+        p_loc.add_argument("--fond", help="Fond des panneaux sans « fond= » : nom (« violet ») ou #rrggbb.")
+        p_loc.add_argument("--ajuste", action="store_true", help="Longueur du contenu, hors tableau de l'IISR.")
+        p_loc.add_argument("-o", "--sortie", type=Path, required=True)
+
+    for type_dp in TYPES_DP:
+        p_dp = sub.add_parser(type_dp.lower(), help=f"Jalonnement piétonnier {type_dp}.")
+        p_dp.set_defaults(type_dp=type_dp)
+        p_dp.add_argument("--distance", required=True, help="Distance en mètres, sans unité (« 400 »).")
+        p_dp.add_argument("-o", "--sortie", type=Path, required=True)
+
+    sub.add_parser("lot", help="Génère les 109 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -399,6 +423,11 @@ def main() -> int:
         return 0
     if args.commande == "cartouche":
         svg, _ = generer_cartouche(args.numero, args.hc, args.type_cart)
+    elif hasattr(args, "type_local"):
+        panneaux = [lire_panneau(s) for s in args.panneau]
+        svg, _ = generer_local(args.type_local, panneaux, args.hb, args.fond, args.ajuste)
+    elif hasattr(args, "type_dp"):
+        svg, _ = generer_dp(args.type_dp, args.distance)
     elif args.commande == "d21":
         lames = [_parser_lame_cli(s) for s in args.lame]
         svg, _ = generer_d21_ensemble(lames, args.sens, args.hb, args.cartouche, args.conserver_ordre, args.ajuste)

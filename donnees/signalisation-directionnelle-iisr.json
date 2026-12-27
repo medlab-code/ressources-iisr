@@ -524,6 +524,153 @@
     "commune": "Facultative : « commune de » (ou « cne de ») en L4, suivi du nom de la commune.",
     "cartouches": ["E42", "E43", "E44", "E47"]
   },
+  "panneaux_dc": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-4 et 5-10 ; IISR-5 art. 94 à 94-4 ; IISR-1 art. 5-3 § 2 (dimensions) et art. 11 (caractères L4)",
+    "panneaux": {
+      "Dc29": "Signalisation de position, pointe de flèche dessinée (droite ou gauche).",
+      "Dc43": "Présignalisation, flèche orientée (droite, gauche, haut, haut-droite, haut-gauche)."
+    },
+    "regles": "Une mention par panneau, 0 à 2 idéogrammes, 1 à 5 étoiles pour l'hébergement ; 6 panneaux au plus par ensemble, 4 au plus par direction ; fond différent des couleurs de la signalisation de direction ; pas d'autoroute.",
+    "hb_mm": [
+      62.5,
+      80,
+      100
+    ],
+    "hc": "Hc = Hb quelle que soit la couleur du fond (art. 94-1).",
+    "hauteur": "Plus petite hauteur normalisée au moins égale à 1,85 Hb (choix du générateur).",
+    "longueurs_admises_par_hauteur_mm": {
+      "80": [
+        800
+      ],
+      "100": [
+        800,
+        1000
+      ],
+      "120": [
+        800,
+        1000,
+        1300
+      ],
+      "150": [
+        800,
+        1000,
+        1300,
+        1600
+      ],
+      "200": [
+        800,
+        1000,
+        1300,
+        1600
+      ],
+      "250": [
+        800,
+        1000,
+        1300,
+        1600
+      ],
+      "300": [
+        800,
+        1000,
+        1300,
+        1600
+      ]
+    },
+    "composition_reference": {
+      "statut": "releve_modeles_cerema",
+      "ecart_entre_panneaux": "0,12 H",
+      "rayon_des_coins": "0,08 H",
+      "marge": "0,5 Hb",
+      "ideogramme": "1,5 Hb, liseré blanc compris ; 0,3 Hb entre deux ; 0,5 Hb avant le texte",
+      "pointe_dc29": "profondeur 0,62 H",
+      "fleche_dc43": "flèche du D43, 1,5 Hb de large pour droite et gauche",
+      "etoiles": "0,54 Hb de haut, pas de 0,70 Hb"
+    },
+    "sources_svg": [
+      "signaux/direction/dc/Dc29_ex1_dc.svg",
+      "signaux/direction/dc/Dc29_ex2_dc.svg",
+      "signaux/direction/dc/Dc43_ex1_dc.svg",
+      "signaux/direction/dc/Dc43_ex2_dc.svg"
+    ]
+  },
+  "panneaux_dp": {
+    "statut": "reglementaire_iisr",
+    "sources": "ARRETE-1967 art. 5-5 ; IISR-5 art. 78-1, 78-27, 95 à 95-4, annexes 20 et 21 ; IISR-1 art. 5-3 § 2 et art. 11 (L4 et L5)",
+    "panneaux": {
+      "Dp1a": "Poste d'appel d'urgence vers la droite, fond blanc.",
+      "Dp1b": "Poste d'appel d'urgence vers la gauche, fond blanc.",
+      "Dp2a": "Issue de secours vers la droite, fond vert.",
+      "Dp2b": "Issue de secours vers la gauche, fond vert.",
+      "Dp29": "Signalisation de position à l'usage des piétons, pointe de flèche dessinée.",
+      "Dp43": "Présignalisation à l'usage des piétons, flèche orientée."
+    },
+    "dimensions_mm": {
+      "Dp1": [
+        600,
+        120
+      ],
+      "Dp2": [
+        700,
+        200
+      ]
+    },
+    "distance_dp1_dp2": "Mètres, entier de 1 à 9999 ; nombre en L4 italique, « m » du modèle.",
+    "dp29_dp43": {
+      "hb_mm": [
+        40,
+        50,
+        62.5,
+        80
+      ],
+      "police": "L5",
+      "ideogrammes": "ID34a (ou ID34b) d'office, puis 0 à 2 autres",
+      "fonds": "de préférence bleu foncé #103a5b ou brun foncé #371e28 (relevés sur l'annexe 21)",
+      "longueurs_admises_par_hauteur_mm": {
+        "80": [
+          800,
+          1000
+        ],
+        "100": [
+          800,
+          1000,
+          1300
+        ],
+        "120": [
+          800,
+          1000,
+          1300
+        ],
+        "150": [
+          800,
+          1000,
+          1300
+        ],
+        "200": [
+          800,
+          1000,
+          1300
+        ],
+        "250": [
+          800,
+          1000,
+          1300
+        ],
+        "300": [
+          800,
+          1000,
+          1300
+        ]
+      },
+      "composition": "Mêmes cotes que les Dc29 et Dc43 (choix du générateur : seul modèle, l'annexe 21)."
+    },
+    "sources_svg": [
+      "signaux/direction/dp/Dp1a.svg",
+      "signaux/direction/dp/Dp1b.svg",
+      "signaux/direction/dp/Dp2a.svg",
+      "signaux/direction/dp/Dp2b.svg"
+    ]
+  },
   "dimensions_normalisees": {
     "statut": "reglementaire_iisr",
     "source": "IISR-1 art. 5-3 § 2, p. 11 ; alignement des ensembles : IISR-5 art. 83, p. 49",

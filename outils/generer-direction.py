@@ -26,16 +26,26 @@ Familles prises en charge :
   protégé), `E33b` (commune d'un parc), `E34a` à `E34d` (entrée et sortie d'une aire), `E36a`
   (département) et `E36b` (région)
 - Entrée et sortie d'agglomération `EB10` et `EB20`, avec cartouche et mention de la commune
+- Ensembles d'information locale `Dc29` (position) et `Dc43` (présignalisation), et jalonnement des piétons
+  `Dp29` et `Dp43` : 1 à 6 panneaux, avec idéogrammes, étoiles (Dc) ou temps (Dp)
+- Jalonnement piétonnier des postes d'appel d'urgence `Dp1a`, `Dp1b` et des issues de secours `Dp2a`, `Dp2b`
 - Panneaux de présignalisation diagrammatique `D42a` (carrefour plan) et `D42b` (giratoire)
 
 Toutes les mentions sont composées avec `Typoroute2002-L1_100.ttf` (fonds clairs) et les
-polices provisoires IISR (`L2`, `L4` clair/foncé), puis entièrement vectorisées en `<path>`
+polices provisoires IISR (`L2`, `L4` clair/foncé, `L5`), puis entièrement vectorisées en `<path>`
 (zéro `<text>`). Échelle physique identique aux SVG officiels du Cerema : 1:5
 (`20 unités SVG = 1 mm réel`, `1 mm SVG = 5 mm réels`).
 
 Les panneaux D, E et EB prennent les dimensions du tableau de l'IISR (1re partie, art. 5-3 § 2) : textes,
 flèches, listels et cartouches gardent leur taille et l'espace en plus entoure le contenu (`--ajuste` pour
 garder les dimensions exactes de la composition). Les cartouches E40 seuls ne sont pas concernés.
+
+Panneaux `Dc` et `Dp` : un `--panneau` par mention, dans l'ordre d'empilement, au format
+`"direction:mention|ID1a|fond=violet|etoiles=3|temps=10 min|non-accessible"`. Seuls la direction (`droite`,
+`gauche` ; en plus `haut`, `haut-droite`, `haut-gauche` sur les `43`) et la mention sont obligatoires. Fond :
+nom (violet, gris bleu, magenta, vert gris, vert pâle, rose, moutarde, taupe, bleu foncé, brun foncé) ou
+`#rrggbb`, hors couleurs de la signalisation de direction. Sur les `Dp`, `ID34a` (ou `ID34b` avec
+`non-accessible`) est ajouté d'office et `temps=` peut s'écrire `distance=`.
 
 Dépendances :
 - Python 3 + `fontTools` (`/usr/bin/python3` si installé via `python3-fonttools`)
@@ -100,6 +110,13 @@ Exemples :
     /usr/bin/python3 outils/generer-direction.py e34d "aire de\\nGevrey-Chambertin" --cartouche "A 31" -o E34d.svg
     /usr/bin/python3 outils/generer-direction.py e36a "département\\nde la Côte d'Or" --logo logo.svg -o E36a.svg
     /usr/bin/python3 outils/generer-direction.py eb10 "GAMAY" --commune "de SAINT-AUBIN" --cartouche "D 906" -o EB10.svg
+    /usr/bin/python3 outils/generer-direction.py dc29 --panneau "droite:mairie" \\
+        --panneau "gauche:gîte des Vignes|ID18" -o Dc29.svg
+    /usr/bin/python3 outils/generer-direction.py dc43 --hb 62.5 --panneau "haut:office de tourisme|ID6" \\
+        --panneau "gauche:camping municipal|ID8|etoiles=3" -o Dc43.svg
+    /usr/bin/python3 outils/generer-direction.py dp29 --panneau "droite:palais des Ducs|temps=5 min" -o Dp29.svg
+    /usr/bin/python3 outils/generer-direction.py dp43 --fond "brun foncé" --panneau "gauche:les Halles" -o Dp43.svg
+    /usr/bin/python3 outils/generer-direction.py dp1a --distance 400 -o Dp1a.svg
 """
 
 from direction_iisr.cli import main

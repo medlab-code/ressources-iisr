@@ -1,5 +1,5 @@
 {
-  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+  "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
   "references": "donnees/signalisation-directionnelle-iisr.json",
   "polices_sources": [
     "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 101,
+  "nombre_panneaux": 109,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -3069,6 +3069,274 @@
         [
           3600.0,
           1700.0
+        ]
+      ]
+    },
+    {
+      "code": "Dc29_Beaune",
+      "famille": "dc",
+      "type_iisr": "Ensemble Dc29",
+      "chemin": "direction/dc/Dc29_Beaune.svg",
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 97.2,
+      "dimensions_reelles_mm": [
+        1300.0,
+        486.0
+      ],
+      "viewbox": "0 0 26000.0 9720.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#8265ab",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "dc29 --hb 80 --panneau \"droite:mairie\" --panneau \"droite:Hôtel-Dieu\" --panneau \"gauche:gîte des Vignes|ID18\"",
+      "taille_octets": 74162,
+      "sha256": "a835c1b0a96fac3d128b00e7e7070f8fdf28b4e54a53ece129b5456ecdcdd887",
+      "hb_mm": 80.0,
+      "hc_mm": [
+        80.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1300.0,
+          150.0
+        ],
+        [
+          1300.0,
+          150.0
+        ],
+        [
+          1300.0,
+          150.0
+        ]
+      ]
+    },
+    {
+      "code": "Dc43_Beaune",
+      "famille": "dc",
+      "type_iisr": "Ensemble Dc43",
+      "chemin": "direction/dc/Dc43_Beaune.svg",
+      "largeur_mm_svg": 260.0,
+      "hauteur_mm_svg": 77.76,
+      "dimensions_reelles_mm": [
+        1300.0,
+        388.8
+      ],
+      "viewbox": "0 0 26000.0 7776.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#8265ab",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "dc43 --hb 62.5 --panneau \"haut:office de tourisme|ID6\" --panneau \"gauche:camping municipal|ID8|etoiles=3\" --panneau \"haut-droite:piscine|ID20c\"",
+      "taille_octets": 111031,
+      "sha256": "30cc1de1e9282f50977c800568c33a0c3301af04da235e780e3d7305f43ccb3c",
+      "hb_mm": 62.5,
+      "hc_mm": [
+        62.5
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1300.0,
+          120.0
+        ],
+        [
+          1300.0,
+          120.0
+        ],
+        [
+          1300.0,
+          120.0
+        ]
+      ]
+    },
+    {
+      "code": "Dp1a_400",
+      "famille": "dp",
+      "type_iisr": "Dp1a",
+      "chemin": "direction/dp/Dp1a_400.svg",
+      "largeur_mm_svg": 120.0,
+      "hauteur_mm_svg": 24.0,
+      "dimensions_reelles_mm": [
+        600.0,
+        120.0
+      ],
+      "viewbox": "0 0 12000.0 2400.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#fefefe"
+      ],
+      "commande_generation": "dp1a --distance 400",
+      "taille_octets": 10746,
+      "sha256": "91ff4b969d51d14ccc7856c992fe8f2a81176ea7b9ecdadbf2cc47130ca5b0a9"
+    },
+    {
+      "code": "Dp1b_400",
+      "famille": "dp",
+      "type_iisr": "Dp1b",
+      "chemin": "direction/dp/Dp1b_400.svg",
+      "largeur_mm_svg": 120.0,
+      "hauteur_mm_svg": 24.0,
+      "dimensions_reelles_mm": [
+        600.0,
+        120.0
+      ],
+      "viewbox": "0 0 12000.0 2400.0",
+      "polices": [
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#fefefe"
+      ],
+      "commande_generation": "dp1b --distance 400",
+      "taille_octets": 10738,
+      "sha256": "877d8de74d2e638ec5d9f4c760e439bd572d33c558ef2a11415f1dc3c951d4ab"
+    },
+    {
+      "code": "Dp29_Dijon",
+      "famille": "dp",
+      "type_iisr": "Ensemble Dp29",
+      "chemin": "direction/dp/Dp29_Dijon.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 64.8,
+      "dimensions_reelles_mm": [
+        1000.0,
+        324.0
+      ],
+      "viewbox": "0 0 20000.0 6480.0",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#000000",
+        "#103a5b",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dp29 --hb 50 --panneau \"droite:palais des Ducs|temps=5 min\" --panneau \"droite:gare|temps=12 min\" --panneau \"gauche:les Halles\"",
+      "taille_octets": 75453,
+      "sha256": "c72ec4d8977366bcae19bc445978ad0759be1f79d058518ffa29c2d48129cffe",
+      "hb_mm": 50.0,
+      "hc_mm": [
+        50.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          100.0
+        ],
+        [
+          1000.0,
+          100.0
+        ],
+        [
+          1000.0,
+          100.0
+        ]
+      ]
+    },
+    {
+      "code": "Dp2a_100",
+      "famille": "dp",
+      "type_iisr": "Dp2a",
+      "chemin": "direction/dp/Dp2a_100.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000.0 4000.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#009035",
+        "#fefefe"
+      ],
+      "commande_generation": "dp2a --distance 100",
+      "taille_octets": 8793,
+      "sha256": "1fb1ca5a2477d0acbf9f7aad1d284dd6d65890ca9452b77945d6643ba1efd07c"
+    },
+    {
+      "code": "Dp2b_200",
+      "famille": "dp",
+      "type_iisr": "Dp2b",
+      "chemin": "direction/dp/Dp2b_200.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000.0 4000.0",
+      "polices": [
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "dp2b --distance 200",
+      "taille_octets": 11240,
+      "sha256": "e01d98d13aa3fa3fbbbbe7ea0bab8574e0f093a27fa142c66075cbb52f3c54da"
+    },
+    {
+      "code": "Dp43_Dijon",
+      "famille": "dp",
+      "type_iisr": "Ensemble Dp43",
+      "chemin": "direction/dp/Dp43_Dijon.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 64.8,
+      "dimensions_reelles_mm": [
+        1000.0,
+        324.0
+      ],
+      "viewbox": "0 0 20000.0 6480.0",
+      "polices": [
+        "L5"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#371e28",
+        "#fefefe"
+      ],
+      "commande_generation": "dp43 --hb 50 --panneau \"droite:palais des Ducs|temps=5 min|fond=brun foncé\" --panneau \"droite:gare|temps=12 min|fond=brun foncé\" --panneau \"gauche:les Halles|fond=brun foncé\"",
+      "taille_octets": 75271,
+      "sha256": "d0c359984d11c2b569ddb602a5b45b140dfa823987778c1242f7bc65d989e3c6",
+      "hb_mm": 50.0,
+      "hc_mm": [
+        50.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1000.0,
+          100.0
+        ],
+        [
+          1000.0,
+          100.0
+        ],
+        [
+          1000.0,
+          100.0
         ]
       ]
     },

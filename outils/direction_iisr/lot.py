@@ -34,6 +34,8 @@ from .d70 import (
     generer_d79b,
 )
 from .da30 import generer_da31, generer_da32, generer_da41
+from .dc import generer_local, lire_panneau
+from .dp import generer_dp
 from .eb import generer_eb
 from .localisation import generer_e30, generer_e33, generer_e34, generer_e36
 from .trace import ecrire_svg
@@ -42,7 +44,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 101 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 109 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -469,6 +471,34 @@ def produire_lot_defaut() -> None:
     for code, cmd, svg_meta in exemples_d70:
         taches.append((code, "d70", f"direction/d70/{code}.svg", cmd, svg_meta))
 
+    # Information locale Dc29 et Dc43, piétons Dp29 et Dp43 (4)
+    exemples_locaux: list[tuple[str, str, float, list[str]]] = [
+        ("Dc29_Beaune", "Dc29", 80.0, [
+            "droite:mairie", "droite:Hôtel-Dieu", "gauche:gîte des Vignes|ID18",
+        ]),
+        ("Dc43_Beaune", "Dc43", 62.5, [
+            "haut:office de tourisme|ID6", "gauche:camping municipal|ID8|etoiles=3", "haut-droite:piscine|ID20c",
+        ]),
+        ("Dp29_Dijon", "Dp29", 50.0, [
+            "droite:palais des Ducs|temps=5 min", "droite:gare|temps=12 min", "gauche:les Halles",
+        ]),
+        ("Dp43_Dijon", "Dp43", 50.0, [
+            "droite:palais des Ducs|temps=5 min|fond=brun foncé", "droite:gare|temps=12 min|fond=brun foncé",
+            "gauche:les Halles|fond=brun foncé",
+        ]),
+    ]  # fmt: skip
+    for code, type_local, hb, specs in exemples_locaux:
+        famille = type_local[:2].lower()
+        cmd = f"{type_local.lower()} --hb {hb:g}" + "".join(f' --panneau "{s}"' for s in specs)
+        svg_meta = generer_local(type_local, [lire_panneau(s) for s in specs], hb)
+        taches.append((code, famille, f"direction/{famille}/{code}.svg", cmd, svg_meta))
+
+    # Jalonnement piétonnier des postes d'appel d'urgence et des issues de secours (4)
+    for type_dp, distance in (("Dp1a", "400"), ("Dp1b", "400"), ("Dp2a", "100"), ("Dp2b", "200")):
+        code = f"{type_dp}_{distance}"
+        cmd = f"{type_dp.lower()} --distance {distance}"
+        taches.append((code, "dp", f"direction/dp/{code}.svg", cmd, generer_dp(type_dp, distance)))
+
     if dossier.exists():
         shutil.rmtree(dossier)
 
@@ -505,7 +535,7 @@ def produire_lot_defaut() -> None:
 
     entrees.sort(key=lambda e: e["chemin"])
     catalogue = {
-        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D31, D32, Da31, Da32, D41, Da41, D43, D44 à D48, D51, D52, Da51, Da52, D61, D62, D63, D69, D71 à D74, D79, localisation E31 à E34, E36, EB10 et EB20, information locale Dc29 et Dc43, piétons Dp1, Dp2, Dp29 et Dp43) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
         "references": "donnees/signalisation-directionnelle-iisr.json",
         "polices_sources": [
             "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
