@@ -187,6 +187,8 @@ TEXTES: dict[str, dict[str, tuple | str]] = {
 
 # Tracés existants à remplir : {fichier: {id: couleur}}
 REMPLISSAGES: dict[str, dict[str, str]] = {
+    "balises/J1.svg": {"path17": "#dde0e3"},
+    "balises/J11.svg": {"path18": "#dde0e3", "path21": "#dde0e3"},
     "ideogrammes/ID21b.svg": {
         "path20": "#000000", "path22": "#000000", "path24": "#000000", "path26": "#000000",
         "path28": "#fefefe",
@@ -194,6 +196,8 @@ REMPLISSAGES: dict[str, dict[str, str]] = {
 }
 
 NOTES: dict[str, str] = {
+    "balises/J1.svg": "Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps.",
+    "balises/J11.svg": "Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps.",
     "balises/J7.svg": "Manche à air redessinée en tronc de cône d'après l'annexe de l'arrêté du 24 novembre 1967.",
     "balises/J15b.svg": "Plot redessiné : retouches de l'original supprimées, socle complété.",
     "ideogrammes/ID21b.svg": "Skieur rempli en noir d'après l'annexe de l'arrêté du 24 novembre 1967.",

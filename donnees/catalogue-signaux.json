@@ -8,7 +8,7 @@
   },
   "nombre_signaux": 833,
   "taille_brute_octets": 15412705,
-  "taille_nettoyee_octets": 7047013,
+  "taille_nettoyee_octets": 7047022,
   "signaux": [
     {
       "code": "J1",
@@ -21,14 +21,16 @@
       "viewbox": "0 0 9922.0004 14008",
       "couleurs": [
         "#1b1918",
+        "#dde0e3",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1280,
-      "sha256": "534fc579c6c34873b776a0e90349183f5d7e12675f82107ca64d79ba001bec16",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1).",
-      "complete_hors_cerema": true
+      "taille_octets": 1283,
+      "sha256": "162afd30fb860b278e351c0a0c9f8bb3240259939ebaa877c76241279db5f177",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps.",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "J10-d",
@@ -83,14 +85,16 @@
       "viewbox": "0 0 8703.0001 8004.0001",
       "couleurs": [
         "#1b1918",
+        "#dde0e3",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1895,
-      "sha256": "b37b794389a15d2153d025a33c0c25d445456851a61913a8e994187778313864",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2).",
-      "complete_hors_cerema": true
+      "taille_octets": 1901,
+      "sha256": "119d14be1a7484c6467b3a12dad15d261a456b005118c61342d935bf90725422",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps.",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "J12",
