@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150.49001mm" height="150.47mm" viewBox="0 0 15049.001 15047" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg27">
+  <g class="SlideGroup" id="g27" transform="translate(-2628,-5745)">
+    <path fill="#fefefe" stroke="none" d="M 17651,20766 V 5771 H 2654 v 14995 z" id="path13" />
+    <path fill="#000000" stroke="none" d="M 3155,6271 V 20262 H 17151 V 6271 Z" id="path14" />
+    <path fill="#fefefe" stroke="none" d="M 4153,7269 V 19264 H 16153 V 7269 Z" id="path15" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,20764 V 5771" id="path16" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,20765 H 2654" id="path17" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5771 V 20764" id="path18" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,5771 H 17650" id="path19" />
+    <path fill="#000000" stroke="none" d="m 5301,17804 v -412 h 386 l 178,-565 2827,-3485 386,-1077 943,-1327 -742,97 -1035,884 c -124,104 -311,139 -504,62 l -2298,1415 -169,-277 2260,-1400 c -40,-200 46,-342 173,-458 l 1308,-1107 2420,-238 506,111 486,408 622,527 1104,-677 c 457,-293 949,384 509,692 l -164,127 -2752,6288 h 2545 l 630,-246 130,246 -780,416 z m 0,0 z m 1494,-408 2580,-3163 h 287 l 514,935 -424,2224 z m 0,0 z m 3676,-4304 1582,-1815 909,688 1064,-661 -2695,6092 h -512 l 515,-2446 z" id="path20" />
+    <path fill="#000000" stroke="none" d="m 12563,8397 h -1 c 142,0 281,39 404,113 122,73 224,179 295,307 71,128 108,273 108,420 v 0 0 c 0,148 -37,293 -108,421 -71,128 -173,234 -295,307 -123,74 -262,113 -403,113 -142,0 -281,-39 -404,-113 -122,-73 -224,-179 -295,-307 -71,-128 -108,-273 -108,-421 0,-147 37,-292 108,-420 71,-128 173,-234 295,-307 123,-74 262,-113 403,-113 z" id="path21" />
+  </g>
+</svg>

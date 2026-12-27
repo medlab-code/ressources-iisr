@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150.49001mm" height="150.47mm" viewBox="0 0 15049.001 15047" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg24">
+  <g class="SlideGroup" id="g24" transform="translate(-2628,-5745)">
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,20764 V 5771" id="path13" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,20765 H 2654" id="path14" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5771 V 20764" id="path15" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,5771 H 17650" id="path16" />
+    <path fill="#000000" stroke="none" d="M 3155,6271 V 20262 H 17151 V 6271 Z" id="path17" />
+    <path fill="#fefefe" stroke="none" d="M 4153,7269 V 19264 H 16153 V 7269 Z" id="path18" />
+    <path fill="#000000" stroke="none" d="m 5038,17309 h -23 z m -16,-1015 h 878 v -913 h -878 l 3,-3471 c 0,-985 2085,-2006 4360,-2006 2177,0 4307,1035 4307,2020 l 4,3158 h 1083 c 388,7 460,17 343,329 l -343,883 511,3 v 340 H 5025 Z m 0,0 z m 4592,1 4794,3 371,-913 h -4332 c -65,-535 -535,-981 -1084,-981 -548,0 -1011,443 -1073,978 H 6218 v 913 h 2867 c -281,-120 -497,-401 -497,-734 0,-447 312,-796 755,-796 442,0 771,356 771,803 0,332 -216,603 -500,727 z m 0,0 z M 5902,14279 v -2027 c 0,-445 364,-810 809,-810 v 0 c 445,0 810,365 810,810 v 2027 c 0,445 -365,809 -810,809 v 0 c -445,0 -809,-364 -809,-809 z m 0,0 z m 4268,-2865 h 1927 c 454,0 827,366 827,811 v 0 c 0,445 -373,809 -827,809 h -1927 c -454,0 -825,-364 -825,-809 v 0 c 0,-445 371,-811 825,-811 z m 0,0 z m -3458,448 c 217,0 395,178 395,396 0,218 -178,395 -395,395 -218,0 -396,-177 -396,-395 0,-218 178,-396 396,-396 z" id="path19" />
+  </g>
+</svg>

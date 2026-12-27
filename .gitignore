@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Cédric COCHART
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+# Fichiers temporaires Python
+__pycache__/
+*.py[cod]
+
+# Téléchargements bruts et caches
+.cache/
+brut/
+*.tmp

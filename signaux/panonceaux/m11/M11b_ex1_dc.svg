@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="46.82mm" height="13.13mm" viewBox="0 0 4682 1313" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg55">
+  <g class="SlideGroup" id="g55" transform="translate(-8356,-13098)">
+    <path fill="#fefefe" stroke="none" d="M 12846,13103 H 8540 l -55,7 -47,24 -39,39 -31,38 -7,55 v 16 936 54 l 23,47 39,39 46,31 47,15 h 24 4306 l 54,-7 47,-24 39,-39 31,-39 8,-54 7,-23 v -936 l -7,-47 -24,-47 -39,-39 -46,-31 -47,-15 z" id="path13" />
+    <path fill="none" stroke="#000000" stroke-width="10" stroke-linejoin="miter" d="M 12846,13103 H 8540 l -55,7 -47,24 -39,39 -31,38 -7,55 v 16 936 54 l 23,47 39,39 46,31 47,15 h 24 4306 l 54,-7 47,-24 39,-39 31,-39 8,-54 7,-23 v -936 l -7,-47 -24,-47 -39,-39 -46,-31 -47,-15 z" id="path14" />
+    <path fill="#000000" stroke="none" d="m 8548,13586 v -203 h 39 v 164 h 79 v 39 z" id="path15" />
+    <path fill="#000000" stroke="none" d="m 8742,13586 h 40 v -203 h -40 z" id="path16" />
+    <path fill="#000000" stroke="none" d="m 8859,13383 h 47 l 39,141 31,-141 h 48 l -56,203 h -54 z" id="path17" />
+    <path fill="#000000" stroke="none" d="m 9100,13586 v -203 h 71 l 31,7 23,16 16,31 v 39 l -16,24 -16,16 32,70 h -39 l -31,-62 h -33 v 62 z" id="path18" />
+    <path fill="#fefefe" stroke="none" d="m 9139,13485 h 32 l 15,-8 16,-16 v -24 l -24,-15 h -7 -32 z" id="path19" />
+    <path fill="#000000" stroke="none" d="m 9310,13586 55,-203 h 54 l 48,203 h -40 l -8,-31 h -54 l -17,31 z" id="path20" />
+    <path fill="#fefefe" stroke="none" d="m 9373,13517 h 40 l -24,-87 z" id="path21" />
+    <path fill="#000000" stroke="none" d="m 9552,13586 h 40 v -203 h -40 z" id="path22" />
+    <path fill="#000000" stroke="none" d="m 9676,13548 23,23 8,8 32,15 39,-7 h 15 l 25,-24 15,-23 -8,-32 -15,-24 -17,-15 -54,-16 -16,-15 8,-9 v -8 l 31,-8 16,8 15,17 32,-17 -15,-23 -17,-8 -39,-15 -31,7 -9,8 -23,16 -8,32 8,23 23,23 9,8 55,16 15,15 -8,17 -7,8 -31,8 -16,-8 -17,-17 z" id="path23" />
+    <path fill="#000000" stroke="none" d="m 10052,13421 -24,-23 -24,-15 h -31 l -32,15 -16,23 -15,47 7,56 8,23 16,31 32,8 h 31 l 24,-16 24,-23 7,-47 v -55 z" id="path24" />
+    <path fill="#fefefe" stroke="none" d="m 10012,13437 -16,-15 h -16 l -16,7 -8,8 -7,47 7,40 v 7 l 16,16 24,8 16,-16 v -8 l 8,-38 -8,-48 z" id="path25" />
+    <path fill="#000000" stroke="none" d="m 10159,13586 v -203 h 46 l 56,109 v -109 h 39 v 203 h -39 l -64,-126 v 126 z" id="path26" />
+    <path fill="#000000" stroke="none" d="m 10385,13548 23,23 8,8 32,15 39,-7 h 15 l 25,-24 15,-23 -8,-32 -15,-24 -17,-15 -54,-16 -16,-15 8,-9 v -8 l 31,-8 16,8 15,17 32,-17 -15,-23 -17,-8 -39,-15 -31,7 -9,8 -23,16 -8,32 8,23 23,23 9,8 55,16 15,15 -8,17 -7,8 -31,8 -16,-8 -17,-17 z" id="path27" />
+    <path fill="#000000" stroke="none" d="m 10750,13586 47,-203 h 55 l 55,203 h -40 l -15,-31 h -55 l -9,31 z" id="path28" />
+    <path fill="#fefefe" stroke="none" d="m 10805,13517 h 40 l -16,-87 z" id="path29" />
+    <path fill="#000000" stroke="none" d="m 10984,13383 v 133 l 7,31 24,31 31,8 h 32 l 31,-16 16,-31 v -23 -133 h -39 v 133 l -8,23 -16,8 h -24 l -16,-16 v -15 -133 z" id="path30" />
+    <path fill="#000000" stroke="none" d="m 11248,13586 v -165 h -46 v -38 h 133 v 38 h -47 v 165 z" id="path31" />
+    <path fill="#000000" stroke="none" d="m 11546,13421 -24,-23 -24,-15 h -39 l -24,15 -24,23 -7,47 7,56 v 23 l 24,31 32,8 h 31 l 24,-16 24,-23 7,-47 v -55 z" id="path32" />
+    <path fill="#fefefe" stroke="none" d="m 11506,13437 -16,-15 h -16 l -24,7 v 8 l -7,47 7,40 v 7 l 16,16 16,8 24,-16 v -8 l 8,-38 -8,-48 z" id="path33" />
+    <path fill="#000000" stroke="none" d="m 11653,13586 v -203 h 71 l 31,7 23,16 16,31 -8,39 -16,24 -8,16 32,70 h -47 l -23,-62 h -33 v 62 z" id="path34" />
+    <path fill="#fefefe" stroke="none" d="m 11692,13485 h 32 l 15,-8 16,-16 -8,-24 -16,-15 h -7 -32 z" id="path35" />
+    <path fill="#000000" stroke="none" d="m 11895,13586 h 40 v -203 h -40 z" id="path36" />
+    <path fill="#000000" stroke="none" d="m 12019,13548 23,23 v 8 l 40,15 39,-7 h 16 l 24,-24 7,-23 v -32 l -15,-24 -16,-15 -63,-16 -8,-15 8,-9 v -8 l 31,-8 16,8 16,17 31,-17 -15,-23 -16,-8 -40,-15 -31,7 -8,8 -24,16 -8,32 8,23 16,23 16,8 55,16 7,15 v 17 l -7,8 -31,8 -24,-8 -8,-17 z" id="path37" />
+    <path fill="#000000" stroke="none" d="m 12260,13586 v -203 h 125 v 38 h -87 v 39 h 64 v 40 h -64 v 47 h 95 v 39 z" id="path38" />
+    <path fill="#000000" stroke="none" d="m 12486,13586 v -203 h 133 v 38 h -95 v 39 h 71 v 40 h -71 v 47 h 95 v 39 z" id="path39" />
+    <path fill="#000000" stroke="none" d="m 12688,13548 15,23 8,8 40,15 39,-7 h 7 l 25,-24 15,-23 v -32 l -15,-24 -25,-15 -54,-16 -8,-15 v -9 l 8,-8 23,-8 24,8 7,17 40,-17 -23,-23 -8,-8 -40,-15 -39,7 v 8 l -24,16 -8,32 v 23 l 24,23 8,8 55,16 15,15 v 17 l -7,8 -31,8 -24,-8 -8,-17 z" id="path40" />
+    <path fill="#000000" stroke="none" d="m 9669,14123 v -203 h 71 l 31,7 23,16 16,31 v 8 79 l -8,31 -24,23 -31,8 h -7 z" id="path41" />
+    <path fill="#fefefe" stroke="none" d="m 9707,14084 h 32 l 23,-8 8,-15 v -79 l -8,-16 -23,-7 h -32 z" id="path42" />
+    <path fill="#000000" stroke="none" d="m 9910,14123 v -203 h 125 v 38 h -87 v 39 h 64 v 40 h -64 v 47 h 95 v 39 z" id="path43" />
+    <path fill="#000000" stroke="none" d="m 10276,14123 7,-62 16,-64 24,-39 h -78 v -38 h 133 v 38 l -39,47 -16,63 -7,55 z" id="path44" />
+    <path fill="#000000" stroke="none" d="m 10766,14123 55,-203 h 47 l 55,203 h -40 l -8,-31 h -62 l -9,31 z" id="path45" />
+    <path fill="#fefefe" stroke="none" d="m 10820,14054 h 40 l -16,-87 z" id="path46" />
+    <path fill="#000000" stroke="none" d="m 11132,13958 32,-23 7,-15 h 48 v 203 h -48 v -149 l -32,23 h -7 z" id="path47" />
+    <path fill="#000000" stroke="none" d="m 11453,14076 7,-54 -7,-56 -16,-31 -24,-15 h -39 -8 l -32,15 -16,31 -7,56 7,54 16,24 24,23 h 8 31 16 l 24,-16 z" id="path48" />
+    <path fill="#fefefe" stroke="none" d="m 11413,14068 8,-55 -8,-39 -8,-15 h -8 -24 l -16,7 v 8 l -7,56 7,38 8,16 h 8 24 z" id="path49" />
+    <path fill="#000000" stroke="none" d="m 11591,14123 h 31 v -78 l 7,-23 8,-9 17,-8 15,8 16,16 v 94 h 31 v -94 l -8,-24 -8,-8 -15,-7 -31,-8 -25,8 -7,15 v -85 h -31 z" id="path50" />
+    <path fill="#000000" stroke="none" d="m 10505,14123 h 31 v -78 l 7,-23 8,-9 17,-8 15,8 16,16 v 94 h 31 v -94 l -8,-24 -8,-8 -15,-7 -31,-8 -25,8 -7,15 v -85 h -31 z" id="path51" />
+  </g>
+</svg>

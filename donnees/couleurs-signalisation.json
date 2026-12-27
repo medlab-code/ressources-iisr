@@ -1,0 +1,85 @@
+{
+  "description": "Recensement des couleurs présentes dans les 833 SVG officiels du Cerema et correspondance indicative pour le rendu réaliste de jour (non photométrique).",
+  "avertissement": "Les teintes sRGB de rendu réaliste et références RAL mentionnées ci-dessous sont purement indicatives pour l'intégration visuelle sur photographies (notamment Panoramax). Elles ne remplacent aucune spécification colorimétrique ou photométrique normative (EN 12899 / NF P98-520).",
+  "nb_couleurs_distinctes_svg_cerema": 52,
+  "correspondance_principale_rendu": [
+    {
+      "role": "Rouge signalisation (listel, bordures danger/interdiction, STOP)",
+      "svg_cerema": ["#ff0000", "#e30016"],
+      "rendu_srgb_indicatif": "#c81d25",
+      "reference_indicative": "proche RAL 3020 (rouge signalisation, film rétroréfléchissant de jour)"
+    },
+    {
+      "role": "Blanc fond et pictogrammes",
+      "svg_cerema": ["#fefefe", "#ffffff"],
+      "rendu_srgb_indicatif": "#e8e8e6",
+      "reference_indicative": "proche RAL 9016 / blanc cassé évitant l'écrêtage à 255 dans les hautes lumières"
+    },
+    {
+      "role": "Noir pictogrammes, textes et listels",
+      "svg_cerema": ["#000000", "#000200"],
+      "rendu_srgb_indicatif": "#1b1d1f",
+      "reference_indicative": "proche RAL 9005 satiné/mat (noir réel non nul en photo de jour)"
+    },
+    {
+      "role": "Filet fin de contour extérieur Cerema",
+      "svg_cerema": ["#1b1918"],
+      "rendu_srgb_indicatif": null,
+      "note": "Contour très fin (stroke-width 8 sur viewBox ~18 000) ajouté pour détacher le listel blanc sur papier ; masquable en rendu 3D si la tranche de la tôle est modélisée."
+    },
+    {
+      "role": "Bleu prescription / indication / autoroute",
+      "svg_cerema": ["#0000ff", "#006ab3", "#102a83"],
+      "rendu_srgb_indicatif": "#17569b",
+      "reference_indicative": "proche RAL 5005 / bleu signalisation"
+    },
+    {
+      "role": "Vert direction / jalonnement cyclable",
+      "svg_cerema": ["#009035", "#35b135", "#008000", "rgb(0,144,53)"],
+      "rendu_srgb_indicatif": "#0f7a43",
+      "reference_indicative": "proche RAL 6024 / vert signalisation"
+    },
+    {
+      "role": "Jaune temporaire / priorité (AB6, AB7)",
+      "svg_cerema": ["#ffff00", "#ffec00", "#f0f000"],
+      "rendu_srgb_indicatif": "#e2b81a",
+      "reference_indicative": "proche RAL 1023 / jaune trafic"
+    },
+    {
+      "role": "Marron touristique / patrimoine",
+      "svg_cerema": ["#826500", "#826600", "#a65b45", "#a74a20"],
+      "rendu_srgb_indicatif": "#6e4e2e",
+      "reference_indicative": "indicatif, selon gamme film"
+    },
+    {
+      "role": "Orange (signalisation particulière / symboles)",
+      "svg_cerema": ["#faab44", "#f07c00"],
+      "rendu_srgb_indicatif": "#d9771d",
+      "reference_indicative": "indicatif"
+    },
+    {
+      "role": "Gris (neutres, ombres de dessin, symboles)",
+      "svg_cerema": ["#c0c0c0", "#757575", "#cfd0d2", "#808080", "#b2b2b2", "#cccccc", "#d9dadb", "#eceded", "#f4f1f0"],
+      "rendu_srgb_indicatif": "#8e9296",
+      "reference_indicative": "indicatif"
+    }
+  ],
+  "materiaux_complementaires_indicatifs": {
+    "note": "Valeurs de départ indicatives pour le rendu graphique (à calibrer sur l'exposition et la balance des blancs de chaque photo Panoramax).",
+    "dos_panneau_gris_neutre_srgb": "#9ea2a6",
+    "mat_acier_galvanise_srgb": "#8c9196",
+    "peinture_routiere_blanche_neuve_srgb": "#dcdcd8",
+    "peinture_routiere_blanche_usee_srgb": "#b8b8b2",
+    "peinture_routiere_jaune_temporaire_srgb": "#d9b024"
+  },
+  "toutes_couleurs_svg_cerema": [
+    "#000000", "#0000ff", "#000200", "#006ab3", "#007fff", "#008000", "#009035",
+    "#0c490c", "#102a83", "#1b1918", "#35b135", "#3a2308", "#3f8858", "#405e5f",
+    "#757575", "#808080", "#826500", "#8265ab", "#826600", "#8deb8d", "#9cd146",
+    "#a38826", "#a65b45", "#a74a20", "#b0a6a6", "#b2b2b2", "#bac8cf", "#bbdfaa",
+    "#c0c0c0", "#cad5e4", "#cccccc", "#cfd0d2", "#d2a381", "#d3d36e", "#d9dadb",
+    "#e30016", "#ea8cea", "#eceded", "#f07c00", "#f0f000", "#f4f1f0", "#faab44",
+    "#fefefe", "#ff0000", "#ff00ff", "#ffc8cb", "#ffec00", "#fffac7", "#ffff00",
+    "#ffffff", "rgb(0,144,53)", "rgb(203,229,205)"
+  ]
+}

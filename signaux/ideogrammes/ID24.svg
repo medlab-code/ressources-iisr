@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150.49001mm" height="150.47mm" viewBox="0 0 15049.001 15047" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg29">
+  <g class="SlideGroup" id="g29" transform="translate(-2628,-5746)">
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,20765 V 5772" id="path13" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,20766 H 2654" id="path14" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5772 V 20765" id="path15" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,5772 H 17650" id="path16" />
+    <path fill="#000000" stroke="none" d="M 3155,6275 V 20266 H 17151 V 6275 Z" id="path17" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="M 3155,6275 V 20266 H 17151 V 6275 Z" id="path18" />
+    <path fill="#fefefe" stroke="none" d="M 4153,7273 V 19268 H 16153 V 7273 Z" id="path19" />
+    <path fill="#000000" stroke="none" d="m 15959,9166 -1040,534 c -24,774 -602,1432 -1221,1683 l -1750,704 -1039,1266 c -396,485 -992,8 -644,-492 l 1022,-1467 c -310,-378 -313,-720 -220,-1134 l -858,247 -391,893 45,102 -792,790 -235,-719 789,-1930 c 101,-283 339,-420 613,-530 l 4041,-1642 h 1680 z" id="path20" />
+    <path fill="#000000" stroke="none" d="m 11753,12615 278,-337 167,-74 137,960 z" id="path21" />
+    <path fill="#000000" stroke="none" d="m 12389,12137 626,-235 200,1147 c 86,447 -615,575 -698,105 z" id="path22" />
+    <path fill="#000000" stroke="none" d="m 11634,12748 2652,2663 617,-623 v 2244 h -2217 l 576,-578 -2089,-2101 v -1031 z" id="path23" />
+    <path fill="#000000" stroke="none" d="m 10986,13519 4,3674 871,2 -1580,1580 -1568,-1567 816,-3 -2,-2804 732,-741 c 234,128 491,115 727,-141 z" id="path24" />
+    <path fill="#000000" stroke="none" d="m 10117,13554 -2834,2851 616,617 H 5657 v -2216 l 577,575 4041,-4061 527,524 c -763,1033 -998,1215 -685,1710 z" id="path25" />
+  </g>
+</svg>

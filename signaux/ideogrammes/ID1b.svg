@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150.52mm" height="75.5mm" viewBox="0 0 15052 7550" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg26">
+  <g class="SlideGroup" id="g26" transform="translate(-2639,-5753)">
+    <path fill="#fefefe" stroke="none" d="m 17690,13276 -15037,-1 V 5769 l 15037,1 z" id="path13" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2665,13275 V 5779" id="path14" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 10097,13276 H 2665" id="path15" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="m 2665,5779 h 7432" id="path16" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,13275 V 5779" id="path17" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="m 10218,13276 h 7432" id="path18" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5779 H 10218" id="path19" />
+    <path fill="#0000ff" stroke="none" d="m 2903,6020 v 7005 H 17441 V 6020 Z" id="path20" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 2903,6020 v 7005 H 17441 V 6020 Z" id="path21" />
+    <path fill="#fefefe" stroke="none" d="M 4165,12337 V 6780 h 2431 c 1236,-5 1821,1094 1819,1915 -2,835 -597,1922 -1817,1917 H 5243 v 1725 z m 0,0 z m 1034,-4587 1355,-2 c 487,0 757,384 748,837 -9,453 -261,835 -748,835 H 5199 Z m 0,0 z m 4577,3122 h 793 v -798 h 668 v 798 h 796 v 672 h -796 v 793 h -668 v -793 h -793 z m 0,0 z m 4417,-2104 v 1129 h 263 c 333,0 555,-41 667,-123 111,-83 167,-231 167,-442 0,-211 -56,-358 -167,-440 -112,-83 -334,-124 -667,-124 z m 0,0 z m -952,-730 h 1081 c 384,0 670,14 855,41 186,29 342,75 466,141 195,103 344,248 445,435 103,187 154,404 154,653 0,289 -68,534 -203,734 -134,200 -328,344 -583,432 l 938,1864 h -1049 l -834,-1752 h -318 v 1752 h -952 z" id="path22" />
+  </g>
+</svg>

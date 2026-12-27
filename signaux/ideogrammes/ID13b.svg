@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150.49001mm" height="150.47mm" viewBox="0 0 15049.001 15047" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg29">
+  <g class="SlideGroup" id="g29" transform="translate(-2630,-5747)">
+    <path fill="#fefefe" stroke="none" d="m 2654,5770 v 0 15001 0 h 15001 v 0 -15001 0 z" id="path13" />
+    <path fill="#000000" stroke="none" d="m 13777,14889 h 1551 v -1260 h -819 z" id="path14" />
+    <path fill="#000000" stroke="none" d="m 9519,10135 h 202 v 1270 h -202 z" id="path15" />
+    <path fill="#000000" stroke="none" d="m 8308,11748 h 2625 v 1249 H 8308 Z" id="path16" />
+    <path fill="#000000" stroke="none" d="M 4809,14665 7596,9246 9493,9687 V 9508 L 7308,8543 3166,14665 Z" id="path17" />
+    <path fill="#000000" stroke="none" d="m 16153,17465 v -2 c -219,-114 -499,-211 -714,-221 319,-496 388,-1299 436,-1946 h -2262 l -362,605 -4622,-2 -530,-597 -2050,-6 1295,2212 c -325,-117 -642,-267 -880,-266 -332,0 -656,167 -975,286 V 15648 H 3154 v 0 4620 H 17154 V 6271 H 3154 v 7267 l -2,2 995,-1710 2,-4560 h 12001 z" id="path18" />
+    <path fill="#ffffff" stroke="none" d="m 16152,18824 1,445 -10665,-1 v 0 -393 c 316,-118 632,-279 952,-278 398,0 996,400 1486,401 511,1 994,-402 1504,-402 501,0 1006,402 1510,402 496,0 971,-402 1469,-402 506,0 1044,402 1552,402 491,0 930,-402 1420,-402 226,0 537,106 771,228 z" id="path19" />
+    <path fill="#ffffff" stroke="none" d="m 16153,17906 v -3 482 c -234,-128 -544,-235 -770,-235 -491,0 -930,402 -1421,402 -509,0 -1047,-402 -1553,-402 -498,0 -973,402 -1468,402 -503,0 -1009,-402 -1510,-402 -510,0 -986,401 -1498,402 -500,2 -1100,-402 -1490,-401 -325,0 -642,160 -954,279 v -455 c 322,-119 645,-287 972,-286 398,0 995,400 1486,401 512,1 994,-402 1505,-402 500,0 1006,402 1509,402 496,0 971,-402 1469,-402 505,0 1044,402 1553,402 490,0 930,-402 1420,-402 219,0 519,99 750,218 z" id="path20" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2656,20766 V 5773" id="path21" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17652,20767 H 2656" id="path22" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17652,5773 V 20766" id="path23" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2656,5773 H 17652" id="path24" />
+  </g>
+</svg>

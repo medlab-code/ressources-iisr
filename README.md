@@ -1,0 +1,68 @@
+<!--
+SPDX-FileCopyrightText: 2026 Cédric COCHART
+SPDX-License-Identifier: GPL-2.0-or-later
+-->
+
+# ressources-iisr
+
+Ressources libres et vérifiées pour la signalisation routière française (IISR) : **833 signaux vectoriels SVG officiels du Cerema** nettoyés et classés, **polices libres Typoroute** (panneaux et marquage au sol), **textes réglementaires consolidés** et **tables de données JSON** prêtes pour le rendu réaliste (notamment l'intégration sur photos Panoramax 360°), la CAO ou la cartographie.
+
+## Contenu du dépôt
+
+| Dossier / fichier | Contenu | Volume | Licence |
+|---|---|---|---|
+| `signaux/` | 833 signaux SVG officiels du Cerema nettoyés sans perte géométrique, couleurs d'origine conservées | 7,33 Mo (contre 15,41 Mo bruts, −52,5 %) | `Etalab-2.0` |
+| `polices/typoroute/` | 5 polices TrueType (`Typoroute2002-L1_100`, `L11`, `L12`, `Typoroute88-7R`, `7U`) + dessins `SVG` et `DXF` (commit `d608a3c993f6692312b1b87ecb71d3a4cff1be84`) | 10 fichiers | `SIL OFL 1.1` (`ttf/`) / `CC0-1.0` (`svg/`, `dxf/`) |
+| `reglementation/arrete-1967/` | Arrêté du 24 novembre 1967 consolidé (06/11/2026) et annexe panneaux (09/2025) | 2 PDF | `Etalab-2.0` |
+| `reglementation/iisr/` | Les 9 parties consolidées de l'IISR (versions Cerema 2019–2025) | 9 PDF | `Etalab-2.0` |
+| `donnees/` | Catalogue complet des SVG, dimensions & implantation IISR 1re partie, marquage au sol IISR 7e partie, correspondance indicative des couleurs | 4 JSON | `GPL-2.0-or-later` |
+| `outils/` | Scripts Python 3 (bibliothèque standard uniquement) pour télécharger, nettoyer et contrôler le dépôt | 3 scripts | `GPL-2.0-or-later` |
+| `LICENCES.md` | Détail des licences et attributions par origine | — | `GPL-2.0-or-later` |
+
+## Arborescence des signaux (`signaux/`)
+
+| Catégorie | Dossier | Nb SVG |
+|---|---|---:|
+| Danger (`A`) | `signaux/danger/` | 30 |
+| Intersections et priorité (`AB`) | `signaux/intersections-priorite/` | 9 |
+| Prescription (`B`) : interdiction / fin / obligation / fin / zonale | `signaux/prescription/{interdiction,fin-interdiction,obligation,fin-obligation,prescription-zonale}/` | 47 / 10 / 20 / 9 / 22 |
+| Indication (`C`) | `signaux/indication/` | 74 |
+| Services (`CE`) | `signaux/services/` | 42 |
+| Direction (`D`, `Da`, `Dc`, `Dp`, `Dv`) | `signaux/direction/{d,da,dc,dp,dv}/` | 53 / 20 / 8 / 4 / 22 |
+| Localisation (`E`, `EB`) | `signaux/localisation/{e,eb}/` | 46 / 2 |
+| Passages à niveau (`G`) | `signaux/passages-niveau/` | 10 |
+| Balises (`J`) | `signaux/balises/` | 19 |
+| Information (`H`) | `signaux/information/` | 11 |
+| Sécurité routière (`SR`) | `signaux/securite-routiere/` | 14 |
+| Signalisation temporaire (`AK`, `K`, `KC`, `KD`, `KM`, `KR`, `KX`) | `signaux/temporaire/{ak,k,kc,kd,km,kr,kx}/` | 10 / 13 / 3 / 44 / 5 / 11 / 1 |
+| Panonceaux (`M1` à `M12`) | `signaux/panonceaux/m1/` … `m12/` | 125 |
+| Idéogrammes (`ID`) | `signaux/ideogrammes/` | 108 |
+| Symboles (`SC`, `SI`, `SU`/`SE`) | `signaux/symboles/{sc,si,su-se}/` | 17 / 15 / 9 |
+
+## Notes pratiques pour le rendu réaliste
+
+- **Échelle des SVG Cerema (1:5)** : les attributs `width` / `height` en `mm` sont généralement à l'échelle 1:5 de la gamme normale (`AB4.svg` = 160 mm → 800 mm ; disques `B` = 170 mm → 850 mm ; triangles `A` = 185,18 × 163,08 mm → côté nominal 1 000 mm). Les gammes réglementaires et règles d'implantation figurent dans [`donnees/gammes-dimensions-iisr.json`](donnees/gammes-dimensions-iisr.json).
+- **Couleurs** : les fichiers SVG conservent les couleurs d'origine du Cerema (ex. `#ff0000`, `#fefefe`, `#000000`). Pour l'incrustation sur photographie réelle, utiliser la table de correspondance indicative [`donnees/couleurs-signalisation.json`](donnees/couleurs-signalisation.json) afin d'éviter des rouges trop saturés ou des blancs écrêtés, et ajuster à l'éclairage de la scène.
+- **Ensembles composés** : certains fichiers (ex. `AB3a.svg`) incluent déjà le panneau et son panonceau associé (`M9c`) dans le même SVG, toujours à l'échelle 1:5.
+- **Cas particulier `signaux/danger/auou.svg`** : ce nom d'origine Cerema dans le dossier `Panneaux_A` a été conservé tel quel (aucun renommage ni suppression silencieuse). Il représente un pictogramme de deux silhouettes piétonnes dans un triangle de danger ; sa référence officielle est signalée à vérifier dans `donnees/catalogue-signaux.json`.
+- **Balises `<text>` et `<image>`** : 41 exemples de panneaux directionnels/localisation contiennent des balises `<text>` et 2 fichiers (`ID15a39.svg`, `K14.svg`) intègrent une balise `<image>`. L'indicateur est renseigné pour chaque signal dans `donnees/catalogue-signaux.json`.
+- **Polices Typoroute** : les glyphes occupent 70 % de la hauteur nominale de la police ; pour obtenir une hauteur de lettre donnée `H`, composer en taille `H × 10 / 7` (détails dans [`polices/typoroute/README.md`](polices/typoroute/README.md)). Activer les fonctions OpenType `kern` et `calt` pour `Typoroute2002-L1_100`. Pour les inscriptions au sol (`Typoroute88-7R` hors agglo, `Typoroute88-7U` agglo), voir [`donnees/marquage-chaussees-iisr.json`](donnees/marquage-chaussees-iisr.json).
+
+## Régénérer ou vérifier
+
+Python 3 (bibliothèque standard uniquement) suffit :
+
+```bash
+# 1. Contrôler l'intégrité complète du dépôt (JSON, SVG, SHA-256, PDF, polices)
+python3 outils/verifier-depot.py
+
+# 2. (Optionnel) Retélécharger les SVG bruts du Cerema puis relancer le nettoyage
+python3 outils/telecharger-cerema-svg.py --sortie brut/cerema-svg
+python3 outils/nettoyer-svg.py --entree brut/cerema-svg --sortie signaux --catalogue donnees/catalogue-signaux.json
+```
+
+Le script de nettoyage garantit que le nombre exact de primitives graphiques visibles est strictement identique avant et après nettoyage sur chacun des 833 fichiers.
+
+## Avertissement
+
+Les textes réglementaires consolidés fournis dans `reglementation/` ont une valeur documentaire uniquement ; seuls les textes publiés au Journal officiel (Légifrance) font juridiquement foi. Les correspondances colorimétriques de `donnees/couleurs-signalisation.json` sont indicatives pour le rendu graphique et ne constituent pas une spécification photométrique.

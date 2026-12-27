@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="152.66mm" height="152.06mm" viewBox="0 0 15266.001 15206" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg26">
+  <g class="SlideGroup" id="g26" transform="translate(-2544,-5658)">
+    <path fill="#ffffff" stroke="none" d="M 2545,5658 V 20863 H 17809 V 5658 Z" id="path13" />
+    <path fill="#fefefe" stroke="none" d="M 17651,5771 H 2654 v 14995 h 14997 z" id="path14" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,20764 V 5771" id="path15" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,20765 H 2654" id="path16" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5771 V 20764" id="path17" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,5771 H 17650" id="path18" />
+    <path fill="#000000" stroke="none" d="M 3155,6271 V 20262 H 17151 V 6271 Z" id="path19" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="M 3155,6271 V 20262 H 17151 V 6271 Z" id="path20" />
+    <path fill="#fefefe" stroke="none" d="M 4153,7269 V 19264 H 16153 V 7269 Z" id="path21" />
+    <path fill="#000000" stroke="none" d="m 7337,18759 277,-277 -307,-1452 3113,-3106 1303,1303 1115,3064 852,-847 -1219,-5572 c 1216,-1198 2724,-2981 3175,-4092 -1103,459 -2880,1973 -4078,3189 l -5599,-1240 -853,847 3065,1108 1332,1333 -3112,3113 -1463,-331 -280,280 z" id="path22" />
+  </g>
+</svg>

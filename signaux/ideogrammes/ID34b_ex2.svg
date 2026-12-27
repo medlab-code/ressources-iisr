@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150.49001mm" height="150.47mm" viewBox="0 0 15049.001 15047" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg32">
+  <g class="SlideGroup" id="g32" transform="translate(-2628,-5745)">
+    <path fill="#fefefe" stroke="none" d="M 17651,20766 V 5771 H 2654 v 14995 z" id="path13" />
+    <path fill="#000000" stroke="none" d="M 3155,6271 V 20262 H 17151 V 6271 Z" id="path14" />
+    <path fill="#fefefe" stroke="none" d="M 4153,7269 V 19264 H 16153 V 7269 Z" id="path15" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,20764 V 5771" id="path16" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,20765 H 2654" id="path17" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5771 V 20764" id="path18" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,5771 H 17650" id="path19" />
+    <path fill="#1b1918" stroke="none" d="m 11373,14872 c -228,0 -562,55 -766,16 -299,-57 -240,-290 330,-374 l -73,-1830 c -48,-94 -185,-92 -227,-2 l -399,720 -91,912 -693,54 c -277,-123 42,-404 327,-358 l 59,-740 472,-1367 -138,-930 c -4,-29 -65,-38 -77,19 l -239,494 c -14,35 -42,60 -76,73 l -1015,503 c -319,161 -483,-268 -195,-419 l 931,-467 403,-854 c 103,-232 183,-257 334,-324 l -34,-308 c -509,-180 -535,-942 76,-1055 363,-61 640,216 654,528 8,182 -94,385 -279,510 l 42,247 c 169,23 293,69 470,241 l 769,808 c 41,48 79,109 95,167 l 347,1167 c 127,289 -297,435 -401,161 l -406,-1229 -416,-402 c -38,-59 -102,-63 -92,4 l 170,1037 z" id="path20" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 11373,14872 c -228,0 -562,55 -766,16 -299,-57 -240,-290 330,-374 l -73,-1830 c -48,-94 -185,-92 -227,-2 l -399,720 -91,912 -693,54 c -277,-123 42,-404 327,-358 l 59,-740 472,-1367 -138,-930 c -4,-29 -65,-38 -77,19 l -239,494 c -14,35 -42,60 -76,73 l -1015,503 c -319,161 -483,-268 -195,-419 l 931,-467 403,-854 c 103,-232 183,-257 334,-324 l -34,-308 c -509,-180 -535,-942 76,-1055 363,-61 640,216 654,528 8,182 -94,385 -279,510 l 42,247 c 169,23 293,69 470,241 l 769,808 c 41,48 79,109 95,167 l 347,1167 c 127,289 -297,435 -401,161 l -406,-1229 -416,-402 c -38,-59 -102,-63 -92,4 l 170,1037 z" id="path21" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 6690,13310 v -930 H 4933" id="path22" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 8519,14271 v -928 H 6762" id="path23" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 10257,15034 v -708 H 8500" id="path24" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 12013,16020 v -977 h -1757" id="path25" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 13772,17054 v -966 h -1757" id="path26" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 15552,17941 v -865 h -1757" id="path27" />
+  </g>
+</svg>

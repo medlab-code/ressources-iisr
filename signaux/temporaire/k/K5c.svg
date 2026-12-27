@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="96.599998mm" height="127.96mm" viewBox="0 0 9660.0001 12796" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg31">
+  <g class="SlideGroup" id="g31" transform="translate(-6386,-8255)">
+    <path fill="#c0c0c0" stroke="none" d="m 7384,8255 h 504 v 799 h -504 z" id="path13" />
+    <path fill="#c0c0c0" stroke="none" d="m 6388,20546 h 995 v -1491 h 504 v 1491 h 1001 v 504 H 6388 Z" id="path14" />
+    <path fill="#e30016" stroke="none" d="m 6388,16548 2353,2360 c -82,86 -210,146 -344,148 H 6891 c -266,-2 -498,-204 -503,-496 z" id="path15" />
+    <path fill="#e30016" stroke="none" d="m 6388,11554 2500,2497 v 2498 L 6388,14051 Z" id="path16" />
+    <path fill="#e30016" stroke="none" d="m 6880,9053 h 1500 c 313,1 505,235 509,497 v 2006 L 6537,9201 c 92,-89 216,-147 343,-148 z" id="path17" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="m 6888,9053 h 1500 c 265,0 500,213 500,496 v 9017 c -5,282 -248,490 -497,491 H 6887 c -255,1 -499,-215 -499,-493 V 9553 c 0,-273 233,-500 500,-500 z" id="path18" />
+    <path fill="#c0c0c0" stroke="none" d="m 15046,8255 h -504 v 799 h 504 z" id="path20" />
+    <path fill="#c0c0c0" stroke="none" d="m 16041,20546 h -996 v -1491 h -504 v 1491 h -1000 v 504 h 2500 z" id="path21" />
+    <path fill="#e30016" stroke="none" d="m 16044,16548 -2353,2360 c 82,86 209,146 343,148 h 1506 c 267,-2 499,-204 504,-496 z" id="path22" />
+    <path fill="#e30016" stroke="none" d="m 16043,11554 -2500,2497 v 2498 l 2500,-2498 z" id="path23" />
+    <path fill="#e30016" stroke="none" d="m 15552,9053 h -1500 c -314,1 -506,235 -509,497 v 2006 l 2352,-2355 c -93,-89 -217,-147 -343,-148 z" id="path24" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="m 15542,9053 h -1499 c -265,0 -500,213 -500,496 v 9017 c 4,282 247,490 496,491 h 1504 c 256,1 499,-215 500,-493 V 9553 c 0,-273 -234,-500 -501,-500 z" id="path25" />
+  </g>
+</svg>

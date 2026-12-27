@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="144.62mm" height="40.669998mm" viewBox="0 0 14462 4066.9998" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg31">
+  <g class="SlideGroup" id="g31" transform="translate(-3356,-8991)">
+    <path fill="#ffffff" stroke="none" d="m 3356,8991 v 4065 H 17817 V 8991 Z" id="path13" />
+    <path fill="#fefefe" stroke="none" d="m 3389,9822 v 2394 c 0,532 266,798 798,798 h 12762 c 532,0 798,-266 798,-798 V 9822 c 0,-532 -266,-798 -798,-798 H 4187 c -532,0 -798,266 -798,798 z" id="path14" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="m 3389,9822 v 2394 c 0,532 266,798 798,798 h 12762 c 532,0 798,-266 798,-798 V 9822 c 0,-532 -266,-798 -798,-798 H 4187 c -532,0 -798,266 -798,798 z" id="path15" />
+    <path fill="#1b1918" stroke="none" d="m 10385,10040 c -474,0 -706,322 -706,972 0,650 214,978 709,978 494,0 702,-368 702,-976 0,-607 -233,-974 -705,-974 z" id="path16" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 10385,10040 c -474,0 -706,322 -706,972 0,650 214,978 709,978 494,0 702,-368 702,-976 0,-607 -233,-974 -705,-974 z" id="path17" />
+    <path fill="#ffffff" stroke="none" d="m 10385,10411 c -259,0 -326,175 -328,604 -2,429 69,605 328,605 258,0 330,-225 330,-605 0,-379 -72,-604 -330,-604 z" id="path18" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 10385,10411 c -259,0 -326,175 -328,604 -2,429 69,605 328,605 258,0 330,-225 330,-605 0,-379 -72,-604 -330,-604 z" id="path19" />
+    <path fill="#1b1918" stroke="none" d="m 8266,11418 -368,92 c 116,391 426,483 700,483 347,0 630,-283 630,-630 0,-347 -283,-630 -630,-630 -56,0 -161,7 -218,15 l 37,-346 h 673 v -367 H 8071 l -96,884 337,266 c 67,-54 171,-69 235,-69 208,0 302,119 302,246 0,126 -119,252 -303,252 -167,0 -248,-106 -280,-196 z" id="path20" />
+    <path fill="none" stroke="#1b1918" stroke-width="8" stroke-linejoin="miter" d="m 8266,11418 -368,92 c 116,391 426,483 700,483 347,0 630,-283 630,-630 0,-347 -283,-630 -630,-630 -56,0 -161,7 -218,15 l 37,-346 h 673 v -367 H 8071 l -96,884 337,266 c 67,-54 171,-69 235,-69 208,0 302,119 302,246 0,126 -119,252 -303,252 -167,0 -248,-106 -280,-196 z" id="path21" />
+    <path fill="#1b1918" stroke="none" d="m 12666,11436 v 556 h -228 v -556 c 0,-278 -340,-290 -340,0 v 556 h -229 v -980 h 229 v 70 c 133,-99 348,-139 496,98 110,-255 644,-289 644,256 v 556 h -230 l 2,-556 c 0,-280 -344,-280 -344,0 z" id="path22" />
+    <path fill="none" stroke="#1b1918" stroke-width="10" stroke-linejoin="miter" d="m 12666,11436 v 556 h -228 v -556 c 0,-278 -340,-290 -340,0 v 556 h -229 v -980 h 229 v 70 c 133,-99 348,-139 496,98 110,-255 644,-289 644,256 v 556 h -230 l 2,-556 c 0,-280 -344,-280 -344,0 z" id="path23" />
+    <path fill="#1b1918" stroke="none" d="m 4429,9504 828,836 h -540 v 2196 h -576 v -2196 h -540 z" id="path24" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="m 4429,9504 828,836 h -540 v 2196 h -576 v -2196 h -540 z" id="path25" />
+    <path fill="#1b1918" stroke="none" d="m 16715,9504 828,836 h -540 v 2196 h -576 v -2196 h -540 z" id="path26" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="m 16715,9504 828,836 h -540 v 2196 h -576 v -2196 h -540 z" id="path27" />
+  </g>
+</svg>

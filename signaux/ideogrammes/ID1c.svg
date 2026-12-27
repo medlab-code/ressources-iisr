@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150.49001mm" height="150.47mm" viewBox="0 0 15049.001 15047" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg30">
+  <g class="SlideGroup" id="g30" transform="translate(-2628,-5745)">
+    <path fill="#fefefe" stroke="none" d="M 17651,20766 V 5771 H 2654 v 14995 z" id="path13" />
+    <path fill="#000000" stroke="none" d="M 3155,6271 V 20262 H 17151 V 6271 Z" id="path14" />
+    <path fill="#fefefe" stroke="none" d="M 4153,7269 V 19264 H 16153 V 7269 Z" id="path15" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,20764 V 5771" id="path16" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,20765 H 2654" id="path17" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5771 V 20764" id="path18" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,5771 H 17650" id="path19" />
+    <path fill="#1b1918" stroke="none" d="m 5101,18593 v -6721 h 2364 c 1511,-6 2329,1346 2333,2346 5,1001 -793,2368 -2283,2361 H 6437 v 2014 z m 0,0 z m 1336,-5392 834,-11 c 594,0 1030,498 1020,1050 -11,551 -426,997 -1020,997 h -834 z" id="path20" />
+    <path fill="#1b1918" stroke="none" d="m 11603,11877 -519,-518 -1032,513 1037,1038 z m 0,0 z" id="path21" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="m 11603,11877 -519,-518 -1032,513 1037,1038 z" id="path22" />
+    <path fill="#1b1918" stroke="none" d="m 14581,10020 -2461,2461 -1640,-1640 2461,-2461 z" id="path23" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="m 14581,10020 -2461,2461 -1640,-1640 2461,-2461 z" id="path24" />
+    <path fill="none" stroke="#1b1918" stroke-width="353" stroke-linejoin="miter" d="m 13350,11106 v 1924 h 1481" id="path25" />
+  </g>
+</svg>

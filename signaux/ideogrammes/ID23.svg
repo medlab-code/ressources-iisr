@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150.49001mm" height="150.47mm" viewBox="0 0 15049.001 15047" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg27">
+  <g class="SlideGroup" id="g27" transform="translate(-2628,-5745)">
+    <path fill="#fefefe" stroke="none" d="M 17651,20766 V 5771 H 2654 v 14995 z" id="path13" />
+    <path fill="#000000" stroke="none" d="M 3155,6271 V 20262 H 17151 V 6271 Z" id="path14" />
+    <path fill="#fefefe" stroke="none" d="M 4153,7269 V 19264 H 16153 V 7269 Z" id="path15" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,20764 V 5771" id="path16" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,20765 H 2654" id="path17" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5771 V 20764" id="path18" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,5771 H 17650" id="path19" />
+    <path fill="#000000" stroke="none" d="m 8727,17989 447,-987 590,1315 h 236 l -696,-1671 1038,-2224 c 60,-114 340,-117 394,0 l 955,2091 407,921 274,580 c 395,697 1208,211 855,-407 l -618,-1397 -366,-880 -984,-2094 1450,54 -27,-1753 -468,-1228 -955,215 -265,-219 c -71,-89 -160,-88 -266,-96 h -397 c -161,10 -266,70 -353,161 l -293,245 -943,1463 -1494,644 c -466,221 -227,852 274,631 l 1075,2462 -813,1792 c -287,656 640,1025 943,382 z m 0,0 z m -996,-4739 1549,-659 479,-727 v 1405 l -1003,2244 z" id="path20" />
+    <path fill="#000000" stroke="none" d="m 10552,8180 v 0 c 1,0 1,0 2,0 153,0 304,40 437,116 133,76 243,185 320,316 77,131 117,280 117,432 v 0 0 c 0,152 -40,301 -117,432 -77,131 -187,240 -320,316 -133,76 -284,116 -437,116 -154,0 -305,-40 -438,-116 -133,-76 -243,-185 -320,-316 -77,-131 -117,-280 -117,-432 0,-152 40,-301 117,-432 77,-131 187,-240 320,-316 133,-76 283,-116 436,-116 z" id="path21" />
+  </g>
+</svg>

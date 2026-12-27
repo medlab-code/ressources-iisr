@@ -1,0 +1,140 @@
+{
+  "description": "Largeur unité u, modulations de lignes discontinues, largeurs usuelles et règles d'inscriptions sur chaussée issues de l'IISR 7e partie.",
+  "source_principale": {
+    "document": "reglementation/iisr/iisr-7-marques-chaussees-2025-04-04.pdf",
+    "intitule": "Instruction interministérielle sur la signalisation routière — 7e partie : Marques sur chaussées (version consolidée au 04/04/2025)",
+    "url": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_7epartie_vc_20250404.pdf"
+  },
+  "largeur_unite_u": {
+    "source": "iisr-7-marques-chaussees-2025-04-04.pdf, § C « Largeur des lignes », p. 7",
+    "unites": "cm",
+    "valeurs": [
+      {
+        "u_cm": 7.5,
+        "routes": "Autoroutes, routes à chaussées séparées, routes à 4 voies de rase campagne"
+      },
+      {
+        "u_cm": 6.0,
+        "routes": "Routes importantes, notamment routes à grande circulation"
+      },
+      {
+        "u_cm": 5.0,
+        "routes": "Toutes les autres routes"
+      },
+      {
+        "u_cm": 3.0,
+        "routes": "Pistes cyclables"
+      }
+    ],
+    "note": "La valeur de u doit rester homogène sur tout un itinéraire."
+  },
+  "modulations_lignes_discontinues": {
+    "source": "iisr-7-marques-chaussees-2025-04-04.pdf, § B et tableau, p. 6-7",
+    "note": "Les modulations longitudinales (tirets + intervalles) sont des multiples ou sous-multiples de 13 m.",
+    "types": {
+      "T1": {
+        "usage": "Axial longitudinal (ligne axiale ou délimitation de voie)",
+        "trait_m": 3.0,
+        "intervalle_m": 10.0,
+        "periode_m": 13.0,
+        "rapport_plein_vide": "1/3"
+      },
+      "T'1": {
+        "usage": "Axial longitudinal (variante courte, notamment en agglomération ou piste cyclable)",
+        "trait_m": 1.5,
+        "intervalle_m": 5.0,
+        "periode_m": 6.5,
+        "rapport_plein_vide": "1/3"
+      },
+      "T3": {
+        "usage": "Axial longitudinal (annonce de ligne continue, dissuasion) ou rive / voie spécialisée",
+        "trait_m": 3.0,
+        "intervalle_m": 1.33,
+        "periode_m": 4.33,
+        "rapport_plein_vide": "3"
+      },
+      "T2": {
+        "usage": "Rive (chaussée hors agglo, délimitation voies décélération/insertion/entrecroisement)",
+        "trait_m": 3.0,
+        "intervalle_m": 3.5,
+        "periode_m": 6.5,
+        "rapport_plein_vide": "1"
+      },
+      "T'3": {
+        "usage": "Rive (approches de certains carrefours et bretelles de raccordement)",
+        "trait_m": 20.0,
+        "intervalle_m": 6.0,
+        "periode_m": 26.0,
+        "rapport_plein_vide": "3"
+      },
+      "T4": {
+        "usage": "Rive (bande d'arrêt d'urgence en section courante sur autoroutes et routes à chaussées séparées)",
+        "trait_m": 39.0,
+        "intervalle_m": 13.0,
+        "periode_m": 52.0,
+        "rapport_plein_vide": "3"
+      },
+      "T'2": {
+        "note_typographie_pdf": "Noté « t'2 » dans le tableau p. 6 et « T'2 » dans le texte p. 6 et le tableau p. 9.",
+        "usage": "Transversal (ligne cédez-le-passage, effet des feux, guidage en intersection, alternat, passages piétons) ou interruption de ligne continue pour accès riverains",
+        "trait_m": 0.5,
+        "intervalle_m": 0.5,
+        "periode_m": 1.0,
+        "rapport_plein_vide": "1"
+      }
+    }
+  },
+  "largeurs_usuelles": {
+    "source": "iisr-7-marques-chaussees-2025-04-04.pdf, article 113-2, p. 8-9",
+    "lignes_axiales": [
+      { "designation": "Ligne continue axiale ou de délimitation des voies (cas général)", "modulation": "continue", "largeur": "2u", "note": "Portée à 3u à l'approche d'un îlot (art. 115-4)." },
+      { "designation": "Ligne axiale sur chaussée à 4 voies", "modulation": "continue", "largeur": "5u" },
+      { "designation": "Séparation des sens opposés sur route à 3 voies hors agglo (2+1)", "modulation": "continue", "largeur": "3u" },
+      { "designation": "Ligne axiale ou de délimitation de voie en rase campagne", "modulation": "T1", "largeur": "2u" },
+      { "designation": "Ligne axiale ou de délimitation de voie en agglomération ou piste cyclable", "modulation": "T1, T'1 ou T3", "largeur": "2u" },
+      { "designation": "Ligne d'annonce d'une ligne continue / ligne de dissuasion", "modulation": "T3", "largeur": "2u" },
+      { "designation": "Ligne d'annonce d'une ligne continue sur route à 3 voies hors agglo (2+1)", "modulation": "T3", "largeur": "3u" },
+      { "designation": "Ligne mixte (continue doublée par discontinue)", "modulation": "continue + T1 ou T3", "largeur": "2u chacune", "espacement": "2u" },
+      { "designation": "Interruption d'une ligne continue pour accès riverains", "modulation": "T'2", "largeur": "2u à 3u" }
+    ],
+    "lignes_de_rive_et_delimitation": [
+      { "designation": "Ligne de rive de chaussée", "modulation": "T2", "largeur": "3u" },
+      { "designation": "Délimitation voies de décélération, insertion ou entrecroisement", "modulation": "T2", "largeur": "5u" },
+      { "designation": "Entrée et sortie des voies pour véhicules lents", "modulation": "T2", "largeur": "5u" },
+      { "designation": "Délimitation de voies pour véhicules lents, couloir bus ou bande cyclable", "modulation": "T3", "largeur": "5u" },
+      { "designation": "Ligne de rive aux approches de carrefours et bretelles de raccordement", "modulation": "T'3", "largeur": "3u" },
+      { "designation": "Délimitation de bande d'arrêt d'urgence (autoroutes et chaussées séparées)", "modulation": "T4", "largeur": "3u" },
+      { "designation": "Délimitation de terre-plein central ou contour d'îlot", "modulation": "continue", "largeur": "3u" },
+      { "designation": "Délimitation de certains couloirs réservés", "modulation": "continue", "largeur": "5u ou 3u" }
+    ],
+    "lignes_transversales": [
+      { "designation": "Ligne « STOP »", "modulation": "continue", "largeur_cm": 50 },
+      { "designation": "Ligne « CÉDEZ LE PASSAGE »", "modulation": "T'2", "largeur_cm": 50 },
+      { "designation": "Ligne « CÉDEZ LE PASSAGE » pour pistes cyclables", "modulation": "25 cm / 25 cm", "largeur_cm": 25 },
+      { "designation": "Ligne d'effet des feux / d'alternat / de passages pour piétons", "modulation": "T'2", "largeur_cm": 15 },
+      { "designation": "Ligne de guidage en intersection", "modulation": "T'2", "largeur_cm": 10 }
+    ]
+  },
+  "inscriptions_sur_chaussee": {
+    "source": "iisr-7-marques-chaussees-2025-04-04.pdf, article 118-7, p. 53 et annexes D.2 à D.6, p. 58 et 69+",
+    "regle_longueur_caracteres": {
+      "v_inferieure_ou_egale_50_kmh_min_m": 1.5,
+      "v_superieure_50_kmh_m": 4.0,
+      "v_superieure_50_kmh_reduite_min_m": 3.0
+    },
+    "espacement_lignes_mots_multiples_hauteur": 4,
+    "polices_typoroute": {
+      "Typoroute88-7R": {
+        "fichier": "polices/typoroute/ttf/Typoroute88-7R.ttf",
+        "usage": "Caractères pour routes hors agglomération (V > 70 km/h, planches D.5/D.6)",
+        "facteur_etirement_vertical_svg": 3
+      },
+      "Typoroute88-7U": {
+        "fichier": "polices/typoroute/ttf/Typoroute88-7U.ttf",
+        "usage": "Caractères pour agglomération / V ≤ 70 km/h (planches D.3/D.4)",
+        "facteur_etirement_vertical_svg": 2
+      },
+      "note_hauteur_composition": "Dans Typoroute, les glyphes occupent 70 % de la hauteur nominale de la police : multiplier la taille voulue par 10/7 (source : polices/typoroute/README.md, § 5)."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="76.82mm" height="36.950001mm" viewBox="0 0 7682.0002 3695.0001" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xml:space="preserve" id="svg31">
+  <g class="SlideGroup" id="g31" transform="translate(-6714,-9711)">
+    <path fill="#fefefe" stroke="none" d="M 13844,9713 H 7263 c -302,0 -547,245 -547,547 v 0 2594 c 0,303 245,549 547,549 v 0 h 6581 c 303,0 549,-246 549,-549 v 0 -2594 c 0,-302 -246,-547 -549,-547 z" id="path13" />
+    <path fill="none" stroke="#1b1918" stroke-width="3" stroke-linejoin="miter" d="M 13844,9713 H 7263 c -302,0 -547,245 -547,547 v 0 2594 c 0,303 245,549 547,549 v 0 h 6581 c 303,0 549,-246 549,-549 v 0 -2594 c 0,-302 -246,-547 -549,-547 z" id="path14" />
+    <path fill="#826500" stroke="none" d="M 10504,9911 H 7262 c -192,0 -348,156 -348,348 v 0 2594 c 0,193 156,349 348,349 v 0 h 3242 z" id="path15" />
+    <path fill="#826500" stroke="none" d="m 10706,9916 h 3137 c 196,0 351,154 351,345 v 2595 0 c 0,193 -155,348 -351,348 h -3137 z" id="path16" />
+    <path fill="#ffffff" stroke="none" d="m 11201,12806 h 2494 v -2494 h -2494 z" id="path17" />
+    <path fill="#826500" stroke="none" d="m 11260,12744 h 2374 v -2374 h -2374 z" id="path18" />
+    <path fill="#ffffff" stroke="none" d="m 7666,11557 737,748 h 650 l -510,-519 h 1118 v -458 H 8543 l 510,-519 h -650 z" id="path19" />
+    <path fill="#ffffff" stroke="none" d="m 12060,12595 392,-392 393,392 -393,393 z" id="path20" />
+    <path fill="#ffffff" stroke="none" d="m 12056,10519 392,-392 393,392 -393,393 z" id="path21" />
+    <path fill="#ffffff" stroke="none" d="m 13096,11559 392,-392 393,392 -393,393 z" id="path22" />
+    <path fill="#ffffff" stroke="none" d="m 11538,12074 392,-392 393,392 -393,393 z" id="path23" />
+    <path fill="#ffffff" stroke="none" d="m 12575,11038 392,-392 393,392 -393,393 z" id="path24" />
+    <path fill="#ffffff" stroke="none" d="m 11019,11555 392,-392 393,392 -393,393 z" id="path25" />
+    <path fill="#ffffff" stroke="none" d="m 11536,11038 392,-392 393,392 -393,393 z" id="path26" />
+    <path fill="#ffffff" stroke="none" d="m 12577,12078 392,-392 393,392 -393,393 z" id="path27" />
+  </g>
+</svg>
