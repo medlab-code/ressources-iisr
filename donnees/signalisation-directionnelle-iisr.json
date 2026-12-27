@@ -339,6 +339,7 @@
     "distances": "Obligatoire ; italique L4, une gamme sous le Hc du registre inférieur, ligne de base au bas des flèches.",
     "numero_de_sortie": "Obligatoire sur Da41a et Da41d, interdit ailleurs.",
     "denomination": "Da41a, b, d et e : en italique sur fond blanc, juste au-dessus du registre des flèches.",
+    "aire": "Registre bleu facultatif « aire de … » quand la sortie dessert aussi une aire. L'IISR-5 ne fixe pas sa place : il est mis sous les autres mentions, au-dessus de la dénomination et du registre des flèches (choix du dépôt).",
     "cartouches": "E41 à E44, E46 ou E47, E41 jamais seul ; attendus sur Da41b, c, e et f sauf en agglomération, facultatifs sur Da41a ; E46 seulement sur Da41d.",
     "disposition": "Une flèche : distance à droite (à gauche si sortie à gauche). Plusieurs flèches : distance entre les deux flèches du milieu, ou juste à droite du milieu (à gauche si sortie à gauche), avec 0,5 Hc de chaque côté.",
     "non_pris_en_charge": "Registre bleu « aire de … » (IISR-5, art. 84-2) : place non précisée quand le registre inférieur porte les flèches.",

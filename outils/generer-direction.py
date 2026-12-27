@@ -58,6 +58,8 @@ donne une plaquette carrée) ; `--rocade` ajoute l'élément `SU4`. `--altitude`
 `b` et refusée ailleurs. `E37` : le texte ne fixe pas la police (L5, celle des modèles) ; Hc est la gamme
 supérieure à Hb (l'exception de l'art. 99-1 ne vise que `E31` et `E32`), Hb = 40 mm par défaut.
 
+Registre bleu `--aire "aire de …"` des `Da41a` à `Da41f` : sous les autres mentions, au-dessus de la dénomination et
+des flèches (place choisie par le dépôt, l'IISR ne la fixe pas).
 Registre jaune des `D31d` à `D31f` et `D41a` à `D41c` (sous les mentions, au-dessus de l'aire) :
 `--itineraire-s 1` (symbole `SU1` seul, sans mention, IISR-5 art. 82) ou `--bis "MENTION1\nMENTION2"` (symbole
 `SU2` et 1 à 4 mentions sans distance), pas les deux. Les registres de mentions restent obligatoires.

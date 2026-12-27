@@ -459,6 +459,7 @@ def main() -> int:
         p_da31.add_argument("--hb", type=float, default=regles["hb"])
         if type_da31 in TYPES_DA41:
             p_da31.add_argument("--distance", required=True, help="Distance (« 600 m », « 1,5 km »).")
+            p_da31.add_argument("--aire", help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
         if regles["numero"]:
             p_da31.add_argument("--sortie-numero", required=True, help="Numéro de la sortie (« 19 », « 40b »).")
         p_da31.add_argument("--cartouche", action="append", default=[])
@@ -806,6 +807,7 @@ def main() -> int:
             args.entraxe,
             getattr(args, "cote", "droite"),
             args.ajuste,
+            **({"aire": args.aire} if distance else {}),
         )
     elif hasattr(args, "type_da32"):
         svg, _ = generer_da32(args.type_da32, args.texte, args.hb, args.fleches, args.entraxe, args.ajuste)

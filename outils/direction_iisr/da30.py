@@ -233,6 +233,7 @@ def _generer_mentions(
     cote: str,
     ajuste: bool,
     distance: str | None = None,
+    aire: str | None = None,
 ) -> tuple[str, dict]:
     """Partie commune aux Da31 et Da41 : contrôles, registre inférieur et dénomination."""
     cartouches = cartouches or []
@@ -251,6 +252,9 @@ def _generer_mentions(
     empiles = sorted(registres, key=lambda r: ORDRE_COULEURS[r.fond])
     if empiles[-1].fond != regles["bas"]:
         empiles.append(RegistreD60(regles["bas"], []))
+    # L'aire passe au-dessus de la dénomination, qui doit toucher le registre des flèches (arrêté, art. 5-3 § E).
+    if aire is not None:
+        empiles.insert(-1, registre_italique(type_iisr, "bleu", aire, reference))
     if denomination is not None:
         empiles.insert(-1, registre_italique(type_iisr, "blanc", denomination, reference))
     return _composer(
@@ -294,13 +298,18 @@ def generer_da41(
     entraxe_mm: float | None = None,
     cote: str = "droite",
     ajuste: bool = False,
+    aire: str | None = None,
 ) -> tuple[str, dict]:
-    """Génère un panneau Da41a à Da41f : le Da31 de même lettre avec une `distance` (« 600 m », « 2 km »)."""
+    """Génère un panneau Da41a à Da41f : le Da31 de même lettre avec une `distance` (« 600 m », « 2 km »).
+
+    `aire` : registre bleu « aire de … » (IISR-5, sortie commune à une aire). L'IISR ne fixe pas sa place ; il est
+    mis sous les autres mentions, au-dessus de la dénomination et du registre des flèches.
+    """
     if distance is None:
         raise ValueError(f"{type_iisr} : la distance est obligatoire ({REFERENCE_DA41}).")
     return _generer_mentions(
         type_iisr, TYPES_DA41[type_iisr], CARTOUCHES_DA41[type_iisr], REFERENCE_DA41, registres, hb_mm, sortie,
-        cartouches, denomination, nb_fleches, entraxe_mm, cote, ajuste, distance,
+        cartouches, denomination, nb_fleches, entraxe_mm, cote, ajuste, distance, aire,
     )  # fmt: skip
 
 

@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 158,
+  "nombre_panneaux": 159,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -3073,6 +3073,55 @@
         [
           4400.0,
           2200.0
+        ]
+      ]
+    },
+    {
+      "code": "Da41a_Gevrey_aire",
+      "famille": "da41",
+      "type_iisr": "Da41a",
+      "chemin": "direction/da41/Da41a_Gevrey_aire.svg",
+      "largeur_mm_svg": 1200.0,
+      "hauteur_mm_svg": 710.56,
+      "dimensions_reelles_mm": [
+        6000.0,
+        3552.8
+      ],
+      "viewbox": "0 0 120000.0 71056.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ffec00"
+      ],
+      "commande_generation": "da41a --hb 250 --distance \"600 m\" --sortie-numero 1 --cartouche \"D 974\" --registre \"vert:DIJON\" --registre \"blanc:NUITS S^T GEORGES\" --aire \"aire de Gevrey\" --fleches 2",
+      "taille_octets": 74127,
+      "sha256": "563cff17d9bd9d0e66edab23c3b0639dfa64f6f31e5d2c5b0887f88d953d4d10",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        250.0,
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          6000.0,
+          750.0
+        ],
+        [
+          6000.0,
+          750.0
+        ],
+        [
+          6000.0,
+          1400.0
         ]
       ]
     },

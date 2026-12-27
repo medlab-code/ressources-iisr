@@ -358,6 +358,13 @@ def produire_lot_defaut() -> None:
         cmd += f" --fleches {nb}"
         svg_meta = generer_da41(type_da41, regs, hb, distance, numero, carts, nb_fleches=nb)
         taches.append((code, "da41", f"direction/da41/{code}.svg", cmd, svg_meta))
+    regs_aire = [RegistreD60("vert", ["DIJON"]), RegistreD60("blanc", ["NUITS S^T GEORGES"])]
+    taches.append((
+        "Da41a_Gevrey_aire", "da41", "direction/da41/Da41a_Gevrey_aire.svg",
+        'da41a --hb 250 --distance "600 m" --sortie-numero 1 --cartouche "D 974" --registre "vert:DIJON" '
+        '--registre "blanc:NUITS S^T GEORGES" --aire "aire de Gevrey" --fleches 2',
+        generer_da41("Da41a", regs_aire, 250.0, "600 m", "1", ["D 974"], nb_fleches=2, aire="aire de Gevrey"),
+    ))  # fmt: skip
 
     # Panneaux d'avertissement D51 / Da51 (6) et D52 / Da52 (5)
     aire = "aire de\nGevrey Chambertin"
