@@ -22,6 +22,7 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 | `reglementation/iisr/` | Les 9 parties consolidées de l'IISR (versions Cerema 2019–2025) | 9 PDF | `Etalab-2.0` |
 | `donnees/` | Catalogues des SVG officiels/générés/marquage/supports/direction, dimensions & implantation IISR 1re partie, signalisation directionnelle IISR 5e partie, marquage au sol IISR 7e partie, matériaux (peinture vs thermocollé) & préréglages photo, supports & mâts, couleurs indicatives | 11 JSON | `GPL-2.0-or-later` |
 | `outils/` | Scripts Python 3 pour télécharger, nettoyer, générer panneaux, direction, marquage et supports, générer les polices provisoires, recomposer les textes de `signaux/` et contrôler le dépôt | 9 scripts, 3 modules | `GPL-2.0-or-later` |
+| `outils/direction_iisr/` | Code du générateur de direction, un module par sujet (textes, symboles, cartouches, `D21`, `D42`, `D43`, `D60`, localisation, `EB`…) ; se lance par `outils/generer-direction.py` | 16 modules Python | `GPL-2.0-or-later` |
 | `LICENCES.md` | Détail des licences et attributions par origine | — | `GPL-2.0-or-later` |
 
 ## Arborescence des signaux (`signaux/`)

@@ -1,0 +1,311 @@
+# SPDX-FileCopyrightText: 2026 Cédric COCHART
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Lot de panneaux de démonstration et catalogue `donnees/catalogue-direction.json`."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import xml.etree.ElementTree as ET
+
+from .cartouches import generer_cartouche
+from .constantes import MM_REEL_PAR_MM_SVG, RACINE
+from .d21 import LameD21, generer_d21_ensemble
+from .d42 import BlocD42, BrancheD42, generer_d42
+from .d43 import RegistreD43, generer_d43
+from .d60 import RegistreD60, generer_d60
+from .eb import generer_eb
+from .localisation import generer_e30, generer_e33, generer_e34, generer_e36
+from .trace import ecrire_svg
+
+COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
+
+
+def produire_lot_defaut() -> None:
+    """Génère les 46 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    dossier = RACINE / "direction"
+    catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
+
+    taches: list[tuple[str, str, str, str, tuple[str, dict]]] = [
+        # Cartouches E41–E47 (9)
+        ("E41_E15", "cartouche", "direction/cartouches/E41_E15.svg", 'cartouche "E 15" --hc 100', generer_cartouche("E 15", 100.0)),
+        ("E42_A31", "cartouche", "direction/cartouches/E42_A31.svg", 'cartouche "A 31" --hc 100', generer_cartouche("A 31", 100.0)),
+        ("E42_N74", "cartouche", "direction/cartouches/E42_N74.svg", 'cartouche "N 74" --hc 100', generer_cartouche("N 74", 100.0)),
+        ("E43_D974", "cartouche", "direction/cartouches/E43_D974.svg", 'cartouche "D 974" --hc 100', generer_cartouche("D 974", 100.0)),
+        ("E44_C4", "cartouche", "direction/cartouches/E44_C4.svg", 'cartouche "C 4" --hc 100', generer_cartouche("C 4", 100.0)),
+        ("E45_F7", "cartouche", "direction/cartouches/E45_F7.svg", 'cartouche "F 7" --hc 100', generer_cartouche("F 7", 100.0)),
+        ("E47_M974", "cartouche", "direction/cartouches/E47_M974.svg", 'cartouche "M 974" --hc 100', generer_cartouche("M 974", 100.0)),
+        ("E46_rocade", "cartouche", "direction/cartouches/E46_rocade.svg", 'cartouche "{SU4}" --hc 100', generer_cartouche("{SU4}", 100.0)),
+        ("E46_rocade_de_Dijon", "cartouche", "direction/cartouches/E46_rocade_de_Dijon.svg", 'cartouche "{SU4} rocade de Dijon" --hc 100', generer_cartouche("{SU4} rocade de Dijon", 100.0)),
+        # Panneaux D21a / D21b et ensembles (6)
+        (
+            "D21a_vert_droite_BEAUNE",
+            "d21",
+            "direction/d21/D21a_vert_droite_BEAUNE.svg",
+            'd21 --sens droite --hb 100 --lame "vert:CHALON S/ SAÔNE:45\\nBEAUNE:18"',
+            generer_d21_ensemble([LameD21("vert", ["CHALON S/ SAÔNE:45", "BEAUNE:18"])], "droite", 100.0),
+        ),
+        (
+            "D21a_blanc_gauche_NUITS",
+            "d21",
+            "direction/d21/D21a_blanc_gauche_NUITS.svg",
+            'd21 --sens gauche --hb 100 --lame "blanc:NUITS S^T GEORGES:6\\n~zone d\'activités:1,5"',
+            generer_d21_ensemble([LameD21("blanc", ["NUITS S^T GEORGES:6", "~zone d'activités:1,5"])], "gauche", 100.0),
+        ),
+        (
+            "D21b_bleu_droite_A31",
+            "d21",
+            "direction/d21/D21b_bleu_droite_A31.svg",
+            'd21 --sens droite --hb 100 --cartouche "D 974" --lame "bleu:~A 31 {SC17}"',
+            generer_d21_ensemble([LameD21("bleu", ["~A 31 {SC17}"])], "droite", 100.0, ["D 974"]),
+        ),
+        (
+            "D21b_jaune_droite_BIS",
+            "d21",
+            "direction/d21/D21b_jaune_droite_BIS.svg",
+            'd21 --sens droite --hb 100 --lame "jaune:{SU2} AUTUN"',
+            generer_d21_ensemble([LameD21("jaune", ["{SU2} AUTUN"])], "droite", 100.0),
+        ),
+        (
+            "D21a_ensemble_D974_droite",
+            "d21",
+            "direction/d21/D21a_ensemble_D974_droite.svg",
+            'd21 --sens droite --hb 100 --cartouche "D 974" --lame "vert:CHALON S/ SAÔNE:52\\nBEAUNE:22" --lame "blanc:NUITS S^T GEORGES:6\\nVOSNE-ROMANÉE:3"',
+            generer_d21_ensemble(
+                [
+                    LameD21("vert", ["CHALON S/ SAÔNE:52", "BEAUNE:22"]),
+                    LameD21("blanc", ["NUITS S^T GEORGES:6", "VOSNE-ROMANÉE:3"]),
+                ],
+                "droite",
+                100.0,
+                ["D 974"],
+            ),
+        ),
+        (
+            "D21b_ensemble_E23_N57_gauche",
+            "d21",
+            "direction/d21/D21b_ensemble_E23_N57_gauche.svg",
+            'd21 --sens gauche --hb 100 --cartouche "E 23" --cartouche "N 57" --lame "bleu:~A 36 {SC17}" --lame "vert:BESANÇON"',
+            generer_d21_ensemble(
+                [
+                    LameD21("bleu", ["~A 36 {SC17}"]),
+                    LameD21("vert", ["BESANÇON"]),
+                ],
+                "gauche",
+                100.0,
+                ["E 23", "N 57"],
+            ),
+        ),
+        # Présignalisation courante D43 (2)
+        (
+            "D43_carrefour",
+            "d43",
+            "direction/d43/D43_carrefour.svg",
+            'd43 --hb 100 --registre "vert:haut:DIJON" --registre "blanc:droite:NUITS S^T GEORGES\\n~zone artisanale" --registre "blanc:gauche:CHAMBŒUF"',
+            generer_d43(
+                [
+                    RegistreD43("vert", "haut", ["DIJON"]),
+                    RegistreD43("blanc", "droite", ["NUITS S^T GEORGES", "~zone artisanale"]),
+                    RegistreD43("blanc", "gauche", ["CHAMBŒUF"]),
+                ],
+                100.0,
+            ),
+        ),
+        (
+            "D43_rabattement_A31",
+            "d43",
+            "direction/d43/D43_rabattement_A31.svg",
+            'd43 --hb 100 --registre "bleu:haut-droite:~A 31 {SC17}" --registre "vert:haut:BEAUNE"',
+            generer_d43(
+                [
+                    RegistreD43("bleu", "haut-droite", ["~A 31 {SC17}"]),
+                    RegistreD43("vert", "haut", ["BEAUNE"]),
+                ],
+                100.0,
+            ),
+        ),
+        # Diagrammatiques D42b / D42a (3)
+        (
+            "D42b_giratoire_3branches",
+            "d42",
+            "direction/d42/D42b_giratoire_3branches.svg",
+            'd42b --hb 100 --distance "150 m" --branche="-90:blanc:AUTUN" --branche "0:vert:DIJON" --branche "90:bleu:~A 31 {SC17}" --branche "90:blanc:GEVREY-CHAMBERTIN"',
+            generer_d42(
+                [
+                    BrancheD42(-90.0, [BlocD42("blanc", ["AUTUN"])]),
+                    BrancheD42(0.0, [BlocD42("vert", ["DIJON"])]),
+                    BrancheD42(90.0, [BlocD42("bleu", ["~A 31 {SC17}"]), BlocD42("blanc", ["GEVREY-CHAMBERTIN"])]),
+                ],
+                True,
+                100.0,
+                "150 m",
+            ),
+        ),
+        (
+            "D42b_giratoire_4branches",
+            "d42",
+            "direction/d42/D42b_giratoire_4branches.svg",
+            'd42b --hb 100 --distance "100 m" --branche="-90:blanc:NOLAY" --branche="-35:vert:BEAUNE" --branche "35:vert:DIJON" --branche "90:blanc:SEURRE\\n~zone industrielle"',
+            generer_d42(
+                [
+                    BrancheD42(-90.0, [BlocD42("blanc", ["NOLAY"])]),
+                    BrancheD42(-35.0, [BlocD42("vert", ["BEAUNE"])]),
+                    BrancheD42(35.0, [BlocD42("vert", ["DIJON"])]),
+                    BrancheD42(90.0, [BlocD42("blanc", ["SEURRE", "~zone industrielle"])]),
+                ],
+                True,
+                100.0,
+                "100 m",
+            ),
+        ),
+        (
+            "D42a_carrefour_croix",
+            "d42",
+            "direction/d42/D42a_carrefour_croix.svg",
+            'd42a --hb 100 --distance "150 m" --branche="-90:blanc:NOLAY\\n~hôpital" --branche "0:vert:BEAUNE" --branche "90:blanc:SEURRE"',
+            generer_d42(
+                [
+                    BrancheD42(-90.0, [BlocD42("blanc", ["NOLAY", "~hôpital"])]),
+                    BrancheD42(0.0, [BlocD42("vert", ["BEAUNE"])]),
+                    BrancheD42(90.0, [BlocD42("blanc", ["SEURRE"])]),
+                ],
+                False,
+                100.0,
+                "150 m",
+            ),
+        ),
+    ]
+
+    # Panneaux de confirmation D61 / D62 (6)
+    exemples_d60: list[tuple[str, str, float, list[str], list[RegistreD60], dict]] = [
+        ("D61a_D974", "D61a", 100.0, ["D 974"],
+         [RegistreD60("vert", ["BEAUNE:38"]), RegistreD60("blanc", ["NUITS S^T GEORGES:22", "GEVREY-CHAMBERTIN:12"])], {}),
+        ("D61b_A31", "D61b", 200.0, ["E 17", "A 31"],
+         [RegistreD60("bleu", ["BEAUNE:38"]), RegistreD60("bleu", ["NUITS S^T GEORGES:22"])], {}),
+        ("D62a_N274", "D62a", 100.0, ["N 274", "{SU4}"],
+         [RegistreD60("vert", ["BEAUNE"]), RegistreD60("blanc", ["CHENÔVE", "LONGVIC"])], {}),
+        ("D62b_A38", "D62b", 250.0, ["A 38"],
+         [RegistreD60("bleu", ["DIJON"]), RegistreD60("bleu", ["SOMBERNON"])], {}),
+        ("D62c_A31", "D62c", 250.0, ["E 17", "A 31"],
+         [RegistreD60("bleu", ["DIJON"]), RegistreD60("bleu", ["NUITS S^T GEORGES"])], {"nb_fleches": 2}),
+        ("D62d_A6", "D62d", 250.0, ["E 15", "A 6"],
+         [RegistreD60("bleu", ["BEAUNE"])], {"nb_fleches": 2, "sens_fleches": "gauche"}),
+    ]  # fmt: skip
+    for code, type_d60, hb, carts, regs, options in exemples_d60:
+        cmd = f"{type_d60.lower()} --hb {hb:g}"
+        cmd += "".join(f' --cartouche "{c}"' for c in carts)
+        cmd += "".join(f' --registre "{r.fond}:' + "\\n".join(r.mentions) + '"' for r in regs)
+        if options:
+            cmd += f" --fleches {options['nb_fleches']}"
+        if "sens_fleches" in options:
+            cmd += f" --sens-fleches {options['sens_fleches']}"
+        taches.append((code, "d60", f"direction/d60/{code}.svg", cmd, generer_d60(type_d60, regs, hb, carts, **options)))
+
+    # Panneaux de localisation E31 / E32 (6)
+    exemples_e30: list[tuple[str, str, list[str], str | None]] = [
+        ("E31_combe_Lavaux", "E31", ["combe Lavaux"], None),
+        ("E31_foret_de_Citeaux", "E31", ["forêt", "de Cîteaux"], None),
+        ("E31_mont_Afrique", "E31", ["mont Afrique", "~~altitude 600 m"], None),
+        ("E31_Clos_de_Vougeot", "E31", ["Clos", "de Vougeot"], "ID16a"),
+        ("E31_rocade_de_Dijon", "E31", ["rocade", "de Dijon"], "SU4"),
+        ("E32_La_Saone", "E32", ["La Saône"], None),
+    ]
+    for code, type_e30, textes, symbole in exemples_e30:
+        cmd = f'{type_e30.lower()} "' + "\\n".join(textes) + '" --hb 100' + (f" --symbole {symbole}" if symbole else "")
+        taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e30(type_e30, textes, 100.0, symbole)))
+
+    # Espaces protégés E33a / E33b (4)
+    exemples_e33: list[tuple[str, str, list[str], str]] = [
+        ("E33a_PNR_Morvan", "E33a", ["PARC NATUREL RÉGIONAL", "_DU_ MORVAN"], "ID15a22"),
+        ("E33a_Parc_national_de_forets", "E33a", ["PARC NATIONAL", "_DE_ FORÊTS"], "ID15b"),
+        ("E33a_reserve_combe_Lavaux", "E33a", ["RÉSERVE NATURELLE", "_DE LA_ COMBE LAVAUX"], "ID15c"),
+        ("E33b_commune_PNR_Morvan", "E33b", ["Commune du", "PARC NATUREL RÉGIONAL", "_DU_ MORVAN"], "ID15a22"),
+    ]
+    for code, type_e33, textes, ideo in exemples_e33:
+        cmd = f'{type_e33.lower()} "' + "\\n".join(textes) + f'" --hb 100 --ideogramme {ideo}'
+        taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e33(type_e33, textes, ideo, 100.0)))
+
+    # Aires E34 (4), département et région E36 (2)
+    exemples_e34: list[tuple[str, str, list[str], str | None]] = [
+        ("E34a_aire_du_Val_Suzon", "E34a", ["aire du Val Suzon"], None),
+        ("E34b_aire_du_Val_Suzon", "E34b", ["aire du Val Suzon"], "D 971"),
+        ("E34c_aire_de_Gevrey_Chambertin", "E34c", ["aire de", "Gevrey-Chambertin"], None),
+        ("E34d_aire_de_Gevrey_Chambertin", "E34d", ["aire de", "Gevrey-Chambertin"], "A 31"),
+    ]
+    for code, type_e34, textes, cart in exemples_e34:
+        cmd = f'{type_e34.lower()} "' + "\\n".join(textes) + '" --hb 100' + (f' --cartouche "{cart}"' if cart else "")
+        taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e34(type_e34, textes, 100.0, cart)))
+    exemples_e36: list[tuple[str, str, list[str]]] = [
+        ("E36a_Cote_d_Or", "E36a", ["département", "de la Côte d'Or"]),
+        ("E36b_Bourgogne_Franche_Comte", "E36b", ["région", "Bourgogne-Franche-Comté"]),
+    ]
+    for code, type_e36, textes in exemples_e36:
+        cmd = f'{type_e36.lower()} "' + "\\n".join(textes) + '" --hb 100'
+        taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e36(type_e36, textes, 100.0)))
+
+    # Entrée et sortie d'agglomération EB10 / EB20 (4)
+    exemples_eb: list[tuple[str, str, str, dict]] = [
+        ("EB10_Beaune", "EB10", "BEAUNE", {"cartouche": "D 974"}),
+        ("EB10_Gamay", "EB10", "GAMAY", {"cartouche": "D 906", "commune": "de SAINT-AUBIN"}),
+        ("EB10_Orches", "EB10", "ORCHES", {"commune": "de BAUBIGNY", "abrege": True}),
+        ("EB20_Nuits_Saint_Georges", "EB20", "NUITS-SAINT-GEORGES", {"cartouche": "D 974"}),
+    ]
+    for code, type_eb, nom, options in exemples_eb:
+        cmd = f'{type_eb.lower()} "{nom}" --hb 100' + "".join(
+            f" --{cle}" if valeur is True else f' --{cle} "{valeur}"' for cle, valeur in options.items()
+        )
+        taches.append((code, "eb", f"direction/eb/{code}.svg", cmd, generer_eb(type_eb, nom, 100.0, **options)))
+
+    if dossier.exists():
+        shutil.rmtree(dossier)
+
+    entrees: list[dict] = []
+    for code, famille, rel, cmd, (svg, meta) in taches:
+        cible = RACINE / rel
+        ecrire_svg(cible, svg)
+        octets = cible.read_bytes()
+        root = ET.fromstring(octets)
+        larg_reel, haut_reel = meta["dimensions_reelles_mm"]
+        couleurs = sorted({c.lower() for c in COULEUR_RE.findall(svg)})
+        entree = {
+            "code": code,
+            "famille": famille,
+            "type_iisr": meta["type_iisr"],
+            "chemin": rel,
+            "largeur_mm_svg": round(larg_reel / MM_REEL_PAR_MM_SVG, 3),
+            "hauteur_mm_svg": round(haut_reel / MM_REEL_PAR_MM_SVG, 3),
+            "dimensions_reelles_mm": [larg_reel, haut_reel],
+            "viewbox": root.attrib.get("viewBox"),
+            "polices": meta["polices"],
+            "couleurs": couleurs,
+            "commande_generation": cmd,
+            "taille_octets": len(octets),
+            "sha256": hashlib.sha256(octets).hexdigest(),
+        }
+        if "hb_mm" in meta:
+            entree["hb_mm"] = meta["hb_mm"]
+        if "hc_mm" in meta:
+            entree["hc_mm"] = meta["hc_mm"]
+        if "dimensions_panneaux_mm" in meta:
+            entree["dimensions_panneaux_mm"] = meta["dimensions_panneaux_mm"]
+        entrees.append(entree)
+
+    entrees.sort(key=lambda e: e["chemin"])
+    catalogue = {
+        "description": "Panneaux directionnels SVG vectoriels (IISR 5e partie : cartouches E41–E47, D21, D42, D43, D61, D62, localisation E31 à E34, E36, EB10 et EB20) à l'échelle 1:5 Cerema, textes entièrement vectorisés.",
+        "references": "donnees/signalisation-directionnelle-iisr.json",
+        "polices_sources": [
+            "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
+            "polices/provisoires-iisr/IISR2002-L2-provisoire.ttf (Etalab-2.0)",
+            "polices/provisoires-iisr/IISR2002-L4-clair-provisoire.ttf (Etalab-2.0)",
+            "polices/provisoires-iisr/IISR2002-L4-fonce-provisoire.ttf (Etalab-2.0)",
+            "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)",
+        ],
+        "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
+        "nombre_panneaux": len(entrees),
+        "panneaux": entrees,
+    }
+    catalogue_path.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Lot directionnel généré : {len(entrees)} fichiers dans direction/.")

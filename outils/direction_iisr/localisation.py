@@ -1,0 +1,403 @@
+# SPDX-FileCopyrightText: 2026 Cédric COCHART
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Panneaux de localisation E31, E32, E33, E34 et E36."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.svgLib.path import parse_path
+
+from .cartouches import dessiner_rangee_cartouches, detecter_type_cartouche
+from .constantes import BLANC, BLEU, CONTOUR, DOSSIER_SIGNAUX, JAUNE, MARRON, NOIR, STYLES_FOND, UNITES_PAR_MM_REEL
+from .dimensions import dimensions_panneaux, gamme_inferieure, hc_pour_fond, normaliser_panneaux
+from .mentions import dessiner_ligne_mention, mesurer_mention, parser_mention
+from .symboles import SYMBOLES_E31, dessiner_symbole, lire_symbole
+from .texte import vectoriser_ligne
+from .trace import assembler_svg, barre_de_sortie, chemin_rect_arrondi
+
+# Vagues du panneau E32 : trois tracés de `E31b.svg` (ancien nom du panneau) et leur boîte.
+VAGUES_E32 = ("localisation/e/E31b.svg", ("path15", "path16", "path17"), (2701.0, 11262.0, 2386.0, 1530.0))
+
+
+def _charger_vagues_e32() -> list[str]:
+    """Tracés des vagues du panneau E32, extrait du modèle du Cerema."""
+    fichier, identifiants, _ = VAGUES_E32
+    racine = ET.parse(DOSSIER_SIGNAUX / fichier).getroot()
+    traces = {e.attrib.get("id"): e.attrib.get("d", "") for e in racine.iter()}
+    return [traces[i] for i in identifiants]
+
+
+def generer_e30(
+    type_iisr: str,
+    lignes: list[str],
+    hb_mm: float = 100.0,
+    symbole: str | None = None,
+    alignement: str | None = None,
+    ajuste: bool = False,
+) -> tuple[str, dict]:
+    """Génère un panneau de localisation E31 (lieu) ou E32 (cours d'eau), blanc sur fond noir."""
+    if not lignes:
+        raise ValueError(f"Un panneau {type_iisr} porte au moins une ligne de texte.")
+    if symbole is not None:
+        symbole = symbole.upper()
+        if type_iisr != "E31" or symbole not in SYMBOLES_E31:
+            raise ValueError(f"Symbole {symbole} non admis sur un {type_iisr} (E31 : {', '.join(SYMBOLES_E31)}).")
+
+    # Exception de l'art. 99-1 de l'IISR-5 : Hc = Hb malgré le fond foncé.
+    hc_u = hb_mm * UNITES_PAR_MM_REEL
+    marge = 0.38 * hc_u
+    mesures = []
+    polices: set[str] = set()
+    for brut in lignes:
+        spec = parser_mention(brut)
+        if spec.distance or spec.avant or spec.apres:
+            raise ValueError(f"{type_iisr} : ni distance, ni encart, ni symbole dans le texte ({brut!r}).")
+        spec.italique = True
+        largeur, hauteur, _, data = mesurer_mention(spec, "noir", hb_mm)
+        polices.update(data["polices"])
+        mesures.append((largeur, hauteur, data))
+    h_bloc = sum(m[1] for m in mesures) + 0.50 * hc_u * (len(mesures) - 1)
+    w_texte = max(m[0] for m in mesures)
+    h = h_bloc + 2.0 * marge
+
+    def debut_texte(haut: float) -> float:
+        """Abscisse du bloc de texte, après les vagues ou le symbole, pour un panneau de hauteur `haut`."""
+        if type_iisr == "E32":
+            _, _, l0, h0 = VAGUES_E32[2]
+            return 0.19 * hc_u + l0 * (1.22 * hc_u / h0) + 0.59 * hc_u
+        if symbole:
+            return 0.20 * hc_u + (haut - 0.40 * hc_u) + 0.38 * hc_u
+        return marge
+
+    w = debut_texte(h) + w_texte + marge
+    h_nat = h
+    if not ajuste:
+        longueur, hauteurs = normaliser_panneaux(
+            [h / UNITES_PAR_MM_REEL],
+            lambda hs: (debut_texte(hs[0] * UNITES_PAR_MM_REEL) + w_texte + marge) / UNITES_PAR_MM_REEL,
+        )
+        w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
+
+    balises: list[str] = []
+    x_texte = debut_texte(h)
+    # Espace ajouté : le contenu reste centré (à droite du symbole quand il y en a un).
+    dx = 0.0 if ajuste else (w - (x_texte + w_texte + marge)) / 2.0
+    dy = (h - h_nat) / 2.0
+    if type_iisr == "E32":
+        x0, y0, _, h0 = VAGUES_E32[2]
+        ech = 1.22 * hc_u / h0
+        transformation = f"translate({0.19 * hc_u + dx:.1f},{(h - 1.22 * hc_u) / 2.0:.1f}) scale({ech:.6f}) translate({-x0:g},{-y0:g})"
+        for d in _charger_vagues_e32():
+            balises.append(f'  <path fill="{BLANC}" stroke="none" transform="{transformation}" d="{d}" />')
+    elif symbole:
+        balises.extend(dessiner_symbole(symbole, 0.20 * hc_u, 0.20 * hc_u, h - 0.40 * hc_u))
+    x_texte += dx
+
+    # Texte centré, ou aligné à gauche à côté d'un symbole.
+    alignement = alignement or ("gauche" if symbole or type_iisr == "E32" else "centre")
+    y = marge + dy
+    for largeur, hauteur, data in mesures:
+        x = x_texte + ((w_texte - largeur) / 2.0 if alignement == "centre" else 0.0)
+        balises.extend(dessiner_ligne_mention(data, "noir", x, None, y + hauteur / 2.0))
+        y += hauteur + 0.50 * hc_u
+
+    fond = f'  <path fill="{NOIR}" stroke="{CONTOUR}" stroke-width="10" d="{chemin_rect_arrondi(0.0, 0.0, w, h, 0.16 * hc_u)}" />'
+    larg_mm = w / UNITES_PAR_MM_REEL
+    haut_mm = h / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": sorted(polices),
+        "hb_mm": hb_mm,
+        "hc_mm": [hb_mm],
+        "dimensions_panneaux_mm": dimensions_panneaux([(w, h)]),
+    }
+    return assembler_svg(larg_mm, haut_mm, [fond, *balises]), meta
+
+
+# Idéogrammes des espaces protégés (E33) : parcs naturels régionaux ID15a1 à ID15a47 (Morvan : ID15a22),
+# parc national ID15b, réserve naturelle ID15c, Conservatoire du littoral ID15d.
+IDEOGRAMME_E33_RE = re.compile(r"ID15(a\d{1,2}|[bcd])", re.IGNORECASE)
+PETITS_MOTS_RE = re.compile(r"_([^_]+)_")
+
+
+def _est_cadre_id15(trace: str) -> bool:
+    """Vrai pour le cadre d'un idéogramme isolé (fond blanc, filet, bordure marron), que la case du panneau remplace."""
+    if 'fill="none" stroke="#1b1918"' in trace:
+        return True
+    pen = BoundsPen(None)
+    parse_path(re.search(r' d="([^"]+)"', trace)[1], pen)
+    if pen.bounds is None:
+        return False
+    # Le cadre touche la bordure (x < 4300 ou x > 16000) ; aucun emblème ne va aussi loin.
+    return pen.bounds[0] < 4300.0 or pen.bounds[2] > 16000.0
+
+
+def _charger_ideogramme_e33(code: str) -> tuple[float, tuple[float, float], list[str]]:
+    """Retourne (échelle pour une case de hauteur 1, centre, tracés) de l'emblème d'un idéogramme ID15, sans son cadre."""
+    if not IDEOGRAMME_E33_RE.fullmatch(code):
+        raise ValueError(f"Idéogramme {code!r} non admis sur un E33 (ID15a1 à ID15a47, ID15b, ID15c ou ID15d).")
+    code = "ID15" + code[4:].lower()
+    chemin = DOSSIER_SIGNAUX / "ideogrammes" / f"{code}.svg"
+    if not chemin.exists():
+        raise ValueError(f"Idéogramme absent du dépôt : {code}.")
+    larg, haut, translation, traces = lire_symbole(chemin)
+    tx, ty = (float(v) for v in re.fullmatch(r"translate\(([-\d.]+),([-\d.]+)\)", translation).groups())
+    # Ovale des parcs régionaux : 14 000 unités pour 0,765 ; autres : carré blanc de 12 000 unités pour 0,84.
+    echelle = 0.765 / 14000.0 if code.startswith("ID15a") else 0.84 / 12000.0
+    return echelle, (larg / 2.0 - tx, haut / 2.0 - ty), [t for t in traces if not _est_cadre_id15(t)]
+
+
+def _habiller_panneau_a_case(
+    w: float, h: float, ep: float, rayon: float, fond: str, listel: str, contenu: list[str] | None
+) -> list[str]:
+    """Fond et listel d'un panneau E33 ou E36, avec sa case carrée à gauche quand `contenu` est fourni."""
+    r_int = rayon - ep
+    balises = [
+        f'  <path fill="{listel}" stroke="{CONTOUR}" stroke-width="10" d="{chemin_rect_arrondi(0.0, 0.0, w, h, rayon)}" />'
+    ]
+    if contenu is None:
+        d = chemin_rect_arrondi(ep, ep, w - 2.0 * ep, h - 2.0 * ep, r_int)
+        return [*balises, f'  <path fill="{fond}" stroke="none" d="{d}" />']
+    return [
+        *balises,
+        f'  <path fill="{fond}" stroke="none" '
+        f'd="{chemin_rect_arrondi(ep, ep, h - 2.0 * ep, h - 2.0 * ep, r_int, 0.0, 0.0, r_int)}" />',
+        f'  <path fill="{BLANC}" stroke="none" d="{chemin_rect_arrondi(0.08 * h, 0.08 * h, 0.84 * h, 0.84 * h, 0.0)}" />',
+        *contenu,
+        f'  <path fill="{fond}" stroke="none" '
+        f'd="{chemin_rect_arrondi(h, ep, w - h - ep, h - 2.0 * ep, 0.0, r_int, r_int, 0.0)}" />',
+    ]
+
+
+def generer_e33(
+    type_iisr: str,
+    lignes: list[str],
+    ideogramme: str,
+    hb_mm: float = 100.0,
+    ajuste: bool = False,
+) -> tuple[str, dict]:
+    """Génère un panneau E33a (espace protégé) ou E33b (commune d'un espace protégé), blanc sur fond marron."""
+    if not lignes:
+        raise ValueError(f"Un panneau {type_iisr} porte au moins une ligne de texte.")
+    if type_iisr == "E33b" and not lignes[0].lower().startswith("commune d"):
+        raise ValueError("Un E33b commence par « Commune du », « Commune de »… ; pour l'espace lui-même, utiliser E33a.")
+    echelle, (cx, cy), traces = _charger_ideogramme_e33(ideogramme)
+
+    hc_mm = hc_pour_fond(hb_mm, "marron")
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    # Lignes centrées ; un petit mot de liaison `_DU_` est réduit de deux gammes, sur la même ligne de base.
+    petit_u = gamme_inferieure(gamme_inferieure(hc_mm)) * UNITES_PAR_MM_REEL
+    composees = []
+    for ligne in lignes:
+        morceaux, x = [], 0.0
+        for rang, texte in enumerate(PETITS_MOTS_RE.split(ligne)):
+            if not texte.strip():
+                continue
+            d, (xmin, _, xmax, _), _ = vectoriser_ligne("L4-fonce", texte.strip(), petit_u if rang % 2 else hc_u)
+            x += 0.85 * hc_u if morceaux else 0.0
+            morceaux.append((d, x - xmin))
+            x += xmax - xmin
+        composees.append((x, morceaux))
+
+    # Proportions relevées sur `E33a_ex1.svg`, `E33a_ex2.svg` et `E33b.svg` ; la case de l'idéogramme est carrée.
+    h = (len(lignes) * hc_u + (len(lignes) - 1) * 0.35 * hc_u + hc_u) / 0.93
+    ep = 0.035 * h
+    w_texte = max(c[0] for c in composees)
+    w = h + w_texte + hc_u + ep
+    rayon = 0.095 * h
+    h_nat = h
+    if not ajuste:
+        # La case carrée suit la hauteur : la longueur en dépend ; listel et rayon ne changent pas.
+        longueur, hauteurs = normaliser_panneaux(
+            [h / UNITES_PAR_MM_REEL],
+            lambda hs: (hs[0] * UNITES_PAR_MM_REEL + w_texte + hc_u + ep) / UNITES_PAR_MM_REEL,
+        )
+        w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
+    balises = _habiller_panneau_a_case(w, h, ep, rayon, MARRON, BLANC, [
+        f'  <g transform="translate({h / 2.0:.1f},{h / 2.0:.1f}) scale({echelle * h:.6f}) '
+        f'translate({-cx:g},{-cy:g})" stroke-width="28.222">',
+        *traces,
+        "  </g>",
+    ])
+    y = ep + 0.50 * hc_u + hc_u + (h - h_nat) / 2.0
+    for largeur, morceaux in composees:
+        x0 = h + (w - h - ep - largeur) / 2.0
+        for d, dx in morceaux:
+            balises.append(f'  <path fill="{BLANC}" stroke="none" transform="translate({x0 + dx:.1f},{y:.1f})" d="{d}" />')
+        y += 1.35 * hc_u
+
+    larg_mm = w / UNITES_PAR_MM_REEL
+    haut_mm = h / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": ["L4-fonce"],
+        "hb_mm": hb_mm,
+        "hc_mm": [hc_mm],
+        "dimensions_panneaux_mm": dimensions_panneaux([(w, h)]),
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
+# Aires E34 : fond, et cartouches dont l'un doit surmonter le panneau de sortie (IISR-5, art. 99-3 et 99-4).
+TYPES_E34: dict[str, tuple[str, tuple[str, ...]]] = {
+    "E34a": ("noir", ()),
+    "E34b": ("noir", ("E42", "E43", "E47")),
+    "E34c": ("bleu", ()),
+    "E34d": ("bleu", ("E42",)),
+}
+
+
+def generer_e34(
+    type_iisr: str,
+    lignes: list[str],
+    hb_mm: float = 100.0,
+    cartouche: str | None = None,
+    ajuste: bool = False,
+) -> tuple[str, dict]:
+    """Génère un panneau d'entrée (E34a, E34c) ou de sortie barrée (E34b, E34d) d'une aire."""
+    if not lignes:
+        raise ValueError(f"Un panneau {type_iisr} porte au moins une ligne de texte.")
+    fond, admis = TYPES_E34[type_iisr]
+    if admis and cartouche is None:
+        raise ValueError(f"Un {type_iisr} est surmonté d'un cartouche {' ou '.join(admis)} (IISR-5, art. 99-4).")
+    if cartouche is not None and detecter_type_cartouche(cartouche) not in admis:
+        raise ValueError(
+            f"Cartouche {cartouche!r} non admis sur un {type_iisr} "
+            f"({' ou '.join(admis) if admis else 'aucun cartouche'} ; IISR-5, art. 99-4)."
+        )
+
+    # L'exception Hc = Hb de l'art. 99-1 ne vise que E31 et E32.
+    hc_mm = hc_pour_fond(hb_mm, fond)
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    composees = [vectoriser_ligne("L4-fonce", ligne, hc_u) for ligne in lignes]
+
+    # Proportions relevées sur `E34A.svg` (une ligne) et `E35A.svg` (deux lignes, ancien nom du E34c).
+    marge_v = (0.38 if len(lignes) == 1 else 0.55) * hc_u
+    w = max(b[2] - b[0] for _, b, _ in composees) + 0.76 * hc_u
+    h = (len(lignes) + 0.67 * (len(lignes) - 1)) * hc_u + 2.0 * marge_v
+    rayon = 0.16 * hc_u
+    h_nat = h
+    if not ajuste:
+        longueur, hauteurs = normaliser_panneaux([h / UNITES_PAR_MM_REEL], lambda _: w / UNITES_PAR_MM_REEL)
+        w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
+    polices = {"L4-fonce"}
+    balises: list[str] = []
+    x_p, y_p, w_total = 0.0, 0.0, w
+    if cartouche is not None:
+        hc_cart_mm = gamme_inferieure(hc_mm)
+        _, w_cart, _, _ = dessiner_rangee_cartouches([cartouche], hc_cart_mm, 0.0, 0.0)
+        w_total = max(w, w_cart)
+        x_p = (w_total - w) / 2.0
+        balises, _, h_cart, p_cart = dessiner_rangee_cartouches([cartouche], hc_cart_mm, w_total / 2.0, 0.0)
+        polices |= p_cart
+        y_p = h_cart + 0.02 * hc_u
+
+    balises.append(
+        f'  <path fill="{STYLES_FOND[fond]["fond"]}" stroke="{CONTOUR}" stroke-width="10" '
+        f'd="{chemin_rect_arrondi(x_p, y_p, w, h, rayon)}" />'
+    )
+    y = y_p + marge_v + hc_u + (h - h_nat) / 2.0
+    for d, (xmin, _, xmax, _), _ in composees:
+        x = x_p + (w - (xmax - xmin)) / 2.0 - xmin
+        balises.append(f'  <path fill="{BLANC}" stroke="none" transform="translate({x:.1f},{y:.1f})" d="{d}" />')
+        y += 1.67 * hc_u
+    if admis:
+        balises.append(barre_de_sortie(x_p, y_p, w, h, 0.28 * hc_u, rayon))
+
+    larg_mm = w_total / UNITES_PAR_MM_REEL
+    haut_mm = (y_p + h) / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": sorted(polices),
+        "hb_mm": hb_mm,
+        "hc_mm": [hc_mm],
+        "dimensions_panneaux_mm": dimensions_panneaux([(w, h)]),
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta
+
+
+ESPACE_SVG = "http://www.w3.org/2000/svg"
+BALISES_LOGO_REFUSEES = {"text", "image", "script", "foreignObject"}
+
+
+def _inserer_logo(chemin: Path, x: float, y: float, cote: float) -> str:
+    """Insère un logotype SVG fourni par l'utilisateur, centré dans un carré, sans le déformer."""
+    try:
+        racine = ET.parse(chemin).getroot()
+    except (OSError, ET.ParseError) as err:
+        raise ValueError(f"Logotype SVG illisible : {chemin} ({err}).") from err
+    if racine.tag != f"{{{ESPACE_SVG}}}svg":
+        raise ValueError(f"Le logotype {chemin.name} n'est pas un fichier SVG.")
+    refusees = {e.tag.rsplit("}", 1)[-1] for e in racine.iter() if isinstance(e.tag, str)} & BALISES_LOGO_REFUSEES
+    if refusees:
+        raise ValueError(f"Logotype {chemin.name} : tracés vectoriels seulement (trouvé : {', '.join(sorted(refusees))}).")
+    if "viewBox" not in racine.attrib:
+        try:
+            larg, haut = (float(racine.attrib[k].removesuffix("px")) for k in ("width", "height"))
+        except (KeyError, ValueError) as err:
+            raise ValueError(f"Logotype {chemin.name} : attribut viewBox absent.") from err
+        racine.set("viewBox", f"0 0 {larg:g} {haut:g}")
+    for nom, valeur in (("x", x), ("y", y), ("width", cote), ("height", cote)):
+        racine.set(nom, f"{valeur:.1f}")
+    racine.set("preserveAspectRatio", "xMidYMid meet")
+    ET.register_namespace("", ESPACE_SVG)
+    return "  " + ET.tostring(racine, encoding="unicode").strip()
+
+
+def generer_e36(
+    type_iisr: str,
+    lignes: list[str],
+    hb_mm: float = 100.0,
+    logo: Path | None = None,
+    ajuste: bool = False,
+) -> tuple[str, dict]:
+    """Génère un panneau E36a (département) ou E36b (région), jaune sur fond bleu, logotype facultatif."""
+    if not lignes:
+        raise ValueError(f"Un panneau {type_iisr} porte au moins une ligne de texte.")
+    hc_mm = hc_pour_fond(hb_mm, "bleu")
+    hc_u = hc_mm * UNITES_PAR_MM_REEL
+    composees = [vectoriser_ligne("L5", ligne, hc_u) for ligne in lignes]
+
+    # Proportions relevées sur `E36a-exemple.svg` et `E36b-exemple.svg` ; la case du logotype est carrée.
+    n = len(lignes)
+    h = (n + 0.67 * (n - 1) + 1.41) * hc_u / 0.924
+    ep = 0.038 * h
+    x_zone = h if logo else ep
+    w_texte = max(b[2] - b[0] for _, b, _ in composees)
+    w = x_zone + w_texte + 2.40 * hc_u + ep
+    rayon = 0.107 * h
+    h_nat = h
+    if not ajuste:
+        # La case du logotype suit la hauteur : la longueur en dépend ; listel et rayon ne changent pas.
+        longueur, hauteurs = normaliser_panneaux(
+            [h / UNITES_PAR_MM_REEL],
+            lambda hs: ((hs[0] * UNITES_PAR_MM_REEL if logo else ep) + w_texte + 2.40 * hc_u + ep) / UNITES_PAR_MM_REEL,
+        )
+        w, h = longueur * UNITES_PAR_MM_REEL, hauteurs[0] * UNITES_PAR_MM_REEL
+        x_zone = h if logo else ep
+    contenu = [_inserer_logo(logo, 0.12 * h, 0.12 * h, 0.76 * h)] if logo else None
+    balises = _habiller_panneau_a_case(w, h, ep, rayon, BLEU, JAUNE, contenu)
+    y = ep + 1.705 * hc_u + (h - h_nat) / 2.0
+    for d, (xmin, _, xmax, _), _ in composees:
+        x = x_zone + (w - x_zone - ep - (xmax - xmin)) / 2.0 - xmin
+        balises.append(f'  <path fill="{JAUNE}" stroke="none" transform="translate({x:.1f},{y:.1f})" d="{d}" />')
+        y += 1.67 * hc_u
+
+    larg_mm = w / UNITES_PAR_MM_REEL
+    haut_mm = h / UNITES_PAR_MM_REEL
+    meta = {
+        "type_iisr": type_iisr,
+        "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
+        "polices": ["L5"],
+        "hb_mm": hb_mm,
+        "hc_mm": [hc_mm],
+        "dimensions_panneaux_mm": dimensions_panneaux([(w, h)]),
+    }
+    return assembler_svg(larg_mm, haut_mm, balises), meta

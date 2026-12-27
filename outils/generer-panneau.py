@@ -30,21 +30,20 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
 import json
 import math
 from pathlib import Path
 import re
 import shutil
 import subprocess
-import sys
-from types import ModuleType
 import xml.etree.ElementTree as ET
 
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
+
+from direction_iisr.eb import TailleInsuffisante, generer_eb as generer_eb_direction
 
 RACINE = Path(__file__).resolve().parent.parent
 POLICE_L1 = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute2002-L1_100.ttf"
@@ -506,17 +505,6 @@ def generer_m9z(font: TTFont, texte: str, taille: tuple[float, float] | None = N
     return assembler_svg(larg_mm, haut_mm, corps), (larg_mm, haut_mm)
 
 
-def _charger_generateur_direction() -> ModuleType:
-    """Charge `generer-direction.py` (nom à tiret, donc hors `import`), une seule fois."""
-    nom = "generer_direction"
-    if nom not in sys.modules:
-        spec = importlib.util.spec_from_file_location(nom, Path(__file__).with_name("generer-direction.py"))
-        module = importlib.util.module_from_spec(spec)
-        sys.modules[nom] = module  # requis par les `dataclass` du module
-        spec.loader.exec_module(module)
-    return sys.modules[nom]
-
-
 def generer_eb(
     commune: str,
     est_sortie: bool,
@@ -526,16 +514,15 @@ def generer_eb(
 
     Sans `taille` : Hb de 125 mm, dimensions normalisées. Avec `taille` : plus grande Hb qui tient dedans.
     """
-    direction = _charger_generateur_direction()
     type_iisr = "EB20" if est_sortie else "EB10"
     if taille is None:
-        svg, meta = direction.generer_eb(type_iisr, commune, 125.0)
+        svg, meta = generer_eb_direction(type_iisr, commune, 125.0)
     else:
         for hb_mm in HAUTEURS_BASE_EB_MM:
             try:
-                svg, meta = direction.generer_eb(type_iisr, commune, hb_mm, taille_mm=taille)
+                svg, meta = generer_eb_direction(type_iisr, commune, hb_mm, taille_mm=taille)
                 break
-            except direction.TailleInsuffisante as err:
+            except TailleInsuffisante as err:
                 refus = err
         else:
             raise ValueError(str(refus)) from None
