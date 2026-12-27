@@ -57,7 +57,6 @@ GLYPHES_CEREMA = {
         "O": ("direction/da/DA31F.svg", (("path37", 0), ("path38", 0),), 12714.0, 1342.0),
         "P": ("intersections-priorite/AB4.svg", (("path17", 0), ("path17", 2),), 16036.0, 4029.5),
         "Q": ("direction/d/D31B_ex2.svg", (("path22", 18), ("path22", 20),), 14616.0, 1239.0),
-        "R": ("direction/da/DA31F.svg", (("path35", 0), ("path36", 0),), 12714.0, 1342.0),
         "S": ("direction/da/DA31F.svg", (("path31", 0),), 9411.0, 1344.0),
         "T": ("direction/d/D31B_ex2.svg", (("path22", 28),), 14616.0, 1239.0),
         "U": ("direction/da/DA31F.svg", (("path26", 0),), 9411.0, 1344.0),
@@ -67,7 +66,6 @@ GLYPHES_CEREMA = {
         "Y": ("direction/d/D31B_ex2.svg", (("path22", 38),), 14616.0, 1239.0),
         "Z": ("prescription/obligation/B29_ex1.svg", (("path16", 22),), 11163.0, 1599.0),
         "1": ("localisation/e/E41-42-43-44-45.svg", (("path39", 2),), 6416.0, 1593.5),
-        "2": ("direction/d/D63D.svg", (("path24", 0),), 9395.0, 1068.0),
         "3": ("direction/d/D61A.svg", (("path21", 28),), 11822.0, 800.0),
         "4": ("direction/d/D31E.svg", (("path27", 0), ("path29", 0),), 8775.0, 1068.0),
         "5": ("panonceaux/m10/M10A.svg", (("path18", 0),), 16087.5, 2478.0),
@@ -95,19 +93,15 @@ GLYPHES_CEREMA = {
         "O": ("localisation/e/E33a_ex1.svg", (("path96", 56), ("path96", 58),), 10389.0, 813.0),
         "P": ("direction/dv/Dv21b.svg", (("path17", 0), ("path17", 2),), 14157.0, 1981.0),
         "R": ("direction/d/D51dr.svg", (("path61", 28), ("path61", 30),), 17560.5, 1562.0),
-        "S": ("localisation/e/E33a_ex1.svg", (("path96", 62),), 10389.0, 813.0),
         "T": ("direction/d/D72.svg", (("path37", 0),), 8950.0, 1098.0),
         "U": ("localisation/e/E33b.svg", (("path16", 40),), 7103.0, 607.0),
-        "V": ("temporaire/kd/KD79a.svg", (("path20", 8),), 14669.0, 942.0),
         "Œ": ("information/H32.svg", (("path20", 0), ("path20", 2),), 19165.0, 993.0),
         "0": ("localisation/e/e31a-ex6.svg", (("path15", 60), ("path15", 62),), 16563.0, 1201.5),
         "1": ("localisation/e/e31a-ex6.svg", (("path15", 68),), 16563.0, 1201.5),
         "2": ("temporaire/kd/KS1.svg", (("path16", 0),), 9020.5, 3202.5),
         "3": ("direction/da/DA41B.svg", (("path39", 0),), 15457.1, 833.0),
         "4": ("localisation/e/e31a-ex6.svg", (("path15", 64), ("path15", 66),), 16563.0, 1201.5),
-        "5": ("direction/d/D47a.svg", (("path20", 8),), 15435.0, 1589.0),
         "6": ("direction/da/DA41A.svg", (("path66", 0), ("path68", 0),), 15455.1, 833.0),
-        "7": ("direction/d/D43a_dc.svg", (("path19", 0),), 4070.0, 861.0),
         "8": ("direction/d/D46b.svg", (("path21", 14), ("path21", 10), ("path21", 12),), 14917.0, 1282.0),
         "9": ("information/H32.svg", (("path20", 48), ("path20", 46),), 18605.1, 1008.0),
         "a": ("direction/dv/Dv21b.svg", (("path17", 4), ("path17", 6),), 14157.0, 1981.0),
@@ -477,8 +471,63 @@ def _trace(debut, *suite):
 # Lecture des tracés Cerema
 # ---------------------------------------------------------------------------
 
+def _aplanir(contours):
+    """Met à l'horizontale les bords plats qui penchent un peu (jusqu'à 9 %) dans les SVG."""
+    hauteurs = {}
+    for contour in contours:
+        for seg in contour:
+            (x0, y0), (x1, y1) = seg[0], seg[-1]
+            if len(seg) == 2 and abs(x1 - x0) > 90 and abs(y1 - y0) < 0.09 * abs(x1 - x0):
+                y = (y0 + y1) / 2
+                y = next((ref for ref in (0, CAPITALE) if abs(y - ref) < 16), y)
+                hauteurs[seg[0]] = hauteurs[seg[-1]] = y
+
+    def recaler(seg):
+        d0, d1 = (hauteurs.get(p, p[1]) - p[1] for p in (seg[0], seg[-1]))
+        ecarts = (d0, d1) if len(seg) == 2 else (d0, d0, d1, d1)
+        return tuple((x, y + d) for (x, y), d in zip(seg, ecarts))
+    return [[recaler(seg) for seg in contour] for contour in contours]
+
+
+# Débord unique des lettres et chiffres ronds sous la ligne de base. Dans les SVG, il
+# varie de +3 à -30 d'un caractère à l'autre, ce qui fait onduler le bas des mots.
+DEBORD = 12
+RONDS_ENTIERS = set("CGOScost€eJ0368")  # sans pied plat : étirables par le bas
+
+
+def _caler_bas(car, contours):
+    """Ramène le bas des ronds à -DEBORD ; les pieds plats restent sur la ligne."""
+    _, bas, _, haut = _bornes(contours)
+    if bas < -60 or car not in RONDS_ENTIERS | set("abdu59UQŒœæ"):
+        return contours
+    if car in RONDS_ENTIERS:
+        ey = (haut + DEBORD) / (haut - bas)
+        return _deplacer(contours, dy=haut * (1 - ey), ey=ey)
+    for _ in range(6):  # l'extremum d'une courbe ne suit pas exactement ses points de contrôle
+        bas = _bornes(contours)[1]
+        if bas > -2 or abs(bas + DEBORD) < 0.5:
+            break
+        k = DEBORD / -bas
+        contours = [_transformer(c, lambda p: (p[0], p[1] * k if p[1] < 0 else p[1])) for c in contours]
+    return contours
+
+
+# Hauteurs communes des chiffres de la L4, dont les tracés viennent de fichiers différents.
+HAUTEURS_CHIFFRES_L4 = {
+    "0": (-20, 1453), "1": (0, 1433), "2": (0, 1453), "3": (-20, 1453), "4": (0, 1433),
+    "6": (-20, 1453), "8": (-20, 1453), "9": (-20, 1453),
+}
+
+
 def _cerema(police: str, car: str) -> list:
-    return _orienter(_lire(GLYPHES_CEREMA[police][car]))
+    contours = _orienter(_lire(GLYPHES_CEREMA[police][car]))
+    contours = _aplanir(contours)
+    if police == "L4" and car in HAUTEURS_CHIFFRES_L4:
+        bas, haut = HAUTEURS_CHIFFRES_L4[car]
+        _, y0, _, y1 = _bornes(contours)
+        ey = (haut - bas) / (y1 - y0)
+        contours = _deplacer(contours, dy=bas - y0 * ey, ey=ey)
+    return _caler_bas(car, contours)
 
 
 def _droit(car: str) -> list:
@@ -608,7 +657,8 @@ def _l4_w():
 
 def _l4_b():
     """Le « q » Cerema retourné d'un demi-tour (les seuls « b » réguliers sont des polygones)."""
-    c = [_transformer(c, lambda p: (-p[0], 1041 - p[1])) for c in _droit("q")]
+    c = [_transformer(c, lambda p: (-p[0], 1031 - p[1])) for c in _droit("q")]
+    c = [_transformer(k, lambda p: (p[0], CAPITALE if p[1] > 1400 else p[1])) for k in c]
     return _deplacer(c, dx=-_bornes(c)[0])
 
 
@@ -959,6 +1009,99 @@ def _l5_barre_s(sous):
     return g + (_petit_s(680, -5, 474, 690, "L5") if sous else [])
 
 
+def _l2_2():
+    """« 2 » de D63D.svg, courbes raccordées sans facette à la diagonale."""
+    return [_trace(
+        (5, 1006), (236, 1006), ((236, 1133), (327, 1219), (449, 1219)), ((573, 1219), (662, 1130), (662, 1008)),
+        ((662, 950), (640, 905), (595, 858)), (0, 231), (0, 0), (902, 0), (902, 231), (314, 231), (775, 712),
+        ((855, 795), (895, 890), (895, 1008)), ((895, 1253), (695, 1450), (449, 1450)),
+        ((204, 1450), (5, 1253), (5, 1006)),
+    )]
+
+
+def _l2_r():
+    """« R » de DA31F.svg, jambe raccordée sans facette."""
+    return [
+        _trace((0, 0), (230, 0), (230, 431), (402, 431), (616, 0), (875, 0), (628, 507),
+               ((772, 598), (861, 758), (861, 930)), ((861, 1211), (637, 1433), (358, 1433)), (0, 1433)),
+        _trace((230, 657), (230, 1203), (357, 1203), ((509, 1203), (632, 1081), (632, 929)),
+               ((632, 780), (509, 657), (357, 657))),
+    ]
+
+
+def _l4_s_cap():
+    """« S » de E33a_ex1.svg, flancs ramenés à l'épaisseur des autres capitales."""
+    return [_trace(
+        (0, 462), ((0, 160), (190, -21), (500, -21)), ((780, -21), (958, 130), (958, 365)),
+        ((958, 510), (880, 610), (725, 705)), (430, 888), ((345, 940), (302, 1000), (302, 1070)),
+        ((302, 1170), (385, 1232), (505, 1232)), ((645, 1232), (728, 1150), (728, 1005)), (958, 1005),
+        ((958, 1290), (780, 1452), (505, 1452)), ((240, 1452), (76, 1290), (76, 1060)),
+        ((76, 920), (150, 820), (300, 725)), (595, 540), ((690, 480), (730, 430), (730, 365)),
+        ((730, 265), (640, 200), (495, 200)), ((330, 200), (230, 290), (230, 462)),
+    )]
+
+
+def _l4_v_cap():
+    """« V » de KD79a.svg, branches ramenées à l'épaisseur de celles du « A »."""
+    return [_poly((415, 0), (725, 0), (1155, 1433), (895, 1433), (572, 262), (252, 1433), (0, 1433))]
+
+
+def _l4_5():
+    """« 5 » de D47a.svg, barre horizontale et panse en courbes."""
+    return [_trace(
+        (41, 1433), (912, 1433), (908, 1209), (272, 1209), (258, 900), ((330, 952), (420, 980), (515, 980)),
+        ((790, 980), (961, 790), (961, 490)), ((961, 180), (770, -20), (480, -20)),
+        ((190, -20), (0, 150), (0, 410)), (250, 410), ((250, 275), (345, 197), (480, 197)),
+        ((630, 197), (722, 310), (722, 490)), ((722, 665), (630, 775), (480, 775)),
+        ((370, 775), (290, 725), (252, 632)), (16, 632),
+    )]
+
+
+def _l4_7():
+    """« 7 » de D43a_dc.svg, angle supérieur droit régularisé."""
+    return [_poly((222, 0), (500, 0), (891, 1240), (891, 1433), (0, 1433), (0, 1209), (650, 1209))]
+
+
+def _ae_cap(sommet, pied, x, fut, bras, barre, e):
+    """« Æ » (absent des SVG et des planches) : jambe du « A », fût et barres du « E ».
+
+    `barre` : bas et haut de la traverse du A ; `e` : hauteurs des trois barres du E.
+    """
+    pente = sommet / CAPITALE
+    y0, y1 = barre
+    bas, m0, m1, haut = e
+    f, d = x + fut, x + bras
+    return [
+        _poly((0, 0), (pied, 0), (pied + pente * y0, y0), (x, y0), (x, 0), (d, 0), (d, bas), (f, bas), (f, m0),
+              (d - 40, m0), (d - 40, m1), (f, m1), (f, haut), (d, haut), (d, CAPITALE), (sommet, CAPITALE)),
+        _poly((pied + pente * y1, y1), (x, y1), (x, (x - pied) / pente)),
+    ]
+
+
+def _ae(a, e, dx):
+    """« æ » (absent des SVG et des planches) : « a » et « e » Cerema, fût commun."""
+    a_ext, a_int = a
+    e_ext, e_int = _deplacer(e, dx)
+    boucles = _unir(a_ext, e_ext)
+    return boucles[:1] + [a_int, e_int] + boucles[1:]
+
+
+def _ordinal(texte):
+    """Lettres d'ordinal de la L5 (« 1er », « 1ère », « 2ème »), réduites à 62 %.
+
+    Calage du « 1ère » de H32.svg : une seule ligne de base, le haut de l'accent
+    au niveau du haut des capitales.
+    """
+    x, contours = 0.0, []
+    for car in texte:
+        lettre = _accentuee("L5", "e", "grave") if car == "è" else _cerema("L5", car)
+        lettre = _deplacer(lettre, dy=470, ex=0.62, ey=0.62)
+        x0, _, x1, _ = _bornes(lettre)
+        contours += _deplacer(lettre, x - x0)
+        x += x1 - x0 + 65
+    return contours
+
+
 def _cedille(cx, echelle=1.0):
     """Cédille relevée sur le Ç de D31E.svg ; (cx, 0) = axe de la lettre."""
     points = ((-175, 60), (-282, -152), (48, -152), (121, 40))
@@ -976,6 +1119,8 @@ def _l5_cedille(cx, bas_de_casse):
 
 GLYPHES_CONSTRUITS = {
     "L2": {
+        "2": _l2_2, "R": _l2_r,
+        "Æ": lambda: _ae_cap(470, 238, 640, 228, 735, (252, 480), (232, 617, 845, 1202)),
         "0": _l2_0, "J": _l2_j, "K": _l2_k_cap, ",": _l2_virgule,
         "Œ": _l2_oe, "€": lambda: _euro("L2"),
         "_sur": lambda: _barre_s("L2", False), "_sous": lambda: _barre_s("L2", True),
@@ -985,6 +1130,9 @@ GLYPHES_CONSTRUITS = {
         "i": lambda: _droit("i") + [_rect(0, 1058, 228, 1288)],
     },
     "L4": {
+        "S": _l4_s_cap, "V": _l4_v_cap, "5": _l4_5, "7": _l4_7,
+        "Æ": lambda: _ae_cap(470, 250, 640, 245, 750, (310, 538), (224, 638, 863, 1210)),
+        "æ": lambda: _ae(_droit("a"), _droit("e"), 535),
         "K": _l4_k_cap, "Q": _l4_q, "W": _l4_w_cap, "X": _l4_x, "Y": _l4_y_cap, "Z": _l4_z,
         "J": _l4_j_cap, "b": _l4_b, "f": _l4_f,
         "w": _l4_w, "i": _l4_i, "j": _l4_j, ".": _l4_point, ",": _l4_virgule,
@@ -996,6 +1144,10 @@ GLYPHES_CONSTRUITS = {
         "C": _l5_c_cap, "E": _l5_e_cap, "G": _l5_g_cap, "H": _l5_h_cap, "I": lambda: [_rect(0, 0, 235, 1433)],
         "J": _l5_j_cap, "K": _l5_k_cap, "O": _l5_o_cap, "Q": _l5_q_cap, "T": _l5_t_cap, "U": _l5_u_cap,
         "V": _l5_v_cap, "W": _l5_w_cap, "X": _l5_x_cap, "Y": _l5_y_cap, "Z": _l5_z_cap, "Œ": _l5_oe_cap,
+        "Æ": lambda: _ae_cap(602, 257, 757, 235, 816, (355, 549), (207, 622, 836, 1234)),
+        "æ": lambda: _ae(_cerema("L5", "a"), _cerema("L5", "e"), 702),
+        **{f"{nom}.ordn": (lambda t=texte: _ordinal(t))
+           for nom, texte in (("e", "e"), ("r", "r"), ("m", "m"), ("è", "è"), ("ere", "ère"), ("eme", "ème"))},
         "f": _l5_f, "j": _l5_j, "k": _l5_k, "w": _l5_w, "x": _l5_x, "œ": _l5_oe,
         "0": _l5_0, "1": _l5_1, "2": _l5_2, "3": _l5_3, "4": _l5_4,
         "5": _l5_5, "6": _l5_6, "7": _l5_7, "8": _l5_8, "9": _l5_9,
@@ -1018,7 +1170,7 @@ GLYPHES_CONSTRUITS = {
 def _droite(police, car):
     """Glyphe de base, redressé pour la L4, à son abscisse d'origine."""
     if car in GLYPHES_CONSTRUITS[police]:
-        return _orienter(GLYPHES_CONSTRUITS[police][car]())
+        return _caler_bas(car, _orienter(GLYPHES_CONSTRUITS[police][car]()))
     return _droit(car) if police == "L4" else _cerema(police, car)
 
 
@@ -1097,13 +1249,13 @@ def _enregistrer(contours) -> RecordingPen:
 
 
 def glyphes(police: str) -> dict[str, RecordingPen]:
-    """Tous les glyphes de la police « L2 », « L4 » ou « L5 », par caractère (ou `_sur`, `_sous`)."""
+    """Tous les glyphes de la police « L2 », « L4 » ou « L5 », par caractère (ou `_sur`, `_sous`, `e.ordn`…)."""
     pente = PENTE_L4 if police == "L4" else 0.0
     resultat = {}
     for car in GLYPHES_CEREMA[police]:
         resultat[car] = _cerema(police, car)
     for car, construire in GLYPHES_CONSTRUITS[police].items():
-        resultat[car] = _pencher(_orienter(construire()), pente)
+        resultat[car] = _pencher(_caler_bas(car, _orienter(construire())), pente)
     accents = dict(ACCENTUEES)
     if police != "L2":
         accents.update(ACCENTUEES_BAS_DE_CASSE)

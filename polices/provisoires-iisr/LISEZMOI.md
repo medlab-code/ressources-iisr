@@ -21,10 +21,10 @@ Toutes les polices reprennent la convention de hauteur de [`Typoroute2002-L1_100
 
 | Fichier | Usage IISR (1re partie, art. 11) | Glyphes (Unicode) | Inclinaison | `xHeight / capH` | Épaisseur fût `H` / `capH` | Taille |
 |---|---|---:|---:|---:|---:|---:|
-| `IISR2002-L2-provisoire.ttf` | Majuscules droites sur fond foncé (vert, bleu, `B29`…) | 68 (67) | `0,00°` | — | `0,160` | 16 Ko |
-| `IISR2002-L4-clair-provisoire.ttf` | Italique sur fond clair (`Dc`, mentions secondaires `D`/`EB`, `H31`–`H33`, `C14`…) | 107 (106) | `10,50°` | `0,704` | `0,170` | 20 Ko |
-| `IISR2002-L4-fonce-provisoire.ttf` | Italique sur fond foncé (aires, péages, mentions secondaires sur bleu/vert/noir) | 107 (106) | `10,50°` | `0,704` | `0,170` | 20 Ko |
-| `IISR2002-L5-provisoire.ttf` | Droite avec minuscules (`H10`, `H20`, `E36`…) | 112 (111) | `0,00°` | `0,731` | `0,164` | 15 Ko |
+| `IISR2002-L2-provisoire.ttf` | Majuscules droites sur fond foncé (vert, bleu, `B29`…) | 69 (68) | `0,00°` | — | `0,160` | 16 Ko |
+| `IISR2002-L4-clair-provisoire.ttf` | Italique sur fond clair (`Dc`, mentions secondaires `D`/`EB`, `H31`–`H33`, `C14`…) | 109 (108) | `10,50°` | `0,704` | `0,170` | 20 Ko |
+| `IISR2002-L4-fonce-provisoire.ttf` | Italique sur fond foncé (aires, péages, mentions secondaires sur bleu/vert/noir) | 109 (108) | `10,50°` | `0,704` | `0,170` | 20 Ko |
+| `IISR2002-L5-provisoire.ttf` | Droite avec minuscules (`H10`, `H20`, `E36`…) | 120 (116) | `0,00°` | `0,731` | `0,164` | 17 Ko |
 
 Les deux `L4` ont les mêmes contours ; seules les approches diffèrent. Le fût `L4` est mesuré horizontalement sur la lettre penchée.
 
@@ -32,12 +32,16 @@ Les deux `L4` ont les mêmes contours ; seules les approches diffèrent. Le fût
 
 | Police | Tracés Cerema | Caractères construits |
 |---|---|---|
-| `L2` | `A`–`I`, `L`–`Z`, `1`–`9`, `-`, `.`, `’` | `0`, `J`, `K`, `Œ`, `,`, `€`, `S/`, `/S`, `h i k m n t` (`h`, `i`, `m`, `n` : minuscules Cerema de la `L4` redressées) |
-| `L4` | `A`–`I`, `L`–`P`, `R`–`V`, `0`–`9`, `a c d e g h k l m n o p q r s t u v x y z`, `Œ`, `-` | `K`, `Q`, `W`, `X`, `Y`, `Z`, `J`, `b`, `f`, `i`, `j`, `w`, `œ`, `.`, `,`, `’`, `(`, `)`, `€`, `S/`, `/S` |
-| `L5` | `A`, `B`, `D`, `F`, `L`–`N`, `P`, `R`, `S`, `a`–`e`, `g`–`i`, `l`–`v`, `y`, `z`, `-`, `’` | `C`, `E`, `G`–`K`, `O`, `Q`, `T`–`Z`, `f`, `j`, `k`, `w`, `x`, `Œ`, `œ`, **tous les chiffres**, `. , : ; ( ) / « » €`, `S/`, `/S` |
+| `L2` | `A`–`I`, `L`–`Q`, `S`–`Z`, `1`, `3`–`9`, `-`, `.`, `’` | `0`, `2`, `J`, `K`, `R`, `Æ`, `Œ`, `,`, `€`, `S/`, `/S`, `h i k m n t` (`h`, `i`, `m`, `n` : minuscules Cerema de la `L4` redressées) |
+| `L4` | `A`–`I`, `L`–`P`, `R`, `T`, `U`, `0`–`4`, `6`, `8`, `9`, `a c d e g h k l m n o p q r s t u v x y z`, `Œ`, `-` | `K`, `Q`, `S`, `V`, `W`, `X`, `Y`, `Z`, `J`, `5`, `7`, `Æ`, `æ`, `b`, `f`, `i`, `j`, `w`, `œ`, `.`, `,`, `’`, `(`, `)`, `€`, `S/`, `/S` |
+| `L5` | `A`, `B`, `D`, `F`, `L`–`N`, `P`, `R`, `S`, `a`–`e`, `g`–`i`, `l`–`v`, `y`, `z`, `-`, `’` | `C`, `E`, `G`–`K`, `O`, `Q`, `T`–`Z`, `f`, `j`, `k`, `w`, `x`, `Æ`, `æ`, `Œ`, `œ`, **tous les chiffres**, les ordinaux, `. , : ; ( ) / « » €`, `S/`, `/S` |
 
 - **Construits** : contours droits et courbes lisses, cotés sur la planche (chasses `L4` × 1,2 ; `L5` sans correction) ou assemblés à partir de lettres Cerema (`0` d'après `O`, `J` `L2` d'après `U`, `b` = `q` retourné, `Q`, `œ`). `J` et `f` `L4` existent dans les SVG sous forme de polygones : mêmes cotes, crosses redessinées en courbes. Les autres caractères construits sont absents des SVG, ou n'y sont qu'en gras (`X`, `Z` de la `L4`).
-- **Lettres accentuées** : toujours lettre de base + accent. Accents grave, aigu, circonflexe et point du `i` (tréma `L4`) repris des SVG ; tréma `L2` et `L5`, et cédille, construits (cédille `L2`/`L4` cotée sur le `Ç` de `D31E.svg` ; celle de la `L5`, détachée de la lettre, sur la planche). Sur les capitales `L5`, les accents sont aplatis comme sur la planche. Toutes les lettres accentuées du français sont disponibles (majuscules seules en `L2`) ; `Æ` et `æ` manquent.
+- **Lettres accentuées** : toujours lettre de base + accent. Accents grave, aigu, circonflexe et point du `i` (tréma `L4`) repris des SVG ; tréma `L2` et `L5`, et cédille, construits (cédille `L2`/`L4` cotée sur le `Ç` de `D31E.svg` ; celle de la `L5`, détachée de la lettre, sur la planche). Sur les capitales `L5`, les accents sont aplatis comme sur la planche. Toutes les lettres accentuées du français sont disponibles (majuscules seules en `L2`). `Æ` et `æ`, absents des SVG et des planches, sont composés à partir de `A`/`E` et de `a`/`e`.
+- **Lettres redessinées** d'après leur tracé Cerema : `2`, `R` (`L2`), `5`, `7` (`L4`), pour supprimer facettes et bords penchés ; `S`, `V` (`L4`), trop gras.
+- **Alignement `L4`** : bords presque horizontaux remis à l'horizontale ; chiffres ramenés à des hauteurs communes.
+- **Débord unique** (`L2`, `L4`, `L5`) : le bas de tous les caractères ronds est ramené à 12 unités sous la ligne de base (0,8 % de la capitale). Il variait de +3 à −30 dans les SVG.
+- **Ordinaux `L5`** (« 1er », « 1ère », « 2ème ») : fonction OpenType `ordn` (`ᵉ`, `ʳ` et `ᵐ` sont aussi accessibles directement). Ils partagent une même ligne de base, avec le haut de l'accent au niveau du haut des capitales, comme le « 1ère » de `H32.svg`.
 
 Les apostrophes droites (`'`) et tirets demi-cadratin (`–`) sont aliasés respectivement vers `’` (U+2019) et `-` (U+002D). Les symboles `s/` et `s/s` sont conservés dans les polices sous les noms de glyphes internes `sur_symbol` et `sous_symbol`.
 
@@ -71,12 +75,10 @@ Les planches des pages 42 à 44 sont **comprimées horizontalement** d'environ 1
 
 ## Limites connues
 
-- Les tracés Cerema viennent de fichiers différents : la mise à l'échelle de chaque lettre dépend des lettres voisines, avec des écarts de 1 à 3 % sur les hauteurs, les débords et l'épaisseur des traits. Certains tracés rendent leurs courbes par quelques facettes (`2` et `R` de la `L2`, par exemple).
-- `L5` : `e`, `o` et `s` sont descendus d'environ 25 unités, car leurs fichiers sources les posent sur la ligne de base sans débord, contrairement aux autres SVG et à la planche. `à`, `â`, `é`, `ê` et `ô` sont recomposés comme les autres lettres accentuées.
-- `L4` : `V` et `S` paraissent un peu plus gras que leurs voisines.
+- Les tracés Cerema viennent de fichiers différents : la mise à l'échelle de chaque lettre dépend des lettres voisines, avec des écarts de 1 à 3 % sur les hauteurs, les débords et l'épaisseur des traits.
+- `L5` : `à`, `â`, `é`, `ê` et `ô` sont recomposés comme les autres lettres accentuées.
 - Les caractères construits ne sont pas des tracés officiels. En `L5`, aucun chiffre n'existe dans les SVG du Cerema : ils sont dessinés d'après la planche, un JPEG (`170 × 143` ppi). Ces polices servent aux **simulations visuelles sur photo** (Panoramax 360°), **pas** à la fabrication réglementaire de vrais panneaux.
 - Tables d'espacement et de crénage non officielles (`L2` hérite des approches/paires relatives de `L1` légèrement élargies ; `L4` et `L5` utilisent des approches proportionnelles et des paires usuelles).
-- Les ordinaux de la planche `L5` (`e`, `er`, `ère`, `ème`) ne sont pas inclus dans la table Unicode.
 
 ## Régénération
 

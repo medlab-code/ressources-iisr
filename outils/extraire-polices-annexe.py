@@ -29,6 +29,7 @@ import json
 from pathlib import Path
 import subprocess
 
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.boundsPen import BoundsPen
@@ -37,7 +38,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
-from fontTools.ttLib.tables import _g_l_y_f, _k_e_r_n
+from fontTools.ttLib.tables import _k_e_r_n
 
 import glyphes_cerema
 
@@ -75,6 +76,8 @@ def _nom_glyphe(nom: str) -> str:
         return "sur_symbol"
     if nom == "_sous":
         return "sous_symbol"
+    if nom.endswith(".ordn"):
+        return _nom_glyphe(nom.removesuffix(".ordn")) + ".ordn"
     if len(nom) == 1:
         cp = ord(nom)
         if ("A" <= nom <= "Z") or ("a" <= nom <= "z"):
@@ -250,7 +253,9 @@ def generer_police(
             else:
                 lsb, rsb = 140, 140
         else:  # L5
-            if nom in ("’", ".", ",", ":", ";", "(", ")", "/"):
+            if nom.endswith(".ordn"):
+                lsb, rsb = 35, 35
+            elif nom in ("’", ".", ",", ":", ";", "(", ")", "/"):
                 lsb, rsb = 80, 80
             elif nom in ("«", "»"):
                 lsb, rsb = 95, 95
@@ -276,6 +281,10 @@ def generer_police(
             elif nom == "-":
                 cmap[ord("–")] = gname
                 char_vers_glyphe["–"] = gname
+
+    for exposant, nom in (("ᵉ", "e.ordn"), ("ʳ", "r.ordn"), ("ᵐ", "m.ordn")):
+        if nom in glyphes_tt:
+            cmap[ord(exposant)] = nom
 
     # Vérifier le sens de parcours sur 'O' (extérieur = aire négative en TrueType).
     # Si positif, rebâtir tous les glyphes sans inversion.
@@ -359,6 +368,18 @@ def generer_police(
     fb.setupPost(italicAngle=-round(angle_deg, 2))
     fb.font["head"].macStyle = (1 << 1) if angle_deg > 0.5 else 0
     fb.font["kern"] = _construire_kern_table(paires_kern, ordre_glyphes, char_vers_glyphe)
+
+    ordinaux = [g for g in ordre_glyphes if g.endswith(".ordn")]
+    if ordinaux:  # « 1er », « 1ère », « 2ème » : fonction OpenType `ordn`
+        regles = "lookup mentions { sub uni00E8 r e by ere.ordn; sub uni00E8 m e by eme.ordn; } mentions; "
+        regles += "lookup lettres { " + " ".join(
+            f"sub {g.removesuffix('.ordn')} by {g};" for g in ordinaux if g not in ("ere.ordn", "eme.ordn")
+        ) + " } lettres;"
+        addOpenTypeFeaturesFromString(
+            fb.font,
+            "languagesystem DFLT dflt; languagesystem latn dflt; "
+            f"feature ordn {{ {regles} }} ordn;",
+        )
 
     # Désactiver les tables inutiles qui cassent certains parseurs, puis sauver
     DOSSIER_SORTIE.mkdir(parents=True, exist_ok=True)
