@@ -1,0 +1,325 @@
+{
+  "description": "Catalogue des motifs vectoriels de marquage au sol (IISR 7e partie), à l'échelle réelle (1 unité SVG = 1 cm).",
+  "source_principale": "reglementation/iisr/iisr-7-marques-chaussees-2025-04-04.pdf",
+  "unite": "1 unité SVG = 1 cm",
+  "sens_circulation": "vers le haut (-y)",
+  "materiaux_reference": "donnees/materiaux-marquage.json",
+  "nombre_motifs": 22,
+  "motifs": [
+    {
+      "chemin": "marquage/fleches/B1-rabattement-droite.svg",
+      "categorie": "fleches",
+      "code_annexe": "B.1",
+      "designation": "Flèche de rabattement vers la droite",
+      "largeur_m": 0.879,
+      "hauteur_m": 6.0,
+      "source_iisr": "IISR 7e partie, art. 115-3 § B (p. 21) et annexe B.1 (p. 61)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "3bb5e94a87b9b186681f0e7854c0c12552c5753c7ab92fc03a1fc69e950f1a75"
+    },
+    {
+      "chemin": "marquage/fleches/B1-rabattement-gauche.svg",
+      "categorie": "fleches",
+      "code_annexe": "B.1",
+      "designation": "Flèche de rabattement vers la gauche (symétrique de B.1 droite)",
+      "largeur_m": 0.879,
+      "hauteur_m": 6.0,
+      "source_iisr": "IISR 7e partie, art. 115-3 § B (p. 21) et annexe B.1 (p. 61)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "fa245508b34c5cea5d604a812cb8105b3ebb7a36398041ea8409cf3a8e22acd6"
+    },
+    {
+      "chemin": "marquage/fleches/B2-tout-droit.svg",
+      "categorie": "fleches",
+      "code_annexe": "B.2",
+      "designation": "Flèche directionnelle tout droit (route ordinaire)",
+      "largeur_m": 0.7,
+      "hauteur_m": 4.0,
+      "source_iisr": "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.2 (p. 62)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "db13ddfafb7f6d60c44ef4bc5c58c5c974e6fa1bfcfe8db19dac2269f270e3a6"
+    },
+    {
+      "chemin": "marquage/fleches/B2-tourne-a-droite.svg",
+      "categorie": "fleches",
+      "code_annexe": "B.2",
+      "designation": "Flèche directionnelle tourne-à-droite (route ordinaire)",
+      "largeur_m": 1.0,
+      "hauteur_m": 4.0,
+      "source_iisr": "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.2 (p. 62)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "db07b9c1e4e38ae128032baccfc6e1e98ca5dd64bdf10c6e21526c2d8de433a2"
+    },
+    {
+      "chemin": "marquage/fleches/B2-tourne-a-gauche.svg",
+      "categorie": "fleches",
+      "code_annexe": "B.2",
+      "designation": "Flèche directionnelle tourne-à-gauche (symétrique de B.2 droite)",
+      "largeur_m": 1.0,
+      "hauteur_m": 4.0,
+      "source_iisr": "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.2 (p. 62)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "b23d74e951626ec05bdc273498134a740c32d2afe58695621071461e74ebc025"
+    },
+    {
+      "chemin": "marquage/fleches/B3-direct-et-droite.svg",
+      "categorie": "fleches",
+      "code_annexe": "B.3",
+      "designation": "Flèche bidirectionnelle direct et tourne-à-droite (route ordinaire)",
+      "largeur_m": 1.275,
+      "hauteur_m": 4.0,
+      "source_iisr": "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.3 (p. 63)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "31acfa9b833221c71817ee61f00eb28254fdc5b3a235767f1f17da8f6e923ed5"
+    },
+    {
+      "chemin": "marquage/fleches/B3-direct-et-gauche.svg",
+      "categorie": "fleches",
+      "code_annexe": "B.3",
+      "designation": "Flèche bidirectionnelle direct et tourne-à-gauche (symétrique de B.3 droite)",
+      "largeur_m": 1.275,
+      "hauteur_m": 4.0,
+      "source_iisr": "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.3 (p. 63)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "0ed53f6646d98bae18ee9ada15e29c3520ef812c617201d33a5f30436e073596"
+    },
+    {
+      "chemin": "marquage/priorite/D7-cedez-le-passage-v-sup-60.svg",
+      "categorie": "priorite",
+      "code_annexe": "D.7",
+      "designation": "Triangle de présignalisation « CÉDEZ-LE-PASSAGE » (V > 60 km/h)",
+      "largeur_m": 2.0,
+      "hauteur_m": 6.0,
+      "source_iisr": "IISR 7e partie, art. 117-4 § B (p. 42) et annexe D.7 (p. 79)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "2e1d3028b5f040fe3bf9201d4f0d597c2a30500e78021f838f42bfe7299cab77"
+    },
+    {
+      "chemin": "marquage/priorite/D7-cedez-le-passage-v-inf-60.svg",
+      "categorie": "priorite",
+      "code_annexe": "D.7",
+      "designation": "Triangle de présignalisation « CÉDEZ-LE-PASSAGE » (V ≤ 60 km/h)",
+      "largeur_m": 1.0,
+      "hauteur_m": 2.0,
+      "source_iisr": "IISR 7e partie, art. 117-4 § B (p. 42) et annexe D.7 (p. 79)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "cee7e8ca9f2112df92941e05c52eb1f108af2477013ce7539b5be4c9b9d62903"
+    },
+    {
+      "chemin": "marquage/priorite/ligne-stop-3m.svg",
+      "categorie": "priorite",
+      "code_annexe": "art. 117-4 A",
+      "designation": "Ligne continue « STOP » (module 3,00 m × 0,50 m)",
+      "largeur_m": 3.0,
+      "hauteur_m": 0.5,
+      "source_iisr": "IISR 7e partie, art. 117-4 § A (p. 41)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "8d98164498f52c95d85cd182d932b4e5be5757011a5dc53e7df4d6ad1786ad1a"
+    },
+    {
+      "chemin": "marquage/priorite/ligne-cedez-le-passage-3m.svg",
+      "categorie": "priorite",
+      "code_annexe": "art. 117-4 B",
+      "designation": "Ligne discontinue « CÉDEZ-LE-PASSAGE » T'2 (3 traits 50/50 × 50 cm)",
+      "largeur_m": 2.5,
+      "hauteur_m": 0.5,
+      "source_iisr": "IISR 7e partie, art. 117-4 § B (p. 41)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "292c28decbe9ef1a8d9f935e8b0d3fd466ed73ad425307b67d39fee203aceaf3"
+    },
+    {
+      "chemin": "marquage/priorite/ligne-effet-feu-3m.svg",
+      "categorie": "priorite",
+      "code_annexe": "art. 117-4 C/F",
+      "designation": "Ligne d'effet T'2 de feux ou passage piétons (3 traits 50/50 × 15 cm)",
+      "largeur_m": 2.5,
+      "hauteur_m": 0.15,
+      "source_iisr": "IISR 7e partie, art. 117-4 § C et F (pp. 42-43)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "f982ffa8b571aa363f90878103545dadd9a52bed95a18a9a5725e11acad80566"
+    },
+    {
+      "chemin": "marquage/speciaux/passage-pietons-rase-campagne-6m.svg",
+      "categorie": "speciaux",
+      "code_annexe": "art. 118",
+      "designation": "Passage pour piétons rase campagne (6 bandes 0,50 × 4,00 m, pas 1,00 m)",
+      "largeur_m": 5.5,
+      "hauteur_m": 4.0,
+      "source_iisr": "IISR 7e partie, art. 118 (p. 44)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "enduit_a_froid",
+        "peinture"
+      ],
+      "sha256": "aafad09d7c354ca06eea9ec333b7369ec475dfe0fcc92b89f8c0b43ac7a2d4bb"
+    },
+    {
+      "chemin": "marquage/speciaux/C3-zebra-hachures-module.svg",
+      "categorie": "speciaux",
+      "code_annexe": "C.3",
+      "designation": "Module de hachures (zébra) pente 2:1 avec bordures 3u (u = 6 cm)",
+      "largeur_m": 2.0,
+      "hauteur_m": 4.5,
+      "source_iisr": "IISR 7e partie, art. 117-2 § A (p. 37) et annexe C.3 (p. 65)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "94160d9fa353195ee725e64106ad234fa91059e8415022ef1890087f822dd2ef"
+    },
+    {
+      "chemin": "marquage/speciaux/D8-ralentisseur-3-triangles.svg",
+      "categorie": "speciaux",
+      "code_annexe": "D.8",
+      "designation": "Triangles de ralentisseur dos-d'âne (3 × base 0,70 m × hauteur 2,00 m)",
+      "largeur_m": 2.1,
+      "hauteur_m": 2.0,
+      "source_iisr": "IISR 7e partie, art. 118-9 § A (p. 55) et annexe D.8 (p. 80)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "enduit_a_froid"
+      ],
+      "sha256": "0e8c53d2226387a81a0e11ed8dd963b2cf5ee95089f306666b49cfc0ca194b02"
+    },
+    {
+      "chemin": "marquage/speciaux/D9-marquage-route-etroite.svg",
+      "categorie": "speciaux",
+      "code_annexe": "D.9",
+      "designation": "Marquage axial sur route étroite MRE (< 5,20 m)",
+      "largeur_m": 0.2,
+      "hauteur_m": 0.445,
+      "source_iisr": "IISR 7e partie, art. 118-13 (p. 56) et annexe D.9 (p. 81)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "371551ad28e712faac0a68413b5eace8989bb805acb4cfbaec63d6aa523e0a2c"
+    },
+    {
+      "chemin": "marquage/inscriptions/inscription-STOP-rase-campagne.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "D.2 / D.6",
+      "designation": "Inscription au sol « STOP » hors agglomération (Typoroute88-7R, 4,00 m)",
+      "largeur_m": 2.6,
+      "hauteur_m": 4.099,
+      "source_iisr": "IISR 7e partie, art. 118-7 (p. 53), annexes D.2/D.6 (pp. 69, 75-78)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "084047c95a3a982d418830fb461727c9d1c7bd061b0800912bbb275e3a2ba372"
+    },
+    {
+      "chemin": "marquage/inscriptions/inscription-STOP-agglo.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "D.2 / D.4",
+      "designation": "Inscription au sol « STOP » agglomération (Typoroute88-7U, 1,50 m)",
+      "largeur_m": 2.453,
+      "hauteur_m": 1.55,
+      "source_iisr": "IISR 7e partie, art. 118-7 (p. 53), annexes D.2/D.4 (pp. 69, 71-72)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "55c927640428ff1685992a305b2d4ec12725353bd0054fae3839916d7290f7e9"
+    },
+    {
+      "chemin": "marquage/inscriptions/inscription-BUS-agglo.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "D.2 / D.4",
+      "designation": "Inscription au sol « BUS » agglomération (Typoroute88-7U, 1,50 m)",
+      "largeur_m": 1.802,
+      "hauteur_m": 1.55,
+      "source_iisr": "IISR 7e partie, art. 118-7 (p. 53), annexes D.2/D.4 (pp. 69, 71-72)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "3558d8f3fedd1a08d587e352c65cac362235729b1486313b2152fa948e45b2f0"
+    },
+    {
+      "chemin": "marquage/inscriptions/inscription-30-agglo.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "D.3",
+      "designation": "Inscription au sol « 30 » agglomération (Typoroute88-7U, 1,50 m)",
+      "largeur_m": 1.15,
+      "hauteur_m": 1.55,
+      "source_iisr": "IISR 7e partie, art. 118-7 (p. 53), annexe D.3 (p. 70)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "413a70ebe3ce3df23af005bdcbfb37aab5fdb6f554d9b2528fbb47b1c654bbdf"
+    },
+    {
+      "chemin": "marquage/inscriptions/inscription-50-agglo.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "D.3",
+      "designation": "Inscription au sol « 50 » agglomération (Typoroute88-7U, 1,50 m)",
+      "largeur_m": 1.151,
+      "hauteur_m": 1.55,
+      "source_iisr": "IISR 7e partie, art. 118-7 (p. 53), annexe D.3 (p. 70)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "6decf556f1c4d85077d4c876d4f5167b1ea1c5a04f5d7608e7215bd919ed9b08"
+    },
+    {
+      "chemin": "marquage/inscriptions/inscription-70-rase-campagne.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "D.5",
+      "designation": "Inscription au sol « 70 » hors agglomération (Typoroute88-7R, 4,00 m)",
+      "largeur_m": 1.2,
+      "hauteur_m": 4.099,
+      "source_iisr": "IISR 7e partie, art. 118-7 (p. 53), annexe D.5 (pp. 73-74)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "2b9f15c2d21d4f85674f81bca4bae385937b9ee16e2b1f0388b463dab90ab592"
+    }
+  ]
+}

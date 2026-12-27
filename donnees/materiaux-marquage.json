@@ -1,0 +1,252 @@
+{
+  "description": "Familles de produits de marquage routier (peinture, thermocollé préfabriqué, enduit à chaud, enduit à froid, bande collée à froid), classes normatives NF EN 1436 et paramètres indicatifs de rendu photographique sur photos Panoramax 360°.",
+  "sources": {
+    "reglementaire_iisr": {
+      "document": "reglementation/iisr/iisr-7-marques-chaussees-2025-04-04.pdf",
+      "references": [
+        "Article 113-1 § A (couleurs : blanc, jaune, bleu, rouge), p. 5-6",
+        "Article 113-3 (rétroréflexion obligatoire en rase campagne), p. 10"
+      ]
+    },
+    "certification_francaise": {
+      "texte": "Arrêté du 10 mai 2000 relatif à la certification de conformité des produits de marquage de chaussées",
+      "marque": "NF 058 (essais routiers sur le site de la RN 2 selon NF EN 1824)",
+      "label_environnemental": "NF Environnement — référentiel NF 331 (teneurs limites TiO2, COV ≤ 80 g/kg)"
+    },
+    "normes_europeennes": [
+      "NF EN 1436 : performances des marquages routiers pour les usagers de la route (Q, R, RW, S, P)",
+      "NF EN 1871 : peintures, enduits à froid et à chaud — propriétés physiques",
+      "NF EN 1790 : produits de marquage routier préfabriqués (préformés)",
+      "NF EN 13036-1 : mesure de la profondeur moyenne de texture (PMT) du revêtement"
+    ],
+    "guide_technique": {
+      "intitule": "Guide de la signalisation horizontale",
+      "organisme": "IDRRIM",
+      "date": "Décembre 2019",
+      "url": "https://www.idrrim.com/ressources/documents/11/7174-IDRRIM_Guide-de-la-signalisation-ho.pdf",
+      "pages_citees": "pp. 15-22 (familles de produits) et pp. 34-43 (supports d'application, PMT, mise en œuvre)"
+    }
+  },
+  "macrotexture_support_pmt": {
+    "source": "Guide de la signalisation horizontale — IDRRIM (déc. 2019), tableau 10, p. 35 (d'après NF EN 13036-1 et Guide ESU IDRRIM 2017)",
+    "classes": [
+      { "qualification": "Lisse", "pmt_mm": "< 0,8", "surface_developpee": "< 100 %" },
+      { "qualification": "Normal", "pmt_mm": "0,8 à 1,2", "surface_developpee": "100 %" },
+      { "qualification": "Rugueux", "pmt_mm": "1,2 à 1,7", "surface_developpee": "100 % à 200 %" },
+      { "qualification": "Très rugueux (ex. ESU rase campagne)", "pmt_mm": "> 1,7", "surface_developpee": "> 200 %" }
+    ],
+    "note_pratique": "Sur un enduit superficiel d'usure (ESU) très rugueux, un produit mince (peinture) pénètre dans les vides et laisse apparaître les granulats ; un produit épais (enduit ou bande préfabriquée thermocollée) couvre davantage la macrotexture."
+  },
+  "familles_produits": [
+    {
+      "id": "peinture",
+      "designation": "Peinture routière",
+      "code_nf": "P",
+      "sous_types": ["À l'eau", "Solvantée", "Réactive (2 ou 3 composants)"],
+      "normes": ["NF EN 1871", "NF EN 1436", "NF 058"],
+      "epaisseur_film_sec_mm": {
+        "min": 0.3,
+        "max": 0.6,
+        "statut": "ordre_de_grandeur_pratique_non_reglementaire"
+      },
+      "teneur_tio2_max_nf331_g_m2": 200,
+      "retroreflexion": "Billes de verre saupoudrées en surface lors de l'application (ou technique en sandwich pour les passages piétons, IDRRIM p. 43).",
+      "usages_courants": [
+        "Marquages linéaires en rase campagne (axial T1, dissuasion T3, rive T2)",
+        "Entretien courant et réfection rapide",
+        "Marquages spéciaux appliqués au pochoir ou à la petite machine"
+      ],
+      "source": "IDRRIM déc. 2019, pp. 16-18, 33, 43"
+    },
+    {
+      "id": "thermocolle_prefabrique",
+      "designation": "Marquage préfabriqué thermocollé (bande collée à chaud)",
+      "code_nf": "BPt",
+      "sous_types": ["Thermoplastique préformé posé au chalumeau", "Avec ou sans saupoudrage additionnel"],
+      "normes": ["NF EN 1790", "NF EN 1436", "NF 058"],
+      "epaisseur_nominale_mm": {
+        "valeur": 3.0,
+        "statut": "cite_idrrim_p22",
+        "note": "Environ 3 mm indiqué dans le Guide IDRRIM déc. 2019, p. 22."
+      },
+      "teneur_tio2_max_nf331_g_m2": 400,
+      "retroreflexion": "Billes de verre intégrées dans la masse du matériau préformé, avec ou sans saupoudrage de surface à la pose (IDRRIM p. 22).",
+      "usages_courants": [
+        "Flèches de rabattement (B.1) et flèches directionnelles (B.2, B.3)",
+        "Triangles de présignalisation cédez-le-passage (D.7)",
+        "Passages piétons, lignes STOP et CÉDEZ-LE-PASSAGE",
+        "Inscriptions au sol, figurines vélo/piéton, zones 30"
+      ],
+      "source": "IDRRIM déc. 2019, pp. 15, 22, 33"
+    },
+    {
+      "id": "enduit_a_chaud",
+      "designation": "Enduit à chaud (résine thermoplastique fondue)",
+      "code_nf": "EC",
+      "sous_types": [
+        "Projeté (ECP, 1 à 2 kg/m²)",
+        "Extrudé (ECE, 3 à 6 kg/m² selon matériel)",
+        "Structuré VNTP (barrettes ou reliefs)"
+      ],
+      "normes": ["NF EN 1871", "NF EN 1436", "NF 058"],
+      "epaisseur_typique_mm": {
+        "ecp_projete": "1,0 à 1,5",
+        "ece_extrude": "2,0 à 3,0",
+        "structure_vntp": "3,0 à 4,0",
+        "statut": "ordre_de_grandeur_pratique_non_reglementaire"
+      },
+      "teneur_tio2_max_nf331_g_m2": 400,
+      "application": "Produit fondu entre 180 et 200 °C ; séchage très rapide par refroidissement (~1 minute, IDRRIM pp. 19-20).",
+      "usages_courants": [
+        "Grands linéaires à fort trafic (routes nationales, 2×2 voies, autoroutes)",
+        "Marques transversales durables et bandes rugueuses/VNTP"
+      ],
+      "source": "IDRRIM déc. 2019, pp. 18-20, 33"
+    },
+    {
+      "id": "enduit_a_froid",
+      "designation": "Enduit à froid (résine bi- ou tri-composant)",
+      "code_nf": "EF",
+      "sous_types": ["Lisse", "Structuré en barrettes", "Structuré en spots ou crépis"],
+      "normes": ["NF EN 1871", "NF EN 1436", "NF 058"],
+      "epaisseur_typique_mm": {
+        "min": 1.5,
+        "max": 3.0,
+        "statut": "ordre_de_grandeur_pratique_non_reglementaire"
+      },
+      "teneur_tio2_max_nf331_g_m2": 400,
+      "application": "Polymérisation chimique à température ambiante ; sur enrobé neuf, un voile de peinture préalable évite la pollution par les huiles de ressuage du bitume (IDRRIM p. 41).",
+      "usages_courants": [
+        "Marques très sollicitées (carrefours, zones urbaines, freinages)",
+        "Marquages structurés visibles de nuit par temps de pluie (VNTP)"
+      ],
+      "source": "IDRRIM déc. 2019, pp. 20-21, 33, 41"
+    },
+    {
+      "id": "bande_prefabriquee_collee_a_froid",
+      "designation": "Bande préfabriquée collée à froid",
+      "code_nf": "BPc",
+      "sous_types": ["Pose overlay (sur revêtement froid)", "Pose semi-inlay (incrustée dans l'enrobé chaud)"],
+      "normes": ["NF EN 1790", "NF EN 1436", "NF 058"],
+      "epaisseur_typique_mm": {
+        "min": 1.5,
+        "max": 3.0,
+        "statut": "ordre_de_grandeur_pratique_non_reglementaire"
+      },
+      "usages_courants": [
+        "Zones urbaines à très fort trafic, chaussées pavées (avec primaire)",
+        "Marquages temporaires enlevables sans trace résiduelle (jaune rétroréfléchissant)"
+      ],
+      "source": "IDRRIM déc. 2019, pp. 15, 21, 42"
+    }
+  ],
+  "classes_nf_en_1436": {
+    "source": "NF EN 1436 ; présentations Cerema CoTITA Ouest (oct. 2021) et Guide IDRRIM déc. 2019",
+    "luminance_diffuse_jour_qd_mcd_m2_lx": {
+      "note": "Blanc sur chaussée bitumineuse.",
+      "Q2": "≥ 100",
+      "Q3": "≥ 130",
+      "Q4": "≥ 160",
+      "Q5": "≥ 200"
+    },
+    "retroreflexion_seche_nuit_rl_mcd_m2_lx": {
+      "R2": "≥ 100",
+      "R3": "≥ 150",
+      "R4": "≥ 200",
+      "R5": "≥ 300"
+    },
+    "adherence_srt": {
+      "S1": "≥ 0,45",
+      "S2": "≥ 0,50",
+      "S3": "≥ 0,55",
+      "S4": "≥ 0,60",
+      "S5": "≥ 0,65",
+      "note": "S3 requis fréquemment sur passages piétons et zones de freinage en marché public."
+    },
+    "note_vntp": "Les classes RW désignent la rétroréflexion de nuit par temps humide/pluie (visibilité de nuit par temps de pluie — VNTP)."
+  },
+  "preregles_rendu_photo": {
+    "statut": "indicatif_rendu_photo",
+    "avertissement": "Paramètres heuristiques destinés à la composition réaliste sur photos Panoramax 360° (CPU léger, sans GPU dédié). Ne constituent pas des spécifications photométriques réglementaires.",
+    "profils": {
+      "peinture_neuve": {
+        "famille": "peinture",
+        "epaisseur_mm": 0.4,
+        "masquage_macrotexture_enrobe": 0.35,
+        "largeur_transition_bord_mm": 6.0,
+        "relief_ombre_rasante_mm": 0.0,
+        "bord_fondu_chalumeau": false,
+        "teinte_blanc_srgb": "#ECEBE6",
+        "opacite_base": 0.90,
+        "rugosite_speculaire": 0.78,
+        "mode_usure": "aucune",
+        "notes_composition_panoramax": "Laisser transparaître fortement le grain de l'enrobé (surtout en ESU). Aucune ombre portée. Léger brouillard de pulvérisation sur 4 à 8 mm en bordure de pochoir."
+      },
+      "peinture_en_service": {
+        "famille": "peinture",
+        "epaisseur_mm": 0.3,
+        "masquage_macrotexture_enrobe": 0.20,
+        "largeur_transition_bord_mm": 10.0,
+        "relief_ombre_rasante_mm": 0.0,
+        "bord_fondu_chalumeau": false,
+        "teinte_blanc_srgb": "#CFCBC1",
+        "opacite_base": 0.68,
+        "rugosite_speculaire": 0.88,
+        "mode_usure": "abrasion_sillons_roues",
+        "notes_composition_panoramax": "Usure progressive dans les bandes de roulement laissant réapparaître les têtes de granulats noirs ; teinte grisée par la poussière minérale ; bords estompés."
+      },
+      "thermocolle_neuf": {
+        "famille": "thermocolle_prefabrique",
+        "epaisseur_mm": 3.0,
+        "masquage_macrotexture_enrobe": 0.90,
+        "largeur_transition_bord_mm": 1.5,
+        "relief_ombre_rasante_mm": 3.0,
+        "bord_fondu_chalumeau": true,
+        "teinte_blanc_srgb": "#F2F1EC",
+        "opacite_base": 0.98,
+        "rugosite_speculaire": 0.52,
+        "mode_usure": "aucune",
+        "notes_composition_panoramax": "Découpe franche d'usine avec très fin bourrelet fondu au chalumeau ; micro-ombre portée rasante (3 mm) côté opposé au soleil ; très léger halo sombre de chauffe au contact bitume neuf ; masque presque toute la macrotexture de l'enrobé ; léger scintillement mat/satiné des billes de verre."
+      },
+      "thermocolle_en_service": {
+        "famille": "thermocolle_prefabrique",
+        "epaisseur_mm": 2.6,
+        "masquage_macrotexture_enrobe": 0.82,
+        "largeur_transition_bord_mm": 2.0,
+        "relief_ombre_rasante_mm": 2.6,
+        "bord_fondu_chalumeau": true,
+        "teinte_blanc_srgb": "#CBC8BF",
+        "opacite_base": 0.92,
+        "rugosite_speculaire": 0.65,
+        "mode_usure": "encrassement_gomme_et_ecaillage_bords",
+        "notes_composition_panoramax": "Ne s'use pas en transparence granuleuse comme la peinture : la surface se charge de traces de gomme et de salissures, et des éclats nets apparaissent parfois sur les arêtes exposées aux pneus."
+      },
+      "enduit_chaud_extrude": {
+        "famille": "enduit_a_chaud",
+        "epaisseur_mm": 2.5,
+        "masquage_macrotexture_enrobe": 0.85,
+        "largeur_transition_bord_mm": 2.5,
+        "relief_ombre_rasante_mm": 2.5,
+        "bord_fondu_chalumeau": false,
+        "teinte_blanc_srgb": "#EFEEE9",
+        "opacite_base": 0.97,
+        "rugosite_speculaire": 0.58,
+        "mode_usure": "encrassement_surface_et_usure_lente_arretes",
+        "notes_composition_panoramax": "Aspect proche du thermocollé mais bords légèrement plus épais/arrondis par l'extrusion liquide chaude."
+      },
+      "enduit_froid": {
+        "famille": "enduit_a_froid",
+        "epaisseur_mm": 2.0,
+        "masquage_macrotexture_enrobe": 0.80,
+        "largeur_transition_bord_mm": 3.0,
+        "relief_ombre_rasante_mm": 2.0,
+        "bord_fondu_chalumeau": false,
+        "teinte_blanc_srgb": "#EAE9E4",
+        "opacite_base": 0.96,
+        "rugosite_speculaire": 0.70,
+        "mode_usure": "encrassement_rugueux",
+        "notes_composition_panoramax": "Texture de surface plus granuleuse (charges minérales anti-glissantes) ; relief marqué si version structurée en barrettes ou crépis."
+      }
+    }
+  }
+}

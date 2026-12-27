@@ -115,6 +115,47 @@
       { "designation": "Ligne de guidage en intersection", "modulation": "T'2", "largeur_cm": 10 }
     ]
   },
+  "materiaux_et_rendu": "donnees/materiaux-marquage.json",
+  "regles_implantation_fleches": {
+    "source": "iisr-7-marques-chaussees-2025-04-04.pdf, art. 115-3 § A à C, pp. 21-24 et annexes B.1-B.3, pp. 61-63",
+    "distance_presignalisation_L": [
+      { "v15_kmh": 40, "delta_m": 40, "L_m": 39, "modulations_13m": 3, "interdist_1_m": 26, "interdist_2_m": 13, "dist_ligne_continue_m": null },
+      { "v15_kmh": 50, "delta_m": 60, "L_m": 78, "modulations_13m": 6, "interdist_1_m": 39, "interdist_2_m": 26, "dist_ligne_continue_m": 13 },
+      { "v15_kmh": 60, "delta_m": 90, "L_m": 117, "modulations_13m": 9, "interdist_1_m": 52, "interdist_2_m": 39, "dist_ligne_continue_m": 26 },
+      { "v15_kmh": 70, "delta_m": 120, "L_m": 156, "modulations_13m": 12, "interdist_1_m": 65, "interdist_2_m": 52, "dist_ligne_continue_m": 39 },
+      { "v15_kmh": 80, "delta_m": 160, "L_m": 195, "modulations_13m": 15, "interdist_1_m": 78, "interdist_2_m": 65, "dist_ligne_continue_m": 52 },
+      { "v15_kmh": 90, "delta_m": 200, "L_m": 234, "modulations_13m": 18, "interdist_1_m": 91, "interdist_2_m": 78, "dist_ligne_continue_m": 65 }
+    ],
+    "note_rabattement": "3 flèches de rabattement B.1 en règle générale (exceptionnellement 2 en agglomération). Implantées à cheval sur la ligne d'annonce sur route à 2 voies, dans l'axe de la voie supprimée sur 3/4 voies ou autoroute.",
+    "homothetie_autoroute_directionnelles": "Sur autoroutes et routes à chaussées séparées à carrefours dénivelés, les flèches directionnelles B.2 et B.3 sont agrandies par une homothétie de rapport 4/3 (annexes B.2 et B.3, pp. 62-63)."
+  },
+  "passages_pietons_et_ralentisseurs": {
+    "passage_pietons": {
+      "source": "iisr-7-marques-chaussees-2025-04-04.pdf, art. 118, p. 44",
+      "longueur_bandes_ville_min_m": 2.5,
+      "longueur_bandes_rase_campagne_m": "4 à 6",
+      "largeur_bande_m": 0.5,
+      "interdistance_m": "0,50 à 0,80",
+      "nombre_bandes_par_largeur": [
+        { "largeur_roulable_m": "4 à 6", "nb_bandes": "3 à 5" },
+        { "largeur_roulable_m": "6 à 8", "nb_bandes": "5 à 7" },
+        { "largeur_roulable_m": "8 à 10", "nb_bandes": "6 à 9" },
+        { "largeur_roulable_m": "10 à 12", "nb_bandes": "8 à 11" },
+        { "largeur_roulable_m": "12 à 14", "nb_bandes": "9 à 13" }
+      ]
+    },
+    "ralentisseurs": {
+      "source": "iisr-7-marques-chaussees-2025-04-04.pdf, art. 118-9, p. 55 et annexe D.8, p. 80",
+      "dos_dane": "Ensemble de 3 triangles blancs contigus (base 0,70 m, hauteur 2,00 m sur le schéma D.8), pointes orientées dans le sens de circulation.",
+      "coussins": "3 triangles blancs contigus sur la rampe montante (base 0,50 m).",
+      "plateaux": "Triangles blancs contigus sur toute la largeur des rampes (base 0,70 m)."
+    },
+    "route_etroite_mre": {
+      "source": "iisr-7-marques-chaussees-2025-04-04.pdf, art. 118-13, p. 56 et annexe D.9, p. 81",
+      "condition": "Routes étroites bidirectionnelles hors agglomération de largeur < 5,20 m",
+      "interdistance_m": "Environ 15 m (au moins deux marques vues simultanément)"
+    }
+  },
   "inscriptions_sur_chaussee": {
     "source": "iisr-7-marques-chaussees-2025-04-04.pdf, article 118-7, p. 53 et annexes D.2 à D.6, p. 58 et 69+",
     "regle_longueur_caracteres": {
@@ -127,14 +168,16 @@
       "Typoroute88-7R": {
         "fichier": "polices/typoroute/ttf/Typoroute88-7R.ttf",
         "usage": "Caractères pour routes hors agglomération (V > 70 km/h, planches D.5/D.6)",
-        "facteur_etirement_vertical_svg": 3
+        "facteur_etirement_vertical_svg": 3,
+        "anamorphose_deja_integree_dans_ttf": true
       },
       "Typoroute88-7U": {
         "fichier": "polices/typoroute/ttf/Typoroute88-7U.ttf",
         "usage": "Caractères pour agglomération / V ≤ 70 km/h (planches D.3/D.4)",
-        "facteur_etirement_vertical_svg": 2
+        "facteur_etirement_vertical_svg": 2,
+        "anamorphose_deja_integree_dans_ttf": true
       },
-      "note_hauteur_composition": "Dans Typoroute, les glyphes occupent 70 % de la hauteur nominale de la police : multiplier la taille voulue par 10/7 (source : polices/typoroute/README.md, § 5)."
+      "note_hauteur_composition": "Dans Typoroute, les glyphes occupent 70 % de la hauteur nominale de la police : multiplier la taille voulue par 10/7 (source : polices/typoroute/README.md, § 5). L'anamorphose verticale (×3 pour 7R, ×2 pour 7U) est déjà intégrée dans les fichiers TTF ; elle ne s'applique manuellement qu'aux dessins bruts SVG/DXF."
     }
   }
 }

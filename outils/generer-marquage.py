@@ -1,0 +1,814 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Cédric COCHART
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Génère les motifs réglementaires de marquage au sol (IISR 7e partie) en SVG vectoriel pur.
+
+Les flèches (`B.1`, `B.2`, `B.3`), le triangle « CÉDEZ-LE-PASSAGE » (`D.7`), les lignes
+transversales, le passage pour piétons, les hachures (`C.3`), les triangles de ralentisseur
+(`D.8`) et le marquage axial sur route étroite (`D.9`) sont construits analytiquement à partir
+des cotes officielles de l'IISR 7e partie (`reglementation/iisr/iisr-7-marques-chaussees-2025-04-04.pdf`).
+
+Les inscriptions au sol (`STOP`, `BUS`, `30`, `50`, `70`, …) sont composées avec les polices
+libres `Typoroute88-7R.ttf` (hors agglomération, 4,00 m) et `Typoroute88-7U.ttf`
+(agglomération, 1,50 m) — dont l'anamorphose verticale est déjà intégrée dans les TTF — puis
+entièrement vectorisées en balises `<path>` (zéro `<text>`).
+
+Convention SVG du catalogue :
+- `version="1.1"`, `1 unité SVG = 1 cm` (échelle réelle documentée).
+- Sens de circulation orienté vers le haut (`-y`).
+- Formes blanches (`#ffffff`) sur fond transparent pour l'incrustation directe.
+
+Dépendances :
+- Python 3 (bibliothèque standard uniquement pour les motifs géométriques).
+- `fontTools` (`/usr/bin/python3`) et optionnellement `hb-shape` (`libharfbuzz-bin`) pour
+  les inscriptions vectorisées et la commande `lot`.
+
+Exemples :
+    /usr/bin/python3 outils/generer-marquage.py lot
+    /usr/bin/python3 outils/generer-marquage.py fleche --type B1-droite -o B1.svg
+    /usr/bin/python3 outils/generer-marquage.py fleche --type B2-droit --autoroute -o B2_A.svg
+    /usr/bin/python3 outils/generer-marquage.py inscription --texte STOP --police 7R --hauteur-m 4 -o STOP_7R.svg
+    /usr/bin/python3 outils/generer-marquage.py fleche --type B2-droite --aspect thermocolle -o apercu_B2.svg
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import unicodedata
+
+RACINE = Path(__file__).resolve().parent.parent
+POLICE_7R = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute88-7R.ttf"
+POLICE_7U = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute88-7U.ttf"
+
+BLANC_PUR = "#ffffff"
+SOURCE_IISR7 = "reglementation/iisr/iisr-7-marques-chaussees-2025-04-04.pdf"
+
+
+def _fmt(val: float) -> str:
+    txt = f"{val:.2f}".rstrip("0").rstrip(".")
+    return "0" if txt in {"", "-0"} else txt
+
+
+def _pts_path(points: list[tuple[float, float]]) -> str:
+    cmd = [f"M {_fmt(points[0][0])},{_fmt(points[0][1])}"]
+    for x, y in points[1:]:
+        cmd.append(f"L {_fmt(x)},{_fmt(y)}")
+    cmd.append("Z")
+    return " ".join(cmd)
+
+
+def _echantillonner_arc_b1(
+    x_base: float,
+    rayon_cm: float,
+    yc_cm: float,
+    y_depart: float,
+    y_fin: float,
+    nb_segments: int = 32,
+) -> list[tuple[float, float]]:
+    xc = x_base + math.sqrt(rayon_cm**2 - yc_cm**2)
+    pts: list[tuple[float, float]] = []
+    for i in range(nb_segments + 1):
+        y = y_depart + (y_fin - y_depart) * (i / nb_segments)
+        x = xc - math.sqrt(rayon_cm**2 - (y - yc_cm) ** 2)
+        pts.append((x, y))
+    return pts
+
+
+def _transformer_svg_y_haut(points: list[tuple[float, float]], hauteur: float) -> list[tuple[float, float]]:
+    """Convertit des coordonnées `(x, y_montant)` en coordonnées SVG `(x, hauteur - y_montant)`."""
+    return [(x, hauteur - y) for x, y in points]
+
+
+def _normaliser_boite(
+    polygones: list[list[tuple[float, float]]],
+    marge: float = 0.0,
+) -> tuple[list[list[tuple[float, float]]], float, float]:
+    xs = [x for poly in polygones for x, _ in poly]
+    ys = [y for poly in polygones for _, y in poly]
+    min_x, max_x = min(xs), max(xs)
+    min_y, max_y = min(ys), max(ys)
+    dx = marge - min_x
+    dy = marge - min_y
+    out = [[(x + dx, y + dy) for x, y in poly] for poly in polygones]
+    return out, (max_x - min_x) + 2 * marge, (max_y - min_y) + 2 * marge
+
+
+def _emballer_svg(
+    contenu_svg: str,
+    largeur_cm: float,
+    hauteur_cm: float,
+    titre: str,
+    description: str,
+    aspect: str = "brut",
+) -> str:
+    w_str = _fmt(largeur_cm)
+    h_str = _fmt(hauteur_cm)
+    defs_bloc = ""
+    corps = contenu_svg
+    fond_bloc = ""
+
+    if aspect in {"peinture", "thermocolle"}:
+        # Aperçu léger sur enrobé procédural SVG (utile pour comparaison visuelle rapide).
+        marge = max(25.0, min(largeur_cm, hauteur_cm) * 0.14)
+        total_w = largeur_cm + 2 * marge
+        total_h = hauteur_cm + 2 * marge
+        w_str = _fmt(total_w)
+        h_str = _fmt(total_h)
+        if aspect == "peinture":
+            defs_bloc = (
+                "  <defs>\n"
+                '    <filter id="enrobe" x="0%" y="0%" width="100%" height="100%">\n'
+                '      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="7" result="bruit"/>\n'
+                '      <feColorMatrix type="matrix" in="bruit" values="0.24 0 0 0 0.16  0.24 0 0 0 0.16  0.23 0 0 0 0.17  0 0 0 1 0"/>\n'
+                "    </filter>\n"
+                '    <filter id="aspect-peinture" x="-5%" y="-5%" width="110%" height="110%">\n'
+                '      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="11" result="grain"/>\n'
+                '      <feColorMatrix type="matrix" in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.55 0 0 0 0.62" result="masqueGrain"/>\n'
+                '      <feComposite in="SourceGraphic" in2="masqueGrain" operator="in" result="peint"/>\n'
+                '      <feGaussianBlur in="peint" stdDeviation="0.45"/>\n'
+                "    </filter>\n"
+                "  </defs>\n"
+            )
+            fond_bloc = f'  <rect width="{w_str}" height="{h_str}" fill="#3a3c3f" filter="url(#enrobe)"/>\n'
+            corps = (
+                f'  <g transform="translate({_fmt(marge)},{_fmt(marge)})" opacity="0.9" '
+                f'filter="url(#aspect-peinture)">\n{contenu_svg}\n  </g>'
+            )
+        else:
+            defs_bloc = (
+                "  <defs>\n"
+                '    <filter id="enrobe" x="0%" y="0%" width="100%" height="100%">\n'
+                '      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="7" result="bruit"/>\n'
+                '      <feColorMatrix type="matrix" in="bruit" values="0.24 0 0 0 0.16  0.24 0 0 0 0.16  0.23 0 0 0 0.17  0 0 0 1 0"/>\n'
+                "    </filter>\n"
+                '    <filter id="aspect-thermo" x="-5%" y="-5%" width="115%" height="115%">\n'
+                '      <feDropShadow dx="1.8" dy="1.8" stdDeviation="0.8" flood-color="#0d0e10" flood-opacity="0.72"/>\n'
+                '      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="billes"/>\n'
+                '      <feColorMatrix type="matrix" in="billes" values="0 0 0 0 0.94  0 0 0 0 0.94  0 0 0 0 0.92  0.10 0 0 0 0.88" result="teinte"/>\n'
+                '      <feComposite in="teinte" in2="SourceAlpha" operator="in" result="surface"/>\n'
+                '      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="surface"/></feMerge>\n'
+                "    </filter>\n"
+                "  </defs>\n"
+            )
+            fond_bloc = f'  <rect width="{w_str}" height="{h_str}" fill="#3a3c3f" filter="url(#enrobe)"/>\n'
+            corps = (
+                f'  <g transform="translate({_fmt(marge)},{_fmt(marge)})" '
+                f'filter="url(#aspect-thermo)">\n{contenu_svg}\n  </g>'
+            )
+
+    titre_esc = titre.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    desc_esc = description.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" version="1.1" '
+        f'width="{w_str}cm" height="{h_str}cm" viewBox="0 0 {w_str} {h_str}">\n'
+        f"  <title>{titre_esc}</title>\n"
+        f"  <desc>{desc_esc}</desc>\n"
+        f"{defs_bloc}"
+        f"{fond_bloc}"
+        f"{corps}\n"
+        "</svg>\n"
+    )
+
+
+def construire_fleche_b1(miroir_gauche: bool = False, echelle: float = 1.0) -> tuple[str, float, float]:
+    """Flèche de rabattement B.1 (IISR 7e partie, art. 115-3 § B, annexe B.1 p. 61)."""
+    arc_ext = _echantillonner_arc_b1(-36.0, 1838.0, 72.0, 0.0, 412.0, nb_segments=32)
+    arc_int = _echantillonner_arc_b1(-11.0, 2100.0, 115.5, 0.0, 392.0, nb_segments=32)
+    # Sommets de pointe ajustés sur la planche officielle p. 61 (base 0,25 m, hauteur 6,00 m,
+    # coins cotés y=3,50 et y=4,50 m).
+    poly = (
+        arc_ext
+        + [(-20.0, 450.0), (50.5, 600.0), (27.0, 350.0)]
+        + list(reversed(arc_int))
+    )
+    if miroir_gauche:
+        poly = [(-x, y) for x, y in poly]
+    poly = [(x * echelle, y * echelle) for x, y in poly]
+    poly_svg = _transformer_svg_y_haut(poly, 600.0 * echelle)
+    polys, w, h = _normaliser_boite([poly_svg])
+    corps = f'  <path d="{_pts_path(polys[0])}" fill="{BLANC_PUR}"/>'
+    return corps, w, h
+
+
+def construire_fleche_b2_droit(echelle: float = 1.0) -> tuple[str, float, float]:
+    """Flèche directionnelle directe B.2 (IISR 7e partie, annexe B.2 p. 62)."""
+    poly = [
+        (27.5, 0.0),
+        (42.5, 0.0),
+        (42.5, 200.0),
+        (70.0, 200.0),
+        (35.0, 400.0),
+        (0.0, 200.0),
+        (27.5, 200.0),
+    ]
+    poly = [(x * echelle, y * echelle) for x, y in poly]
+    poly_svg = _transformer_svg_y_haut(poly, 400.0 * echelle)
+    polys, w, h = _normaliser_boite([poly_svg])
+    return f'  <path d="{_pts_path(polys[0])}" fill="{BLANC_PUR}"/>', w, h
+
+
+def construire_fleche_b2_tourne(gauche: bool = False, echelle: float = 1.0) -> tuple[str, float, float]:
+    """Flèche directionnelle tourne-à-droite / gauche B.2 (IISR 7e partie, annexe B.2 p. 62)."""
+    poly = [
+        (0.0, 0.0),
+        (15.0, 0.0),
+        (15.0, 225.0),
+        (65.0, 275.0),
+        (65.0, 200.0),
+        (100.0, 300.0),
+        (65.0, 400.0),
+        (65.0, 325.0),
+        (0.0, 260.0),
+    ]
+    if gauche:
+        poly = [(100.0 - x, y) for x, y in poly]
+    poly = [(x * echelle, y * echelle) for x, y in poly]
+    poly_svg = _transformer_svg_y_haut(poly, 400.0 * echelle)
+    polys, w, h = _normaliser_boite([poly_svg])
+    return f'  <path d="{_pts_path(polys[0])}" fill="{BLANC_PUR}"/>', w, h
+
+
+def construire_fleche_b3(gauche: bool = False, echelle: float = 1.0) -> tuple[str, float, float]:
+    """Flèche bidirectionnelle direct + droite / gauche B.3 (IISR 7e partie, annexe B.3 p. 63)."""
+    poly = [
+        (0.0, 0.0),
+        (15.0, 0.0),
+        (15.0, 75.0),
+        (65.0, 125.0),
+        (65.0, 50.0),
+        (100.0, 150.0),
+        (65.0, 250.0),
+        (65.0, 175.0),
+        (15.0, 125.0),
+        (15.0, 200.0),
+        (42.5, 200.0),
+        (7.5, 400.0),
+        (-27.5, 200.0),
+        (0.0, 200.0),
+    ]
+    if gauche:
+        poly = [(-x, y) for x, y in poly]
+    poly = [(x * echelle, y * echelle) for x, y in poly]
+    poly_svg = _transformer_svg_y_haut(poly, 400.0 * echelle)
+    polys, w, h = _normaliser_boite([poly_svg])
+    return f'  <path d="{_pts_path(polys[0])}" fill="{BLANC_PUR}"/>', w, h
+
+
+def construire_triangle_d7(largeur_cm: float, hauteur_cm: float, bande_haut_cm: float, bord_lat_cm: float) -> tuple[str, float, float]:
+    """Triangle de présignalisation « CÉDEZ-LE-PASSAGE » (IISR 7e partie, annexe D.7 p. 79)."""
+    ext = [(0.0, 0.0), (largeur_cm, 0.0), (largeur_cm / 2.0, hauteur_cm)]
+    x_out_top = (largeur_cm / 2.0) * (bande_haut_cm / hauteur_cm)
+    y_tip_in = hauteur_cm * (1.0 - 2.0 * bord_lat_cm / largeur_cm)
+    int_tri = [
+        (x_out_top + bord_lat_cm, bande_haut_cm),
+        (largeur_cm - x_out_top - bord_lat_cm, bande_haut_cm),
+        (largeur_cm / 2.0, y_tip_in),
+    ]
+    d = _pts_path(ext) + " " + _pts_path(int_tri)
+    return f'  <path d="{d}" fill="{BLANC_PUR}" fill-rule="evenodd"/>', largeur_cm, hauteur_cm
+
+
+def construire_ligne_stop(largeur_voie_cm: float = 300.0) -> tuple[str, float, float]:
+    """Ligne continue STOP largeur 50 cm (IISR 7e partie, art. 117-4 § A, p. 41)."""
+    return f'  <rect x="0" y="0" width="{_fmt(largeur_voie_cm)}" height="50" fill="{BLANC_PUR}"/>', largeur_voie_cm, 50.0
+
+
+def construire_ligne_cedez_le_passage(nb_traits: int = 3) -> tuple[str, float, float]:
+    """Ligne discontinue T'2 (50/50 cm, largeur 50 cm) (IISR 7e partie, art. 117-4 § B, p. 41)."""
+    w = nb_traits * 50.0 + (nb_traits - 1) * 50.0
+    rects = [f'  <rect x="{_fmt(i * 100.0)}" y="0" width="50" height="50" fill="{BLANC_PUR}"/>' for i in range(nb_traits)]
+    return "\n".join(rects), w, 50.0
+
+
+def construire_ligne_effet_feu(nb_traits: int = 3) -> tuple[str, float, float]:
+    """Ligne d'effet T'2 (50/50 cm, largeur 15 cm) (IISR 7e partie, art. 117-4 § C/F, pp. 42-43)."""
+    w = nb_traits * 50.0 + (nb_traits - 1) * 50.0
+    rects = [f'  <rect x="{_fmt(i * 100.0)}" y="0" width="50" height="15" fill="{BLANC_PUR}"/>' for i in range(nb_traits)]
+    return "\n".join(rects), w, 15.0
+
+
+def construire_passage_pietons(nb_bandes: int = 6, longueur_cm: float = 400.0, interdistance_cm: float = 50.0) -> tuple[str, float, float]:
+    """Passage pour piétons rase campagne (IISR 7e partie, art. 118, p. 44)."""
+    w = nb_bandes * 50.0 + (nb_bandes - 1) * interdistance_cm
+    rects = [
+        f'  <rect x="{_fmt(i * (50.0 + interdistance_cm))}" y="0" width="50" height="{_fmt(longueur_cm)}" fill="{BLANC_PUR}"/>'
+        for i in range(nb_bandes)
+    ]
+    return "\n".join(rects), w, longueur_cm
+
+
+def _couper_polygone_y(
+    poly: list[tuple[float, float]],
+    y_min: float,
+    y_max: float,
+) -> list[tuple[float, float]]:
+    """Découpe un polygone convexe contre la bande horizontale [y_min, y_max] (Sutherland-Hodgman)."""
+    def _clip_edge(pts: list[tuple[float, float]], limite: float, garder_sup: bool) -> list[tuple[float, float]]:
+        if not pts:
+            return []
+        res: list[tuple[float, float]] = []
+        prev = pts[-1]
+        for curr in pts:
+            in_prev = (prev[1] >= limite) if garder_sup else (prev[1] <= limite)
+            in_curr = (curr[1] >= limite) if garder_sup else (curr[1] <= limite)
+            if in_curr != in_prev:
+                dy = curr[1] - prev[1]
+                t = (limite - prev[1]) / dy if dy != 0 else 0.0
+                res.append((prev[0] + t * (curr[0] - prev[0]), limite))
+            if in_curr:
+                res.append(curr)
+            prev = curr
+        return res
+
+    return _clip_edge(_clip_edge(poly, y_min, True), y_max, False)
+
+
+def construire_zebra_c3(u_cm: float = 6.0) -> tuple[str, float, float]:
+    """Module de hachures (zébra) pente 2:1, bande 50 cm, pas perpendiculaire 135 cm (art. 117-2 § A, p. 37)."""
+    bord = 3.0 * u_cm
+    espace = 2.0 * u_cm
+    largeur_tot = 200.0
+    hauteur_tot = 450.0
+    x_zone_min = bord + espace
+    x_zone_max = largeur_tot - bord - espace
+    # Pente 2 (axe de la route / vertical) pour 1 (transversal / horizontal) :
+    # pour une bande y = -2x + c, la distance perpendiculaire entre deux droites vaut |Δc| / sqrt(5).
+    racine5 = math.sqrt(5.0)
+    demi_dc_bande = (50.0 * racine5) / 2.0
+    dc_pas = 135.0 * racine5
+    elements = [
+        f'  <rect x="0" y="0" width="{_fmt(bord)}" height="{_fmt(hauteur_tot)}" fill="{BLANC_PUR}"/>',
+        f'  <rect x="{_fmt(largeur_tot - bord)}" y="0" width="{_fmt(bord)}" height="{_fmt(hauteur_tot)}" fill="{BLANC_PUR}"/>',
+    ]
+    c0 = hauteur_tot / 2.0 + 2.0 * (largeur_tot / 2.0) - dc_pas / 2.0
+    for k in (0, 1):
+        c_centre = c0 + k * dc_pas
+        c_haut = c_centre - demi_dc_bande
+        c_bas = c_centre + demi_dc_bande
+        poly = [
+            (x_zone_min, -2.0 * x_zone_min + c_haut),
+            (x_zone_max, -2.0 * x_zone_max + c_haut),
+            (x_zone_max, -2.0 * x_zone_max + c_bas),
+            (x_zone_min, -2.0 * x_zone_min + c_bas),
+        ]
+        poly_clip = _couper_polygone_y(poly, 0.0, hauteur_tot)
+        if len(poly_clip) >= 3:
+            elements.append(f'  <path d="{_pts_path(poly_clip)}" fill="{BLANC_PUR}"/>')
+    return "\n".join(elements), largeur_tot, hauteur_tot
+
+
+def construire_triangles_d8() -> tuple[str, float, float]:
+    """Ensemble de 3 triangles contigus de ralentisseur dos-d'âne (IISR 7e partie, annexe D.8 p. 80)."""
+    base = 70.0
+    hauteur = 200.0
+    paths = []
+    for i in range(3):
+        x0 = i * base
+        tri = [(x0, hauteur), (x0 + base, hauteur), (x0 + base / 2.0, 0.0)]
+        paths.append(f'  <path d="{_pts_path(tri)}" fill="{BLANC_PUR}"/>')
+    return "\n".join(paths), 3.0 * base, hauteur
+
+
+def construire_mre_d9() -> tuple[str, float, float]:
+    """Marquage axial sur route étroite MRE (IISR 7e partie, art. 118-13 p. 56, annexe D.9 p. 81)."""
+    # Deux parallélogrammes accolés : largeur 10 cm, côté vertical 25 cm, angle 120°, décalage 8 cm.
+    dy_pente = 10.0 / math.sqrt(3.0)
+    droit = [
+        (10.0, dy_pente),
+        (20.0, 0.0),
+        (20.0, 25.0),
+        (10.0, 25.0 + dy_pente),
+    ]
+    gauche = [
+        (0.0, 8.0 + 2.0 * dy_pente),
+        (10.0, 8.0 + dy_pente),
+        (10.0, 8.0 + 25.0 + dy_pente),
+        (0.0, 8.0 + 25.0 + 2.0 * dy_pente),
+    ]
+    polys, w, h = _normaliser_boite([gauche, droit])
+    paths = [f'  <path d="{_pts_path(p)}" fill="{BLANC_PUR}"/>' for p in polys]
+    return "\n".join(paths), w, h
+
+
+def _shaper_texte(font, chemin_police: Path, ligne: str) -> list[tuple[str, float, float, float]]:
+    hb_shape = shutil.which("hb-shape")
+    ordre_glyphes = font.getGlyphOrder()
+    if hb_shape:
+        proc = subprocess.run(
+            [
+                hb_shape,
+                "--no-glyph-names",
+                "--output-format=json",
+                "--features=kern",
+                str(chemin_police),
+                ligne,
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        donnees = json.loads(proc.stdout)
+        out: list[tuple[str, float, float, float]] = []
+        for item in donnees:
+            if "ax" not in item:
+                raise RuntimeError(f"Sortie hb-shape inattendue (champ 'ax' manquant) : {item}")
+            gname = ordre_glyphes[item["g"]] if isinstance(item["g"], int) else str(item["g"])
+            if gname == ".notdef":
+                raise ValueError(f"Caractère non pris en charge par {chemin_police.name} dans « {ligne} ».")
+            out.append((gname, float(item.get("dx", 0.0)), float(item.get("dy", 0.0)), float(item["ax"])))
+        return out
+    cmap = font.getBestCmap() or {}
+    hmtx = font["hmtx"]
+    out = []
+    for ch in ligne:
+        gname = cmap.get(ord(ch), ".notdef")
+        if gname == ".notdef":
+            raise ValueError(f"Caractère « {ch} » non pris en charge par {chemin_police.name}.")
+        ax, _ = hmtx[gname]
+        out.append((gname, 0.0, 0.0, float(ax)))
+    return out
+
+
+def _normaliser_sans_accents(texte: str) -> str:
+    """Typoroute88 7R/7U ne couvre que A-Z, 0-9 et espace : retire les diacritiques."""
+    decomp = unicodedata.normalize("NFKD", texte)
+    sans_accents = "".join(c for c in decomp if not unicodedata.combining(c))
+    return sans_accents.upper().strip()
+
+
+def construire_inscription(texte: str, police_code: str, hauteur_m: float) -> tuple[str, float, float]:
+    """Vectorise une inscription au sol avec Typoroute88-7R ou 7U (anamorphose déjà intégrée au TTF)."""
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.ttLib import TTFont
+
+    chemin_police = POLICE_7R if police_code == "7R" else POLICE_7U
+    if not chemin_police.exists():
+        raise FileNotFoundError(f"Police introuvable : {chemin_police}")
+
+    font = TTFont(str(chemin_police))
+    gs = font.getGlyphSet()
+    upm = float(font["head"].unitsPerEm)
+    # Dans Typoroute, les glyphes droits occupent 70 % de l'UPM : hauteur nominale = H * 10/7.
+    hauteur_cap_cm = hauteur_m * 100.0
+    echelle = hauteur_cap_cm / (0.7 * upm)
+
+    texte_norm = _normaliser_sans_accents(texte)
+    items = _shaper_texte(font, chemin_police, texte_norm)
+
+    curseur_x = 0.0
+    min_x, min_y = math.inf, math.inf
+    max_x, max_y = -math.inf, -math.inf
+    bruts: list[tuple[str, float, float]] = []
+
+    for gname, dx, dy, ax in items:
+        pen_b = BoundsPen(gs)
+        gs[gname].draw(pen_b)
+        if pen_b.bounds is not None:
+            bx0, by0, bx1, by1 = pen_b.bounds
+            gx = (curseur_x + dx) * echelle
+            gy = dy * echelle
+            min_x = min(min_x, gx + bx0 * echelle)
+            max_x = max(max_x, gx + bx1 * echelle)
+            min_y = min(min_y, gy + by0 * echelle)
+            max_y = max(max_y, gy + by1 * echelle)
+            bruts.append((gname, gx, gy))
+        curseur_x += ax
+
+    if not bruts:
+        raise ValueError(f"Aucun glyphe traçable pour « {texte} ».")
+
+    largeur = max_x - min_x
+    hauteur = max_y - min_y
+    paths = []
+    for gname, gx, gy in bruts:
+        svg_pen = SVGPathPen(gs)
+        # Inversion Y : glyphes TTF ont Y vers le haut, SVG vers le bas.
+        tx = gx - min_x
+        ty = max_y - gy
+        tpen = TransformPen(svg_pen, (echelle, 0.0, 0.0, -echelle, tx, ty))
+        gs[gname].draw(tpen)
+        d = svg_pen.getCommands()
+        if d:
+            paths.append(f'  <path d="{d}" fill="{BLANC_PUR}"/>')
+    return "\n".join(paths), largeur, hauteur
+
+
+def _sha256(chemin: Path) -> str:
+    return hashlib.sha256(chemin.read_bytes()).hexdigest()
+
+
+def generer_lot() -> int:
+    elements = [
+        # Flèches de rabattement (B.1)
+        (
+            "marquage/fleches/B1-rabattement-droite.svg",
+            "fleches",
+            "B.1",
+            "Flèche de rabattement vers la droite",
+            "IISR 7e partie, art. 115-3 § B (p. 21) et annexe B.1 (p. 61)",
+            ["thermocolle_prefabrique", "peinture", "enduit_a_chaud"],
+            lambda: construire_fleche_b1(miroir_gauche=False),
+        ),
+        (
+            "marquage/fleches/B1-rabattement-gauche.svg",
+            "fleches",
+            "B.1",
+            "Flèche de rabattement vers la gauche (symétrique de B.1 droite)",
+            "IISR 7e partie, art. 115-3 § B (p. 21) et annexe B.1 (p. 61)",
+            ["thermocolle_prefabrique", "peinture", "enduit_a_chaud"],
+            lambda: construire_fleche_b1(miroir_gauche=True),
+        ),
+        # Flèches directionnelles (B.2)
+        (
+            "marquage/fleches/B2-tout-droit.svg",
+            "fleches",
+            "B.2",
+            "Flèche directionnelle tout droit (route ordinaire)",
+            "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.2 (p. 62)",
+            ["thermocolle_prefabrique", "peinture"],
+            construire_fleche_b2_droit,
+        ),
+        (
+            "marquage/fleches/B2-tourne-a-droite.svg",
+            "fleches",
+            "B.2",
+            "Flèche directionnelle tourne-à-droite (route ordinaire)",
+            "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.2 (p. 62)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_fleche_b2_tourne(gauche=False),
+        ),
+        (
+            "marquage/fleches/B2-tourne-a-gauche.svg",
+            "fleches",
+            "B.2",
+            "Flèche directionnelle tourne-à-gauche (symétrique de B.2 droite)",
+            "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.2 (p. 62)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_fleche_b2_tourne(gauche=True),
+        ),
+        # Flèches bidirectionnelles (B.3)
+        (
+            "marquage/fleches/B3-direct-et-droite.svg",
+            "fleches",
+            "B.3",
+            "Flèche bidirectionnelle direct et tourne-à-droite (route ordinaire)",
+            "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.3 (p. 63)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_fleche_b3(gauche=False),
+        ),
+        (
+            "marquage/fleches/B3-direct-et-gauche.svg",
+            "fleches",
+            "B.3",
+            "Flèche bidirectionnelle direct et tourne-à-gauche (symétrique de B.3 droite)",
+            "IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.3 (p. 63)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_fleche_b3(gauche=True),
+        ),
+        # Priorité et lignes transversales
+        (
+            "marquage/priorite/D7-cedez-le-passage-v-sup-60.svg",
+            "priorite",
+            "D.7",
+            "Triangle de présignalisation « CÉDEZ-LE-PASSAGE » (V > 60 km/h)",
+            "IISR 7e partie, art. 117-4 § B (p. 42) et annexe D.7 (p. 79)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_triangle_d7(200.0, 600.0, 100.0, 15.0),
+        ),
+        (
+            "marquage/priorite/D7-cedez-le-passage-v-inf-60.svg",
+            "priorite",
+            "D.7",
+            "Triangle de présignalisation « CÉDEZ-LE-PASSAGE » (V ≤ 60 km/h)",
+            "IISR 7e partie, art. 117-4 § B (p. 42) et annexe D.7 (p. 79)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_triangle_d7(100.0, 200.0, 50.0, 10.0),
+        ),
+        (
+            "marquage/priorite/ligne-stop-3m.svg",
+            "priorite",
+            "art. 117-4 A",
+            "Ligne continue « STOP » (module 3,00 m × 0,50 m)",
+            "IISR 7e partie, art. 117-4 § A (p. 41)",
+            ["thermocolle_prefabrique", "peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_stop(300.0),
+        ),
+        (
+            "marquage/priorite/ligne-cedez-le-passage-3m.svg",
+            "priorite",
+            "art. 117-4 B",
+            "Ligne discontinue « CÉDEZ-LE-PASSAGE » T'2 (3 traits 50/50 × 50 cm)",
+            "IISR 7e partie, art. 117-4 § B (p. 41)",
+            ["thermocolle_prefabrique", "peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_cedez_le_passage(3),
+        ),
+        (
+            "marquage/priorite/ligne-effet-feu-3m.svg",
+            "priorite",
+            "art. 117-4 C/F",
+            "Ligne d'effet T'2 de feux ou passage piétons (3 traits 50/50 × 15 cm)",
+            "IISR 7e partie, art. 117-4 § C et F (pp. 42-43)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_ligne_effet_feu(3),
+        ),
+        # Marques spéciales
+        (
+            "marquage/speciaux/passage-pietons-rase-campagne-6m.svg",
+            "speciaux",
+            "art. 118",
+            "Passage pour piétons rase campagne (6 bandes 0,50 × 4,00 m, pas 1,00 m)",
+            "IISR 7e partie, art. 118 (p. 44)",
+            ["thermocolle_prefabrique", "enduit_a_froid", "peinture"],
+            lambda: construire_passage_pietons(6, 400.0, 50.0),
+        ),
+        (
+            "marquage/speciaux/C3-zebra-hachures-module.svg",
+            "speciaux",
+            "C.3",
+            "Module de hachures (zébra) pente 2:1 avec bordures 3u (u = 6 cm)",
+            "IISR 7e partie, art. 117-2 § A (p. 37) et annexe C.3 (p. 65)",
+            ["peinture", "enduit_a_chaud", "thermocolle_prefabrique"],
+            lambda: construire_zebra_c3(6.0),
+        ),
+        (
+            "marquage/speciaux/D8-ralentisseur-3-triangles.svg",
+            "speciaux",
+            "D.8",
+            "Triangles de ralentisseur dos-d'âne (3 × base 0,70 m × hauteur 2,00 m)",
+            "IISR 7e partie, art. 118-9 § A (p. 55) et annexe D.8 (p. 80)",
+            ["thermocolle_prefabrique", "enduit_a_froid"],
+            construire_triangles_d8,
+        ),
+        (
+            "marquage/speciaux/D9-marquage-route-etroite.svg",
+            "speciaux",
+            "D.9",
+            "Marquage axial sur route étroite MRE (< 5,20 m)",
+            "IISR 7e partie, art. 118-13 (p. 56) et annexe D.9 (p. 81)",
+            ["peinture", "enduit_a_chaud", "thermocolle_prefabrique"],
+            construire_mre_d9,
+        ),
+        # Inscriptions au sol vectorisées
+        (
+            "marquage/inscriptions/inscription-STOP-rase-campagne.svg",
+            "inscriptions",
+            "D.2 / D.6",
+            "Inscription au sol « STOP » hors agglomération (Typoroute88-7R, 4,00 m)",
+            "IISR 7e partie, art. 118-7 (p. 53), annexes D.2/D.6 (pp. 69, 75-78)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_inscription("STOP", "7R", 4.0),
+        ),
+        (
+            "marquage/inscriptions/inscription-STOP-agglo.svg",
+            "inscriptions",
+            "D.2 / D.4",
+            "Inscription au sol « STOP » agglomération (Typoroute88-7U, 1,50 m)",
+            "IISR 7e partie, art. 118-7 (p. 53), annexes D.2/D.4 (pp. 69, 71-72)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_inscription("STOP", "7U", 1.5),
+        ),
+        (
+            "marquage/inscriptions/inscription-BUS-agglo.svg",
+            "inscriptions",
+            "D.2 / D.4",
+            "Inscription au sol « BUS » agglomération (Typoroute88-7U, 1,50 m)",
+            "IISR 7e partie, art. 118-7 (p. 53), annexes D.2/D.4 (pp. 69, 71-72)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_inscription("BUS", "7U", 1.5),
+        ),
+        (
+            "marquage/inscriptions/inscription-30-agglo.svg",
+            "inscriptions",
+            "D.3",
+            "Inscription au sol « 30 » agglomération (Typoroute88-7U, 1,50 m)",
+            "IISR 7e partie, art. 118-7 (p. 53), annexe D.3 (p. 70)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_inscription("30", "7U", 1.5),
+        ),
+        (
+            "marquage/inscriptions/inscription-50-agglo.svg",
+            "inscriptions",
+            "D.3",
+            "Inscription au sol « 50 » agglomération (Typoroute88-7U, 1,50 m)",
+            "IISR 7e partie, art. 118-7 (p. 53), annexe D.3 (p. 70)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_inscription("50", "7U", 1.5),
+        ),
+        (
+            "marquage/inscriptions/inscription-70-rase-campagne.svg",
+            "inscriptions",
+            "D.5",
+            "Inscription au sol « 70 » hors agglomération (Typoroute88-7R, 4,00 m)",
+            "IISR 7e partie, art. 118-7 (p. 53), annexe D.5 (pp. 73-74)",
+            ["thermocolle_prefabrique", "peinture"],
+            lambda: construire_inscription("70", "7R", 4.0),
+        ),
+    ]
+
+    entrees = []
+    for rel, categorie, code_annexe, designation, source, materiaux, constructeur in elements:
+        chemin = RACINE / rel
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        corps, w_cm, h_cm = constructeur()
+        svg = _emballer_svg(corps, w_cm, h_cm, designation, f"Source : {source}. Unité : 1 unité SVG = 1 cm.")
+        chemin.write_text(svg, encoding="utf-8")
+        entrees.append(
+            {
+                "chemin": rel,
+                "categorie": categorie,
+                "code_annexe": code_annexe,
+                "designation": designation,
+                "largeur_m": round(w_cm / 100.0, 3),
+                "hauteur_m": round(h_cm / 100.0, 3),
+                "source_iisr": source,
+                "materiaux_recommandes": materiaux,
+                "sha256": _sha256(chemin),
+            }
+        )
+
+    catalogue = {
+        "description": "Catalogue des motifs vectoriels de marquage au sol (IISR 7e partie), à l'échelle réelle (1 unité SVG = 1 cm).",
+        "source_principale": SOURCE_IISR7,
+        "unite": "1 unité SVG = 1 cm",
+        "sens_circulation": "vers le haut (-y)",
+        "materiaux_reference": "donnees/materiaux-marquage.json",
+        "nombre_motifs": len(entrees),
+        "motifs": entrees,
+    }
+    chemin_cat = RACINE / "donnees" / "catalogue-marquage.json"
+    chemin_cat.write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[Marquage] {len(entrees)} motifs SVG générés et catalogués dans donnees/catalogue-marquage.json.")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Générateur de motifs de marquage au sol IISR 7e partie.")
+    sub = parser.add_subparsers(dest="commande", required=True)
+
+    sub.add_parser("lot", help="Régénère tous les motifs de marquage/ et donnees/catalogue-marquage.json.")
+
+    p_fleche = sub.add_parser("fleche", help="Génère une flèche B.1, B.2 ou B.3.")
+    p_fleche.add_argument(
+        "--type",
+        required=True,
+        choices=["B1-droite", "B1-gauche", "B2-droit", "B2-droite", "B2-gauche", "B3-droit-droite", "B3-droit-gauche"],
+    )
+    p_fleche.add_argument("--autoroute", action="store_true", help="Applique l'homothétie 4/3 (B.2/B.3).")
+    p_fleche.add_argument("--aspect", choices=["brut", "peinture", "thermocolle"], default="brut")
+    p_fleche.add_argument("-o", "--sortie", required=True)
+
+    p_insc = sub.add_parser("inscription", help="Génère une inscription au sol vectorisée (7R ou 7U).")
+    p_insc.add_argument("--texte", required=True)
+    p_insc.add_argument("--police", choices=["7R", "7U"], default="7R")
+    p_insc.add_argument("--hauteur-m", type=float, default=None)
+    p_insc.add_argument("--aspect", choices=["brut", "peinture", "thermocolle"], default="brut")
+    p_insc.add_argument("-o", "--sortie", required=True)
+
+    args = parser.parse_args()
+    if args.commande == "lot":
+        return generer_lot()
+
+    if args.commande == "fleche":
+        echelle = (4.0 / 3.0) if (args.autoroute and args.type.startswith(("B2", "B3"))) else 1.0
+        table = {
+            "B1-droite": lambda: construire_fleche_b1(False, echelle),
+            "B1-gauche": lambda: construire_fleche_b1(True, echelle),
+            "B2-droit": lambda: construire_fleche_b2_droit(echelle),
+            "B2-droite": lambda: construire_fleche_b2_tourne(False, echelle),
+            "B2-gauche": lambda: construire_fleche_b2_tourne(True, echelle),
+            "B3-droit-droite": lambda: construire_fleche_b3(False, echelle),
+            "B3-droit-gauche": lambda: construire_fleche_b3(True, echelle),
+        }
+        corps, w, h = table[args.type]()
+        svg = _emballer_svg(corps, w, h, f"Flèche {args.type}", f"IISR 7e partie (aspect : {args.aspect}).", aspect=args.aspect)
+        Path(args.sortie).write_text(svg, encoding="utf-8")
+        print(f"Écrit : {args.sortie} ({_fmt(w)}×{_fmt(h)} cm, aspect={args.aspect})")
+        return 0
+
+    hauteur = args.hauteur_m if args.hauteur_m is not None else (4.0 if args.police == "7R" else 1.5)
+    corps, w, h = construire_inscription(args.texte, args.police, hauteur)
+    svg = _emballer_svg(
+        corps,
+        w,
+        h,
+        f"Inscription {args.texte.upper()}",
+        f"Typoroute88-{args.police}, hauteur {hauteur:.2f} m (aspect : {args.aspect}).",
+        aspect=args.aspect,
+    )
+    Path(args.sortie).write_text(svg, encoding="utf-8")
+    print(f"Écrit : {args.sortie} ({_fmt(w)}×{_fmt(h)} cm, aspect={args.aspect})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

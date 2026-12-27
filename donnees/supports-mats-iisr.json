@@ -1,0 +1,113 @@
+{
+  "description": "Caractéristiques réglementaires (IISR 1re partie) et pratiques usuelles de marché français pour les supports et mâts de signalisation verticale permanente.",
+  "reglementaire_iisr": {
+    "source_principale": {
+      "document": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf",
+      "intitule": "Instruction interministérielle sur la signalisation routière — 1re partie : Généralités (version consolidée au 04/09/2025)",
+      "url": "https://equipementsdelaroute.cerema.fr/IMG/pdf/iisr_1erepartie_vc_20250904.pdf"
+    },
+    "article_6_A_modes_implantation": {
+      "source": "iisr-1-generalites-2025-09-04.pdf, art. 6 § A, p. 15",
+      "modes": [
+        "Support ou mât d'accotement",
+        "Support de signalisation lumineuse ou d'éclairage public",
+        "Haut-mât, potence, portique",
+        "Exceptionnellement : tympan d'ouvrage, mur ou façade (sous réserve du droit des tiers, art. 8 § i)"
+      ],
+      "support_accole_mur": "Lorsque le support est accolé à un mur, il peut être peint de la même couleur que celui-ci."
+    },
+    "article_6_B_1_supports_metalliques_standards": {
+      "source": "iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
+      "note": "Dispositions applicables aux supports d'accotement, à l'exclusion des supports à sécurité passive.",
+      "sections_rectangulaires_ou_carrees_mm": [
+        { "section": "40 × 27", "largeur_mm": 40, "profondeur_mm": 27 },
+        { "section": "40 × 40", "largeur_mm": 40, "profondeur_mm": 40 },
+        { "section": "80 × 40", "largeur_mm": 80, "profondeur_mm": 40 },
+        { "section": "80 × 80", "largeur_mm": 80, "profondeur_mm": 80 }
+      ],
+      "sections_circulaires_mm": [
+        { "section": "Ø 48,3", "diametre_ext_mm": 48.3 },
+        { "section": "Ø 60,3", "diametre_ext_mm": 60.3 },
+        { "section": "Ø 76", "diametre_ext_mm": 76.0 }
+      ],
+      "moment_maximal_admissible_daNm": 570,
+      "regle_isolement": "Au-delà de 570 daN·m, en rase campagne, les supports doivent être isolés en fonction de leur implantation latérale (cf. art. 8 § h).",
+      "mats_directionnels_interchangeables_mm": {
+        "hauteur_implantation_m": 2.30,
+        "diametres_ext_partie_utile_mm": [76, 89, 114, 140, 168]
+      },
+      "supports_profiles_grands_panneaux_mm": [
+        "57 × 95",
+        "70 × 117",
+        "87 × 145",
+        "107 × 178",
+        "131 × 220"
+      ]
+    },
+    "article_6_B_2_securite_passive": {
+      "source": "iisr-1-generalites-2025-09-04.pdf, art. 6 § B.2°, p. 16",
+      "reference": "Annexe de l'arrêté du 30 septembre 2011 relatif aux performances et aux règles de mise en service des panneaux de signalisation routière permanente (§ 1.2.2 du I du B)",
+      "norme_associee": "NF EN 12767 (sécurité passive des structures supports d'équipements routiers)"
+    },
+    "article_6_B_3_et_article_10_couleurs": {
+      "source": "iisr-1-generalites-2025-09-04.pdf, art. 6 § B.3° (p. 16) et art. 10 (p. 30)",
+      "regle": "La couleur des supports suit les indications prévues pour l'envers, le bord tombé et le contre-listel des panneaux et panonceaux : couleurs neutres, n'appelant pas l'attention et ne reprenant pas les couleurs utilisées en signalisation routière."
+    },
+    "article_7_fondations": {
+      "source": "iisr-1-generalites-2025-09-04.pdf, art. 7, p. 16",
+      "regle": "Lorsqu'un signal est implanté sur un trottoir muni d'un revêtement, les fondations de son support sont arasées au niveau du trottoir."
+    },
+    "article_8_implantation": {
+      "source": "iisr-1-generalites-2025-09-04.pdf, art. 8, pp. 16-19",
+      "exclusivite_ab3a_ab4": "Les supports des panneaux AB3a (cédez-le-passage) et AB4 (STOP) sont exclusifs de tout autre panneau, excepté les panneaux C20b et C20c implantés dans les conditions fixées à l'article 72-1.",
+      "orientation_anti_reflet": "La face avant du panneau doit former avec le faisceau des projecteurs (ou l'axe de vision) un angle toujours différent de 90° (hors intervalle [88°, 92°]) ; sur accotement, le plan est vertical et légèrement tourné vers l'extérieur de la route.",
+      "ilots_peints": "Hors zone 30, les signaux ne doivent pas être implantés sur un îlot matérialisé uniquement par un marquage au sol.",
+      "hauteurs_et_reculs_ref": "Voir donnees/gammes-dimensions-iisr.json (hauteur sous panneau 1,00 m en rase campagne / 2,30 m en agglomération ; aplomb ≥ 0,70 m, recul type 2,00 m en rase campagne)."
+    }
+  },
+  "pratique_usuelle_marche_francais": {
+    "statut": "indicatif_pratique_fabricants_non_reglementaire",
+    "sources_consultees": [
+      "Catalogues publics fabricants français (ex. Signaux Girod, chapitre Supports & accessoires)",
+      "Norme NF EN 12899-1 (pression dynamique minimale WL3 = 80 daN/m²)",
+      "Note d'information n° 66 du Setra (citée dans la documentation commerciale pour le calcul des moments admissibles)"
+    ],
+    "finitions_visuelles_simulation": [
+      { "id": "galva_neuf", "designation": "Acier galvanisé à chaud (neuf)", "teinte_srgb_indicative": "#B8BDC2" },
+      { "id": "galva_patine", "designation": "Acier galvanisé à chaud (patiné)", "teinte_srgb_indicative": "#9A9F9E" },
+      { "id": "alu_brut", "designation": "Aluminium anodisé / brut", "teinte_srgb_indicative": "#C6CBD0" },
+      { "id": "ral_7016", "designation": "Thermolaquage gris anthracite (RAL 7016)", "teinte_srgb_indicative": "#383E42" },
+      { "id": "ral_7035", "designation": "Thermolaquage gris clair (RAL 7035)", "teinte_srgb_indicative": "#CBD0CC" },
+      { "id": "ral_7040", "designation": "Thermolaquage gris fenêtre (RAL 7040)", "teinte_srgb_indicative": "#989EA1" }
+    ],
+    "calcul_moment_flexion_indicatif": {
+      "formule": "M = S × P × (H_sous + H_panneau / 2)",
+      "unites": {
+        "M": "daN·m (moment de flexion au sol)",
+        "S": "m² (surface du panneau)",
+        "P": "daN/m² (pression dynamique : WL3 minimal = 80 daN/m² selon NF EN 12899-1 / arrêté du 30/09/2011 ; valeur de dimensionnement usuelle courante = 130 daN/m²)",
+        "H_sous": "m (hauteur sous panneau)",
+        "H_panneau": "m (hauteur totale du panneau)"
+      }
+    },
+    "associations_courantes_rase_campagne": [
+      {
+        "configuration": "Panneau simple gamme petite ou normale (A, B, AB)",
+        "sections_usuelles_mm": ["80 × 40", "Ø 60,3", "40 × 40 (petite gamme)"]
+      },
+      {
+        "configuration": "Panneau + panonceau (ex. A + M1, AB3a + M9c) ou grande gamme",
+        "sections_usuelles_mm": ["80 × 80", "Ø 76"]
+      },
+      {
+        "configuration": "Panneau de direction / localisation sur mât",
+        "sections_usuelles_mm": ["Ø 76", "Ø 89", "Ø 114"]
+      }
+    ],
+    "accessoires_visibles_en_photo": [
+      "Colliers de fixation simples ou doubles en acier galvanisé (2 par panneau typiquement, parfois en retrait de rail arrière)",
+      "Obturateur (bouchon rentrant ou coiffant) en tête de tube",
+      "Bord tombé du panneau (~25 à 30 mm) avec rails arrière horizontaux en aluminium ou acier"
+    ]
+  }
+}

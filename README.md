@@ -13,12 +13,14 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 |---|---|---|---|
 | `signaux/` | 833 signaux SVG officiels du Cerema nettoyés sans perte géométrique (117 fonds blancs rectangulaires parasites retirés), couleurs d'origine conservées | 7,32 Mo (contre 15,41 Mo bruts, −52,5 %) | `Etalab-2.0` |
 | `signaux-generes/` | 17 signaux et panonceaux SVG vectoriels générés (`AB3a-seul`, `B14_40/60/80`, `B33_40/60/80`, `M1_*`, `M2_*`, `M9z_*`, `EB10`/`EB20`), textes entièrement vectorisés | 17 SVG | Voir `LICENCES.md` |
+| `marquage/` | 22 motifs vectoriels de marquage au sol (IISR 7e partie : flèches `B.1`/`B.2`/`B.3`, triangle `D.7`, lignes transversales, passage piétons, zébra `C.3`, `D.8`, `D.9` et inscriptions vectorisées `7R`/`7U`), échelle réelle `1 unité SVG = 1 cm` | 22 SVG | `Etalab-2.0` / `SIL OFL 1.1` (voir `LICENCES.md`) |
+| `supports/` | 5 profils SVG (vue de face, `1 unité SVG = 1 mm`) de supports d'accotement standards en acier galvanisé (`40×40`, `80×40`, `80×80`, `Ø60,3`, `Ø76`) | 5 SVG | `GPL-2.0-or-later` |
 | `polices/typoroute/` | 5 polices TrueType (`Typoroute2002-L1_100`, `L11`, `L12`, `Typoroute88-7R`, `7U`) + dessins `SVG` et `DXF` (commit `d608a3c993f6692312b1b87ecb71d3a4cff1be84`) | 10 fichiers | `SIL OFL 1.1` (`ttf/`) / `CC0-1.0` (`svg/`, `dxf/`) |
 | `polices/provisoires-iisr/` | 4 polices TrueType provisoires (`L2`, `L4` clair, `L4` foncé, `L5`) extraites des planches Annexe I de l'IISR (lissage anti-crénelé, `L2` corrigé ×1,19) | 4 TTF + `LISEZMOI.md` | `Etalab-2.0` |
 | `reglementation/arrete-1967/` | Arrêté du 24 novembre 1967 consolidé (06/11/2026) et annexe panneaux (09/2025) | 2 PDF | `Etalab-2.0` |
 | `reglementation/iisr/` | Les 9 parties consolidées de l'IISR (versions Cerema 2019–2025) | 9 PDF | `Etalab-2.0` |
-| `donnees/` | Catalogues des SVG officiels et générés, dimensions & implantation IISR 1re partie, marquage au sol IISR 7e partie, correspondance indicative des couleurs | 5 JSON | `GPL-2.0-or-later` |
-| `outils/` | Scripts Python 3 pour télécharger, nettoyer, générer des panneaux, extraire les polices provisoires et contrôler le dépôt | 5 scripts | `GPL-2.0-or-later` |
+| `donnees/` | Catalogues des SVG officiels/générés/marquage/supports, dimensions & implantation IISR 1re partie, marquage au sol IISR 7e partie, matériaux (peinture vs thermocollé) & préréglages photo, supports & mâts, couleurs indicatives | 9 JSON | `GPL-2.0-or-later` |
+| `outils/` | Scripts Python 3 pour télécharger, nettoyer, générer panneaux, marquage et supports, extraire les polices provisoires et contrôler le dépôt | 7 scripts | `GPL-2.0-or-later` |
 | `LICENCES.md` | Détail des licences et attributions par origine | — | `GPL-2.0-or-later` |
 
 ## Arborescence des signaux (`signaux/`)
@@ -48,14 +50,15 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 - **Ensembles composés** : certains fichiers (ex. `AB3a.svg`) incluent déjà le panneau et son panonceau associé (`M9c`) dans le même SVG, toujours à l'échelle 1:5.
 - **Cas particulier `signaux/danger/auou.svg`** : ce nom d'origine Cerema dans le dossier `Panneaux_A` a été conservé tel quel (aucun renommage ni suppression silencieuse). Il représente un pictogramme de deux silhouettes piétonnes dans un triangle de danger ; sa référence officielle est signalée à vérifier dans `donnees/catalogue-signaux.json`.
 - **Balises `<text>` et `<image>`** : 41 exemples de panneaux directionnels/localisation contiennent des balises `<text>` et 2 fichiers (`ID15a39.svg`, `K14.svg`) intègrent une balise `<image>`. L'indicateur est renseigné pour chaque signal dans `donnees/catalogue-signaux.json`.
-- **Polices Typoroute** : les glyphes occupent 70 % de la hauteur nominale de la police ; pour obtenir une hauteur de lettre donnée `H`, composer en taille `H × 10 / 7` (détails dans [`polices/typoroute/README.md`](polices/typoroute/README.md)). Activer les fonctions OpenType `kern` et `calt` pour `Typoroute2002-L1_100`. Pour les inscriptions au sol (`Typoroute88-7R` hors agglo, `Typoroute88-7U` agglo), voir [`donnees/marquage-chaussees-iisr.json`](donnees/marquage-chaussees-iisr.json).
+- **Polices Typoroute** : les glyphes occupent 70 % de la hauteur nominale de la police ; pour obtenir une hauteur de lettre donnée `H`, composer en taille `H × 10 / 7` (détails dans [`polices/typoroute/README.md`](polices/typoroute/README.md)). Activer les fonctions OpenType `kern` et `calt` pour `Typoroute2002-L1_100`. Pour les inscriptions au sol (`Typoroute88-7R` hors agglo, `Typoroute88-7U` agglo), voir [`donnees/marquage-chaussees-iisr.json`](donnees/marquage-chaussees-iisr.json) ; l'anamorphose verticale (×3 / ×2) est déjà intégrée dans les fichiers TTF.
+- **Marquage au sol — distinction peinture / thermocollé** : les 22 motifs de `marquage/` sont en vecteur blanc pur à l'échelle réelle (`1 unité SVG = 1 cm`, sens de circulation vers le haut). Le fichier [`donnees/materiaux-marquage.json`](donnees/materiaux-marquage.json) distingue les familles de produits (peinture ~0,3–0,6 mm, préfabriqué thermocollé ~3 mm, enduits à chaud/froid, bande collée à froid), leurs classes `NF EN 1436` et des préréglages indicatifs de rendu photo (masquage de la macrotexture d'enrobé, netteté de bordure, micro-ombre rasante 3 mm, mode d'usure). Les règles et pratiques de supports/mâts figurent dans [`donnees/supports-mats-iisr.json`](donnees/supports-mats-iisr.json).
 
 ## Régénérer ou vérifier
 
 Python 3 (bibliothèque standard uniquement) suffit :
 
 ```bash
-# 1. Contrôler l'intégrité complète du dépôt (JSON, SVG, fonds blancs, SVG générés, SHA-256, PDF, polices)
+# 1. Contrôler l'intégrité complète du dépôt (JSON, SVG, fonds blancs, SVG générés, marquage, supports, SHA-256, PDF, polices)
 python3 outils/verifier-depot.py
 
 # 2. (Optionnel) Retélécharger les SVG bruts du Cerema puis relancer le nettoyage
@@ -75,10 +78,17 @@ python3 outils/generer-panneau.py m9z "CÉDEZ LE\nPASSAGE" -o M9z.svg
 python3 outils/generer-panneau.py eb10 "DIJON" -o EB10_DIJON.svg
 python3 outils/generer-panneau.py eb20 "DIJON" -o EB20_DIJON.svg
 python3 outils/generer-panneau.py ab3a-seul -o AB3a-seul.svg
+
+# 5. Générer les motifs de marquage au sol (IISR 7e partie) et les profils de supports
+/usr/bin/python3 outils/generer-marquage.py lot
+/usr/bin/python3 outils/generer-marquage.py fleche --type B2-droit --autoroute -o B2_autoroute.svg
+/usr/bin/python3 outils/generer-marquage.py fleche --type B2-droite --aspect thermocolle -o apercu_B2.svg
+/usr/bin/python3 outils/generer-marquage.py inscription --texte "STOP" --police 7R --hauteur-m 4 -o STOP_7R.svg
+python3 outils/generer-supports.py
 ```
 
 Le script de nettoyage garantit que le nombre exact de primitives graphiques visibles est strictement identique avant et après nettoyage (à l'exception d'au plus un rectangle blanc opaque d'arrière-plan retiré sur 117 fichiers).
 
 ## Avertissement
 
-Les textes réglementaires consolidés fournis dans `reglementation/` ont une valeur documentaire uniquement ; seuls les textes publiés au Journal officiel (Légifrance) font juridiquement foi. Les correspondances colorimétriques de `donnees/couleurs-signalisation.json` sont indicatives pour le rendu graphique et ne constituent pas une spécification photométrique.
+Les textes réglementaires consolidés fournis dans `reglementation/` ont une valeur documentaire uniquement ; seuls les textes publiés au Journal officiel (Légifrance) font juridiquement foi. Les correspondances colorimétriques de `donnees/couleurs-signalisation.json`, les préréglages de rendu photo de `donnees/materiaux-marquage.json` et les pratiques de marché de `donnees/supports-mats-iisr.json` sont indicatifs et ne constituent pas des spécifications réglementaires.

@@ -213,6 +213,93 @@ def verifier_signaux_generes(catalogue: dict | None, erreurs: list[str]) -> None
     print(f"[SVG générés] {nb_ok}/{len(entrees)} fichiers vectoriels valides (zéro <text>).")
 
 
+def _verifier_catalogue_svg(
+    dossier_nom: str,
+    catalogue: dict | None,
+    nom_catalogue: str,
+    cle_liste: str,
+    cle_nombre: str,
+    libelle: str,
+    erreurs: list[str],
+) -> None:
+    dossier = RACINE / dossier_nom
+    svg_disque = sorted(p.relative_to(RACINE).as_posix() for p in dossier.rglob("*.svg")) if dossier.exists() else []
+    if not catalogue:
+        erreurs.append(f"Catalogue donnees/{nom_catalogue} absent ou invalide.")
+        return
+
+    entrees = catalogue.get(cle_liste, [])
+    if catalogue.get(cle_nombre) != len(entrees):
+        erreurs.append(
+            f"{nom_catalogue} : {cle_nombre} ({catalogue.get(cle_nombre)}) != len({cle_liste}) ({len(entrees)})"
+        )
+    chemins_cat = [e["chemin"] for e in entrees]
+    if sorted(chemins_cat) != svg_disque:
+        manquants = set(chemins_cat) - set(svg_disque)
+        en_trop = set(svg_disque) - set(chemins_cat)
+        if manquants:
+            erreurs.append(f"{libelle} absents du disque ({len(manquants)}) : {sorted(manquants)[:5]}")
+        if en_trop:
+            erreurs.append(f"{libelle} non catalogués ({len(en_trop)}) : {sorted(en_trop)[:5]}")
+
+    nb_ok = 0
+    for e in entrees:
+        chemin = RACINE / e["chemin"]
+        if not chemin.exists():
+            continue
+        root = _controler_svg_commun(chemin, e["chemin"], e["sha256"], True, erreurs)
+        if root is not None:
+            nb_ok += 1
+    print(f"[{libelle}] {nb_ok}/{len(entrees)} fichiers vectoriels valides (zéro <text>).")
+
+
+def verifier_marquage(catalogue: dict | None, erreurs: list[str]) -> None:
+    _verifier_catalogue_svg(
+        "marquage",
+        catalogue,
+        "catalogue-marquage.json",
+        "motifs",
+        "nombre_motifs",
+        "Marquage",
+        erreurs,
+    )
+
+
+def verifier_supports(catalogue: dict | None, erreurs: list[str]) -> None:
+    _verifier_catalogue_svg(
+        "supports",
+        catalogue,
+        "catalogue-supports.json",
+        "supports",
+        "nombre_supports",
+        "Supports",
+        erreurs,
+    )
+
+
+def verifier_donnees_lot2(jsons: dict[str, dict], erreurs: list[str]) -> None:
+    materiaux = jsons.get("materiaux-marquage.json")
+    if not materiaux:
+        erreurs.append("Fichier donnees/materiaux-marquage.json absent ou invalide.")
+    else:
+        for cle in ("sources", "familles_produits", "classes_nf_en_1436", "preregles_rendu_photo"):
+            if cle not in materiaux:
+                erreurs.append(f"Clé manquante dans donnees/materiaux-marquage.json : {cle}")
+        ids = {f.get("id") for f in materiaux.get("familles_produits", [])}
+        for attendu in ("peinture", "thermocolle_prefabrique", "enduit_a_chaud", "enduit_a_froid"):
+            if attendu not in ids:
+                erreurs.append(f"Famille produit manquante dans materiaux-marquage.json : {attendu}")
+
+    supports = jsons.get("supports-mats-iisr.json")
+    if not supports:
+        erreurs.append("Fichier donnees/supports-mats-iisr.json absent ou invalide.")
+    else:
+        for cle in ("reglementaire_iisr", "pratique_usuelle_marche_francais"):
+            if cle not in supports:
+                erreurs.append(f"Clé manquante dans donnees/supports-mats-iisr.json : {cle}")
+    print("[Données Lot 2] Structure de materiaux-marquage.json et supports-mats-iisr.json contrôlée.")
+
+
 def verifier_pdf(erreurs: list[str]) -> None:
     sources_md = RACINE / "reglementation" / "SOURCES.md"
     if not sources_md.exists():
@@ -325,6 +412,9 @@ def main() -> int:
     jsons = verifier_json(erreurs)
     verifier_signaux(jsons.get("catalogue-signaux.json"), erreurs)
     verifier_signaux_generes(jsons.get("catalogue-signaux-generes.json"), erreurs)
+    verifier_marquage(jsons.get("catalogue-marquage.json"), erreurs)
+    verifier_supports(jsons.get("catalogue-supports.json"), erreurs)
+    verifier_donnees_lot2(jsons, erreurs)
     verifier_pdf(erreurs)
     verifier_polices(erreurs)
     verifier_polices_provisoires(erreurs)

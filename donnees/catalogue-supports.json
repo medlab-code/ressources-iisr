@@ -1,0 +1,68 @@
+{
+  "description": "Profils vectoriels SVG (vue de face) des supports métalliques d'accotement standards (IISR 1re partie, art. 6 § B.1°).",
+  "unite": "1 unité SVG = 1 mm",
+  "reference_donnees": "donnees/supports-mats-iisr.json",
+  "nombre_supports": 5,
+  "supports": [
+    {
+      "chemin": "supports/support-carre-40x40-galva.svg",
+      "section_mm": "40 × 40",
+      "largeur_face_mm": 40.0,
+      "profondeur_mm": 40.0,
+      "forme": "carrée",
+      "hauteur_hors_sol_mm": 3000.0,
+      "finition": "acier galvanisé à chaud",
+      "moment_max_reglementaire_daNm": 570,
+      "source_iisr": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
+      "sha256": "d805d84aab0ec8a5b7c40797d8ee19b81a85eab49de14964007997d2842affc9"
+    },
+    {
+      "chemin": "supports/support-rect-80x40-galva.svg",
+      "section_mm": "80 × 40",
+      "largeur_face_mm": 80.0,
+      "profondeur_mm": 40.0,
+      "forme": "rectangulaire",
+      "hauteur_hors_sol_mm": 3000.0,
+      "finition": "acier galvanisé à chaud",
+      "moment_max_reglementaire_daNm": 570,
+      "source_iisr": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
+      "sha256": "6fd5f6002fe2dbfa30c4cf89958f4bc1cb9e62fe6c8da2957783fa6436313281"
+    },
+    {
+      "chemin": "supports/support-carre-80x80-galva.svg",
+      "section_mm": "80 × 80",
+      "largeur_face_mm": 80.0,
+      "profondeur_mm": 80.0,
+      "forme": "carrée",
+      "hauteur_hors_sol_mm": 3000.0,
+      "finition": "acier galvanisé à chaud",
+      "moment_max_reglementaire_daNm": 570,
+      "source_iisr": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
+      "sha256": "93dead427293f2568a88eb55d3568153a90e7cea1b5a174cba0bd842feceedca"
+    },
+    {
+      "chemin": "supports/support-rond-60-galva.svg",
+      "section_mm": "Ø 60,3",
+      "largeur_face_mm": 60.3,
+      "profondeur_mm": 60.3,
+      "forme": "circulaire",
+      "hauteur_hors_sol_mm": 3000.0,
+      "finition": "acier galvanisé à chaud",
+      "moment_max_reglementaire_daNm": 570,
+      "source_iisr": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
+      "sha256": "4af28fa6147701932c22f4d9cb052daf501b2021fee134d2308762defb4bddc2"
+    },
+    {
+      "chemin": "supports/support-rond-76-galva.svg",
+      "section_mm": "Ø 76",
+      "largeur_face_mm": 76.0,
+      "profondeur_mm": 76.0,
+      "forme": "circulaire",
+      "hauteur_hors_sol_mm": 3000.0,
+      "finition": "acier galvanisé à chaud",
+      "moment_max_reglementaire_daNm": 570,
+      "source_iisr": "reglementation/iisr/iisr-1-generalites-2025-09-04.pdf, art. 6 § B.1°, pp. 15-16",
+      "sha256": "bd8bc6ee45225b1d777f71d649c395e955c482b42f50e8771fdcd2616dab1d90"
+    }
+  ]
+}

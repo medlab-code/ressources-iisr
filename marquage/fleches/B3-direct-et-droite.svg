@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="127.5cm" height="400cm" viewBox="0 0 127.5 400">
+  <title>Flèche bidirectionnelle direct et tourne-à-droite (route ordinaire)</title>
+  <desc>Source : IISR 7e partie, art. 115-3 § C (p. 23) et annexe B.3 (p. 63). Unité : 1 unité SVG = 1 cm.</desc>
+  <path d="M 27.5,400 L 42.5,400 L 42.5,325 L 92.5,275 L 92.5,350 L 127.5,250 L 92.5,150 L 92.5,225 L 42.5,275 L 42.5,200 L 70,200 L 35,0 L 0,200 L 27.5,200 Z" fill="#ffffff"/>
+</svg>
