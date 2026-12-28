@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="450cm" height="1200cm" viewBox="0 0 450 1200">
+  <title>Damier rouge et blanc de voie de détresse (cases de 1,50 × 3,00 m)</title>
+  <desc>Source : IISR 7e partie, art. 118-10 (p. 55-56). Unité : 1 unité SVG = 1 cm.</desc>
+  <rect x="0" y="0" width="150" height="300" fill="#e30016"/>
+  <rect x="150" y="0" width="150" height="300" fill="#ffffff"/>
+  <rect x="300" y="0" width="150" height="300" fill="#e30016"/>
+  <rect x="0" y="300" width="150" height="300" fill="#ffffff"/>
+  <rect x="150" y="300" width="150" height="300" fill="#e30016"/>
+  <rect x="300" y="300" width="150" height="300" fill="#ffffff"/>
+  <rect x="0" y="600" width="150" height="300" fill="#e30016"/>
+  <rect x="150" y="600" width="150" height="300" fill="#ffffff"/>
+  <rect x="300" y="600" width="150" height="300" fill="#e30016"/>
+  <rect x="0" y="900" width="150" height="300" fill="#ffffff"/>
+  <rect x="150" y="900" width="150" height="300" fill="#e30016"/>
+  <rect x="300" y="900" width="150" height="300" fill="#ffffff"/>
+</svg>

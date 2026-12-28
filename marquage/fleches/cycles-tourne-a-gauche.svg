@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="50cm" height="200cm" viewBox="0 0 50 200">
+  <title>Flèche tourne-à-gauche pour cycles (B.2 réduite de moitié)</title>
+  <desc>Source : IISR 7e partie, art. 118-1 § C (p. 45). Unité : 1 unité SVG = 1 cm.</desc>
+  <path d="M 50,200 L 42.5,200 L 42.5,87.5 L 17.5,62.5 L 17.5,100 L 0,50 L 17.5,0 L 17.5,37.5 L 50,70 Z" fill="#ffffff"/>
+</svg>

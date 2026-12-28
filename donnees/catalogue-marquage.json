@@ -4,7 +4,7 @@
   "unite": "1 unité SVG = 1 cm",
   "sens_circulation": "vers le haut (-y)",
   "materiaux_reference": "donnees/materiaux-marquage.json",
-  "nombre_motifs": 64,
+  "nombre_motifs": 77,
   "motifs": [
     {
       "chemin": "marquage/fleches/B1-rabattement-droite.svg",
@@ -167,16 +167,16 @@
     {
       "chemin": "marquage/priorite/ligne-effet-feu-3m.svg",
       "categorie": "priorite",
-      "code_annexe": "art. 117-4 C/F",
-      "designation": "Ligne d'effet T'2 de feux ou passage piétons (module 3,00 m, 3 traits 50/50 × 15 cm)",
+      "code_annexe": "art. 117-4 C/E/F",
+      "designation": "Ligne d'effet de feux, d'alternat ou de passage piétons (module 3,00 m, 3 traits 50/50 × 15 cm)",
       "largeur_m": 3.0,
       "hauteur_m": 0.15,
-      "source_iisr": "IISR 7e partie, art. 117-4 § C et F (pp. 42-43)",
+      "source_iisr": "IISR 7e partie, art. 117-4 § C, E et F (pp. 42-43)",
       "materiaux_recommandes": [
         "thermocolle_prefabrique",
         "peinture"
       ],
-      "sha256": "c196f20213b9058c35be6fbe379166d77902f202e7a6a4c3ab7572d27dabc0b1"
+      "sha256": "1837e56e2f57adf8eda1d9b42f8f4c36a5da509064152ff728515e9ad982bca4"
     },
     {
       "chemin": "marquage/speciaux/passage-pietons-rase-campagne-6m.svg",
@@ -908,6 +908,187 @@
         "thermocolle_prefabrique"
       ],
       "sha256": "4e68a01ddbac5b8752bf8ff8213f99679064af37eedb75833260b9f52eac2c76"
+    },
+    {
+      "chemin": "marquage/speciaux/voie-de-detresse-damier.svg",
+      "categorie": "speciaux",
+      "code_annexe": "118-10",
+      "designation": "Damier rouge et blanc de voie de détresse (cases de 1,50 × 3,00 m)",
+      "largeur_m": 4.5,
+      "hauteur_m": 12.0,
+      "source_iisr": "IISR 7e partie, art. 118-10 (p. 55-56)",
+      "materiaux_recommandes": [
+        "peinture"
+      ],
+      "sha256": "dbfec8960f4ae20d5dd5542b8509a646d3099c32ebc452e48f0b393730d14359"
+    },
+    {
+      "chemin": "marquage/speciaux/coussin-3-triangles.svg",
+      "categorie": "speciaux",
+      "code_annexe": "118-9 B",
+      "designation": "Triangles de coussin (3 × base 0,50 m × hauteur 1,50 m, hauteur à adapter à la rampe)",
+      "largeur_m": 1.5,
+      "hauteur_m": 1.5,
+      "source_iisr": "IISR 7e partie, art. 118-9 § B (p. 55)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "enduit_a_froid"
+      ],
+      "sha256": "91fc8ce100b1f9b11a1bb5f083392b1477ece809f36f56772c35b5ec1375a2cb"
+    },
+    {
+      "chemin": "marquage/speciaux/plateau-triangles-3m50.svg",
+      "categorie": "speciaux",
+      "code_annexe": "118-9 B",
+      "designation": "Triangles de plateau sur 3,50 m de large (5 × base 0,70 m × hauteur 2,00 m, hauteur à adapter à la rampe)",
+      "largeur_m": 3.5,
+      "hauteur_m": 2.0,
+      "source_iisr": "IISR 7e partie, art. 118-9 § B (p. 55)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "enduit_a_froid"
+      ],
+      "sha256": "0e70b6bf975d82db38b1a1e1d7e301685b14510618ca46287c8df75c3ac8e6cd"
+    },
+    {
+      "chemin": "marquage/speciaux/point-de-repere.svg",
+      "categorie": "speciaux",
+      "code_annexe": "118-12",
+      "designation": "Rectangle de point de repère (0,50 × 0,30 m)",
+      "largeur_m": 0.5,
+      "hauteur_m": 0.3,
+      "source_iisr": "IISR 7e partie, art. 118-12 (p. 56)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "8e901164750cf1909d8e815161cf4c3543682e192a111ca5f5ded865b3c6e3d4"
+    },
+    {
+      "chemin": "marquage/speciaux/poste-appel-urgence.svg",
+      "categorie": "speciaux",
+      "code_annexe": "118-11",
+      "designation": "Jalonnement de poste d'appel d'urgence (0,50 × 1,00 m, composition indicative)",
+      "largeur_m": 0.5,
+      "hauteur_m": 1.0,
+      "source_iisr": "IISR 7e partie, art. 118-11 (p. 56)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "23474fdaae6859c20bbbe626b8710e2c12e1fb6dbf6cf7ece6941d5cf55b6d61"
+    },
+    {
+      "chemin": "marquage/figurines/D1-velo-encadre-barre.svg",
+      "categorie": "figurines",
+      "code_annexe": "118-1 C",
+      "designation": "Fin de bande ou de piste cyclable : figurine encadrée barrée (dimensions indicatives)",
+      "largeur_m": 1.1,
+      "hauteur_m": 1.95,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "a432fdc2f6d91a5422150da81a9e4b965d12e4b8a6dde429ee7de5c63fd08404"
+    },
+    {
+      "chemin": "marquage/priorite/cycles-cedez-le-passage-1m50.svg",
+      "categorie": "priorite",
+      "code_annexe": "118-1 C",
+      "designation": "Ligne de cédez-le-passage pour cycles (3 traits 25/25 × 25 cm)",
+      "largeur_m": 1.5,
+      "hauteur_m": 0.25,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "4c671dff10b40d9149b6c8a7a47300874c9453a362422d2fe98d522f72555f93"
+    },
+    {
+      "chemin": "marquage/priorite/cycles-stop-1m50.svg",
+      "categorie": "priorite",
+      "code_annexe": "118-1 C",
+      "designation": "Ligne de stop pour cycles (1,50 m × 25 cm)",
+      "largeur_m": 1.5,
+      "hauteur_m": 0.25,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "24830dba2ebebe14e6c156fa992d0f4a81eca6a15f54bd0ca5b5e38dbe6d180f"
+    },
+    {
+      "chemin": "marquage/fleches/cycles-tout-droit.svg",
+      "categorie": "fleches",
+      "code_annexe": "118-1 C",
+      "designation": "Flèche tout droit pour cycles (B.2 réduite de moitié)",
+      "largeur_m": 0.35,
+      "hauteur_m": 2.0,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "6fea97691ea73cc2ed66c5019762667d3cb0785a552edd0fe36820d242a70b35"
+    },
+    {
+      "chemin": "marquage/fleches/cycles-tourne-a-droite.svg",
+      "categorie": "fleches",
+      "code_annexe": "118-1 C",
+      "designation": "Flèche tourne-à-droite pour cycles (B.2 réduite de moitié)",
+      "largeur_m": 0.5,
+      "hauteur_m": 2.0,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "47af2d5ead4b8ae5323955e408498b8284a445b25fcc582d6da846f42c0ea97e"
+    },
+    {
+      "chemin": "marquage/fleches/cycles-tourne-a-gauche.svg",
+      "categorie": "fleches",
+      "code_annexe": "118-1 C",
+      "designation": "Flèche tourne-à-gauche pour cycles (B.2 réduite de moitié)",
+      "largeur_m": 0.5,
+      "hauteur_m": 2.0,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "4c4ea0f0cf296b1b10475a870f9c3275ee0e66f05e95f6187b057f7177155df8"
+    },
+    {
+      "chemin": "marquage/fleches/cycles-direct-et-droite.svg",
+      "categorie": "fleches",
+      "code_annexe": "118-1 C",
+      "designation": "Flèche tout droit et à droite pour cycles (B.3 réduite de moitié)",
+      "largeur_m": 0.637,
+      "hauteur_m": 2.0,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "e194d0d28ce9270901d4a8978bf950c66f5e832ed0c26d3320e920af0b1a3d85"
+    },
+    {
+      "chemin": "marquage/fleches/cycles-direct-et-gauche.svg",
+      "categorie": "fleches",
+      "code_annexe": "118-1 C",
+      "designation": "Flèche tout droit et à gauche pour cycles (B.3 réduite de moitié)",
+      "largeur_m": 0.637,
+      "hauteur_m": 2.0,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "ef7f22079c89fcdce8775a68bb146dabb58e26294ef82209fa29cb6e8b3118f8"
     }
   ]
 }

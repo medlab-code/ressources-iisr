@@ -22,7 +22,7 @@ Les figurines (`D.1`, `E.1`, `E.2`) reprennent les silhouettes vectorielles des 
 Convention SVG du catalogue :
 - `version="1.1"`, `1 unité SVG = 1 cm` (échelle réelle documentée).
 - Sens de circulation orienté vers le haut (`-y`).
-- Formes blanches (`#ffffff`), ou jaunes (`#ffec00`) pour l'arrêt gênant, les livraisons et les arrêts d'autobus, sur fond transparent.
+- Formes blanches (`#ffffff`), blanches et rouges (`#e30016`) pour la voie de détresse, ou jaunes (`#ffec00`) pour l'arrêt gênant, les livraisons et les arrêts d'autobus, sur fond transparent.
 
 Dépendances :
 - Python 3 (bibliothèque standard uniquement pour les motifs géométriques).
@@ -57,6 +57,7 @@ POLICE_7U = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute88-7U.ttf"
 
 BLANC_PUR = "#ffffff"
 JAUNE = "#ffec00"
+ROUGE = "#e30016"
 SOURCE_IISR7 = "reglementation/iisr/iisr-7-marques-chaussees-2025-04-04.pdf"
 ARRETE_2026 = "arrêté INTS2627334A du 6 novembre 2026"
 
@@ -291,11 +292,11 @@ def construire_ligne_stop(largeur_voie_cm: float = 300.0) -> tuple[str, float, f
     return f'  <rect x="0" y="0" width="{_fmt(largeur_voie_cm)}" height="50" fill="{BLANC_PUR}"/>', largeur_voie_cm, 50.0
 
 
-def construire_ligne_cedez_le_passage(nb_traits: int = 3) -> tuple[str, float, float]:
-    """Ligne discontinue T'2 (50/50 cm, largeur 50 cm) (IISR 7e partie, art. 117-4 § B, p. 41)."""
-    w = nb_traits * 100.0  # dernier vide compris : le module se répète bout à bout
-    rects = [f'  <rect x="{_fmt(i * 100.0)}" y="0" width="50" height="50" fill="{BLANC_PUR}"/>' for i in range(nb_traits)]
-    return "\n".join(rects), w, 50.0
+def construire_ligne_cedez_le_passage(nb_traits: int = 3, trait: float = 50.0) -> tuple[str, float, float]:
+    """Ligne discontinue T'2 (50/50 cm, largeur 50 cm), réduite de moitié pour les cycles (art. 117-4 § B et 118-1 § C)."""
+    w = nb_traits * 2.0 * trait  # dernier vide compris : le module se répète bout à bout
+    rects = [_rect(i * 2.0 * trait, 0, trait, trait) for i in range(nb_traits)]
+    return "\n".join(rects), w, trait
 
 
 def construire_ligne_effet_feu(nb_traits: int = 3) -> tuple[str, float, float]:
@@ -499,16 +500,14 @@ def construire_vitesse_50_e3() -> tuple[str, float, float]:
     return "\n".join(paths), 90.0, 180.0
 
 
-def construire_triangles_d8() -> tuple[str, float, float]:
-    """Ensemble de 3 triangles contigus de ralentisseur dos-d'âne (IISR 7e partie, annexe D.8 p. 80)."""
-    base = 70.0
-    hauteur = 200.0
+def construire_triangles(nombre: int, base: float, hauteur: float) -> tuple[str, float, float]:
+    """Triangles blancs contigus, pointes dans le sens de la marche (art. 118-9, p. 55, et annexe D.8, p. 80)."""
     paths = []
-    for i in range(3):
+    for i in range(nombre):
         x0 = i * base
         tri = [(x0, hauteur), (x0 + base, hauteur), (x0 + base / 2.0, 0.0)]
         paths.append(f'  <path d="{_pts_path(tri)}" fill="{BLANC_PUR}"/>')
-    return "\n".join(paths), 3.0 * base, hauteur
+    return "\n".join(paths), nombre * base, hauteur
 
 
 def construire_mre_d9() -> tuple[str, float, float]:
@@ -999,6 +998,125 @@ def construire_doubles_chevrons_numero(numero: str = "54") -> tuple[str, float, 
     return "\n".join([*_doubles_chevrons(), *chiffres]), 80.0, 112.0
 
 
+# --- Marques décrites par le texte de l'IISR, sans figure ---
+
+
+def construire_voie_detresse(colonnes: int = 3, rangs: int = 4) -> tuple[str, float, float]:
+    """Damier rouge et blanc, cases de 1,50 x 3,00 m sur 4,50 m de large au moins (art. 118-10, p. 55-56)."""
+    cases = [
+        _rect(i * 150.0, j * 300.0, 150.0, 300.0, BLANC_PUR if (i + j) % 2 else ROUGE)
+        for j in range(rangs)
+        for i in range(colonnes)
+    ]
+    return "\n".join(cases), colonnes * 150.0, rangs * 300.0
+
+
+def construire_point_repere() -> tuple[str, float, float]:
+    """Rectangle de 0,50 x 0,30 m, perpendiculaire à l'axe de la voie (art. 118-12, p. 56)."""
+    return _rect(0, 0, 50.0, 30.0), 50.0, 30.0
+
+
+def construire_poste_appel(distance: str = "250 m") -> tuple[str, float, float]:
+    """Pictogramme du CE2a, flèche et distance dans 0,50 x 1,00 m (art. 118-11, p. 56) ; composition indicative."""
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.svgLib.path import parse_path
+    from fontTools.ttLib import TTFont
+
+    def caler(trace: RecordingPen, largeur: float, y0: float) -> str:
+        bornes = BoundsPen(None)
+        trace.replay(bornes)
+        x_min, y_min, x_max, _ = bornes.bounds
+        k = largeur / (x_max - x_min)
+        stylo = SVGPathPen(None, ntos=_fmt)
+        trace.replay(TransformPen(stylo, (k, 0.0, 0.0, k, 25.0 - k * (x_min + x_max) / 2.0, y0 - k * y_min)))
+        return f'  <path d="{stylo.getCommands()}" fill="{BLANC_PUR}" fill-rule="evenodd"/>'
+
+    fleche = _pts_path([(25, 0), (41, 18), (30, 18), (30, 27), (20, 27), (20, 18), (9, 18)])
+    # Combiné et « S.O.S. » ; path20 est le creux du O.
+    par_id = {e.get("id"): e for e in ET.parse(RACINE / "signaux/services/CE2a.svg").iter()}
+    combine = RecordingPen()
+    for n in (17, 18, 20, 22, 24, 26, 28, 30):
+        parse_path(par_id[f"path{n}"].get("d"), combine)
+    font = TTFont(str(POLICE_L1))
+    glyphes, cmap = font.getGlyphSet(), font.getBestCmap()
+    texte, x = RecordingPen(), 0.0
+    for c in distance:
+        glyphe = glyphes[cmap[ord(c)]]
+        glyphe.draw(TransformPen(texte, (1.0, 0.0, 0.0, -1.0, x, 0.0)))
+        x += glyphe.width
+    corps = [f'  <path d="{fleche}" fill="{BLANC_PUR}"/>', caler(combine, 50.0, 32.5), caler(texte, 46.0, 86.0)]
+    return "\n".join(corps), 50.0, 100.0
+
+
+def _garder_demi_plan(
+    points: list[tuple[float, float]], a: float, b: float, c: float
+) -> list[tuple[float, float]]:
+    """Partie d'un polygone où a·x + b·y + c >= 0."""
+    sortie = []
+    for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
+        d1, d2 = a * x1 + b * y1 + c, a * x2 + b * y2 + c
+        if d1 >= 0:
+            sortie.append((x1, y1))
+        if (d1 >= 0) != (d2 >= 0):
+            t = d1 / (d1 - d2)
+            sortie.append((x1 + t * (x2 - x1), y1 + t * (y2 - y1)))
+    return sortie
+
+
+def _contours_aplatis(d: str, segments: int = 12) -> list[list[tuple[float, float]]]:
+    """Contours d'un tracé, courbes remplacées par de courts segments."""
+    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.svgLib.path import parse_path
+
+    releve = RecordingPen()
+    parse_path(d, releve)
+    contours: list[list[tuple[float, float]]] = []
+    for operation, points in releve.value:
+        if operation == "moveTo":
+            contours.append([points[0]])
+        elif operation == "lineTo":
+            contours[-1].append(points[0])
+        elif operation == "curveTo":
+            p0, (p1, p2, p3) = contours[-1][-1], points
+            for i in range(1, segments + 1):
+                t = i / segments
+                u = 1.0 - t
+                contours[-1].append(tuple(
+                    u**3 * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t**3 * p3[k] for k in (0, 1)
+                ))
+    return contours
+
+
+def construire_velo_encadre_barre() -> tuple[str, float, float]:
+    """Fin de bande ou de piste cyclable : figurine encadrée barrée (art. 118-1 § C, p. 45).
+
+    Barre de 10 cm, d'un angle à l'autre du cadre, détachée de la figurine par 4 cm ; dimensions indicatives.
+    """
+    x0, y0, x1, y1 = 8.0, 29.0, 102.0, 166.0  # intérieur du cadre
+    longueur = math.hypot(x1 - x0, y1 - y0)
+    a, b = (y1 - y0) / longueur, (x1 - x0) / longueur  # distance signée à la diagonale montante
+    c = -(a * x0 + b * y1)
+    # La barre mord de 1 cm sur le cadre, pour ne pas laisser de filet.
+    barre = [(x0 - 1, y0 - 1), (x1 + 1, y0 - 1), (x1 + 1, y1 + 1), (x0 - 1, y1 + 1)]
+    barre = _garder_demi_plan(_garder_demi_plan(barre, a, b, c + 5.0), -a, -b, -c + 5.0)
+    morceaux = []
+    for balise in _velo_d1(15.0, 33.5):
+        for contour in _contours_aplatis(ET.fromstring(balise.strip()).get("d")):
+            for signe in (1.0, -1.0):
+                reste = _garder_demi_plan(contour, signe * a, signe * b, signe * c - 9.0)
+                if len(reste) > 2:
+                    morceaux.append(_pts_path(reste))
+    cadre = construire_velo_encadre_d1()[0].splitlines()[0]
+    return "\n".join([
+        cadre,
+        f'  <path d="{" ".join(morceaux)}" fill="{BLANC_PUR}" fill-rule="evenodd"/>',
+        f'  <path d="{_pts_path(barre)}" fill="{BLANC_PUR}"/>',
+    ]), 110.0, 195.0
+
+
 def _sha256(chemin: Path) -> str:
     return hashlib.sha256(chemin.read_bytes()).hexdigest()
 
@@ -1111,9 +1229,9 @@ def generer_lot() -> int:
         (
             "marquage/priorite/ligne-effet-feu-3m.svg",
             "priorite",
-            "art. 117-4 C/F",
-            "Ligne d'effet T'2 de feux ou passage piétons (module 3,00 m, 3 traits 50/50 × 15 cm)",
-            "IISR 7e partie, art. 117-4 § C et F (pp. 42-43)",
+            "art. 117-4 C/E/F",
+            "Ligne d'effet de feux, d'alternat ou de passage piétons (module 3,00 m, 3 traits 50/50 × 15 cm)",
+            "IISR 7e partie, art. 117-4 § C, E et F (pp. 42-43)",
             ["thermocolle_prefabrique", "peinture"],
             lambda: construire_ligne_effet_feu(3),
         ),
@@ -1251,7 +1369,7 @@ def generer_lot() -> int:
             "Triangles de ralentisseur dos-d'âne (3 × base 0,70 m × hauteur 2,00 m)",
             "IISR 7e partie, art. 118-9 § A (p. 55) et annexe D.8 (p. 80)",
             ["thermocolle_prefabrique", "enduit_a_froid"],
-            construire_triangles_d8,
+            lambda: construire_triangles(3, 70.0, 200.0),
         ),
         (
             "marquage/speciaux/D9-marquage-route-etroite.svg",
@@ -1589,6 +1707,124 @@ def generer_lot() -> int:
             "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68)",
             ["peinture", "thermocolle_prefabrique"],
             construire_doubles_chevrons_numero,
+        ),
+        # Marques sans figure, d'après le texte
+        (
+            "marquage/speciaux/voie-de-detresse-damier.svg",
+            "speciaux",
+            "118-10",
+            "Damier rouge et blanc de voie de détresse (cases de 1,50 × 3,00 m)",
+            "IISR 7e partie, art. 118-10 (p. 55-56)",
+            ["peinture"],
+            lambda: construire_voie_detresse(),
+        ),
+        (
+            "marquage/speciaux/coussin-3-triangles.svg",
+            "speciaux",
+            "118-9 B",
+            "Triangles de coussin (3 × base 0,50 m × hauteur 1,50 m, hauteur à adapter à la rampe)",
+            "IISR 7e partie, art. 118-9 § B (p. 55)",
+            ["thermocolle_prefabrique", "enduit_a_froid"],
+            lambda: construire_triangles(3, 50.0, 150.0),
+        ),
+        (
+            "marquage/speciaux/plateau-triangles-3m50.svg",
+            "speciaux",
+            "118-9 B",
+            "Triangles de plateau sur 3,50 m de large (5 × base 0,70 m × hauteur 2,00 m, hauteur à adapter à la rampe)",
+            "IISR 7e partie, art. 118-9 § B (p. 55)",
+            ["thermocolle_prefabrique", "enduit_a_froid"],
+            lambda: construire_triangles(5, 70.0, 200.0),
+        ),
+        (
+            "marquage/speciaux/point-de-repere.svg",
+            "speciaux",
+            "118-12",
+            "Rectangle de point de repère (0,50 × 0,30 m)",
+            "IISR 7e partie, art. 118-12 (p. 56)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_point_repere(),
+        ),
+        (
+            "marquage/speciaux/poste-appel-urgence.svg",
+            "speciaux",
+            "118-11",
+            "Jalonnement de poste d'appel d'urgence (0,50 × 1,00 m, composition indicative)",
+            "IISR 7e partie, art. 118-11 (p. 56)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_poste_appel(),
+        ),
+        (
+            "marquage/figurines/D1-velo-encadre-barre.svg",
+            "figurines",
+            "118-1 C",
+            "Fin de bande ou de piste cyclable : figurine encadrée barrée (dimensions indicatives)",
+            "IISR 7e partie, art. 118-1 § C (p. 45)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_velo_encadre_barre(),
+        ),
+        (
+            "marquage/priorite/cycles-cedez-le-passage-1m50.svg",
+            "priorite",
+            "118-1 C",
+            "Ligne de cédez-le-passage pour cycles (3 traits 25/25 × 25 cm)",
+            "IISR 7e partie, art. 118-1 § C (p. 45)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_ligne_cedez_le_passage(3, 25.0),
+        ),
+        (
+            "marquage/priorite/cycles-stop-1m50.svg",
+            "priorite",
+            "118-1 C",
+            "Ligne de stop pour cycles (1,50 m × 25 cm)",
+            "IISR 7e partie, art. 118-1 § C (p. 45)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: (_rect(0, 0, 150.0, 25.0), 150.0, 25.0),
+        ),
+        (
+            "marquage/fleches/cycles-tout-droit.svg",
+            "fleches",
+            "118-1 C",
+            "Flèche tout droit pour cycles (B.2 réduite de moitié)",
+            "IISR 7e partie, art. 118-1 § C (p. 45)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_fleche_b2_droit(0.5),
+        ),
+        (
+            "marquage/fleches/cycles-tourne-a-droite.svg",
+            "fleches",
+            "118-1 C",
+            "Flèche tourne-à-droite pour cycles (B.2 réduite de moitié)",
+            "IISR 7e partie, art. 118-1 § C (p. 45)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_fleche_b2_tourne(False, 0.5),
+        ),
+        (
+            "marquage/fleches/cycles-tourne-a-gauche.svg",
+            "fleches",
+            "118-1 C",
+            "Flèche tourne-à-gauche pour cycles (B.2 réduite de moitié)",
+            "IISR 7e partie, art. 118-1 § C (p. 45)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_fleche_b2_tourne(True, 0.5),
+        ),
+        (
+            "marquage/fleches/cycles-direct-et-droite.svg",
+            "fleches",
+            "118-1 C",
+            "Flèche tout droit et à droite pour cycles (B.3 réduite de moitié)",
+            "IISR 7e partie, art. 118-1 § C (p. 45)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_fleche_b3(False, 0.5),
+        ),
+        (
+            "marquage/fleches/cycles-direct-et-gauche.svg",
+            "fleches",
+            "118-1 C",
+            "Flèche tout droit et à gauche pour cycles (B.3 réduite de moitié)",
+            "IISR 7e partie, art. 118-1 § C (p. 45)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_fleche_b3(True, 0.5),
         ),
     ]
 

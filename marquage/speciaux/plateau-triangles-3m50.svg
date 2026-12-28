@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="350cm" height="200cm" viewBox="0 0 350 200">
+  <title>Triangles de plateau sur 3,50 m de large (5 × base 0,70 m × hauteur 2,00 m, hauteur à adapter à la rampe)</title>
+  <desc>Source : IISR 7e partie, art. 118-9 § B (p. 55). Unité : 1 unité SVG = 1 cm.</desc>
+  <path d="M 0,200 L 70,200 L 35,0 Z" fill="#ffffff"/>
+  <path d="M 70,200 L 140,200 L 105,0 Z" fill="#ffffff"/>
+  <path d="M 140,200 L 210,200 L 175,0 Z" fill="#ffffff"/>
+  <path d="M 210,200 L 280,200 L 245,0 Z" fill="#ffffff"/>
+  <path d="M 280,200 L 350,200 L 315,0 Z" fill="#ffffff"/>
+</svg>
