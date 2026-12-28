@@ -95,6 +95,9 @@ ATTRIBUTS_GROUPE_SIGNIFICATIFS = {
 # Fichiers du Cerema ignorés : {fichier: original dont il est la copie exacte}.
 DOUBLONS_IGNORES: dict[str, str] = {
     "Panneaux_A/auou.svg": "Panneaux_A/A13a.svg",
+    # Depuis l'arrêté du 4 septembre 2025, ces codes désignent le péage en flux libre (`signaux-generes/indication/`).
+    "Panneaux_C/C65a.svg": "Panneaux_D/Signaux_D/D46a.svg",
+    "Panneaux_C/C65b.svg": "Panneaux_D/Signaux_D/D46b.svg",
 }
 
 CLASSEMENT_DOSSIERS: dict[str, str] = {

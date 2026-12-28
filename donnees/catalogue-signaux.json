@@ -6,9 +6,9 @@
     "licence": "Etalab-2.0",
     "date_recuperation": "2026-12-27"
   },
-  "nombre_signaux": 832,
+  "nombre_signaux": 830,
   "taille_brute_octets": 15403035,
-  "taille_nettoyee_octets": 6814852,
+  "taille_nettoyee_octets": 6792814,
   "signaux": [
     {
       "code": "J1",
@@ -6752,44 +6752,6 @@
       "contient_image_matricielle": false,
       "taille_octets": 1646,
       "sha256": "795b0f425bb517b0cd074c7aa506461f50906356ce277c6808c9f20c224e73f6"
-    },
-    {
-      "code": "C65a",
-      "categorie": "indication",
-      "sous_categorie": null,
-      "chemin": "signaux/indication/C65a.svg",
-      "source_cerema": "Panneaux_C/C65a.svg",
-      "largeur_mm_svg": 138.43,
-      "hauteur_mm_svg": 98.11,
-      "viewbox": "0 0 13843 9811.0001",
-      "couleurs": [
-        "#0000ff",
-        "#1b1918",
-        "#fefefe"
-      ],
-      "contient_texte": false,
-      "contient_image_matricielle": false,
-      "taille_octets": 11267,
-      "sha256": "423d98fc4c07625f0005aef85b155cc9ce84c34b29b3948ca4586201e2f1c0de"
-    },
-    {
-      "code": "C65b",
-      "categorie": "indication",
-      "sous_categorie": null,
-      "chemin": "signaux/indication/C65b.svg",
-      "source_cerema": "Panneaux_C/C65b.svg",
-      "largeur_mm_svg": 95.51,
-      "hauteur_mm_svg": 78.8,
-      "viewbox": "0 0 9551.0002 7880.0003",
-      "couleurs": [
-        "#000000",
-        "#1b1918",
-        "#fefefe"
-      ],
-      "contient_texte": false,
-      "contient_image_matricielle": false,
-      "taille_octets": 10771,
-      "sha256": "60bd19d0583c803d3f1131654dbed0b283560ef6b238e4b8cc4c10397539ef6f"
     },
     {
       "code": "C7",

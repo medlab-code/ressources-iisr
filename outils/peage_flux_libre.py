@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Panneaux C65a et C65b du péage en flux libre (arrêté du 4 septembre 2025 ; IISR-5, art. 74-1, annexe 1, p. 86).
 
-Les fichiers `C65a.svg` et `C65b.svg` fournis par le Cerema montrent d'autres panneaux : ce sont des copies de ses
-D46a et D46b. Dessins dans les pixels des figures de l'IISR ; largeur du C65c, hauteur aux proportions des figures.
+Les fichiers `C65a.svg` et `C65b.svg` fournis par le Cerema, copies de ses D46a et D46b, sont écartés du dépôt.
+Dessins dans les pixels des figures de l'IISR ; largeur du C65c, hauteur aux proportions des figures.
 """
 
 from __future__ import annotations
@@ -111,7 +111,7 @@ def c65b() -> Dessin:
 _ARRETE = "arrêté INTS2521311A du 4 septembre 2025"
 _NOTE = (
     "Largeur du C65c, proportions de la figure de l'IISR (5e partie, p. 86) ; adresse et marques de l'exemple officiel. "
-    "Le fichier du même nom du Cerema est une copie de son D46."
+    "Le fichier du même nom du Cerema, copie de son D46, est écarté."
 )
 
 PEAGE_FLUX_LIBRE: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {

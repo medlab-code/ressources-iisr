@@ -575,7 +575,7 @@ def b59() -> Dessin:
 
 def c65c() -> Dessin:
     """Rappel à l'usager sortant d'une zone à péage en flux libre."""
-    fond = _balises(lire_traces("indication/C65a.svg"), 17, 18, 19)
+    fond = _balises(lire_traces("direction/d/D46a.svg"), 17, 18, 19)
     cap = 1355.0
     lignes = [composer([(texte, cap)], "L4-fonce") for texte in ("pensez à payer", "votre péage")]
     k = 11250.0 / lignes[0][1]
@@ -762,7 +762,7 @@ SIGNAUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
     "B58": ("prescription", b58, "arrêté INTS2115387A du 23 juin 2021", "Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."),
     "B59": ("prescription", b59, "arrêté INTS2115387A du 23 juin 2021", "Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."),
     "C20b": ("indication", c20b, "arrêté INTS1823662A du 12 décembre 2018", "Panneau du C20c et autobus du C6."),
-    "C65c": ("indication", c65c, "arrêté INTS2521311A du 4 septembre 2025", "Panneau du C65a, texte en L4."),
+    "C65c": ("indication", c65c, "arrêté INTS2521311A du 4 septembre 2025", "Panneau du D46a, texte en L4."),
     "CE15g": ("services", ce15g, "arrêté INTS1429468A du 22 décembre 2014", "Motifs des CE15c et M6i."),
     "CE15h": ("services", ce15h, "arrêté INTS1429468A du 22 décembre 2014", "Motifs des CE15c et M6i."),
     "CE15i": ("services", ce15i, "arrêté INTS1429468A du 22 décembre 2014", "Voiture du M6i."),
