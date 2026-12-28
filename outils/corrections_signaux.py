@@ -277,6 +277,39 @@ NOTES: dict[str, str] = {
                             "torsadés qu'à titre d'exemple.",
 }
 
+def _ancien(actuel: str) -> str:
+    return f"Ancien code ; aujourd'hui {actuel}."
+
+
+_SANS_FIGURE = "Sans figure dans l'annexe de l'arrêté du 24 novembre 1967 (version de septembre 2025)."
+_M11B = _ancien("M11b1 (période) ou M11b2 (aire piétonne ou zone)")
+
+# Fichiers du Cerema dont le code ou le dessin n'est plus celui des textes en vigueur ; notes de catalogue seulement.
+STATUTS: dict[str, str] = {
+    "danger/A9.svg": _ancien("A9b"),
+    "direction/d/D64.svg": _SANS_FIGURE,
+    "indication/C60.svg": _ancien("D47a"),
+    "indication/C61.svg": _ancien("D47b"),
+    "indication/C63.svg": _ancien("D47c"),
+    "indication/C64d_ex1.svg": "Ancien symbole du télépéage ; le symbole actuel est celui de C64d_ex2.",
+    "indication/C7.svg": _SANS_FIGURE,
+    "localisation/e/E35A.svg": _ancien("E34c"),
+    "localisation/e/E35A_dc.svg": _ancien("E34c"),
+    "localisation/e/E35B.svg": _ancien("E34d"),
+    "localisation/e/E35B_dc.svg": _ancien("E34d"),
+    "panonceaux/m11/M11b.svg": _M11B,
+    "panonceaux/m11/M11b_ex1.svg": _M11B,
+    "panonceaux/m11/M11b_ex1_dc.svg": _M11B,
+    "panonceaux/m11/M11b_ex2.svg": _M11B,
+    "panonceaux/m11/M11b_ex2_dc.svg": _M11B,
+    "panonceaux/m9/M9g.svg": _SANS_FIGURE,
+    "securite-routiere/SR3_18_12.svg": _ancien("SR3a"),
+    "securite-routiere/SR3_24_16.svg": _ancien("SR3a"),
+    "securite-routiere/SR3_36_24.svg": _ancien("SR3a"),
+    "temporaire/kx/KX50.svg": _ancien("KXC50"),
+}
+
+
 def _rubans_k14() -> list[dict[str, str]]:
     """Deux rubans à plat, à bandes obliques à 45° de largeurs égales."""
     gauche, haut, longueur, hauteur, ecart, bandes = 4724, 4709, 10784, 488, 976, 11
@@ -447,6 +480,8 @@ def note(cle: str) -> str:
             if exact else
             "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente)."
         )
+    if cle in STATUTS:
+        morceaux.append(STATUTS[cle])
     return " ".join(morceaux)
 
 

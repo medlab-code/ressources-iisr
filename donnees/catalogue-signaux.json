@@ -1018,7 +1018,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 5423,
-      "sha256": "91454f23b3fd4d9ee18d2297343dd83b76b7b05a639e2260a79234b80dee7e5b"
+      "sha256": "91454f23b3fd4d9ee18d2297343dd83b76b7b05a639e2260a79234b80dee7e5b",
+      "note": "Ancien code ; aujourd'hui A9b."
     },
     {
       "code": "D31B_ex1",
@@ -1897,7 +1898,7 @@
       "contient_image_matricielle": false,
       "taille_octets": 5624,
       "sha256": "b16635bb15960535d6f93024f5b5b5529c87b7954874def5786605379b47dde4",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Sans figure dans l'annexe de l'arrêté du 24 novembre 1967 (version de septembre 2025)."
     },
     {
       "code": "D69A",
@@ -6577,7 +6578,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 19984,
-      "sha256": "990dfd3daae7c428e2af0b94318f3240abf84eb765a9a4879ae40611d4d0d850"
+      "sha256": "990dfd3daae7c428e2af0b94318f3240abf84eb765a9a4879ae40611d4d0d850",
+      "note": "Ancien code ; aujourd'hui D47a."
     },
     {
       "code": "C61",
@@ -6596,7 +6598,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 16845,
-      "sha256": "c3b4339835279edf54c5df36ab77af81d0fe2f683904ce150cdfca7fe119a2e1"
+      "sha256": "c3b4339835279edf54c5df36ab77af81d0fe2f683904ce150cdfca7fe119a2e1",
+      "note": "Ancien code ; aujourd'hui D47b."
     },
     {
       "code": "C62",
@@ -6634,7 +6637,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 10800,
-      "sha256": "94d5fe829d2c7c9ffdf951c98aa1b0a36d2fbd6d7e0c3b007204fe65df06d309"
+      "sha256": "94d5fe829d2c7c9ffdf951c98aa1b0a36d2fbd6d7e0c3b007204fe65df06d309",
+      "note": "Ancien code ; aujourd'hui D47c."
     },
     {
       "code": "C64a",
@@ -6733,7 +6737,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 1330,
-      "sha256": "28129fee8ab7e1a45d1b006497f4db02bd13aa999048299eabc842bfa4b5a585"
+      "sha256": "28129fee8ab7e1a45d1b006497f4db02bd13aa999048299eabc842bfa4b5a585",
+      "note": "Ancien symbole du télépéage ; le symbole actuel est celui de C64d_ex2."
     },
     {
       "code": "C64d_ex2",
@@ -6774,7 +6779,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 2503,
-      "sha256": "6d5deb86da92d4577252a80c0174e3756a4b568258f3a87518f895e311926f4b"
+      "sha256": "6d5deb86da92d4577252a80c0174e3756a4b568258f3a87518f895e311926f4b",
+      "note": "Sans figure dans l'annexe de l'arrêté du 24 novembre 1967 (version de septembre 2025)."
     },
     {
       "code": "C8",
@@ -7433,7 +7439,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 6111,
-      "sha256": "0b4ff1ce675d35ed38cd17febc087f3053d357c76e38ce0ab142707a109dbafa"
+      "sha256": "0b4ff1ce675d35ed38cd17febc087f3053d357c76e38ce0ab142707a109dbafa",
+      "note": "Ancien code ; aujourd'hui E34c."
     },
     {
       "code": "E35A_dc",
@@ -7452,7 +7459,7 @@
       "contient_image_matricielle": false,
       "taille_octets": 10889,
       "sha256": "1488dec0e3f4cdab10fc572d0f66d05a9c2fad9b0e1eae2af6605c20c34c0288",
-      "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
+      "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Ancien code ; aujourd'hui E34c. Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -7472,7 +7479,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 6607,
-      "sha256": "bf946c7a7de0b36f279027af91306093369b5185c90dbb67409fe4c301519958"
+      "sha256": "bf946c7a7de0b36f279027af91306093369b5185c90dbb67409fe4c301519958",
+      "note": "Ancien code ; aujourd'hui E34d."
     },
     {
       "code": "E35B_dc",
@@ -7493,7 +7501,7 @@
       "contient_image_matricielle": false,
       "taille_octets": 11862,
       "sha256": "ed677a4d05d58a063043c82a179757c357b824a7edde83775fdaed3ef48bdd14",
-      "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
+      "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Ancien code ; aujourd'hui E34d. Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -8569,7 +8577,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 26660,
-      "sha256": "a7315e1e0060b202fa505ef785ac2cbde1883e9cd92eabad3e085910e8255aba"
+      "sha256": "a7315e1e0060b202fa505ef785ac2cbde1883e9cd92eabad3e085910e8255aba",
+      "note": "Ancien code ; aujourd'hui M11b1 (période) ou M11b2 (aire piétonne ou zone)."
     },
     {
       "code": "M11b_ex1",
@@ -8589,7 +8598,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 17486,
-      "sha256": "f12b296a30b6c40e2d4c13700269d15546188079454243130b7e8a722c8a280f"
+      "sha256": "f12b296a30b6c40e2d4c13700269d15546188079454243130b7e8a722c8a280f",
+      "note": "Ancien code ; aujourd'hui M11b1 (période) ou M11b2 (aire piétonne ou zone)."
     },
     {
       "code": "M11b_ex1_dc",
@@ -8607,7 +8617,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 6483,
-      "sha256": "b057f4e457012d147323e4601e88cb3dc21ef470d1faf0d809305ac8025cc153"
+      "sha256": "b057f4e457012d147323e4601e88cb3dc21ef470d1faf0d809305ac8025cc153",
+      "note": "Ancien code ; aujourd'hui M11b1 (période) ou M11b2 (aire piétonne ou zone)."
     },
     {
       "code": "M11b_ex2",
@@ -8627,7 +8638,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 16880,
-      "sha256": "c721e9a79afe2e3256a2184a32147a7f5913d822b8c5f0b82516d79346d4660f"
+      "sha256": "c721e9a79afe2e3256a2184a32147a7f5913d822b8c5f0b82516d79346d4660f",
+      "note": "Ancien code ; aujourd'hui M11b1 (période) ou M11b2 (aire piétonne ou zone)."
     },
     {
       "code": "M11b_ex2_dc",
@@ -8647,7 +8659,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 3079,
-      "sha256": "a412e4a4d35a925a11826af2459955f00e439003f165d38465f04bce7dcbf78b"
+      "sha256": "a412e4a4d35a925a11826af2459955f00e439003f165d38465f04bce7dcbf78b",
+      "note": "Ancien code ; aujourd'hui M11b1 (période) ou M11b2 (aire piétonne ou zone)."
     },
     {
       "code": "M11c2",
@@ -10234,7 +10247,7 @@
       "contient_image_matricielle": false,
       "taille_octets": 11849,
       "sha256": "9180a9dfcebe8ed038cdb0bc38077cb4d2a63dc9b9019019dcd0745440e4a0a6",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1).",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Sans figure dans l'annexe de l'arrêté du 24 novembre 1967 (version de septembre 2025).",
       "complete_hors_cerema": true
     },
     {
@@ -13154,7 +13167,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 31987,
-      "sha256": "39a20ab7da2064fa002b5169fc283e85caab2b3d41cd62d4a69471199d5d7c12"
+      "sha256": "39a20ab7da2064fa002b5169fc283e85caab2b3d41cd62d4a69471199d5d7c12",
+      "note": "Ancien code ; aujourd'hui SR3a."
     },
     {
       "code": "SR3_24_16",
@@ -13175,7 +13189,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 33276,
-      "sha256": "908db669e46c2a992e588d35f58c5d7330918ae5628f86f51112b4192328484d"
+      "sha256": "908db669e46c2a992e588d35f58c5d7330918ae5628f86f51112b4192328484d",
+      "note": "Ancien code ; aujourd'hui SR3a."
     },
     {
       "code": "SR3_36_24",
@@ -13196,7 +13211,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 34587,
-      "sha256": "bbb614cad585a2438e440859a1093e4c8aa0272cb028127acd78f9300ec89b1d"
+      "sha256": "bbb614cad585a2438e440859a1093e4c8aa0272cb028127acd78f9300ec89b1d",
+      "note": "Ancien code ; aujourd'hui SR3a."
     },
     {
       "code": "SR3d",
@@ -16720,7 +16736,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 190421,
-      "sha256": "772104eac6778ff34852a71e02bb966cdb3cdfc4efc749ef305f11531a8c2625"
+      "sha256": "772104eac6778ff34852a71e02bb966cdb3cdfc4efc749ef305f11531a8c2625",
+      "note": "Ancien code ; aujourd'hui KXC50."
     }
   ]
 }
