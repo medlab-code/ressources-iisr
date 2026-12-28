@@ -245,7 +245,7 @@ MOTIF_ID15A48 = (
 )
 
 
-def _lire(fichier: str) -> dict[str, tuple[str, str]]:
+def lire_traces(fichier: str) -> dict[str, tuple[str, str]]:
     """Tracés d'un idéogramme du Cerema : identifiant -> (balise <path>, attribut d)."""
     traces: dict[str, tuple[str, str]] = {}
     for e in ET.parse(SIGNAUX / fichier).getroot().iter():
@@ -263,7 +263,7 @@ def _placer(d: str, k: float, tx: float, ty: float) -> str:
     return stylo.getCommands()
 
 
-def _path(couleur: str, d: str) -> str:
+def path_plein(couleur: str, d: str) -> str:
     return f'    <path fill="{couleur}" stroke="none" d="{d}" />'
 
 
@@ -273,21 +273,21 @@ def _corps(balises: list[str]) -> list[str]:
 
 def id15f() -> list[str]:
     """Label « Grand Site de France » : motif de l'ID16b en marron sur blanc, dans un cadre de 1/30 du côté."""
-    rayons = [d for balise, d in _lire("ideogrammes/ID16b.svg").values() if 'fill="#fefefe"' in balise]
+    rayons = [d for balise, d in lire_traces("ideogrammes/ID16b.svg").values() if 'fill="#fefefe"' in balise]
     if len(rayons) != 12:
         raise ValueError(f"ID16b.svg : 12 rayons attendus, {len(rayons)} trouvés.")
     return _corps(
         [
-            _path(MARRON, "M 2654,5771 H 17654 V 20771 H 2654 Z"),
-            _path(BLANC, "M 3154,6271 H 17154 V 20271 H 3154 Z"),
-            *(_path(MARRON, d) for d in rayons),
+            path_plein(MARRON, "M 2654,5771 H 17654 V 20771 H 2654 Z"),
+            path_plein(BLANC, "M 3154,6271 H 17154 V 20271 H 3154 Z"),
+            *(path_plein(MARRON, d) for d in rayons),
         ]
     )
 
 
 def _fond_noir() -> tuple[list[str], str]:
     """Fond blanc et cadre noir de l'ID14b, et son motif."""
-    traces = _lire("ideogrammes/ID14b.svg")
+    traces = lire_traces("ideogrammes/ID14b.svg")
     motif = traces.pop("path20")[1]
     return [balise for balise, _ in traces.values()], motif
 
@@ -295,8 +295,8 @@ def _fond_noir() -> tuple[list[str], str]:
 def id14d(gpl: bool = False) -> list[str]:
     """Recharge électrique (ID14d) : voiture du M6i ; avec le « + GPL » de l'ID14b pour l'ID14e."""
     fond, motif = _fond_noir()
-    voiture = _lire("panonceaux/m6/M6i_ex1.svg")["path17"][1]
-    balises = [*fond, _path(NOIR, _placer(voiture, 1.192, *((-2313, -606) if gpl else (-2557, 108))))]
+    voiture = lire_traces("panonceaux/m6/M6i_ex1.svg")["path17"][1]
+    balises = [*fond, path_plein(NOIR, _placer(voiture, 1.192, *((-2313, -606) if gpl else (-2557, 108))))]
     if gpl:
         # Le motif de l'ID14b commence par la pompe ; les contours situés sous elle forment « + GPL ».
         releve = RecordingPen()
@@ -311,7 +311,7 @@ def id14d(gpl: bool = False) -> list[str]:
                     for nom, points in contour:
                         getattr(stylo, nom)(*points)
                 contour = []
-        balises.append(_path(NOIR, _placer(stylo.getCommands(), 0.931, 181, 357)))
+        balises.append(path_plein(NOIR, _placer(stylo.getCommands(), 0.931, 181, 357)))
     return _corps(balises)
 
 
@@ -322,17 +322,17 @@ def id14e() -> list[str]:
 def id39() -> list[str]:
     """Covoiturage : voiture de face « 2+ », de 9 000 unités de large et centrée."""
     fond, _ = _fond_noir()
-    return _corps([*fond, _path(NOIR, _placer(VOITURE_2_PLUS, 6.728, 10145 - 758.5 * 6.728, 6286 + 2989))])
+    return _corps([*fond, path_plein(NOIR, _placer(VOITURE_2_PLUS, 6.728, 10145 - 758.5 * 6.728, 6286 + 2989))])
 
 
 def _parc(motif: str, *complements: str) -> list[str]:
     """Parc naturel régional : cadre, ovale et étoile de l'ID15a, avec le motif blanc du parc dans l'ovale."""
-    traces = _lire("ideogrammes/ID15a.svg")
+    traces = lire_traces("ideogrammes/ID15a.svg")
     del traces["path21"]  # filet de construction de l'ovale
     ovale = traces.pop("path20")[0]
     fond = [traces.pop(i)[0] for i in ("path13", "path14", "path15", "path16", "path17")]
     reste = [balise for balise, _ in traces.values()]
-    return _corps([*fond, ovale, _path(BLANC, motif), *(_path(BLANC, d) for d in complements), *reste])
+    return _corps([*fond, ovale, path_plein(BLANC, motif), *(path_plein(BLANC, d) for d in complements), *reste])
 
 
 def id15a19() -> list[str]:
@@ -347,7 +347,7 @@ def id15a48() -> list[str]:
 
 def id16c() -> list[str]:
     """Patrimoine mondial : anneau ouvert en bas et carré sur pointe, d'un seul trait ; cotes relevées sur la figure."""
-    fond = [balise for balise, _ in _lire("ideogrammes/ID16b.svg").values() if 'fill="#fefefe"' not in balise]
+    fond = [balise for balise, _ in lire_traces("ideogrammes/ID16b.svg").values() if 'fill="#fefefe"' not in balise]
     cx, cy, y_carre = 3147 + 6950, 6289 + 7018, 6289 + 7076
     r_ext, r_int = 5887, 4760
     d_ext, d_int = 4045, 2435  # demi-diagonales du carré
@@ -367,7 +367,7 @@ def id16c() -> list[str]:
         f"V {y_carre + d_ext - pied} L {cx + d_ext},{y_carre} L {cx},{y_carre - d_ext} "
         f"L {cx - d_ext},{y_carre} L {cx - pied},{y_carre + d_ext - pied} Z"
     )
-    return _corps([*fond, _path(BLANC, contour)])
+    return _corps([*fond, path_plein(BLANC, contour)])
 
 
 # Code -> (dessin, arrêté qui l'a créé, note du catalogue).

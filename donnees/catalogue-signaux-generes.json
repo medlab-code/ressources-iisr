@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 25,
+  "nombre_signaux": 46,
   "signaux": [
     {
       "code": "J17",
@@ -28,6 +28,31 @@
       "source": "Arrêté du 24/11/1967, annexe, p. 47 ; arrêté IOMS2401910A du 15 mars 2024",
       "licence": "Etalab-2.0",
       "note": "Redessin d'après la figure officielle (SVG non fourni par le Cerema) ; vue en perspective, non à l'échelle."
+    },
+    {
+      "code": "A9a",
+      "categorie": "danger",
+      "chemin": "signaux-generes/danger/A9a.svg",
+      "largeur_mm_svg": 185.13,
+      "hauteur_mm_svg": 163.03,
+      "dimensions_reelles_mm": [
+        925.6,
+        815.1
+      ],
+      "viewbox": "0 0 18513 16303",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#e30016",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "signal A9a",
+      "taille_octets": 3502,
+      "sha256": "a2631de27dd899b0e8e3fe7ae0163641268473f40ad8080a2ca3ae4a4a9667ac",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Triangle de l'A9 et autobus du C6."
     },
     {
       "code": "ID14d",
@@ -196,6 +221,53 @@
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre de l'ID14b ; voiture redessinée d'après le M6k1."
     },
     {
+      "code": "C20b",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C20b.svg",
+      "largeur_mm_svg": 140.12,
+      "hauteur_mm_svg": 140.12,
+      "dimensions_reelles_mm": [
+        700.6,
+        700.6
+      ],
+      "viewbox": "0 0 14012 14012",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C20b",
+      "taille_octets": 3165,
+      "sha256": "eadbda35d024d42026481dc97fa1201e367d657a51b857a38e2b2e026e40d5f8",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Panneau du C20c et autobus du C6."
+    },
+    {
+      "code": "C65c",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C65c.svg",
+      "largeur_mm_svg": 138.42,
+      "hauteur_mm_svg": 59.08,
+      "dimensions_reelles_mm": [
+        692.1,
+        295.4
+      ],
+      "viewbox": "0 0 13842 5908",
+      "couleurs": [
+        "#0000ff",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C65c",
+      "taille_octets": 71708,
+      "sha256": "420d14c3b453eb11e16e261eabc76fd3cec11d038772ea5df6545826a7407690",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2521311A du 4 septembre 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Panneau du C65a, texte en L4."
+    },
+    {
       "code": "AB3a-seul",
       "categorie": "intersections-priorite",
       "chemin": "signaux-generes/intersections-priorite/AB3a-seul.svg",
@@ -257,6 +329,132 @@
       "commande_generation": "eb20 \"DIJON\"",
       "taille_octets": 5992,
       "sha256": "b20d0dd6a90075b30cd7768796ba97353e850a9424d8199a5b56657445ce7015"
+    },
+    {
+      "code": "M11b1",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M11b1.svg",
+      "largeur_mm_svg": 100.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        500.0,
+        150.0
+      ],
+      "viewbox": "0 0 10000 3000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal M11b1",
+      "taille_octets": 8210,
+      "sha256": "ae1ab803f7b0add8d6874f11090e54d0fd657773dd4e0f63f045eb931f18a296",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de l'annexe (heures)."
+    },
+    {
+      "code": "M11b1_dates",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M11b1_dates.svg",
+      "largeur_mm_svg": 100.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        500.0,
+        150.0
+      ],
+      "viewbox": "0 0 10000 3000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal M11b1_dates",
+      "taille_octets": 17406,
+      "sha256": "b76728ca231aa2979ebe3626bed16048536fc4c41d91ba801e808278570f6972",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2115387A du 23 juin 2021 (modification)",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de l'annexe (dates)."
+    },
+    {
+      "code": "M11b2",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M11b2.svg",
+      "largeur_mm_svg": 100.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        500.0,
+        150.0
+      ],
+      "viewbox": "0 0 10000 3000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal M11b2",
+      "taille_octets": 26452,
+      "sha256": "ff17864280ffd9f3125f0761fb53888620ab136e769c0f411c355c15b0189ac6",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de l'annexe."
+    },
+    {
+      "code": "M11c1",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M11c1.svg",
+      "largeur_mm_svg": 70.0,
+      "hauteur_mm_svg": 50.0,
+      "dimensions_reelles_mm": [
+        350.0,
+        250.0
+      ],
+      "viewbox": "0 0 7000 5000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal M11c1",
+      "taille_octets": 1792,
+      "sha256": "ce6435b16bcd5d3f654e94f9303204efdcefdd84703300ca789c746134f97322",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de l'annexe (lettre D)."
+    },
+    {
+      "code": "M11d",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M11d.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 70.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        350.0
+      ],
+      "viewbox": "0 0 14000 7000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#1f9d6a",
+        "#6b3a30",
+        "#6f2580",
+        "#98989c",
+        "#9a6455",
+        "#a64fb8",
+        "#b9b9bd",
+        "#e0641c",
+        "#e6c800",
+        "#f5883a",
+        "#fde92b",
+        "#fefefe"
+      ],
+      "commande_generation": "signal M11d",
+      "taille_octets": 31673,
+      "sha256": "dc4d58821e5e65c0ed105ef6b70472714b357737db00af6618e649d4592d084f",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de l'annexe ; camion du M4g, fourgonnette et vignettes redessinées."
     },
     {
       "code": "M1_150m",
@@ -379,6 +577,75 @@
       "sha256": "fdc63194e03366b7a2a9676e57c8b6b993dc5bae470582e0190bb6367109deb0"
     },
     {
+      "code": "M6g",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M6g.svg",
+      "largeur_mm_svg": 100.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        500.0,
+        150.0
+      ],
+      "viewbox": "0 0 10000 3000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal M6g",
+      "taille_octets": 23435,
+      "sha256": "34d43d7589a4183585db38b0e009407fe5988ab1ecd85e4d0370702a6b7a0f72",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de l'IISR (tarif de stationnement)."
+    },
+    {
+      "code": "M6k1",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M6k1.svg",
+      "largeur_mm_svg": 100.0,
+      "hauteur_mm_svg": 60.0,
+      "dimensions_reelles_mm": [
+        500.0,
+        300.0
+      ],
+      "viewbox": "0 0 10000 6000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal M6k1",
+      "taille_octets": 2715,
+      "sha256": "8376efcdd765c5c0f50d8144af178858b66d67dbe26d13ec317508acd6c5e753",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1529357A du 8 janvier 2016",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voiture redessinée."
+    },
+    {
+      "code": "M6k2",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M6k2.svg",
+      "largeur_mm_svg": 100.0,
+      "hauteur_mm_svg": 30.0,
+      "dimensions_reelles_mm": [
+        500.0,
+        150.0
+      ],
+      "viewbox": "0 0 10000 3000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal M6k2",
+      "taille_octets": 8795,
+      "sha256": "f3e116ecb538625ec67ac665b9f3fee866468d695774303073f969225bbaf2e4",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1529357A du 8 janvier 2016",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). « SAUF » du M6h ; voiture redessinée."
+    },
+    {
       "code": "M9z_CEDEZ_LE_PASSAGE",
       "categorie": "panonceaux",
       "chemin": "signaux-generes/panonceaux/M9z_CEDEZ_LE_PASSAGE.svg",
@@ -485,6 +752,30 @@
       "sha256": "bf89c29862cf29d4e37de141fef4af65dfb0084d0af38e98a26f45537509a480"
     },
     {
+      "code": "B1j",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B1j.svg",
+      "largeur_mm_svg": 210.0,
+      "hauteur_mm_svg": 210.0,
+      "dimensions_reelles_mm": [
+        1050.0,
+        1050.0
+      ],
+      "viewbox": "0 0 21000 21000",
+      "couleurs": [
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffff00"
+      ],
+      "commande_generation": "signal B1j",
+      "taille_octets": 1999,
+      "sha256": "fd36a8b718a8927109029c7e278b2899478121cdb65f6c9274cc3fa91d86faca",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1509819A du 11 juin 2015",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). B1 de 850 mm sur un carré de 1 050 mm."
+    },
+    {
       "code": "B33_40",
       "categorie": "prescription",
       "chemin": "signaux-generes/prescription/B33_40.svg",
@@ -543,6 +834,219 @@
       "commande_generation": "b33 80",
       "taille_octets": 12687,
       "sha256": "c90d35330aa98d7c42351ebdd57d2d11503776e90bb3751b0ca301f148bb14fd"
+    },
+    {
+      "code": "B56",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B56.svg",
+      "largeur_mm_svg": 140.06,
+      "hauteur_mm_svg": 180.02,
+      "dimensions_reelles_mm": [
+        700.3,
+        900.1
+      ],
+      "viewbox": "0 0 14006 18002",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "signal B56",
+      "taille_octets": 2875,
+      "sha256": "bcbc85e0d1cb7724e27c681bbd12f47c1eb598f5989726789177f161cb8c9862",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Panneau du B30 et anneau aux proportions du B0."
+    },
+    {
+      "code": "B57",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B57.svg",
+      "largeur_mm_svg": 140.06,
+      "hauteur_mm_svg": 180.02,
+      "dimensions_reelles_mm": [
+        700.3,
+        900.1
+      ],
+      "viewbox": "0 0 14006 18002",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#c0c0c0",
+        "#fefefe"
+      ],
+      "commande_generation": "signal B57",
+      "taille_octets": 3696,
+      "sha256": "25788db364570ffa7d3eca3e8d7109bd2f8657794a5ebbaf751df0997c26a5e8",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Panneau du B51 et anneau aux proportions du B0."
+    },
+    {
+      "code": "B58",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B58.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 210.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        1050.0
+      ],
+      "viewbox": "0 0 14000 21000",
+      "couleurs": [
+        "#000000",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "signal B58",
+      "taille_octets": 69918,
+      "sha256": "ddca64c145f4662c3be4a3dc12aa78621ab8b5cb26aa0ac0612def9d01d1949f",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2115387A du 23 juin 2021",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."
+    },
+    {
+      "code": "B59",
+      "categorie": "prescription",
+      "chemin": "signaux-generes/prescription/B59.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 210.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        1050.0
+      ],
+      "viewbox": "0 0 14000 21000",
+      "couleurs": [
+        "#000000",
+        "#fefefe"
+      ],
+      "commande_generation": "signal B59",
+      "taille_octets": 70990,
+      "sha256": "28c51868d0cdc4cf98bb797624c1a8b3c8698c99b63765cd5c93cc7f6c298a28",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2115387A du 23 juin 2021",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."
+    },
+    {
+      "code": "CE15g",
+      "categorie": "services",
+      "chemin": "signaux-generes/services/CE15g.svg",
+      "largeur_mm_svg": 140.09,
+      "hauteur_mm_svg": 140.09,
+      "dimensions_reelles_mm": [
+        700.5,
+        700.5
+      ],
+      "viewbox": "0 0 14009 14009",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal CE15g",
+      "taille_octets": 4211,
+      "sha256": "add595cac2cea0609d96b12a54a1cc992e609d015f665c57cf7b614ea7e29f64",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1429468A du 22 décembre 2014",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motifs des CE15c et M6i."
+    },
+    {
+      "code": "CE15h",
+      "categorie": "services",
+      "chemin": "signaux-generes/services/CE15h.svg",
+      "largeur_mm_svg": 140.09,
+      "hauteur_mm_svg": 140.09,
+      "dimensions_reelles_mm": [
+        700.5,
+        700.5
+      ],
+      "viewbox": "0 0 14009 14009",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal CE15h",
+      "taille_octets": 6020,
+      "sha256": "1cf4ed04fe136fbe4d8868fd3daa45fdd49df02c60fd05d70b73a28663c60ed0",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1429468A du 22 décembre 2014",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motifs des CE15c et M6i."
+    },
+    {
+      "code": "CE15i",
+      "categorie": "services",
+      "chemin": "signaux-generes/services/CE15i.svg",
+      "largeur_mm_svg": 140.09,
+      "hauteur_mm_svg": 140.09,
+      "dimensions_reelles_mm": [
+        700.5,
+        700.5
+      ],
+      "viewbox": "0 0 14009 14009",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal CE15i",
+      "taille_octets": 3659,
+      "sha256": "352d1f44aa24ca6909987fcd2554df27d900a2c2ab421926b371eb497908c238",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1429468A du 22 décembre 2014",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voiture du M6i."
+    },
+    {
+      "code": "CE15j",
+      "categorie": "services",
+      "chemin": "signaux-generes/services/CE15j.svg",
+      "largeur_mm_svg": 140.09,
+      "hauteur_mm_svg": 140.09,
+      "dimensions_reelles_mm": [
+        700.5,
+        700.5
+      ],
+      "viewbox": "0 0 14009 14009",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal CE15j",
+      "taille_octets": 5377,
+      "sha256": "a683cf042e68ec7ee0ac187b55900fe532a484e6f8e8d05203bc656c85e3a030",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1429468A du 22 décembre 2014",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motifs des CE15c et M6i."
+    },
+    {
+      "code": "CE52",
+      "categorie": "services",
+      "chemin": "signaux-generes/services/CE52.svg",
+      "largeur_mm_svg": 140.09,
+      "hauteur_mm_svg": 140.09,
+      "dimensions_reelles_mm": [
+        700.5,
+        700.5
+      ],
+      "viewbox": "0 0 14009 14009",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal CE52",
+      "taille_octets": 16909,
+      "sha256": "3a8b54b28e04edf50c92b25ee6bd4e968a73a9850b977a77e2c4e53fe79f398b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1529357A du 8 janvier 2016",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre des CE15 ; voiture redessinée d'après le M6k1."
     }
   ]
 }

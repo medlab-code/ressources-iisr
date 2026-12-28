@@ -46,6 +46,7 @@ from fontTools.ttLib import TTFont
 
 from direction_iisr.eb import TailleInsuffisante, generer_eb as generer_eb_direction
 from ideogrammes_complementaires import IDEOGRAMMES
+from signaux_complementaires import AVEC_TYPOROUTE, SIGNAUX
 
 RACINE = Path(__file__).resolve().parent.parent
 POLICE_L1 = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute2002-L1_100.ttf"
@@ -640,7 +641,13 @@ def generer_ideogramme(code: str) -> tuple[str, tuple[float, float]]:
     return assembler_svg(cote_mm, cote_mm, IDEOGRAMMES[code][0]()), (cote_mm, cote_mm)
 
 
-# Champs de catalogue propres aux signaux redessinés (sans glyphe Typoroute).
+def generer_signal(code: str) -> tuple[str, tuple[float, float]]:
+    """Signal permanent absent des SVG du Cerema (voir `signaux_complementaires.py`)."""
+    corps, larg_mm, haut_mm = SIGNAUX[code][1]()
+    return assembler_svg(larg_mm, haut_mm, corps), (larg_mm, haut_mm)
+
+
+# Champs de catalogue propres aux signaux redessinés.
 METADONNEES_REDESSINS = {
     **{
         code: {
@@ -649,6 +656,14 @@ METADONNEES_REDESSINS = {
             "note": f"Composé d'après la figure officielle (SVG non fourni par le Cerema). {note}",
         }
         for code, (_, arrete, note) in IDEOGRAMMES.items()
+    },
+    **{
+        code: {
+            "source": f"Annexe de l'arrêté du 24/11/1967 et IISR ; {arrete}",
+            "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)" if code in AVEC_TYPOROUTE else "Etalab-2.0",
+            "note": f"Composé d'après la figure officielle (SVG non fourni par le Cerema). {note}",
+        }
+        for code, (_, _, arrete, note) in SIGNAUX.items()
     },
     "J17": {
         "source": "Arrêté du 24/11/1967, annexe, p. 47 ; arrêté IOMS2401910A du 15 mars 2024",
@@ -672,6 +687,10 @@ def produire_lot_defaut(font: TTFont) -> None:
         *(
             (code, "ideogrammes", f"signaux-generes/ideogrammes/{code}.svg", f"ideogramme {code}", generer_ideogramme(code))
             for code in IDEOGRAMMES
+        ),
+        *(
+            (code, dossier_signal, f"signaux-generes/{dossier_signal}/{code}.svg", f"signal {code}", generer_signal(code))
+            for code, (dossier_signal, *_) in SIGNAUX.items()
         ),
         ("J17", "balises", "signaux-generes/balises/J17.svg", "j17", generer_j17()),
         ("AB3a-seul", "intersections-priorite", "signaux-generes/intersections-priorite/AB3a-seul.svg", "ab3a-seul", generer_ab3a_seul()),
@@ -780,7 +799,11 @@ def main() -> int:
     p_id.add_argument("code", choices=sorted(IDEOGRAMMES))
     p_id.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot-defaut", help="Génère les 25 fichiers du lot par défaut dans signaux-generes/.")
+    p_signal = sub.add_parser("signal", help="Signal permanent absent des SVG du Cerema (ex. B56).")
+    p_signal.add_argument("code", choices=sorted(SIGNAUX))
+    p_signal.add_argument("-o", "--sortie", type=Path, required=True)
+
+    sub.add_parser("lot-defaut", help="Génère les 46 fichiers du lot par défaut dans signaux-generes/.")
 
     args = parser.parse_args()
     font = TTFont(str(POLICE_L1))
@@ -808,6 +831,8 @@ def main() -> int:
         svg, _ = generer_j17()
     elif args.commande == "ideogramme":
         svg, _ = generer_ideogramme(args.code)
+    elif args.commande == "signal":
+        svg, _ = generer_signal(args.code)
     else:
         return 2
 
