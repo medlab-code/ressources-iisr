@@ -857,15 +857,15 @@
       "chemin": "marquage/speciaux/zigzag-arret-autobus.svg",
       "categorie": "speciaux",
       "code_annexe": "118-3",
-      "designation": "Ligne jaune zigzag d'arrêt d'autobus (15,00 m, largeur 2u = 12 cm)",
+      "designation": "Ligne jaune zigzag d'arrêt d'autobus (13,98 m, largeur 2u = 12 cm)",
       "largeur_m": 2.5,
-      "hauteur_m": 15.0,
+      "hauteur_m": 13.982,
       "source_iisr": "IISR 7e partie, art. 118-3 § C (p. 51)",
       "materiaux_recommandes": [
         "peinture",
         "enduit_a_chaud"
       ],
-      "sha256": "8a5173673d82d49e4ac9fc48f9f4cbeac235e88e27d01b1f8a2543254d7f8ba2"
+      "sha256": "0cdd6464dea6fffbad8cf0141eaf5aa3888440b284d362ce8bfaa0291850ac65"
     },
     {
       "chemin": "marquage/speciaux/damier-voie-bus.svg",

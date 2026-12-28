@@ -949,19 +949,19 @@ def construire_livraison(permanente: bool) -> tuple[str, float, float]:
 def construire_zigzag_bus(nb_periodes: int = 3) -> tuple[str, float, float]:
     """Ligne jaune zigzag d'un arrêt d'autobus, trottoir à droite (art. 118-3 § C, p. 51).
 
-    Cotes de la figure : 2,50 m de large, trait 2u, biais à 45° ; une période vaut donc 5,00 m et l'arrêt fait
-    au moins 10 m. La figure en montre trois, soit 15 m.
+    Cotes de la figure : 2,50 m de large, trait 2u, biais à 45°, trois pointes ; l'arrêt fait au moins 10 m.
+    La figure coupe les pointes au ras du trottoir ; elles sont ici entières, dans les 2,50 m.
     """
     larg, e = 250.0, 2 * U_CM
     b = e * math.sqrt(2.0)
-    long = nb_periodes * 2 * larg
-    traits = [[(0, 0), (larg, larg), (larg, larg - b), (b, 0)]]
-    for i in range(1, nb_periodes):
-        y = i * 2 * larg
-        traits.append([(0, y), (larg, y + larg), (larg, y + larg - b), (b, y), (larg, y - larg + b), (larg, y - larg)])
-    traits.append([(0, long), (larg, long - larg), (larg, long - larg + b), (b, long)])
-    # Traits des deux bouts, taillés à 45° côté chaussée.
-    traits += [[(0, 0), (larg, 0), (larg, e), (e, e)], [(0, long), (larg, long), (larg, long - e), (e, long - e)]]
+    pas = larg - b  # demi-période
+    n = 2 * nb_periodes
+    long = n * pas
+    gauche = [(pas if i % 2 else 0.0, i * pas) for i in range(n + 1)]
+    droite = [(x + b, y) for x, y in reversed(gauche)]
+    # Ligne brisée, puis traits des deux bouts taillés à 45° côté chaussée.
+    traits = [gauche + droite, [(0, 0), (larg, 0), (larg, e), (e, e)],
+              [(0, long), (larg, long), (larg, long - e), (e, long - e)]]
     corps = [f'  <path d="{_pts_path(pts)}" fill="{JAUNE}"/>' for pts in traits]
     return "\n".join(corps), larg, long
 
@@ -1685,7 +1685,7 @@ def generer_lot() -> int:
             "marquage/speciaux/zigzag-arret-autobus.svg",
             "speciaux",
             "118-3",
-            "Ligne jaune zigzag d'arrêt d'autobus (15,00 m, largeur 2u = 12 cm)",
+            "Ligne jaune zigzag d'arrêt d'autobus (13,98 m, largeur 2u = 12 cm)",
             "IISR 7e partie, art. 118-3 § C (p. 51)",
             ["peinture", "enduit_a_chaud"],
             construire_zigzag_bus,
