@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 159,
+  "nombre_panneaux": 160,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -4853,6 +4853,32 @@
       "commande_generation": "e51 --pr \"58,5\"",
       "taille_octets": 7809,
       "sha256": "5042cb936bddfeb7e57c31cfa7215ce3017eabcbf3df185a1b0cb085cd67f645"
+    },
+    {
+      "code": "E52a_A31_autoroute",
+      "famille": "e50",
+      "type_iisr": "E52a",
+      "chemin": "direction/e50/E52a_A31_autoroute.svg",
+      "largeur_mm_svg": 100.08,
+      "hauteur_mm_svg": 130.0,
+      "dimensions_reelles_mm": [
+        500.4,
+        650.0
+      ],
+      "viewbox": "0 0 10008.0 12999.8",
+      "polices": [
+        "L1",
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "e52a --route \"A31\" --pr \"14\" --autoroute",
+      "taille_octets": 4388,
+      "sha256": "eb3dc34a1f9cf9a23468f2ad72dcaab62e9054637fceed781431f75aa36fc7ae"
     },
     {
       "code": "E52a_A38",

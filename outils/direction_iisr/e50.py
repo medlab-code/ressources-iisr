@@ -5,8 +5,8 @@
 Arrêté du 24/11/1967, art. 5-7 § C ; IISR-5, art. 99-5 et annexe 25.
 
 L'IISR dit les bornes et plaquettes « normalisées » (art. 99-1) sans cote ni référence de norme. Les modèles de
-`signaux/localisation/e/` sont au 1:10, et non au 1:5 comme les autres signaux : borne de 350 × 650 mm, plaquettes de
-350 × 250 et 250 × 250 mm, comme aux catalogues des fabricants (BFC Signaux, Signaux Girod, Isosign). Le modèle de
+`signaux/localisation/e/` sont au 1:10, et non au 1:5 comme les autres signaux : borne de 350 × 650 mm (500 × 650 sur autoroute),
+plaquettes de 350 × 250 et 250 × 250 mm, comme aux catalogues des fabricants (BFC Signaux, Signaux Girod, Isosign). Le modèle de
 l'E51 n'est à aucune échelle utile : 300 mm de large par défaut, d'après les mêmes catalogues.
 `--largeur` (mm réels) met tout le dessin à l'échelle. Cotes ci-dessous en unités des modèles (10 = 1 mm réel, sauf E51).
 """
@@ -36,6 +36,8 @@ ROCADE_SENS = {"interieur": "INTÉRIEUR", "exterieur": "EXTÉRIEUR"}
 # Borne (`E52a_ex1.svg`) : demi-cercle puis corps de 1,355 fois la largeur.
 L_BORNE = 3504.0
 H_BORNE = L_BORNE / 2.0 + 1.355 * L_BORNE
+# Borne d'autoroute (`E52a_ex2.svg`) : 500 mm de large pour la même hauteur.
+L_BORNE_AUTOROUTE = 5004.0
 # Vue de côté et son écart avec la face (`E52a_ex3.svg`).
 L_COTE, ECART_COTE = 2504.0, 1838.0
 # Plaquette (`E52c_ex2.svg`, `E53c_ex1.svg`), plaquette carrée (`E52c_ex1.svg`) et E51 (`E51.svg`).
@@ -180,10 +182,11 @@ def generer_e51(pr: str, largeur: float | None = None) -> tuple[str, dict]:
     return _document("E51", L_E51, H_E51, L_E51, LARGEUR_E51_MM if largeur is None else largeur, balises, {"L1"})
 
 
-def _borne(type_iisr, route, pr, sens, mot_rocade, altitude, cote, fleche, localite, rocade):
+def _borne(type_iisr, route, pr, sens, mot_rocade, altitude, cote, fleche, localite, rocade, autoroute):
     """Dessin d'une borne (variantes a et b) : (balises, largeur, hauteur, polices)."""
     reseau = RESEAUX[type_iisr[:3]]
-    w, r = L_BORNE, L_BORNE / 2.0
+    w = L_BORNE_AUTOROUTE if autoroute else L_BORNE
+    r = w / 2.0
     x0 = L_COTE + ECART_COTE if cote else 0.0
     centre = x0 + r
     polices = {"L1", reseau["police"]}
@@ -193,16 +196,20 @@ def _borne(type_iisr, route, pr, sens, mot_rocade, altitude, cote, fleche, local
         _rect(x0, r, w, H_BORNE - r, BLANC),
         f'  <path fill="{reseau["fond"]}" stroke="{CONTOUR}" stroke-width="10" d="{dome}" />',
     ]
-    numero, _ = _ajuster(lambda c: _serree(reseau["police"], route, c, SERRE_ROUTE), 0.233 * w, 0.76 * w)
+    cap_route, blanc = (0.252 * w, 0.2) if autoroute else (0.233 * w, SERRE_ROUTE)
+    numero, _ = _ajuster(lambda c: _serree(reseau["police"], route, c, blanc), cap_route, 0.76 * w)
     balises += _centrer(numero, centre, 0.417 * w, reseau["texte"])
 
     if mot_rocade:
         mot, _ = _ajuster(lambda c: _serree("L1", mot_rocade, c, SERRE_MENTION), 409.0, 0.86 * w)
-        balises += _centrer(mot, centre, 2360.0)
+        balises += _centrer(mot, centre, r + 608.0)
 
-    base_pr = 3612.0 if altitude else 4754.0
+    if autoroute:
+        base_pr, cap_pr = (3850.0, 1001.0) if altitude else (5505.0, 2018.0)
+    else:
+        base_pr, cap_pr = (3612.0, 1001.0) if altitude else (4754.0, 1265.0)
     if not cote:
-        ligne, _ = _ajuster(lambda c: _pr(pr, c), 1001.0 if altitude else 1265.0, 0.8 * w)
+        ligne, _ = _ajuster(lambda c: _pr(pr, c), cap_pr, 0.8 * w)
         balises += _centrer(ligne, centre, base_pr)
         if sens:
             lettre = _naturelle("L1", sens, 504.0)
@@ -210,7 +217,7 @@ def _borne(type_iisr, route, pr, sens, mot_rocade, altitude, cote, fleche, local
             x_sens = x0 + w - (100.0 if altitude else 307.0) - lettre[1]
             if altitude and x_sens < centre + ligne[1] / 2.0 + 100.0:
                 raise ValueError(f"{type_iisr} : PR, sens et altitude ne tiennent pas ensemble ; ajouter --cote.")
-            balises += _poser(lettre, x_sens, base_pr if altitude else 6107.0)
+            balises += _poser(lettre, x_sens, base_pr if altitude else 6250.0 if autoroute else 6107.0)
 
     if localite:
         # « GAP 5,3 » : la localité et la distance sont écartées comme sur `E52a_ex3.svg`.
@@ -312,6 +319,7 @@ def generer_e50(
     localite: str | None = None,
     rocade: bool = False,
     largeur: float | None = None,
+    autoroute: bool = False,
 ) -> tuple[str, dict]:
     """Génère une borne (a, b) ou une plaquette (c) E52, E53, E54 ou E57."""
     if type_iisr not in TYPES_E50:
@@ -334,6 +342,13 @@ def generer_e50(
     elif altitude is not None:
         raise ValueError(f"{type_iisr} : pas d'altitude (réservée aux bornes E52b, E53b, E54b et E57b).")
     mot_rocade = ROCADE_SENS.get(rocade_sens)
+    if autoroute:
+        if variante == "c" or not route.startswith("A"):
+            raise ValueError(f"{type_iisr} : le format autoroute est réservé aux bornes E52a et E52b d'une route « A ».")
+        if cote or localite or (altitude and mot_rocade):
+            raise ValueError(
+                f"{type_iisr} : format autoroute sans vue de côté ni localité, ni altitude avec un sens de rocade."
+            )
 
     if variante == "c":
         if cote or localite:
@@ -343,7 +358,7 @@ def generer_e50(
         if fleche and not cote:
             raise ValueError(f"{type_iisr} : la flèche d'une borne est sur la vue de côté (ajouter --cote).")
         balises, w, h, polices = _borne(
-            type_iisr, route, pr, sens, mot_rocade, altitude, cote, fleche, localite, rocade
+            type_iisr, route, pr, sens, mot_rocade, altitude, cote, fleche, localite, rocade, autoroute
         )
-        reference = L_BORNE
+        reference = L_BORNE_AUTOROUTE if autoroute else L_BORNE
     return _document(type_iisr, w, h, reference, largeur, balises, polices)

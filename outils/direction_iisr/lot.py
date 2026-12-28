@@ -60,7 +60,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 159 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 160 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -594,10 +594,11 @@ def produire_lot_defaut() -> None:
     ))  # fmt: skip
     taches.append(("E39_France", "e30", "direction/e30/E39_France.svg", 'e39 "FRANCE"', generer_e39("FRANCE")))
 
-    # Bornes et plaquettes de repérage E50 (14)
+    # Bornes et plaquettes de repérage E50 (15)
     taches.append(("E51_58_5", "e50", "direction/e50/E51_58_5.svg", 'e51 --pr "58,5"', generer_e51("58,5")))
     exemples_e50: list[tuple[str, str, str, str, dict]] = [
         ("E52a_A38", "E52a", "A38", "12", {"sens": "D"}),
+        ("E52a_A31_autoroute", "E52a", "A31", "14", {"autoroute": True}),
         ("E52b_A38", "E52b", "A38", "10", {"altitude": "555"}),
         ("E52c_A31", "E52c", "A31", "14,200", {"sens": "G"}),
         ("E53a_D974", "E53a", "D974", "22", {}),

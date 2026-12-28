@@ -699,6 +699,7 @@ def main() -> int:
         p_e50.add_argument("--fleche", choices=("gauche", "droite"), help="Sens des PR croissants.")
         p_e50.add_argument("--localite", help="Localité et distance sur la face d'une borne (« GAP 5,3 »).")
         p_e50.add_argument("--rocade", action="store_true", help="Ajoute l'élément SU4 au-dessous.")
+        p_e50.add_argument("--autoroute", action="store_true", help="Borne d'autoroute de 500 × 650 mm (E52a, E52b).")
         p_e50.add_argument("--largeur", type=float, help="Largeur de la face en mm réels (défaut : 350, ou 250 pour une plaquette carrée).")
         p_e50.add_argument("-o", "--sortie", type=Path, required=True)
 
@@ -720,7 +721,7 @@ def main() -> int:
     _ajouter_commandes_dv(sub)
     _ajouter_commandes_h(sub)
 
-    sub.add_parser("lot", help="Génère les 159 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 160 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -742,7 +743,7 @@ def main() -> int:
     elif hasattr(args, "type_e50"):
         svg, _ = generer_e50(
             args.type_e50, args.route, args.pr, args.sens, args.rocade_sens, args.altitude, args.cote,
-            args.fleche, args.localite, args.rocade, args.largeur,
+            args.fleche, args.localite, args.rocade, args.largeur, args.autoroute,
         )
     elif hasattr(args, "type_e37"):
         svg, _ = generer_e37(args.type_e37, getattr(args, "oeuvre", None), args.metier, args.auteur, args.hb, args.ajuste)
