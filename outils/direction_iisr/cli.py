@@ -431,6 +431,7 @@ def main() -> int:
         p_d32.set_defaults(type_d32=type_d32)
         p_d32.add_argument("texte", help="Texte complet de l'aire (« aire de … »), lignes séparées par \\n.")
         p_d32.add_argument("--hb", type=float, default=regles["hb"])
+        p_d32.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
         p_d32.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d32.add_argument("-o", "--sortie", type=Path, required=True)
 
@@ -777,7 +778,7 @@ def main() -> int:
             _parser_bis_cli(args.bis),
         )
     elif hasattr(args, "type_d32"):
-        svg, _ = generer_d32(args.type_d32, args.texte, args.hb, args.ajuste)
+        svg, _ = generer_d32(args.type_d32, args.texte, args.hb, args.ajuste, args.cote)
     elif hasattr(args, "type_d41"):
         svg, _ = generer_d41(
             args.type_d41,

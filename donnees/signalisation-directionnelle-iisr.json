@@ -230,6 +230,7 @@
       "D32b": "Signalisation avancée d'une aire sur autoroute ; fond bleu, Hb 250 mm."
     },
     "fonds_admis": {"D32a": ["blanc"], "D32b": ["bleu"]},
+    "sortie_a_gauche": "Pas de modèle officiel : miroir de la disposition à droite (flèche à gauche, texte calé contre le bord droit).",
     "texte": "Texte complet en italique, commençant par « aire ».",
     "distances": "Aucune.",
     "cartouches": "Aucun.",

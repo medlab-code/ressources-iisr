@@ -126,13 +126,15 @@ def dessiner_cadre(fond: str, y: float, w: float, h: float, ep: float, r_ext: fl
     ]
 
 
-def dessiner_registre(info: dict, y: float, w: float, ep: float, r_ext: float, centre: bool = False) -> list[str]:
-    """Dessine un registre mesuré : listel, fond et mentions, alignées à gauche ou centrées."""
+def dessiner_registre(
+    info: dict, y: float, w: float, ep: float, r_ext: float, centre: bool = False, decalage: float = 0.0
+) -> list[str]:
+    """Dessine un registre mesuré : listel, fond et mentions, alignées à gauche (à `decalage` près) ou centrées."""
     fond, hc_u = info["reg"].fond, info["hc_u"]
     balises = dessiner_cadre(fond, y, w, info["h_reg"], ep, r_ext)
     y_ligne = y + ep + 0.50 * hc_u + info["ajout"] / 2.0
     for largeur, hauteur, data in info["lignes"]:
-        x_texte = (w - largeur) / 2.0 if centre else ep + 0.50 * hc_u
+        x_texte = (w - largeur) / 2.0 if centre else ep + 0.50 * hc_u + decalage
         x_dist = w - ep - 0.50 * hc_u
         balises.extend(dessiner_ligne_mention(data, fond, x_texte, x_dist, y_ligne + hauteur / 2.0))
         y_ligne += hauteur + 0.50 * hc_u

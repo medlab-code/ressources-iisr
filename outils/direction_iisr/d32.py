@@ -5,7 +5,8 @@
 Arrêté du 24/11/1967, art. 5-3 § B ; IISR-5, art. 83-2 et 84-2, annexe 9 (p. 96).
 
 Un seul registre : le texte de l'aire en italique à gauche, la flèche oblique à droite. Ces panneaux
-n'ont ni cartouche ni distance. Seule la sortie à droite est prise en charge (aucun modèle à gauche).
+n'ont ni cartouche ni distance. Il n'y a pas de modèle officiel pour la sortie à gauche (`cote="gauche"`) :
+la disposition est le miroir de celle de droite.
 """
 
 from __future__ import annotations
@@ -28,8 +29,13 @@ def registre_aire(type_iisr: str, fond: str, texte: str, reference: str) -> Regi
     return reg
 
 
-def generer_d32(type_iisr: str, texte: str, hb_mm: float | None = None, ajuste: bool = False) -> tuple[str, dict]:
+def generer_d32(
+    type_iisr: str, texte: str, hb_mm: float | None = None, ajuste: bool = False, cote: str = "droite"
+) -> tuple[str, dict]:
     """Génère un panneau D32a ou D32b ; `texte` : texte complet (« aire de … »), une ligne par saut de ligne."""
+    if cote not in ("droite", "gauche"):
+        raise ValueError(f"{type_iisr} : côté inconnu {cote!r} (droite ou gauche).")
+    gauche = cote == "gauche"
     regles = TYPES_D32[type_iisr]
     fond = regles["fond"]
     reg = registre_aire(type_iisr, fond, texte, REFERENCE)
@@ -55,8 +61,11 @@ def generer_d32(type_iisr: str, texte: str, hb_mm: float | None = None, ajuste: 
         info["ajout"] += hauteur * UNITES_PAR_MM_REEL - info["h_reg"]
         info["h_reg"] = hauteur * UNITES_PAR_MM_REEL
 
-    balises = dessiner_registre(info, 0.0, w_total, ep, r_ext)
-    d = chemin_fleche_d31(w_total - ep - 3.0 * hc_u, (info["h_reg"] - 2.5 * hc_u) / 2.0, 2.5 * hc_u, False)
+    # À gauche, le texte est calé contre le bord droit.
+    decalage = w_total - info["w_min"] if gauche else 0.0
+    balises = dessiner_registre(info, 0.0, w_total, ep, r_ext, decalage=decalage)
+    x_fleche = ep + 0.5 * hc_u if gauche else w_total - ep - 3.0 * hc_u
+    d = chemin_fleche_d31(x_fleche, (info["h_reg"] - 2.5 * hc_u) / 2.0, 2.5 * hc_u, gauche)
     balises.append(f'  <path fill="{STYLES_FOND[fond]["texte"]}" stroke="none" d="{d}" />')
 
     larg_mm = w_total / UNITES_PAR_MM_REEL
