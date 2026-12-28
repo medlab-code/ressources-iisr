@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150mm" height="150mm" viewBox="0 0 15000 15000" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-linejoin="round">
+  <g transform="translate(-2654,-5771)" stroke-width="28.222">
+    <path fill="#ffffff" stroke="none" d="M 2654,5771 H 17650 V 20765 H 2654 Z" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,20764 V 5771" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,20765 H 2654" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5771 V 20764" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,5771 H 17650" />
+    <path fill="#826500" stroke="none" d="M 3147,6289 H 17148 V 20290 H 3147 Z" />
+    <path fill="#fefefe" stroke="none" d="M 9844,15547 V 18560 A 570,570 0 0 1 9186,19123 A 5887,5887 0 1 1 11008,19123 A 570,570 0 0 1 10350,18560 V 15547 L 12532,13365 L 10097,10930 L 7662,13365 Z M 8779,17881 A 4760,4760 0 1 1 11415,17881 V 16092 L 14142,13365 L 10097,9320 L 6052,13365 L 8779,16092 Z" />
+  </g>
+</svg>

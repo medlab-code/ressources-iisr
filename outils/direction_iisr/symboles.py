@@ -25,6 +25,7 @@ SYMBOLES_E31: dict[str, str] = {
     "SU4": SYMBOLES["SU4"],
     "ID16A": "ideogrammes/ID16a.svg",
     "ID16B": "ideogrammes/ID16b.svg",
+    "ID16C": "../signaux-generes/ideogrammes/ID16c.svg",
     "ID16D": "ideogrammes/ID16d.svg",
     "ID16E": "ideogrammes/ID16e.svg",
 }

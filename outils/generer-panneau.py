@@ -24,7 +24,7 @@ Exemples :
     /usr/bin/python3 outils/generer-panneau.py eb20 "DIJON" -o EB20_DIJON.svg
     /usr/bin/python3 outils/generer-panneau.py ab3a-seul -o AB3a-seul.svg
     /usr/bin/python3 outils/generer-panneau.py j17 -o J17.svg
-    /usr/bin/python3 outils/generer-panneau.py id15f -o ID15f.svg
+    /usr/bin/python3 outils/generer-panneau.py ideogramme ID16c -o ID16c.svg
 """
 
 from __future__ import annotations
@@ -45,6 +45,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from direction_iisr.eb import TailleInsuffisante, generer_eb as generer_eb_direction
+from ideogrammes_complementaires import IDEOGRAMMES
 
 RACINE = Path(__file__).resolve().parent.parent
 POLICE_L1 = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute2002-L1_100.ttf"
@@ -581,8 +582,6 @@ J17_DESSUS = "#d6d5d5"
 J17_FLANC = "#929292"
 J17_FEU = "#ee220c"
 J17_FEU_ARRIERE = "#df8d84"
-# Marron des idéogrammes ID15 et ID16 du Cerema, identique sur la figure officielle de l'ID15f.
-ID15F_MARRON = "#826500"
 
 
 def _feu_j17(cx: float, cy: float, pente: float, couleur: str) -> str:
@@ -635,35 +634,21 @@ def generer_j17() -> tuple[str, tuple[float, float]]:
     return assembler_svg(larg_mm, haut_mm, corps), (larg_mm, haut_mm)
 
 
-def generer_id15f() -> tuple[str, tuple[float, float]]:
-    """Idéogramme ID15f (label « Grand Site de France »), absent des SVG du Cerema.
-
-    La figure officielle (IISR 5e partie, annexe 7) est le motif de l'ID16b en marron sur blanc, à la même taille
-    et à la même place, dans un cadre de 1/30 du côté : les rayons sont donc repris de `ID16b.svg`.
-    """
-    racine = ET.parse(RACINE / "signaux" / "ideogrammes" / "ID16b.svg").getroot()
-    rayons = [
-        e.attrib["d"] for e in racine.iter() if e.attrib.get("fill") == "#fefefe" and e.attrib.get("stroke") == "none"
-    ]
-    if len(rayons) != 12:
-        raise ValueError(f"ID16b.svg : 12 rayons attendus, {len(rayons)} trouvés.")
+def generer_ideogramme(code: str) -> tuple[str, tuple[float, float]]:
+    """Idéogramme absent des SVG du Cerema (voir `ideogrammes_complementaires.py`)."""
     cote_mm = 750.0
-    corps = [
-        '  <g transform="translate(-2654,-5771)">',
-        f'    <path fill="{ID15F_MARRON}" stroke="none" d="M 2654,5771 H 17654 V 20771 H 2654 Z" />',
-        '    <path fill="#fefefe" stroke="none" d="M 3154,6271 H 17154 V 20271 H 3154 Z" />',
-        *(f'    <path fill="{ID15F_MARRON}" stroke="none" d="{d}" />' for d in rayons),
-        "  </g>",
-    ]
-    return assembler_svg(cote_mm, cote_mm, corps), (cote_mm, cote_mm)
+    return assembler_svg(cote_mm, cote_mm, IDEOGRAMMES[code][0]()), (cote_mm, cote_mm)
 
 
 # Champs de catalogue propres aux signaux redessinés (sans glyphe Typoroute).
 METADONNEES_REDESSINS = {
-    "ID15f": {
-        "source": "IISR 5e partie, annexe 7 ; arrêté INTS1517203A du 31 juillet 2015",
-        "licence": "Etalab-2.0",
-        "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema) avec le motif de signaux/ideogrammes/ID16b.svg.",
+    **{
+        code: {
+            "source": f"IISR 5e partie, annexe 7 ; {arrete}",
+            "licence": "Etalab-2.0",
+            "note": f"Composé d'après la figure officielle (SVG non fourni par le Cerema). {note}",
+        }
+        for code, (_, arrete, note) in IDEOGRAMMES.items()
     },
     "J17": {
         "source": "Arrêté du 24/11/1967, annexe, p. 47 ; arrêté IOMS2401910A du 15 mars 2024",
@@ -684,7 +669,10 @@ def produire_lot_defaut(font: TTFont) -> None:
     catalogue_path = RACINE / "donnees" / "catalogue-signaux-generes.json"
 
     taches: list[tuple[str, str, str, str, tuple[str, tuple[float, float]]]] = [
-        ("ID15f", "ideogrammes", "signaux-generes/ideogrammes/ID15f.svg", "id15f", generer_id15f()),
+        *(
+            (code, "ideogrammes", f"signaux-generes/ideogrammes/{code}.svg", f"ideogramme {code}", generer_ideogramme(code))
+            for code in IDEOGRAMMES
+        ),
         ("J17", "balises", "signaux-generes/balises/J17.svg", "j17", generer_j17()),
         ("AB3a-seul", "intersections-priorite", "signaux-generes/intersections-priorite/AB3a-seul.svg", "ab3a-seul", generer_ab3a_seul()),
         ("B14_40", "prescription", "signaux-generes/prescription/B14_40.svg", "b14 40", generer_b14(font, "40")),
@@ -788,10 +776,11 @@ def main() -> int:
     p_j17 = sub.add_parser("j17", help="Balise J17 (plot lumineux), redessin.")
     p_j17.add_argument("-o", "--sortie", type=Path, required=True)
 
-    p_id15f = sub.add_parser("id15f", help="Idéogramme ID15f (Grand Site de France).")
-    p_id15f.add_argument("-o", "--sortie", type=Path, required=True)
+    p_id = sub.add_parser("ideogramme", help="Idéogramme absent des SVG du Cerema (ex. ID16c).")
+    p_id.add_argument("code", choices=sorted(IDEOGRAMMES))
+    p_id.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot-defaut", help="Génère les 19 fichiers du lot par défaut dans signaux-generes/.")
+    sub.add_parser("lot-defaut", help="Génère les 25 fichiers du lot par défaut dans signaux-generes/.")
 
     args = parser.parse_args()
     font = TTFont(str(POLICE_L1))
@@ -817,8 +806,8 @@ def main() -> int:
         svg, _ = generer_ab3a_seul()
     elif args.commande == "j17":
         svg, _ = generer_j17()
-    elif args.commande == "id15f":
-        svg, _ = generer_id15f()
+    elif args.commande == "ideogramme":
+        svg, _ = generer_ideogramme(args.code)
     else:
         return 2
 

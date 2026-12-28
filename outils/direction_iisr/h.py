@@ -27,11 +27,11 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.svgLib.path import parse_path
 
-from .constantes import BLANC, CONTOUR, DOSSIER_SIGNAUX, MARRON, NOIR, UNITES_PAR_MM_REEL
+from .constantes import BLANC, CONTOUR, MARRON, NOIR, UNITES_PAR_MM_REEL
 from .dimensions import dimensions_panneaux, normaliser_panneaux
 from .dv import composer_dv11
 from .localisation import inserer_logo
-from .symboles import charger_fichier, dessiner_fichier
+from .symboles import charger_fichier, dessiner_fichier, fichier_ideogramme
 from .texte import vectoriser_ligne
 from .trace import assembler_svg, barre_de_sortie, chemin_rect_arrondi
 
@@ -377,17 +377,13 @@ def generer_h20(
 
 
 def _charger_ideogramme(code: str) -> str:
-    """Chemin relatif à `signaux/` d'un idéogramme `ID*` (patrimoine : ID16a, ID16b, ID16d, ID16e)."""
-    m = re.fullmatch(r"ID(\d{1,2})([a-z]?)", code, re.IGNORECASE)
-    relatif = f"ideogrammes/ID{m[1]}{m[2].lower()}.svg" if m else ""
-    if not m or not (DOSSIER_SIGNAUX / relatif).exists():
-        raise ValueError(f"Idéogramme inconnu : {code!r} (ID16a, ID16b, ID16d, ID16e ou autre ID* du dépôt).")
-    return relatif
+    """Chemin relatif à `signaux/` d'un idéogramme `ID*` (patrimoine : ID16a, ID16b, ID16c, ID16d, ID16e)."""
+    return fichier_ideogramme(code)
 
 
 def _dessiner_ideogramme(relatif: str, x: float, y: float, cote: float) -> list[str]:
     """Idéogramme dans un carré de côté `cote` ; d'un ID16, seul le carré marron est gardé, comme sur les modèles."""
-    if not relatif.startswith("ideogrammes/ID16"):
+    if "/ID16" not in relatif:
         return dessiner_fichier(relatif, x, y, cote)
     # Le fichier entoure le carré marron (3147 à 17148) d'une marge blanche et d'un filet noir.
     traces = [

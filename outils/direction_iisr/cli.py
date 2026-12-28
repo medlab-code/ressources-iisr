@@ -286,7 +286,7 @@ def _ajouter_commandes_h(sub) -> None:
             p.add_argument("--dv11", action="store_true", help="Surmonte d'un panneau Dv11 (circuit cycliste).")
         if groupe == "H3":
             p.add_argument("nom", help="Nom, lignes séparées par \\n ; « ~ » en italique.")
-            p.add_argument("--ideogramme", help="ID16a, ID16b, ID16d, ID16e ou autre ID*.")
+            p.add_argument("--ideogramme", help="ID16a, ID16b, ID16c, ID16d, ID16e ou autre ID*.")
             p.add_argument("--distance", help="Distance en kilomètres.")
             p.add_argument("--suivre", help="Compose « suivre NOM ».")
             p.add_argument("--direction", help="Texte libre (« ~1ère à droite »).")
@@ -610,7 +610,7 @@ def main() -> int:
         p_e30.add_argument("texte", help="Lignes séparées par \\n ; préfixe ~~ pour une ligne secondaire.")
         p_e30.add_argument("--hb", type=float, default=100.0)
         if type_e30 == "E31":
-            p_e30.add_argument("--symbole", help="SU4 (rocade), ID16a, ID16b, ID16d ou ID16e.")
+            p_e30.add_argument("--symbole", help="SU4 (rocade), ID16a, ID16b, ID16c, ID16d ou ID16e.")
         p_e30.add_argument("--alignement", choices=("gauche", "centre"))
         p_e30.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_e30.add_argument("-o", "--sortie", type=Path, required=True)
@@ -619,7 +619,7 @@ def main() -> int:
         p_e33 = sub.add_parser(type_e33.lower(), help=aide)
         p_e33.set_defaults(type_e33=type_e33)
         p_e33.add_argument("texte", help="Lignes séparées par \\n ; petit mot de liaison entre soulignés (« _DU_ MORVAN »).")
-        p_e33.add_argument("--ideogramme", required=True, help="ID15a1 à ID15a47, ID15b, ID15c, ID15d ou ID15f.")
+        p_e33.add_argument("--ideogramme", required=True, help="ID15a1 à ID15a48, ID15b, ID15c, ID15d ou ID15f.")
         p_e33.add_argument("--hb", type=float, default=100.0)
         p_e33.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_e33.add_argument("-o", "--sortie", type=Path, required=True)

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150mm" height="150mm" viewBox="0 0 15000 15000" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-linejoin="round">
-  <g transform="translate(-2654,-5771)">
+  <g transform="translate(-2654,-5771)" stroke-width="28.222">
     <path fill="#826500" stroke="none" d="M 2654,5771 H 17654 V 20771 H 2654 Z" />
     <path fill="#fefefe" stroke="none" d="M 3154,6271 H 17154 V 20271 H 3154 Z" />
     <path fill="#826500" stroke="none" d="m 11578,12685 2605,4521 1361,-782 z" />

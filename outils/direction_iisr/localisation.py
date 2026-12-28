@@ -119,7 +119,7 @@ def generer_e30(
     return assembler_svg(larg_mm, haut_mm, [fond, *balises]), meta
 
 
-# Idéogrammes des espaces protégés (E33) : parcs naturels régionaux ID15a1 à ID15a47 (Morvan : ID15a22),
+# Idéogrammes des espaces protégés (E33) : parcs naturels régionaux ID15a1 à ID15a48 (Morvan : ID15a22),
 # parc national ID15b, réserve naturelle ID15c, Conservatoire du littoral ID15d, Grand Site de France ID15f.
 IDEOGRAMME_E33_RE = re.compile(r"ID15(a\d{1,2}|[bcdf])", re.IGNORECASE)
 PETITS_MOTS_RE = re.compile(r"_([^_]+)_")
@@ -140,7 +140,7 @@ def _est_cadre_id15(trace: str) -> bool:
 def _charger_ideogramme_e33(code: str) -> tuple[float, tuple[float, float], list[str]]:
     """Retourne (échelle pour une case de hauteur 1, centre, tracés) de l'emblème d'un idéogramme ID15, sans son cadre."""
     if not IDEOGRAMME_E33_RE.fullmatch(code):
-        raise ValueError(f"Idéogramme {code!r} non admis sur un E33 (ID15a1 à ID15a47, ID15b, ID15c, ID15d ou ID15f).")
+        raise ValueError(f"Idéogramme {code!r} non admis sur un E33 (ID15a1 à ID15a48, ID15b, ID15c, ID15d ou ID15f).")
     code = "ID15" + code[4:].lower()
     larg, haut, translation, traces = lire_symbole(DOSSIER_SIGNAUX / fichier_ideogramme(code))
     tx, ty = (float(v) for v in re.fullmatch(r"translate\(([-\d.]+),([-\d.]+)\)", translation).groups())

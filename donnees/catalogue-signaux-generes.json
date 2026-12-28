@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 19,
+  "nombre_signaux": 25,
   "signaux": [
     {
       "code": "J17",
@@ -30,6 +30,102 @@
       "note": "Redessin d'après la figure officielle (SVG non fourni par le Cerema) ; vue en perspective, non à l'échelle."
     },
     {
+      "code": "ID14d",
+      "categorie": "ideogrammes",
+      "chemin": "signaux-generes/ideogrammes/ID14d.svg",
+      "largeur_mm_svg": 150.0,
+      "hauteur_mm_svg": 150.0,
+      "dimensions_reelles_mm": [
+        750.0,
+        750.0
+      ],
+      "viewbox": "0 0 15000 15000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "ideogramme ID14d",
+      "taille_octets": 3122,
+      "sha256": "19825930f90e511099d76aa2a0396cd1fc146725a3b1de66ba96de786f96aeae",
+      "source": "IISR 5e partie, annexe 7 ; arrêté INTS1429468A du 22 décembre 2014",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voiture reprise du M6i et cadre de l'ID14b."
+    },
+    {
+      "code": "ID14e",
+      "categorie": "ideogrammes",
+      "chemin": "signaux-generes/ideogrammes/ID14e.svg",
+      "largeur_mm_svg": 150.0,
+      "hauteur_mm_svg": 150.0,
+      "dimensions_reelles_mm": [
+        750.0,
+        750.0
+      ],
+      "viewbox": "0 0 15000 15000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "ideogramme ID14e",
+      "taille_octets": 4438,
+      "sha256": "19028e62391913e426d8f182eaa2851dd50c86109a1223c37f150f9aee31ce16",
+      "source": "IISR 5e partie, annexe 7 ; arrêté INTS1429468A du 22 décembre 2014",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voiture reprise du M6i, cadre et « + GPL » de l'ID14b."
+    },
+    {
+      "code": "ID15a19",
+      "categorie": "ideogrammes",
+      "chemin": "signaux-generes/ideogrammes/ID15a19.svg",
+      "largeur_mm_svg": 150.0,
+      "hauteur_mm_svg": 150.0,
+      "dimensions_reelles_mm": [
+        750.0,
+        750.0
+      ],
+      "viewbox": "0 0 15000 15000",
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "ideogramme ID15a19",
+      "taille_octets": 16177,
+      "sha256": "793af04429251c46582121076e1867f0bc8b456c9c0cce8960c8a04231174723",
+      "source": "IISR 5e partie, annexe 7 ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre, ovale et étoile de l'ID15a ; motif vectorisé."
+    },
+    {
+      "code": "ID15a48",
+      "categorie": "ideogrammes",
+      "chemin": "signaux-generes/ideogrammes/ID15a48.svg",
+      "largeur_mm_svg": 150.0,
+      "hauteur_mm_svg": 150.0,
+      "dimensions_reelles_mm": [
+        750.0,
+        750.0
+      ],
+      "viewbox": "0 0 15000 15000",
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "ideogramme ID15a48",
+      "taille_octets": 12126,
+      "sha256": "ced4fa6bb65adf26b15fe7a2bb4f5f1892d3a44c96c8d4784b6a5abdd913a116",
+      "source": "IISR 5e partie, annexe 7 ; arrêté IOMS2401910A du 15 mars 2024",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre, ovale et étoile de l'ID15a ; motif vectorisé."
+    },
+    {
       "code": "ID15f",
       "categorie": "ideogrammes",
       "chemin": "signaux-generes/ideogrammes/ID15f.svg",
@@ -44,12 +140,60 @@
         "#826500",
         "#fefefe"
       ],
-      "commande_generation": "id15f",
-      "taille_octets": 1414,
-      "sha256": "dd3811b2469ec034c83a0fb28b63808338526f8f5f89eafe3842561d3ed31c26",
+      "commande_generation": "ideogramme ID15f",
+      "taille_octets": 1436,
+      "sha256": "a44bdc3640a8dc133f783379188f9685b6ba002db4fd19a93c54f6e779329ad4",
       "source": "IISR 5e partie, annexe 7 ; arrêté INTS1517203A du 31 juillet 2015",
       "licence": "Etalab-2.0",
-      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema) avec le motif de signaux/ideogrammes/ID16b.svg."
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif de l'ID16b."
+    },
+    {
+      "code": "ID16c",
+      "categorie": "ideogrammes",
+      "chemin": "signaux-generes/ideogrammes/ID16c.svg",
+      "largeur_mm_svg": 150.0,
+      "hauteur_mm_svg": 150.0,
+      "dimensions_reelles_mm": [
+        750.0,
+        750.0
+      ],
+      "viewbox": "0 0 15000 15000",
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "ideogramme ID16c",
+      "taille_octets": 1210,
+      "sha256": "97f4b653770e3e059c7e3122dd101095ab41a48d698d6b28b2c8731564bc2c1f",
+      "source": "IISR 5e partie, annexe 7 ; arrêté INTS1517203A du 31 juillet 2015",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Fond de l'ID16b ; emblème redessiné."
+    },
+    {
+      "code": "ID39",
+      "categorie": "ideogrammes",
+      "chemin": "signaux-generes/ideogrammes/ID39.svg",
+      "largeur_mm_svg": 150.0,
+      "hauteur_mm_svg": 150.0,
+      "dimensions_reelles_mm": [
+        750.0,
+        750.0
+      ],
+      "viewbox": "0 0 15000 15000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "commande_generation": "ideogramme ID39",
+      "taille_octets": 3037,
+      "sha256": "48ff57e00b5656c2b4be7a55633a8608b918008eb8eb9ed9abe01c183a6af1da",
+      "source": "IISR 5e partie, annexe 7 ; arrêté INTS1529357A du 8 janvier 2016",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre de l'ID14b ; voiture redessinée d'après le M6k1."
     },
     {
       "code": "AB3a-seul",
