@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 217,
+  "nombre_signaux": 223,
   "signaux": [
     {
       "code": "J17",
@@ -3543,6 +3543,156 @@
       "source": "IISR 5e partie, annexe 7 ; arrêté INTS1529357A du 8 janvier 2016",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre de l'ID14b ; voiture redessinée d'après le M6k1."
+    },
+    {
+      "code": "C117-B21b",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C117-B21b.svg",
+      "largeur_mm_svg": 180.0,
+      "hauteur_mm_svg": 240.0,
+      "dimensions_reelles_mm": [
+        900.0,
+        1200.0
+      ],
+      "viewbox": "0 0 18000 24000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#faab44",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C117-B21b",
+      "taille_octets": 2454,
+      "sha256": "cdea5d48642a9db0635bef52e80b53633a4b208eb43c2fa5b2e21698a5a0d4d0",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor du B18c et disque du B21b."
+    },
+    {
+      "code": "C117-B21c1",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C117-B21c1.svg",
+      "largeur_mm_svg": 180.0,
+      "hauteur_mm_svg": 240.0,
+      "dimensions_reelles_mm": [
+        900.0,
+        1200.0
+      ],
+      "viewbox": "0 0 18000 24000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#faab44",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C117-B21c1",
+      "taille_octets": 2523,
+      "sha256": "9ba90c8440888526119a818c7b192e256dbd9b377cfc42c9354d36f0eec09c6e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor du B18c et disque du B21c1."
+    },
+    {
+      "code": "C117-B21c2",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C117-B21c2.svg",
+      "largeur_mm_svg": 180.0,
+      "hauteur_mm_svg": 240.0,
+      "dimensions_reelles_mm": [
+        900.0,
+        1200.0
+      ],
+      "viewbox": "0 0 18000 24000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#faab44",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C117-B21c2",
+      "taille_octets": 2525,
+      "sha256": "f5d7ee6a3ba23288e5141b795dccbc57c932a7bbcd12f10433dbe2261466e603",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor du B18c et disque du B21c2."
+    },
+    {
+      "code": "C117-B21d1",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C117-B21d1.svg",
+      "largeur_mm_svg": 180.0,
+      "hauteur_mm_svg": 240.0,
+      "dimensions_reelles_mm": [
+        900.0,
+        1200.0
+      ],
+      "viewbox": "0 0 18000 24000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#faab44",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C117-B21d1",
+      "taille_octets": 2632,
+      "sha256": "b38b4db6350c8f728e67a4f2cfacc7581a9d0d997ce5d4f7e8d4e0077301c336",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor du B18c et disque du B21d1."
+    },
+    {
+      "code": "C117-B21d2",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C117-B21d2.svg",
+      "largeur_mm_svg": 180.0,
+      "hauteur_mm_svg": 240.0,
+      "dimensions_reelles_mm": [
+        900.0,
+        1200.0
+      ],
+      "viewbox": "0 0 18000 24000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#faab44",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C117-B21d2",
+      "taille_octets": 2633,
+      "sha256": "e308e464eba4c5368c9aa84b04cf49fcd327641d385691feeb9c4cb8a3279136",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor du B18c et disque du B21d2."
+    },
+    {
+      "code": "C117-B21e",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C117-B21e.svg",
+      "largeur_mm_svg": 180.0,
+      "hauteur_mm_svg": 240.0,
+      "dimensions_reelles_mm": [
+        900.0,
+        1200.0
+      ],
+      "viewbox": "0 0 18000 24000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#faab44",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C117-B21e",
+      "taille_octets": 2721,
+      "sha256": "1cc2d5c67323341aa919d43ea0e3de8fba5c4a651127d43f3b484aa31421fa37",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor du B18c et disque du B21e."
     },
     {
       "code": "C118",

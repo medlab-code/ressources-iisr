@@ -9,6 +9,7 @@ motif existe déjà dans `signaux/`. Unités : 20 par mm réel, comme les autres
 from __future__ import annotations
 
 from collections.abc import Callable
+from functools import partial
 
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import RecordingPen
@@ -25,6 +26,8 @@ NOIR = "#000000"
 CONTOUR = "#1b1918"
 ROUGE = "#ff0000"
 JAUNE_VIF = "#ffff00"
+ORANGE_B18C = "#faab44"
+BLEU_B21 = "#0000ff"
 
 Dessin = tuple[list[str], float, float]  # balises, largeur et hauteur en mm réels
 
@@ -754,6 +757,26 @@ def m11d() -> Dessin:
 
 
 # Code -> (dossier, dessin, source, note du catalogue).
+def _c117(fleche: str) -> Dessin:
+    """Direction conseillée avant un tunnel interdit aux marchandises dangereuses, gamme normale (900 x 1200 mm).
+
+    Décor du B18c et disque du B21 aux proportions de la figure de l'IISR (5e partie, p. 86).
+    """
+    camion, disque = lire_traces("prescription/interdiction/B18c.svg"), lire_traces(f"prescription/obligation/{fleche}.svg")
+    k1, k2 = 1.386, 0.612
+    x1, y1 = 9000 - k1 * 10018, 1590 - k1 * 10163  # le décor du B18c va de y = 10163 à 17374
+    x2, y2 = 9000 - k2 * 10016.5, 24000 - 1590 - k2 * 21467  # le disque bleu du B21 finit à y = 21467
+    fond = (f'  <path fill="{BLANC}" stroke="{CONTOUR}" stroke-width="35" '
+            f'd="{chemin_rect_arrondi(17.5, 17.5, 17965, 23965, 400)}" />')
+    return [
+        fond,
+        *(path_plein(NOIR, transformer(camion[i][1], k1, k1, x1, y1)) for i in ("path17", "path19", "path21")),
+        path_plein(ORANGE_B18C, transformer(camion["path23"][1], k1, k1, x1, y1)),
+        path_plein(BLEU_B21, transformer(disque["path15"][1], k2, k2, x2, y2)),
+        path_plein(BLANC, transformer(disque["path16"][1], k2, k2, x2, y2)),
+    ], 900.0, 1200.0
+
+
 def m12b_droite() -> Dessin:
     """Cédez-le-passage cycliste au feu, tout droit et à droite : flèche relevée sur la figure de l'annexe (p. 67)."""
     traces = lire_traces("panonceaux/m12/M12b.svg")
@@ -775,6 +798,11 @@ SIGNAUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
     "B59": ("prescription", b59, "arrêté INTS2115387A du 23 juin 2021", "Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."),
     "C20b": ("indication", c20b, "arrêté INTS1823662A du 12 décembre 2018", "Panneau du C20c et autobus du C6."),
     "C65c": ("indication", c65c, "arrêté INTS2521311A du 4 septembre 2025", "Panneau du D46a, texte en L4."),
+    **{
+        f"C117-{fleche}": ("indication", partial(_c117, fleche), "arrêté DEVS1032606A du 6 décembre 2011",
+                           f"Décor du B18c et disque du {fleche}.")
+        for fleche in ("B21b", "B21c1", "B21c2", "B21d1", "B21d2", "B21e")
+    },
     "CE15g": ("services", ce15g, "arrêté INTS1429468A du 22 décembre 2014", "Motifs des CE15c et M6i."),
     "CE15h": ("services", ce15h, "arrêté INTS1429468A du 22 décembre 2014", "Motifs des CE15c et M6i."),
     "CE15i": ("services", ce15i, "arrêté INTS1429468A du 22 décembre 2014", "Voiture du M6i."),
