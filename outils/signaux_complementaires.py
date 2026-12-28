@@ -431,9 +431,9 @@ def centrer(ligne: tuple[list[tuple[str, float]], float], cx: float, base: float
     return ecrire(ligne, cx - ligne[1] / 2.0, base, couleur)
 
 
-def _espacee(texte: str, cap: float, largeur: float) -> tuple[list[tuple[str, float]], float]:
-    """Mot L1 aux lettres écartées régulièrement pour occuper `largeur`."""
-    lettres = [vectoriser_ligne("L1", c, cap)[:2] for c in texte]
+def _espacee(texte: str, cap: float, largeur: float, police: str = "L1") -> tuple[list[tuple[str, float]], float]:
+    """Mot aux lettres écartées régulièrement pour occuper `largeur`."""
+    lettres = [vectoriser_ligne(police, c, cap)[:2] for c in texte]
     blanc = (largeur - sum(b[2] - b[0] for _, b in lettres)) / (len(lettres) - 1)
     pieces, x = [], 0.0
     for d, b in lettres:
@@ -789,6 +789,55 @@ def m12b_droite() -> Dessin:
     return _groupe([*_balises(traces, 13, 14, 15, 16), trait], 3504, 6576), 443.6, 388.1
 
 
+def _kd9(fleches: tuple[tuple[float, bool], ...], interdite: int | None = None, k: float = 1.0) -> Dessin:
+    """Affectation de voies de chantier, d'après l'annexe (p. 56) : (position de la flèche en fraction de la largeur, montante).
+
+    Flèches du KD9_ex4, agrandies de k ; `interdite` : rang de la voie qui porte le disque du B8 (celui du KD8_ex3).
+    """
+    fond, modele = lire_traces("temporaire/kd/KD10_ex3.svg"), lire_traces("temporaire/kd/KD9_ex4.svg")
+    x0, y0, cote = 5011.0, 6502.0, 10496.0
+    motifs = []
+    for fraction, montante in fleches:
+        d = modele["path18" if montante else "path19"][1]
+        xmin, _, xmax, _ = bornes(d)
+        motifs.append(path_plein(CONTOUR, transformer(d, k, k, x0 + fraction * cote - k * (xmin + xmax) / 2, 11750 * (1 - k))))
+    if interdite is not None:
+        disque = lire_traces("temporaire/kd/KD8_ex3.svg")
+        g, h, dr, b = bornes(disque["path55"][1])
+        kd = 0.237 * cote / (dr - g)
+        tx, ty = x0 + fleches[interdite][0] * cote - kd * (g + dr) / 2, y0 + 0.452 * cote - kd * (h + b) / 2
+        couleurs = {55: BLANC, 56: ROUGE, 57: BLANC, 58: NOIR, 59: NOIR, 60: NOIR, 61: BLANC}
+        motifs += [path_plein(c, transformer(disque[f"path{i}"][1], kd, kd, tx, ty)) for i, c in couleurs.items()]
+    return _groupe([*_balises(fond, 13, 14, 15, 16), *motifs], x0, y0), cote / 20.0, 10504.0 / 20.0
+
+
+def c50_epi() -> Dessin:
+    """« STATIONNEMENT EN ÉPI » en L2 resserrée, largeur et place relevées sur l'annexe (p. 17)."""
+    fond = lire_traces("indication/C50.svg")
+    cap, blanc = 1300.0, 125.0
+
+    def mot(texte: str) -> tuple[list[tuple[str, float]], float]:
+        encre = sum(b[2] - b[0] for b in (vectoriser_ligne("L2", c, cap)[1] for c in texte))
+        return _espacee(texte, cap, encre + blanc * (len(texte) - 1), "L2")
+
+    en, epi = mot("EN"), mot("ÉPI")
+    espace = 620.0
+    x = 10015.5 - (en[1] + espace + epi[1]) / 2
+    return _groupe([
+        *_balises(fond, 13, 14, 15),
+        *centrer(mot("STATIONNEMENT"), 10015.5, 13675, BLANC),
+        *ecrire(en, x, 15840, BLANC),
+        *ecrire(epi, x + en[1] + espace, 15840, BLANC),
+    ], 3008, 7006), 700.65, 700.65
+
+
+def id34a_gauche() -> Dessin:
+    """Piéton de l'ID34a tourné vers la gauche (annexe, p. 48)."""
+    traces = lire_traces("ideogrammes/ID34a.svg")
+    pieton = path_plein(NOIR, transformer(traces["path20"][1], -1, 1, 20304, 0))
+    return _groupe([*_balises(traces, *range(13, 20)), pieton], 2628, 5745), 752.45, 752.35
+
+
 SIGNAUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
     "A9a": ("danger", a9a, "arrêté INTS1823662A du 12 décembre 2018", "Triangle de l'A9 et autobus du C6."),
     "B1j": ("prescription", b1j, "arrêté INTS1509819A du 11 juin 2015", "B1 de 850 mm sur un carré de 1 050 mm."),
@@ -803,6 +852,14 @@ SIGNAUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
                            f"Décor du B18c et disque du {fleche}.")
         for fleche in ("B21b", "B21c1", "B21c2", "B21d1", "B21d2", "B21e")
     },
+    "C50_epi": ("indication", c50_epi, "arrêté INTS1522163A du 23 septembre 2015 (modification)", "Second exemple de l'annexe ; fond du C50, texte en L2."),
+    "ID34a_gauche": ("ideogrammes", id34a_gauche, "arrêté DEVS1032606A du 6 décembre 2011", "Second exemple de l'annexe : ID34a en miroir."),
+    "KD9_ex1": ("temporaire", partial(_kd9, ((0.30, False), (0.50, False), (0.70, True))), "arrêté du 24 novembre 1967",
+                "Premier exemple de l'annexe ; flèches du KD9_ex4."),
+    "KD9_ex2": ("temporaire", partial(_kd9, ((0.30, False), (0.50, True), (0.70, True)), 1), "arrêté du 24 novembre 1967",
+                "Deuxième exemple de l'annexe ; flèches du KD9_ex4 et disque du KD8_ex3."),
+    "KD9_ex3": ("temporaire", partial(_kd9, ((0.173, False), (0.387, False), (0.601, True), (0.815, True)), None, 1.07),
+                "arrêté du 24 novembre 1967", "Troisième exemple de l'annexe ; flèches du KD9_ex4."),
     "CE15g": ("services", ce15g, "arrêté INTS1429468A du 22 décembre 2014", "Motifs des CE15c et M6i."),
     "CE15h": ("services", ce15h, "arrêté INTS1429468A du 22 décembre 2014", "Motifs des CE15c et M6i."),
     "CE15i": ("services", ce15i, "arrêté INTS1429468A du 22 décembre 2014", "Voiture du M6i."),

@@ -226,6 +226,10 @@ REMPLISSAGES: dict[str, dict[str, str]] = {
         "path28": "#fefefe",
     },
     "temporaire/k/K16.svg": {f"path{n}": "#ffec00" for n in (102, 109, 116, 123)},
+    # Flèches réduites à leur contour.
+    "panonceaux/m3/M3a2.svg": {"path17": "#000000"},
+    "panonceaux/m3/M3b1.svg": {"path18": "#000000"},
+    "panonceaux/m3/M3b2.svg": {"path18": "#000000"},
 }
 
 # Tracés pleins dont la face a été coupée ; le contour (identifiant + 2) reprend le même tracé.
@@ -246,6 +250,10 @@ DEPLACEMENTS: dict[str, dict[str, tuple[str, ...]]] = {
 }
 
 NOTES: dict[str, str] = {
+    **{
+        f"panonceaux/m3/{nom}.svg": "Flèche du second panonceau, vide dans l'original, remplie d'après l'annexe de l'arrêté."
+        for nom in ("M3a2", "M3b1", "M3b2")
+    },
     "balises/J1.svg": "Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré.",
     "balises/J1_bis.svg": "Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré.",
     "balises/J3.svg": "Trait de sol retiré.",

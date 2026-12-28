@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 223,
+  "nombre_signaux": 228,
   "signaux": [
     {
       "code": "J17",
@@ -3521,6 +3521,29 @@
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Fond de l'ID16b ; emblème redessiné."
     },
     {
+      "code": "ID34a_gauche",
+      "categorie": "ideogrammes",
+      "chemin": "signaux-generes/ideogrammes/ID34a_gauche.svg",
+      "largeur_mm_svg": 150.49,
+      "hauteur_mm_svg": 150.47,
+      "dimensions_reelles_mm": [
+        752.5,
+        752.4
+      ],
+      "viewbox": "0 0 15049 15047",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal ID34a_gauche",
+      "taille_octets": 1734,
+      "sha256": "a1213eba4422783b86606d40f4776db537b5e2467056c819adf204cfcea78542",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Second exemple de l'annexe : ID34a en miroir."
+    },
+    {
       "code": "ID39",
       "categorie": "ideogrammes",
       "chemin": "signaux-generes/ideogrammes/ID39.svg",
@@ -3784,6 +3807,29 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Sixième exemple du C24a. Figure du Journal officiel du 24 novembre 2026."
+    },
+    {
+      "code": "C50_epi",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C50_epi.svg",
+      "largeur_mm_svg": 140.13,
+      "hauteur_mm_svg": 140.13,
+      "dimensions_reelles_mm": [
+        700.6,
+        700.6
+      ],
+      "viewbox": "0 0 14013 14013",
+      "couleurs": [
+        "#0000ff",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C50_epi",
+      "taille_octets": 11028,
+      "sha256": "3c8483d17c34c7a9acb0879aadd4088a79ec4b32e7c31477511815f7c723425e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1522163A du 23 septembre 2015 (modification)",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Second exemple de l'annexe ; fond du C50, texte en L2."
     },
     {
       "code": "C65a",
@@ -5094,6 +5140,75 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1529357A du 8 janvier 2016",
       "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre des CE15 ; voiture redessinée d'après le M6k1."
+    },
+    {
+      "code": "KD9_ex1",
+      "categorie": "temporaire",
+      "chemin": "signaux-generes/temporaire/KD9_ex1.svg",
+      "largeur_mm_svg": 104.96,
+      "hauteur_mm_svg": 105.04,
+      "dimensions_reelles_mm": [
+        524.8,
+        525.2
+      ],
+      "viewbox": "0 0 10496 10504",
+      "couleurs": [
+        "#1b1918",
+        "#ffec00"
+      ],
+      "commande_generation": "signal KD9_ex1",
+      "taille_octets": 1516,
+      "sha256": "31471e03bd93f810efc17e4997cc85a0ee7a3f16c7f0580c7042ce68ee446377",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Premier exemple de l'annexe ; flèches du KD9_ex4."
+    },
+    {
+      "code": "KD9_ex2",
+      "categorie": "temporaire",
+      "chemin": "signaux-generes/temporaire/KD9_ex2.svg",
+      "largeur_mm_svg": 104.96,
+      "hauteur_mm_svg": 105.04,
+      "dimensions_reelles_mm": [
+        524.8,
+        525.2
+      ],
+      "viewbox": "0 0 10496 10504",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffec00"
+      ],
+      "commande_generation": "signal KD9_ex2",
+      "taille_octets": 5374,
+      "sha256": "3d8ac1bed28ab3d029f89304d6d1361c63cd3efbafb0de12372b81c3a3e2a92e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Deuxième exemple de l'annexe ; flèches du KD9_ex4 et disque du KD8_ex3."
+    },
+    {
+      "code": "KD9_ex3",
+      "categorie": "temporaire",
+      "chemin": "signaux-generes/temporaire/KD9_ex3.svg",
+      "largeur_mm_svg": 104.96,
+      "hauteur_mm_svg": 105.04,
+      "dimensions_reelles_mm": [
+        524.8,
+        525.2
+      ],
+      "viewbox": "0 0 10496 10504",
+      "couleurs": [
+        "#1b1918",
+        "#ffec00"
+      ],
+      "commande_generation": "signal KD9_ex3",
+      "taille_octets": 1687,
+      "sha256": "7d0ba60fada4fcb15c92c23efb4f04a3e377b2c70eb528ce966605af9b9d0a54",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Troisième exemple de l'annexe ; flèches du KD9_ex4."
     },
     {
       "code": "KR44_defilant_droite",

@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 163,
+  "nombre_panneaux": 167,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -134,6 +134,31 @@
       "commande_generation": "cartouche \"C 4\" --hc 100",
       "taille_octets": 3307,
       "sha256": "64447c5d9ad8e2f48655ef7d12aac6dc5add68f6ba65a97db0e1ef44c1d72631",
+      "hc_mm": 100.0
+    },
+    {
+      "code": "E44_R2",
+      "famille": "cartouche",
+      "type_iisr": "E44",
+      "chemin": "direction/cartouches/E44_R2.svg",
+      "largeur_mm_svg": 62.0,
+      "hauteur_mm_svg": 32.0,
+      "dimensions_reelles_mm": [
+        310.0,
+        160.0
+      ],
+      "viewbox": "0 0 6200.0 3200.0",
+      "polices": [
+        "L1"
+      ],
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "cartouche \"R 2\" --hc 100",
+      "taille_octets": 3145,
+      "sha256": "44dd6df80c5b9d159a262b7a2940463ca133b1508f1a96d93d792d6738cabf62",
       "hc_mm": 100.0
     },
     {
@@ -5326,6 +5351,32 @@
       "sha256": "f824cf60fde2e717018fb2b0d2f58f5f020425ff5f813de476dfa811bed86e0f"
     },
     {
+      "code": "E57a_M974_cote",
+      "famille": "e50",
+      "type_iisr": "E57a",
+      "chemin": "direction/e50/E57a_M974_cote.svg",
+      "largeur_mm_svg": 156.92,
+      "hauteur_mm_svg": 130.0,
+      "dimensions_reelles_mm": [
+        784.6,
+        650.0
+      ],
+      "viewbox": "0 0 15692.0 12999.8",
+      "polices": [
+        "L1",
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#0099cc",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e57a --route \"M974\" --pr \"46\" --cote",
+      "taille_octets": 8139,
+      "sha256": "5592d2e63335a2c1aa516eac86eefbb2708e5fff2ef41b6b75665e6c57298d70"
+    },
+    {
       "code": "E57b_M971",
       "famille": "e50",
       "type_iisr": "E57b",
@@ -5351,6 +5402,59 @@
       "commande_generation": "e57b --route \"M971\" --pr \"9\" --altitude 467",
       "taille_octets": 19695,
       "sha256": "46fff4db1f6fb446e7a557285b41a629b4b347055dff348f5f9d157fe30872d8"
+    },
+    {
+      "code": "E57b_M971_cote",
+      "famille": "e50",
+      "type_iisr": "E57b",
+      "chemin": "direction/e50/E57b_M971_cote.svg",
+      "largeur_mm_svg": 156.92,
+      "hauteur_mm_svg": 130.0,
+      "dimensions_reelles_mm": [
+        784.6,
+        650.0
+      ],
+      "viewbox": "0 0 15692.0 12999.8",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#0099cc",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e57b --route \"M971\" --pr \"9\" --altitude 467 --cote",
+      "taille_octets": 20014,
+      "sha256": "623712796668d2371c6af715211bcb007013dc3aab4683ccf0435f5713ffcb53"
+    },
+    {
+      "code": "E57c_M274",
+      "famille": "e50",
+      "type_iisr": "E57c",
+      "chemin": "direction/e50/E57c_M274.svg",
+      "largeur_mm_svg": 50.0,
+      "hauteur_mm_svg": 50.02,
+      "dimensions_reelles_mm": [
+        250.0,
+        250.1
+      ],
+      "viewbox": "0 0 5000.0 5002.0",
+      "polices": [
+        "L1",
+        "L2"
+      ],
+      "couleurs": [
+        "#000000",
+        "#0099cc",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "e57c --route \"M274\" --pr \"6,800\" --rocade-sens interieur --sens D",
+      "taille_octets": 21124,
+      "sha256": "c80cbeeb5a80fd4ce77a80bb523cf6f2cfcb74f076acea5b7ecb3b7f33d4188f"
     },
     {
       "code": "E57c_M974",

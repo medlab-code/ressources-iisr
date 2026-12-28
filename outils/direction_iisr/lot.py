@@ -60,17 +60,18 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 163 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 167 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
     taches: list[tuple[str, str, str, str, tuple[str, dict]]] = [
-        # Cartouches E41–E47 (9)
+        # Cartouches E41–E47 (10)
         ("E41_E15", "cartouche", "direction/cartouches/E41_E15.svg", 'cartouche "E 15" --hc 100', generer_cartouche("E 15", 100.0)),
         ("E42_A31", "cartouche", "direction/cartouches/E42_A31.svg", 'cartouche "A 31" --hc 100', generer_cartouche("A 31", 100.0)),
         ("E42_N74", "cartouche", "direction/cartouches/E42_N74.svg", 'cartouche "N 74" --hc 100', generer_cartouche("N 74", 100.0)),
         ("E43_D974", "cartouche", "direction/cartouches/E43_D974.svg", 'cartouche "D 974" --hc 100', generer_cartouche("D 974", 100.0)),
         ("E44_C4", "cartouche", "direction/cartouches/E44_C4.svg", 'cartouche "C 4" --hc 100', generer_cartouche("C 4", 100.0)),
+        ("E44_R2", "cartouche", "direction/cartouches/E44_R2.svg", 'cartouche "R 2" --hc 100', generer_cartouche("R 2", 100.0)),
         ("E45_F7", "cartouche", "direction/cartouches/E45_F7.svg", 'cartouche "F 7" --hc 100', generer_cartouche("F 7", 100.0)),
         ("E47_M974", "cartouche", "direction/cartouches/E47_M974.svg", 'cartouche "M 974" --hc 100', generer_cartouche("M 974", 100.0)),
         ("E46_rocade", "cartouche", "direction/cartouches/E46_rocade.svg", 'cartouche "{SU4}" --hc 100', generer_cartouche("{SU4}", 100.0)),
@@ -615,7 +616,7 @@ def produire_lot_defaut() -> None:
     ))  # fmt: skip
     taches.append(("E39_France", "e30", "direction/e30/E39_France.svg", 'e39 "FRANCE"', generer_e39("FRANCE")))
 
-    # Bornes et plaquettes de repérage E50 (15)
+    # Bornes et plaquettes de repérage E50 (18)
     taches.append(("E51_58_5", "e50", "direction/e50/E51_58_5.svg", 'e51 --pr "58,5"', generer_e51("58,5")))
     exemples_e50: list[tuple[str, str, str, str, dict]] = [
         ("E52a_A38", "E52a", "A38", "12", {"sens": "D"}),
@@ -629,9 +630,12 @@ def produire_lot_defaut() -> None:
         ("E54b_C6", "E54b", "C6", "13", {"altitude": "450"}),
         ("E54c_C8", "E54c", "C8", "5", {"fleche": "gauche"}),
         ("E57a_M974", "E57a", "M974", "46", {}),
+        ("E57a_M974_cote", "E57a", "M974", "46", {"cote": True}),
         ("E57a_M274_rocade", "E57a", "M274", "6", {"rocade_sens": "exterieur", "rocade": True}),
         ("E57b_M971", "E57b", "M971", "9", {"altitude": "467"}),
+        ("E57b_M971_cote", "E57b", "M971", "9", {"altitude": "467", "cote": True}),
         ("E57c_M974", "E57c", "M974", "48", {"fleche": "gauche"}),
+        ("E57c_M274", "E57c", "M274", "6,800", {"rocade_sens": "interieur", "sens": "D"}),
     ]
     for code, type_e50, route, pr, options in exemples_e50:
         cmd = f'{type_e50.lower()} --route "{route}" --pr "{pr}"' + "".join(

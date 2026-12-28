@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150.49mm" height="150.47mm" viewBox="0 0 15049 15047" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-linejoin="round">
+  <g transform="translate(-2628,-5745)" stroke-width="28.222">
+    <path fill="#fefefe" stroke="none" d="M 17651,20766 V 5771 H 2654 v 14995 z" />
+    <path fill="#000000" stroke="none" d="M 3155,6271 V 20262 H 17151 V 6271 Z" />
+    <path fill="#fefefe" stroke="none" d="M 4153,7269 V 19264 H 16153 V 7269 Z" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,20764 V 5771" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,20765 H 2654" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 17650,5771 V 20764" />
+    <path fill="none" stroke="#1b1918" stroke-width="51" stroke-linejoin="miter" d="M 2654,5771 H 17650" />
+    <path fill="#000000" stroke="none" d="M13570 17771 12614 18213C12202 18414 11902 17765 12358 17545L10692 14178C10619 14035 10411 14083 10347 14219L8483 18188L7576 17794C7154 17606 7414 16941 7869 17135L9810 13036L9599 11623C9593 11579 9501 11566 9483 11652L9119 12403C9098 12457 9055 12495 9003 12514L7460 13278C6974 13523 6724 12870 7163 12641L8578 11932L9193 10634C9348 10279 9470 10241 9700 10139L9648 9672C8875 9398 8835 8240 9764 8068C10313 7974 10735 8396 10756 8870C10769 9147 10613 9455 10332 9646L10396 10022C10653 10057 10842 10127 11111 10388L12282 11617C12343 11690 12401 11782 12425 11871L12954 13643C13146 14083 12501 14305 12343 13888L11725 12021L11092 11410C11034 11321 10937 11314 10952 11416L11211 12991L13570 17771Z" />
+  </g>
+</svg>
