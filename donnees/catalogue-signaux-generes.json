@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 228,
+  "nombre_signaux": 230,
   "signaux": [
     {
       "code": "J17",
@@ -53,6 +53,52 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Triangle de l'A9 et autobus du C6."
+    },
+    {
+      "code": "B0_lumineux",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/B0_lumineux.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal B0_lumineux",
+      "taille_octets": 39703,
+      "sha256": "45e7b38939face321f4e703556ff3ced1cc90d9b11a1e7288dee96329f529306",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Fond non inversé, comme la figure. Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "B1_lumineux",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/B1_lumineux.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal B1_lumineux",
+      "taille_octets": 38579,
+      "sha256": "c2c113bf310847a49612c843a678a07c7fa5653b113aefd3223680a911753fa1",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Fond non inversé, comme la figure. Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
     },
     {
       "code": "X1a_ex1",

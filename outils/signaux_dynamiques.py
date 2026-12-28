@@ -211,6 +211,19 @@ def disque(fichier: str) -> Dessin:
     return _fini([*_anneau(ROUGE, 4.0), *motif], COTE_DISQUE, COTE_DISQUE)
 
 
+def b0_lumineux() -> Dessin:
+    """Disque blanc-jaune non inversé et listel rouge de quatre points, séparés par un point éteint (annexe, p. 80)."""
+    r = COTE_DISQUE / 2
+    return _fini([*_anneau(ROUGE, 4.0), (BLANC_JAUNE, cercle(r, r, r * 27 / 32))], COTE_DISQUE, COTE_DISQUE)
+
+
+def b1_lumineux() -> Dessin:
+    """Disque rouge et barre blanc-jaune de 48 x 10 points, bordée de deux points éteints (annexe, p. 80)."""
+    r = COTE_DISQUE / 2
+    barre = _grille([_rect(NOIR, 6, 25, 58, 39), _rect(BLANC_JAUNE, 8, 27, 56, 37)], COTE_DISQUE)
+    return _fini([(ROUGE, cercle(r, r, r)), *barre], COTE_DISQUE, COTE_DISQUE)
+
+
 def xb11() -> Dessin:
     """Largeur limitée : les deux flèches sont poussées contre le listel, l'unité passe sous le nombre (figure)."""
     traces = lire_traces("prescription/interdiction/B11.svg")
@@ -567,6 +580,8 @@ DYNAMIQUES: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
             (f"X{nom.replace('-', '_')}", partial(disque, f"{_I}{nom}.svg"), ORIGINE, _CONVERTI)
             for nom in "B3 B3a B8 B9b B9f B9h B9i B12 B13 B14_50 B17-150m".split()
         ),
+        ("B0_lumineux", b0_lumineux, ORIGINE, f"Fond non inversé, comme la figure. {_REDESSINE}"),
+        ("B1_lumineux", b1_lumineux, ORIGINE, f"Fond non inversé, comme la figure. {_REDESSINE}"),
         ("XB11", xb11, ORIGINE, f"Unité placée sous le nombre, comme la figure. {_CONVERTI}"),
         ("XB26", partial(obligation, "prescription/obligation/B26.svg"), ORIGINE, _CONVERTI),
         ("XB27a", partial(voie_bus, False), ARRETE_2024, _CONVERTI),
