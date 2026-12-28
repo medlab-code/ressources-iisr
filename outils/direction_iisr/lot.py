@@ -60,7 +60,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 167 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 168 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -482,11 +482,12 @@ def produire_lot_defaut() -> None:
         cmd = f'{type_e30.lower()} "' + "\\n".join(textes) + '" --hb 100' + (f" --symbole {symbole}" if symbole else "")
         taches.append((code, "e30", f"direction/e30/{code}.svg", cmd, generer_e30(type_e30, textes, 100.0, symbole)))
 
-    # Espaces protégés E33a / E33b (4)
+    # Espaces protégés E33a / E33b (5)
     exemples_e33: list[tuple[str, str, list[str], str]] = [
         ("E33a_PNR_Morvan", "E33a", ["PARC NATUREL RÉGIONAL", "_DU_ MORVAN"], "ID15a22"),
         ("E33a_Parc_national_de_forets", "E33a", ["PARC NATIONAL", "_DE_ FORÊTS"], "ID15b"),
         ("E33a_reserve_combe_Lavaux", "E33a", ["RÉSERVE NATURELLE", "_DE LA_ COMBE LAVAUX"], "ID15c"),
+        ("E33a_Marais_poitevin", "E33a", ["MARAIS POITEVIN", "Grand Site de France"], "ID15f"),
         ("E33b_commune_PNR_Morvan", "E33b", ["Commune du", "PARC NATUREL RÉGIONAL", "_DU_ MORVAN"], "ID15a22"),
     ]
     for code, type_e33, textes, ideo in exemples_e33:

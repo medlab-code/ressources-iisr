@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 167,
+  "nombre_panneaux": 168,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -4532,6 +4532,41 @@
         [
           1000.0,
           250.0
+        ]
+      ]
+    },
+    {
+      "code": "E33a_Marais_poitevin",
+      "famille": "e30",
+      "type_iisr": "E33a",
+      "chemin": "direction/e30/E33a_Marais_poitevin.svg",
+      "largeur_mm_svg": 500.0,
+      "hauteur_mm_svg": 100.0,
+      "dimensions_reelles_mm": [
+        2500.0,
+        500.0
+      ],
+      "viewbox": "0 0 50000.0 10000.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#1b1918",
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "e33a \"MARAIS POITEVIN\\nGrand Site de France\" --hb 100 --ideogramme ID15f",
+      "taille_octets": 58118,
+      "sha256": "f728381791b7d7baea15faf55685ae9452b44f16b9b928423e5563f9f4f28424",
+      "hb_mm": 100.0,
+      "hc_mm": [
+        125.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          2500.0,
+          500.0
         ]
       ]
     },

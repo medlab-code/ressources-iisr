@@ -15,6 +15,8 @@ Contrôles réalisés :
 3. Validité `%PDF-` et empreintes SHA-256 de tous les PDF listés dans
    `reglementation/SOURCES.md`.
 4. Présence des fichiers attendus dans `polices/typoroute/`.
+5. Aucun dessin ne dépasse de sa `viewBox` (contours compris, tolérance de 0,3 %). Une forme taillée
+   exactement au bord n'est pas détectée.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -558,6 +561,105 @@ def verifier_textes_signaux(erreurs: list[str]) -> None:
     print(f"[Textes de signaux/] {len(module.textes_a_recomposer())} fichiers contrôlés, {len(perimes)} périmé(s).")
 
 
+DOSSIERS_SVG = ("signaux", "signaux-generes", "direction", "marquage", "supports")
+TOLERANCE_BORD = 0.003  # part du plus grand côté
+
+
+def _emprise(elem: ET.Element, repere, trait: tuple[str, float]) -> list[tuple[float, float, float, float]]:
+    """Emprises, dans le repère du document, des formes visibles de `elem` ; `trait` : contour hérité (couleur, largeur)."""
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.svgLib.path import parse_path
+    from fontTools.svgLib.path.shapes import PathBuilder
+
+    balise = nom_local(elem.tag)
+    if balise in ("defs", "clipPath", "title", "desc"):
+        return []
+    for nom, valeurs in re.findall(r"(\w+)\(([^)]*)\)", elem.get("transform", "")):
+        v = [float(x) for x in re.split(r"[\s,]+", valeurs.strip())]
+        if nom == "translate":
+            repere = repere.translate(v[0], v[1] if len(v) > 1 else 0.0)
+        elif nom == "scale":
+            repere = repere.scale(v[0], v[-1])
+        elif nom == "rotate":
+            cx, cy = v[1:] if len(v) == 3 else (0.0, 0.0)
+            repere = repere.translate(cx, cy).rotate(math.radians(v[0])).translate(-cx, -cy)
+        elif nom == "matrix":
+            repere = repere.transform(v)
+        else:
+            raise ValueError(f"transformation {nom} non prévue")
+    trait = (elem.get("stroke", trait[0]), float(elem.get("stroke-width", trait[1])))
+    emprises = [e for enfant in elem for e in _emprise(enfant, repere, trait)]
+    if balise in ("svg", "g"):
+        return emprises
+    if elem.get("fill") == "none" and trait[0] == "none":
+        return emprises
+    formes = PathBuilder()
+    formes.add_path_from_element(ET.Element(f"{{http://www.w3.org/2000/svg}}{balise}", {k: v for k, v in elem.items() if k != "transform"}))
+    if not formes.paths:
+        raise ValueError(f"forme <{balise}> non prévue")
+    marge = 0.0
+    if trait[0] != "none":
+        marge = trait[1] / 2.0 * math.sqrt(abs(repere[0] * repere[3] - repere[1] * repere[2]))
+    plat = elem.get("stroke-linecap", "butt") == "butt"
+    for d in formes.paths:
+        releve = RecordingPen()
+        parse_path(d, TransformPen(releve, repere))
+        operations = releve.value
+        debut = courant = (0.0, 0.0)
+        for rang, (nom, points) in enumerate(operations):
+            if nom == "moveTo":
+                debut = courant = points[0]
+                continue
+            if nom == "endPath":
+                continue
+            suivant = debut if nom == "closePath" else points[-1]
+            if nom in ("lineTo", "closePath"):
+                # Un trait droit ne s'étend que sur ses côtés ; ses bouts ronds ou joints sont ajoutés ensuite.
+                (ax, ay), (bx, by) = courant, suivant
+                longueur = math.hypot(bx - ax, by - ay) or 1.0
+                mx, my = marge * abs(by - ay) / longueur, marge * abs(bx - ax) / longueur
+                emprises.append((min(ax, bx) - mx, min(ay, by) - my, max(ax, bx) + mx, max(ay, by) + my))
+            else:
+                stylo = BoundsPen(None)
+                stylo.moveTo(courant)
+                getattr(stylo, nom)(*points)
+                x0, y0, x1, y1 = stylo.bounds
+                emprises.append((x0 - marge, y0 - marge, x1 + marge, y1 + marge))
+            if not plat or nom == "closePath" or operations[rang + 1][0] != "endPath":
+                x, y = suivant
+                emprises.append((x - marge, y - marge, x + marge, y + marge))
+            courant = suivant
+    return emprises
+
+
+def verifier_bords(erreurs: list[str]) -> None:
+    """Contrôle qu'aucun dessin n'est coupé par le bord de son fichier."""
+    try:
+        from fontTools.misc.transform import Identity
+    except ImportError:
+        print("[Bords] non contrôlés (fontTools absent).")
+        return
+
+    fichiers = [c for dossier in DOSSIERS_SVG for c in sorted((RACINE / dossier).rglob("*.svg"))]
+    coupes = 0
+    for chemin in fichiers:
+        rel = chemin.relative_to(RACINE).as_posix()
+        try:
+            root = ET.parse(chemin).getroot()
+            x, y, w, h = (float(v) for v in re.split(r"[\s,]+", root.get("viewBox", "").strip()))
+            emprises = _emprise(root, Identity, ("none", 1.0))
+        except (ET.ParseError, ValueError) as exc:
+            erreurs.append(f"Bords non contrôlables dans {rel} : {exc}")
+            continue
+        depassement = max((max(x - a, y - b, c - x - w, d - y - h) for a, b, c, d in emprises), default=0.0)
+        if depassement > TOLERANCE_BORD * max(w, h):
+            erreurs.append(f"Dessin coupé par le bord dans {rel} : dépasse de {depassement / max(w, h):.1%}")
+            coupes += 1
+    print(f"[Bords] {len(fichiers)} fichiers contrôlés, {coupes} dessin(s) coupé(s).")
+
+
 def main() -> int:
     erreurs: list[str] = []
     jsons = verifier_json(erreurs)
@@ -572,6 +674,7 @@ def main() -> int:
     verifier_polices(erreurs)
     verifier_polices_provisoires(erreurs)
     verifier_textes_signaux(erreurs)
+    verifier_bords(erreurs)
 
     if erreurs:
         print(f"\nÉCHEC : {len(erreurs)} erreur(s) détectée(s) :", file=sys.stderr)

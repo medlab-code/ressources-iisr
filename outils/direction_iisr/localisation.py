@@ -193,20 +193,26 @@ def generer_e33(
     hc_u = hc_mm * UNITES_PAR_MM_REEL
     # Lignes centrées ; un petit mot de liaison `_DU_` est réduit de deux gammes, sur la même ligne de base.
     petit_u = gamme_inferieure(gamme_inferieure(hc_mm)) * UNITES_PAR_MM_REEL
+    # Grand Site de France (annexe de l'arrêté, p. 37) : nom en capitales droites, label en italique plus petit.
+    label = len(lignes) > 1 and lignes[-1] == "Grand Site de France"
+    tailles = [hc_u] * len(lignes)
+    if label:
+        tailles[-1] = gamme_inferieure(hc_mm) * UNITES_PAR_MM_REEL
     composees = []
-    for ligne in lignes:
+    for numero, ligne in enumerate(lignes):
+        police = "L2" if label and numero < len(lignes) - 1 else "L4-fonce"
         morceaux, x = [], 0.0
         for rang, texte in enumerate(PETITS_MOTS_RE.split(ligne)):
             if not texte.strip():
                 continue
-            d, (xmin, _, xmax, _), _ = vectoriser_ligne("L4-fonce", texte.strip(), petit_u if rang % 2 else hc_u)
+            d, (xmin, _, xmax, _), _ = vectoriser_ligne(police, texte.strip(), petit_u if rang % 2 else tailles[numero])
             x += 0.85 * hc_u if morceaux else 0.0
             morceaux.append((d, x - xmin))
             x += xmax - xmin
         composees.append((x, morceaux))
 
     # Proportions relevées sur `E33a_ex1.svg`, `E33a_ex2.svg` et `E33b.svg` ; la case de l'idéogramme est carrée.
-    h = (len(lignes) * hc_u + (len(lignes) - 1) * 0.35 * hc_u + hc_u) / 0.93
+    h = (sum(tailles) + (len(lignes) - 1) * 0.35 * hc_u + hc_u) / 0.93
     ep = 0.035 * h
     w_texte = max(c[0] for c in composees)
     w = h + w_texte + hc_u + ep
@@ -226,18 +232,19 @@ def generer_e33(
         "  </g>",
     ])
     y = ep + 0.50 * hc_u + hc_u + (h - h_nat) / 2.0
-    for largeur, morceaux in composees:
+    for numero, (largeur, morceaux) in enumerate(composees):
+        if numero:
+            y += 0.35 * hc_u + tailles[numero]
         x0 = h + (w - h - ep - largeur) / 2.0
         for d, dx in morceaux:
             balises.append(f'  <path fill="{BLANC}" stroke="none" transform="translate({x0 + dx:.1f},{y:.1f})" d="{d}" />')
-        y += 1.35 * hc_u
 
     larg_mm = w / UNITES_PAR_MM_REEL
     haut_mm = h / UNITES_PAR_MM_REEL
     meta = {
         "type_iisr": type_iisr,
         "dimensions_reelles_mm": [round(larg_mm, 1), round(haut_mm, 1)],
-        "polices": ["L4-fonce"],
+        "polices": ["L2", "L4-fonce"] if label else ["L4-fonce"],
         "hb_mm": hb_mm,
         "hc_mm": [hc_mm],
         "dimensions_panneaux_mm": dimensions_panneaux([(w, h)]),
