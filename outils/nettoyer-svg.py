@@ -100,6 +100,12 @@ DOUBLONS_IGNORES: dict[str, str] = {
     "Panneaux_C/C65b.svg": "Panneaux_D/Signaux_D/D46b.svg",
 }
 
+# Fichiers du Cerema nommés d'après un ancien code : {chemin d'origine: nom dans le dépôt}.
+RENOMMAGES = {
+    "Panneaux_E_EB/Signaux_E/E31b.svg": "E32.svg",
+    "Panneaux_E_EB/Signaux_E/E32.svg": "E38.svg",
+}
+
 CLASSEMENT_DOSSIERS: dict[str, str] = {
     "Panneaux_A": "danger",
     "Panneaux_AB": "intersections-priorite",
@@ -357,7 +363,7 @@ CADRES_A_CORRIGER: dict[str, str] = {
     "ideogrammes/ID15a39.svg": "0 0 15049 15046",
     "indication/C23.svg": "3007 0 14013 14012",
     "localisation/e/E31a.svg": "0 0 15928 23524",
-    "localisation/e/E32.svg": "0 0 14160 25906",
+    "localisation/e/E38.svg": "0 0 14160 25906",
     "localisation/e/E34A_dc.svg": "0 0 12842 2228",
     "localisation/e/E34B_dc.svg": "0 0 12842 4055",
     "localisation/e/E35A_dc.svg": "0 1 9671 4687",
@@ -973,7 +979,8 @@ def main() -> int:
         for p in fichiers_svg:
             dossier_rel = p.parent.relative_to(dossier_entree).as_posix()
             sous_dossier_cible = CLASSEMENT_DOSSIERS[dossier_rel]
-            cible = dossier_sortie / sous_dossier_cible / p.name
+            rel = f"{dossier_rel}/{p.name}"
+            cible = dossier_sortie / sous_dossier_cible / RENOMMAGES.get(rel, p.name)
             if cible in destinations_vues:
                 raise RuntimeError(
                     f"Collision de nom vers {cible} : {destinations_vues[cible]} et {dossier_rel}/{p.name}"

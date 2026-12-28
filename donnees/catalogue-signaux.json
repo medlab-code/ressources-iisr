@@ -8,7 +8,7 @@
   },
   "nombre_signaux": 830,
   "taille_brute_octets": 15403035,
-  "taille_nettoyee_octets": 6792814,
+  "taille_nettoyee_octets": 6786414,
   "signaux": [
     {
       "code": "J1",
@@ -5500,8 +5500,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1209,
-      "sha256": "de92c75a1df033e009e148eff91902c99b337529bcd68e1d3b73860578eaac7e"
+      "taille_octets": 2926,
+      "sha256": "718751c44da71f2e416b59022392fe0dda1045fd0a11501ffb1dca2eec0bde6e",
+      "note": "Vélo absent de l'original, repris du C113.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "C115",
@@ -6106,8 +6108,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 20652,
-      "sha256": "95866223726c4f2564937d8bb176b92e970dd2afabf5d119819b9d4319ccbeec"
+      "taille_octets": 18083,
+      "sha256": "1ac11fce5689eb0c1a803bfc8a9c10f298856de352c385f974426c407d14eed6",
+      "note": "Limitation à 80 km/h hors agglomération (90 dans l'original), d'après l'annexe modifiée par l'arrêté du 12 décembre 2018.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "C25b",
@@ -7253,10 +7257,10 @@
       "corrige_hors_cerema": true
     },
     {
-      "code": "E31b",
+      "code": "E32",
       "categorie": "localisation",
       "sous_categorie": "e",
-      "chemin": "signaux/localisation/e/E31b.svg",
+      "chemin": "signaux/localisation/e/E32.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E31b.svg",
       "largeur_mm_svg": 157.67,
       "hauteur_mm_svg": 22.16,
@@ -7269,29 +7273,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 6166,
-      "sha256": "273722bcebf1c023e04fb2abf84f37254e663f5fc28b1b061f4341cc6910c061"
-    },
-    {
-      "code": "E32",
-      "categorie": "localisation",
-      "sous_categorie": "e",
-      "chemin": "signaux/localisation/e/E32.svg",
-      "source_cerema": "Panneaux_E_EB/Signaux_E/E32.svg",
-      "largeur_mm_svg": 141.6,
-      "hauteur_mm_svg": 259.06,
-      "viewbox": "0 0 14160 25906",
-      "couleurs": [
-        "#0000ff",
-        "#1b1918",
-        "#fefefe",
-        "#ffffff"
-      ],
-      "contient_texte": false,
-      "contient_image_matricielle": false,
-      "taille_octets": 72699,
-      "sha256": "0c076a100af1342a8fff52c86f1992d1f7c1517fe0d26a967af50926fc0d569a",
-      "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
-      "corrige_hors_cerema": true
+      "sha256": "273722bcebf1c023e04fb2abf84f37254e663f5fc28b1b061f4341cc6910c061",
+      "note": "Fichier E31b du Cerema, ancien code du panneau."
     },
     {
       "code": "E33a_ex1",
@@ -7642,6 +7625,28 @@
       "taille_octets": 7224,
       "sha256": "a0f91926d2c5fac31ddde872c3e07c4b4ef3a8ca0d94f9d2d010508ec8024390",
       "note": "Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
+      "corrige_hors_cerema": true
+    },
+    {
+      "code": "E38",
+      "categorie": "localisation",
+      "sous_categorie": "e",
+      "chemin": "signaux/localisation/e/E38.svg",
+      "source_cerema": "Panneaux_E_EB/Signaux_E/E32.svg",
+      "largeur_mm_svg": 141.6,
+      "hauteur_mm_svg": 259.06,
+      "viewbox": "0 0 14160 25906",
+      "couleurs": [
+        "#0000ff",
+        "#1b1918",
+        "#fefefe",
+        "#ffffff"
+      ],
+      "contient_texte": false,
+      "contient_image_matricielle": false,
+      "taille_octets": 72699,
+      "sha256": "0c076a100af1342a8fff52c86f1992d1f7c1517fe0d26a967af50926fc0d569a",
+      "note": "Fichier E32 du Cerema, ancien code du panneau. Textes recomposés en tracés avec les polices du dépôt (police d'origine absente). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -13252,9 +13257,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 61673,
-      "sha256": "4c4a7e0f3fa0751661e0e8d9b1879e661e3d741915beb14d27229f5e6eaedf5a",
-      "note": "Cotes, légendes ou débris de l'original retirés. Cadre corrigé.",
+      "taille_octets": 58899,
+      "sha256": "b7baaa9011cf230ab18a6ef4a905d1dd5cc8e28edfeb9cc7da562f9bd5519e53",
+      "note": "« vidéosurveillance » remplacé par « vidéoprotection » d'après l'annexe de l'arrêté du 24 novembre 1967. Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -13274,8 +13279,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 31727,
-      "sha256": "3490ac8608bde9e1186dc47fac54af139796cd6a3f48e0f9b4a265dd2e413263"
+      "taille_octets": 30353,
+      "sha256": "aebf01fe334ea84ea4be1e4a76b60de6c887d208f035fd33851fa581d6d30eac",
+      "note": "« vidéosurveillance » remplacé par « vidéoprotection » d'après l'annexe de l'arrêté du 24 novembre 1967.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "SR4_ex2_dc",
@@ -13294,8 +13301,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 30344,
-      "sha256": "d486ad680b95e7140db7774677920bf01c45ee7abfe38745f3c8397481114c14"
+      "taille_octets": 28944,
+      "sha256": "2d14403e70bafeebd5cb3bf8afe9884e9cb3527a6f11ca27a9ca4f0b6bba399d",
+      "note": "« vidéosurveillance » remplacé par « vidéoprotection » d'après l'annexe de l'arrêté du 24 novembre 1967.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "SR50_ex1",

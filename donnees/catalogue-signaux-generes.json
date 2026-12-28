@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 212,
+  "nombre_signaux": 213,
   "signaux": [
     {
       "code": "J17",
@@ -3874,6 +3874,30 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
       "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de l'annexe ; camion du M4g, fourgonnette et vignettes redessinées."
+    },
+    {
+      "code": "M12b_droite",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M12b_droite.svg",
+      "largeur_mm_svg": 88.72,
+      "hauteur_mm_svg": 77.62,
+      "dimensions_reelles_mm": [
+        443.6,
+        388.1
+      ],
+      "viewbox": "0 0 8872 7762",
+      "couleurs": [
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffff00"
+      ],
+      "commande_generation": "signal M12b_droite",
+      "taille_octets": 2489,
+      "sha256": "08081fde20bf71f2c8ec06ad4136677e357603ebd2c3bf4027634ea9daf1e974",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1522163A du 23 septembre 2015 (modification)",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Triangle et vélo du M12b ; flèche redessinée."
     },
     {
       "code": "M1_150m",

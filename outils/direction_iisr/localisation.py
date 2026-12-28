@@ -19,8 +19,8 @@ from .symboles import SYMBOLES_E31, dessiner_symbole, fichier_ideogramme, lire_s
 from .texte import vectoriser_ligne
 from .trace import assembler_svg, barre_de_sortie, chemin_rect_arrondi
 
-# Vagues du panneau E32 : trois tracés de `E31b.svg` (ancien nom du panneau) et leur boîte.
-VAGUES_E32 = ("localisation/e/E31b.svg", ("path15", "path16", "path17"), (2701.0, 11262.0, 2386.0, 1530.0))
+# Vagues du panneau E32 : trois tracés de `E32.svg` et leur boîte.
+VAGUES_E32 = ("localisation/e/E32.svg", ("path15", "path16", "path17"), (2701.0, 11262.0, 2386.0, 1530.0))
 
 
 def _charger_vagues_e32() -> list[str]:

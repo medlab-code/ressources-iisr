@@ -813,7 +813,7 @@ def main() -> int:
     p_signal.add_argument("code", choices=sorted(SIGNAUX))
     p_signal.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot-defaut", help="Génère les 212 fichiers du lot par défaut dans signaux-generes/.")
+    sub.add_parser("lot-defaut", help="Génère les 213 fichiers du lot par défaut dans signaux-generes/.")
 
     args = parser.parse_args()
     font = TTFont(str(POLICE_L1))

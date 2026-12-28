@@ -754,6 +754,18 @@ def m11d() -> Dessin:
 
 
 # Code -> (dossier, dessin, source, note du catalogue).
+def m12b_droite() -> Dessin:
+    """Cédez-le-passage cycliste au feu, tout droit et à droite : flèche relevée sur la figure de l'annexe (p. 67)."""
+    traces = lire_traces("panonceaux/m12/M12b.svg")
+    # Pixels de la figure agrandie douze fois ; le triangle y fait 140 pixels de large pour 8 871 unités.
+    points = ((288, 76), (396, 182), (330, 182), (330, 234), (432, 234), (432, 172), (540, 276), (432, 380),
+              (432, 318), (246, 318), (246, 182), (180, 182))
+    k = 8871.0 / 140.0
+    fleche = "M " + " L ".join(f"{3504 + k * (40 + x / 12):.0f},{6576 + k * (50 + y / 12):.0f}" for x, y in points) + " Z"
+    trait = f'    <path fill="{JAUNE_VIF}" stroke="{CONTOUR}" stroke-width="71" stroke-linejoin="miter" d="{fleche}" />'
+    return _groupe([*_balises(traces, 13, 14, 15, 16), trait], 3504, 6576), 443.6, 388.1
+
+
 SIGNAUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
     "A9a": ("danger", a9a, "arrêté INTS1823662A du 12 décembre 2018", "Triangle de l'A9 et autobus du C6."),
     "B1j": ("prescription", b1j, "arrêté INTS1509819A du 11 juin 2015", "B1 de 850 mm sur un carré de 1 050 mm."),
@@ -775,6 +787,7 @@ SIGNAUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
     "M11b1_dates": ("panonceaux", m11b1_dates, "arrêté INTS2115387A du 23 juin 2021 (modification)", "Exemple de l'annexe (dates)."),
     "M11b2": ("panonceaux", m11b2, "arrêté DEVS1032606A du 6 décembre 2011", "Exemple de l'annexe."),
     "M11c1": ("panonceaux", m11c1, "arrêté DEVS1032606A du 6 décembre 2011", "Exemple de l'annexe (lettre D)."),
+    "M12b_droite": ("panonceaux", m12b_droite, "arrêté INTS1522163A du 23 septembre 2015 (modification)", "Triangle et vélo du M12b ; flèche redessinée."),
     "M11d": ("panonceaux", m11d, "arrêté INTS1823662A du 12 décembre 2018", "Exemple de l'annexe ; camion du M4g, fourgonnette et vignettes redessinées."),
 }
 

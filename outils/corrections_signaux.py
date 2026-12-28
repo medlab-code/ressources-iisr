@@ -68,7 +68,12 @@ ELEMENTS_A_RETIRER: dict[str, tuple[str, ...]] = {
     "panonceaux/m11/M11a.svg": ("text26",),
     "passages-niveau/G2.svg": ("text229", "path226"),
     "passages-niveau/G3.svg": ("text206", "path206"),
-    "securite-routiere/SR4.svg": ("text30", "text37", "path23", "path24"),
+    # Barre du C114, chiffres du C25a et « vidéosurveillance » des SR4 (voir DESSINS).
+    "indication/C114.svg": ("path16",),
+    "indication/C25a.svg": ("path40",),
+    "securite-routiere/SR4.svg": ("text30", "text37", "path23", "path24", "path53", "path54", "path42", "path43"),
+    "securite-routiere/SR4_ex1_dc.svg": ("path19", "path20"),
+    "securite-routiere/SR4_ex2_dc.svg": ("path19", "path20"),
     "services/CE29.svg": _p(23, 44),
     "symboles/su-se/SU1.svg": _p(43, 135) + (
         "text82", "text85", "text88", "text94", "text97", "text104", "text111", "text118",
@@ -161,7 +166,7 @@ TEXTES: dict[str, dict[str, tuple | str]] = {
         "text61": (_t("L4", "Vallée de", 1240, "debut", 5127, 9010),),
         "text64": (_t("L4", "Chaudefour", 1240, "debut", 5127, 10930),),
     },
-    "localisation/e/E32.svg": {
+    "localisation/e/E38.svg": {
         "text45": (_t("L5", "vous entrez sur", 729, "milieu", 7114, 10580),),
         "text48": (_t("L5", "La Méridienne", 729, "milieu", 7114, 11880),),
         "text54": (_t("L5", "bonne route", 729, "milieu", 8569, 14740),),
@@ -258,6 +263,15 @@ NOTES: dict[str, str] = {
     "temporaire/kd/KD22a.svg": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé.",
     "temporaire/kd/KD22a_1.svg": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé.",
     "temporaire/kd/KD22a_2.svg": "Dessin remplacé par le panneau « Dév.2 » (exemple 2, symbole KS1).",
+    "indication/C114.svg": "Vélo absent de l'original, repris du C113.",
+    "indication/C25a.svg": "Limitation à 80 km/h hors agglomération (90 dans l'original), d'après l'annexe modifiée "
+                           "par l'arrêté du 12 décembre 2018.",
+    "localisation/e/E32.svg": "Fichier E31b du Cerema, ancien code du panneau.",
+    "localisation/e/E38.svg": "Fichier E32 du Cerema, ancien code du panneau.",
+    **dict.fromkeys(
+        ("securite-routiere/SR4.svg", "securite-routiere/SR4_ex1_dc.svg", "securite-routiere/SR4_ex2_dc.svg"),
+        "« vidéosurveillance » remplacé par « vidéoprotection » d'après l'annexe de l'arrêté du 24 novembre 1967.",
+    ),
     "services/CE29.svg": "Dessins superposés retirés ; version conforme à l'annexe de l'arrêté du 24 novembre 1967.",
     "temporaire/k/K14.svg": "Rubans redessinés à plat ; l'IISR (8e partie, annexe II) ne montre des rubans "
                             "torsadés qu'à titre d'exemple.",
@@ -370,10 +384,43 @@ def _dev2_kd22a() -> list[dict[str, str]]:
             for fill, d in _TRACES_DEV2]
 
 
+def _velo_c114() -> list[dict[str, str]]:
+    """Vélo du C113 (même repère) sous la barre rouge d'origine."""
+    velo = next(e for e in ET.parse(RACINE / "signaux/indication/C113.svg").iter() if e.get("id") == "path16")
+    barre = ("m 3816,19115 11301,-11306 907,1 c 111,0 190,90 194,198 l -2,903 -11299,11302 h -912 "
+             "c -102,-6 -190,-90 -190,-194 z")
+    return [{"fill": "#fefefe", "stroke": "none", "d": velo.get("d")},
+            {"fill": "#ff0000", "stroke": "none", "d": barre}]
+
+
+def _ligne(police: str, texte: str, cap: float, milieu: float, base: float, couleur: str, espace: float) -> dict[str, str]:
+    """Ligne centrée sur `milieu`, dans le repère du groupe."""
+    d, gauche, droite, _ = _texte_police(_t(police, texte, cap, "milieu", 0, 0, couleur, espace))
+    return {"fill": couleur, "stroke": "none", "d": d,
+            "transform": f"translate({milieu - (gauche + droite) / 2:.0f},{base:.0f})"}
+
+
+def _chiffres_c25a() -> list[dict[str, str]]:
+    return [_ligne("L1", "80", 960, 8622, 15373, "#000000", -0.14)]
+
+
+# Milieu et ligne de base de « vidéosurveillance » dans les deux exemples du SR4.
+_SR4_AUTOROUTE, _SR4_TUNNEL = (10225, 16760), (10225, 22375)
+
+
+def _videoprotection(*places: tuple[int, int]) -> list[dict[str, str]]:
+    return [_ligne("L4", "vidéoprotection", 376, x, y, "#fefefe", -0.037) for x, y in places]
+
+
 # {fichier: (identifiant remplacé, fonction de dessin)}
 DESSINS = {
     "temporaire/k/K14.svg": ("path15", _rubans_k14),
     "balises/J7.svg": ("path13", _manche_j7),
+    "indication/C114.svg": ("path16", _velo_c114),
+    "indication/C25a.svg": ("path40", _chiffres_c25a),
+    "securite-routiere/SR4.svg": ("path53", lambda: _videoprotection(_SR4_AUTOROUTE, _SR4_TUNNEL)),
+    "securite-routiere/SR4_ex1_dc.svg": ("path19", lambda: _videoprotection(_SR4_AUTOROUTE)),
+    "securite-routiere/SR4_ex2_dc.svg": ("path19", lambda: _videoprotection(_SR4_TUNNEL)),
     "balises/J15b.svg": ("path13", _plot_j15b),
     "temporaire/kd/KD22a_2.svg": ("path13", _dev2_kd22a),
 }

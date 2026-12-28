@@ -908,7 +908,7 @@
       "interligne_sur_hc": 0.5,
       "rayon_sur_hc": 0.16,
       "vagues_e32_hauteur_sur_hc": 1.22,
-      "sources_svg": ["signaux/localisation/e/E31a.svg", "signaux/localisation/e/E31b.svg", "signaux/localisation/e/E34A.svg"]
+      "sources_svg": ["signaux/localisation/e/E31a.svg", "signaux/localisation/e/E32.svg", "signaux/localisation/e/E34A.svg"]
     },
     "panneau_e33": {
       "marge_sur_hc": 0.5,
