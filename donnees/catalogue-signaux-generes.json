@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 216,
+  "nombre_signaux": 217,
   "signaux": [
     {
       "code": "J17",
@@ -2334,6 +2334,29 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Caractères de 5 × 7 points ; dimensions indicatives."
+    },
+    {
+      "code": "R1",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R1.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 71.082,
+      "dimensions_reelles_mm": [
+        480.0,
+        355.4
+      ],
+      "viewbox": "0 0 9600 7108.23",
+      "couleurs": [
+        "#1b1918",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R1",
+      "taille_octets": 1236,
+      "sha256": "56d9581d591848a16784bab89c981b762d531826cec7331e0ba6a8728712a93e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Feu de balisage et d'alerte, identique au KR1 ; dimensions indicatives."
     },
     {
       "code": "R11j",

@@ -415,6 +415,7 @@ _COTES = {"d": 0, "td": 1, "tg": -1, "dtd": 1, "dtg": -1}
 FEUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
     code: ("feux", dessin, arrete, note)
     for code, dessin, arrete, note in (
+        ("R1", partial(_colonne, (JAUNE, None, True)), ORIGINE, "Feu de balisage et d'alerte, identique au KR1 ; dimensions indicatives."),
         ("R11v", _tricolore, ORIGINE, _BOITIER),
         ("R11v_arriere", r11v_arriere, ORIGINE, f"Répétition arrière facultative. {_BOITIER}"),
         ("R11j", partial(_tricolore, bas_jaune=True), ORIGINE, _BOITIER),
