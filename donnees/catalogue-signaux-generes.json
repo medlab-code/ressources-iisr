@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 99,
+  "nombre_signaux": 195,
   "signaux": [
     {
       "code": "J17",
@@ -53,6 +53,2198 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Triangle de l'A9 et autobus du C6."
+    },
+    {
+      "code": "X1a_ex1",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X1a_ex1.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X1a_ex1",
+      "taille_octets": 6309,
+      "sha256": "2dcff6594ac58ca2ec61014e285d68840242b77e9bd795214e75f59b4465ff0c",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "X1a_ex2",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X1a_ex2.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X1a_ex2",
+      "taille_octets": 5364,
+      "sha256": "0f483d5b33432c79d2fdc224a10e414fabd09068265df435503d9fee91c9e710",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "X1b_ex1",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X1b_ex1.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X1b_ex1",
+      "taille_octets": 7860,
+      "sha256": "6b69d9b542b592bd1167acfe6c5e25670a58344fbf6f52083e7b54690100afbc",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "X1b_ex2",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X1b_ex2.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X1b_ex2",
+      "taille_octets": 7051,
+      "sha256": "a28fe9eac4628fd728172f2b89efa1e4fd61caa3124bf32a25d2d534ab0a3c99",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "X2a_ex1",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X2a_ex1.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X2a_ex1",
+      "taille_octets": 7866,
+      "sha256": "e775d545dfdcbead3ec334cd606bc5952d6b2b32edbba7cd23e2648facee69ad",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "X2a_ex2",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X2a_ex2.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X2a_ex2",
+      "taille_octets": 6921,
+      "sha256": "ef43cf28bf6a68b663adf6eff97edc5392f295ac66f1d8b1bbba2f6dfdf3239d",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "X2b_ex1",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X2b_ex1.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X2b_ex1",
+      "taille_octets": 9218,
+      "sha256": "853b2d79197b5a31cbd95881c9e0a719edb603cf09a7828141e7062742a1d5a9",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "X2b_ex2",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X2b_ex2.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X2b_ex2",
+      "taille_octets": 8078,
+      "sha256": "06a6660042b51a5cad802fe3df5decdde5b83e276e6b4088e09e30170254a9e2",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "X3a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X3a.svg",
+      "largeur_mm_svg": 280.0,
+      "hauteur_mm_svg": 432.0,
+      "dimensions_reelles_mm": [
+        1400,
+        2160
+      ],
+      "viewbox": "0 0 28000 43200",
+      "couleurs": [
+        "#000000",
+        "#808080",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X3a",
+      "taille_octets": 22606,
+      "sha256": "3e3feb0cbd86c7c4f0ed491f055c5d6b0cb8d3646c5c70833a643e7f103b9cac",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de message. Dimensions indicatives, relevées en proportion sur la figure."
+    },
+    {
+      "code": "X3b",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/X3b.svg",
+      "largeur_mm_svg": 280.0,
+      "hauteur_mm_svg": 432.0,
+      "dimensions_reelles_mm": [
+        1400,
+        2160
+      ],
+      "viewbox": "0 0 28000 43200",
+      "couleurs": [
+        "#000000",
+        "#808080",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal X3b",
+      "taille_octets": 17738,
+      "sha256": "7199011863e66a25c44b3862e29b9a9a0f0de55433148f241a06675b563a298e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de message. Dimensions indicatives, relevées en proportion sur la figure."
+    },
+    {
+      "code": "XA13a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA13a.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA13a",
+      "taille_octets": 11475,
+      "sha256": "2150f93d0959fedc4f78a4457a54f548a14542e84302dac90c2ce67c6ffd472e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA13b",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA13b.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA13b",
+      "taille_octets": 13333,
+      "sha256": "20d0a69dcb5da91abc6431d5871cbcfc595fe4275f71b92e4e8765af5ac3b43e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA14",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA14.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA14",
+      "taille_octets": 10248,
+      "sha256": "b13dbb42b5f139a69db4890201593e6e0ed7ded66debe3b930187bc87afa493a",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA15b",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA15b.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA15b",
+      "taille_octets": 10691,
+      "sha256": "9ef4ad11ab9791ea7e06177517075536015fec042e0b510ceea27a88cca92233",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA16",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA16.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA16",
+      "taille_octets": 13295,
+      "sha256": "3d1733e14273bfcbb45e163aa49a04fe57134bd715138ecb668a1b87a46ae355",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA17",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA17.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#00a83c",
+        "#ff0000",
+        "#ffa400"
+      ],
+      "commande_generation": "signal XA17",
+      "taille_octets": 10836,
+      "sha256": "6864d03715e9385930eeea10b257e1045dad8d9c2f9f3f6ca0279a5373c71a0b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA18",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA18.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA18",
+      "taille_octets": 11292,
+      "sha256": "8dec487e4105fd4a52b00bbe4783ad09c50e7bea260aa2f5f3b2a64538083672",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA1a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA1a.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA1a",
+      "taille_octets": 10322,
+      "sha256": "f2ccaf460b0008f289b07b851476fea3f443546ee1e4878ee0c85ac66a2b7f67",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA1b",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA1b.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA1b",
+      "taille_octets": 10339,
+      "sha256": "a968442451a91b3e48d78ca8e2a15667c46decc34e2ee71184d88a50e39354fc",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA1c",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA1c.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA1c",
+      "taille_octets": 11407,
+      "sha256": "59ac7718d8f912d1dbbd9bada2efdf5f90facd861bac3d4a4ed55e4d36872ef1",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA1d",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA1d.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA1d",
+      "taille_octets": 11435,
+      "sha256": "c39bc2545104a196df4c3b8bed532bf5aae01bf376a654c8dcd3a8d1d5132be3",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA2",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA2.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA2",
+      "taille_octets": 11499,
+      "sha256": "4a0bebe367ef0c66ce025bcc1afeed12a0483c19b2f4d011ce54ddea3fdff2b2",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA20",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA20.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA20",
+      "taille_octets": 13222,
+      "sha256": "b0d07dc90bcf9221132c538ca041105645e2221a7cb25e728476f865e5a8b951",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA24",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA24.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA24",
+      "taille_octets": 10400,
+      "sha256": "047ac6359347451aaf4a4095fb487c240b985fa4dfb6f93e4d153ea017488045",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA25",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA25.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA25",
+      "taille_octets": 10217,
+      "sha256": "e792038c34bd2415a4e3def321ce6d0c940cfb391712e2dcbd018b5abaf3df53",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "XA26",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA26.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA26",
+      "taille_octets": 12487,
+      "sha256": "b5112140ce759bc327fa5c4a696b9a2022be601d1e22c8d821f0e7c2e23423d0",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Piéton du M4p. Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA3",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA3.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA3",
+      "taille_octets": 11763,
+      "sha256": "381b0aad83784846e4c1f8f44a031e36dd08167266489f7aa267585fcebbc42d",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA3a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA3a.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA3a",
+      "taille_octets": 11789,
+      "sha256": "da42443600015c0f3ce6d6bfd1a30ba62d42bdd8aa756df30a8819ceadc8784d",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA3b",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA3b.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA3b",
+      "taille_octets": 11791,
+      "sha256": "a581037338dafdcfd0f6a8beff2049988b4168dc0bd6c5fe0f679cb8eefbbd5b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA4",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA4.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA4",
+      "taille_octets": 10545,
+      "sha256": "541c0c0027e061d2ec11e6822df45b5c6b0c48cf61fb422d7d605fabcacab812",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA6",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA6.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA6",
+      "taille_octets": 13328,
+      "sha256": "36b79cb683ee2504e460002f9d7f6a2fc118154cf98b497991939a4e598e0002",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XA7",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XA7.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XA7",
+      "taille_octets": 13307,
+      "sha256": "5c4094b579b076a56b92a2a8bef74e633d9c9deb9d4f4dc14018a1d810c60f79",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XAK22",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XAK22.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XAK22",
+      "taille_octets": 12254,
+      "sha256": "9875e3d95724fe748b165d02f42343ca7578cde58cc360d714a085ef453cb91f",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XAK30",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XAK30.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XAK30",
+      "taille_octets": 13438,
+      "sha256": "1f9e662c73ddfcbfd8001f0e41bf6fa7c56979af7ec652f4c70bce0c6fc9c61a",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XAK31",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XAK31.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XAK31",
+      "taille_octets": 11102,
+      "sha256": "b0599c82152b8664fcce68c2f923d1081111df1aee09904dc803d6f8abb35252",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XAK32",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XAK32.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XAK32",
+      "taille_octets": 11521,
+      "sha256": "a87b7e138900a91d8931fa26b1ed716bd2312e66ce6cf3426536b5f4f20ef3c9",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Traits de brouillard redessinés. Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XAK5",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XAK5.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 200.0,
+      "dimensions_reelles_mm": [
+        1000.0,
+        1000.0
+      ],
+      "viewbox": "0 0 20000 20000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XAK5",
+      "taille_octets": 13034,
+      "sha256": "fa85c3b22d50e8d0ac817f0c15aab16013419842ef89f09eebc84d1877c9dfb1",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB11",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB11.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB11",
+      "taille_octets": 14131,
+      "sha256": "711d7da0dbd3d98ed339c5396da00ff24cf6badd9b4f75b50c7c952eb3ecf063",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Unité placée sous le nombre, comme la figure. Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB12",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB12.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB12",
+      "taille_octets": 14258,
+      "sha256": "06346a57023e150c4a2e1a6c4ab3a9e90ccf91331d876fd8fb534a4e36726549",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB13",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB13.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB13",
+      "taille_octets": 13271,
+      "sha256": "044d96cc7d7b33e608d1ee52502e4788398aae48b1cf8a0a513ecb104b17f84f",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB14_50",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB14_50.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB14_50",
+      "taille_octets": 17697,
+      "sha256": "33c7671544a3b4ad0776b7cf985dde684f9a6cd591b898f26868197c47aac0e0",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB17_150m",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB17_150m.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB17_150m",
+      "taille_octets": 15002,
+      "sha256": "5ac8fab838411ef6ca8c83b6de1ac33534d183ff01e79dca56281e29b7e623f4",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB26",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB26.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB26",
+      "taille_octets": 20097,
+      "sha256": "e8fdc47475cdbcb4604012a2f27a74272e1e0d165ddc55e38031c74090d57790",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB27a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB27a.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB27a",
+      "taille_octets": 25548,
+      "sha256": "ceab7a7e2e7ed11a7da7afc1ba4a1a1c012b7616e50d92123f436c2c5d4e4993",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté IOMS2401910A du 15 mars 2024",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB3",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB3.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB3",
+      "taille_octets": 14428,
+      "sha256": "5b3334e230518b0147208e862aa1f76407063e511d790fe211786cc0cbb1bde3",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB31",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB31.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB31",
+      "taille_octets": 12926,
+      "sha256": "416a9e0863d2137c3c225c72c3c16986ccac74c231aca5fa7d42dabdee9313b3",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB33_70",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB33_70.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB33_70",
+      "taille_octets": 13682,
+      "sha256": "17d87ef90ee5d714fcecb654548bc45e4e8a2b30ca95971ff7ca6a2650760737",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB34",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB34.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB34",
+      "taille_octets": 12644,
+      "sha256": "d437c372bbf9fc533b41cd10e641d755e410775efe9b99a7996811f795b0119b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB34a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB34a.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB34a",
+      "taille_octets": 14883,
+      "sha256": "f8947d821a2bb07e974e2858d1f24d218acc702a1a29bb946aa6f03cdb9b6f33",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB3a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB3a.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB3a",
+      "taille_octets": 16266,
+      "sha256": "711699f1129fbc2aa474cf8a05e64449f68c4bbc071cad16e0ed0e0e294418a8",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB44",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB44.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB44",
+      "taille_octets": 24188,
+      "sha256": "5482a5303be1ed1d2274dd9c12b625a6754af7e991de86af1332dda1f06b99d1",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB45",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB45.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB45",
+      "taille_octets": 23001,
+      "sha256": "c775b478eb138e2aa47030b131ce415743a72bbe11f65478df724e463f8cc775",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté IOMS2401910A du 15 mars 2024",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB8",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB8.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB8",
+      "taille_octets": 17998,
+      "sha256": "ea4d32e0c4de0c9298895b48b87016f30ea7ed20750653f75ac5d89c155c8c7e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB9b",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB9b.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB9b",
+      "taille_octets": 13175,
+      "sha256": "9feec69f79c4183bc8ac16c677a806fecd007385d1a5dcc96f00f5bda0f0bbf7",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB9f",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB9f.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB9f",
+      "taille_octets": 14483,
+      "sha256": "16e0e9396e80a5271f204fc805feaef59f270b075cd8a7d3979b9e592ba29fef",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB9h",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB9h.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB9h",
+      "taille_octets": 15375,
+      "sha256": "2355813d52ff4314f56655c0abf850b532ecbb3ba950fffcc98da6949f7a9820",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XB9i",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XB9i.svg",
+      "largeur_mm_svg": 170.0,
+      "hauteur_mm_svg": 170.0,
+      "dimensions_reelles_mm": [
+        850.0,
+        850.0
+      ],
+      "viewbox": "0 0 17000 17000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XB9i",
+      "taille_octets": 15585,
+      "sha256": "52aa2e352e40f7eeb51bbfa1e40f01ce2a3f46fec5e133497892fc4135eb0da2",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XC24a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC24a.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC24a",
+      "taille_octets": 8138,
+      "sha256": "b7c1e770b88ad53186932071439a877387fa5eeb9965e4971e13059ad4d80293",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté IOMS2401910A du 15 mars 2024",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "XC4a_70",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC4a_70.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC4a_70",
+      "taille_octets": 10344,
+      "sha256": "0549e956dce3c306b928de7c7aeb4a61a36d780b8f1289d86c0cb06d780d2b18",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XC4b_70",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC4b_70.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC4b_70",
+      "taille_octets": 14354,
+      "sha256": "fe19aabf2fd00fb8e98d52c59e169f4a5ce28d29720f8d8855df277b6017463a",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XC50",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC50.svg",
+      "largeur_mm_svg": 1017.0,
+      "hauteur_mm_svg": 315.0,
+      "dimensions_reelles_mm": [
+        5085.0,
+        1575.0
+      ],
+      "viewbox": "0 0 101700 31500",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC50",
+      "taille_octets": 2887,
+      "sha256": "b32dfd33122554c051854244ea5ee07bb3712f4dee302903d12cda23bd75a054",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de message. Caractères de 5 × 7 points ; dimensions indicatives."
+    },
+    {
+      "code": "XC64a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC64a.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC64a",
+      "taille_octets": 14246,
+      "sha256": "39f6f73581b1f1d72281245b34a466e1ab25cdd841813e5e5202d0f5210964f0",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XC64b",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC64b.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC64b",
+      "taille_octets": 13447,
+      "sha256": "b1a429a0389bcd83bace09e7a32f6690b3c4ac6983ab0fa85655a8f5c1ab721f",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XC64c1",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC64c1.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC64c1",
+      "taille_octets": 16881,
+      "sha256": "fdb97563cac418e9fb8f18cb8cde36be27af4292ca9376d1912402dd4704b2de",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XC64c2",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC64c2.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC64c2",
+      "taille_octets": 10667,
+      "sha256": "cedbd48a6082a4d15b5f1a73077685a8b339b13a6404631a22a272fc3a3aaacb",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XC64d",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC64d.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ffa400"
+      ],
+      "commande_generation": "signal XC64d",
+      "taille_octets": 10645,
+      "sha256": "d92d6c786dac83850e587f0987f6f2a25f8a2a793c8055b399fde7fbbd0d05b3",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Listel jaune-orange, d'après l'arrêté. Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XCE15a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XCE15a.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XCE15a",
+      "taille_octets": 11047,
+      "sha256": "17f34fe1e7cea452afb9a66a0d7a7f7d5e6e49ba104dd88926968a974959ffb4",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XCE15g",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XCE15g.svg",
+      "largeur_mm_svg": 800.0,
+      "hauteur_mm_svg": 542.0,
+      "dimensions_reelles_mm": [
+        4000,
+        2710
+      ],
+      "viewbox": "0 0 80000 54200",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#fefefe",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XCE15g",
+      "taille_octets": 75370,
+      "sha256": "7d53e5f8747eb346cb67b8554b3d0c55f41450920ef70409c47bd07bb65ed0a9",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Signal CE15a comme sur la figure (l'arrêté cite le CE15c) ; emplacements des logos laissés vides. Dimensions indicatives, relevées en proportion sur la figure."
+    },
+    {
+      "code": "XCE15h",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XCE15h.svg",
+      "largeur_mm_svg": 600.0,
+      "hauteur_mm_svg": 630.2,
+      "dimensions_reelles_mm": [
+        3000,
+        3151
+      ],
+      "viewbox": "0 0 60000 63020",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#1b1918",
+        "#fefefe",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XCE15h",
+      "taille_octets": 170219,
+      "sha256": "c3938a54ae0042c9ae462432e1223fab0649922cd6c6f71ce89ae1339d9830c9",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Signal CE15a comme sur la figure (l'arrêté cite le CE15c) ; emplacements des logos laissés vides. Dimensions indicatives, relevées en proportion sur la figure."
+    },
+    {
+      "code": "XCE22",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XCE22.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XCE22",
+      "taille_octets": 8526,
+      "sha256": "0577116506719a70514a14ed6527fd48a7e4ee3ddb9a129f610494cc0dab5dfb",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
+    },
+    {
+      "code": "XCE45",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XCE45.svg",
+      "largeur_mm_svg": 560.0,
+      "hauteur_mm_svg": 414.0,
+      "dimensions_reelles_mm": [
+        2800,
+        2070
+      ],
+      "viewbox": "0 0 56000 41400",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#fefefe",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XCE45",
+      "taille_octets": 38974,
+      "sha256": "70078ce3b8b3569ed03e07836be38352b3f522b47f500258928a060d7761c15e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2005815A du 6 mai 2020",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Dimensions indicatives, relevées en proportion sur la figure."
+    },
+    {
+      "code": "XD41",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XD41.svg",
+      "largeur_mm_svg": 430.8,
+      "hauteur_mm_svg": 266.0,
+      "dimensions_reelles_mm": [
+        2154,
+        1330
+      ],
+      "viewbox": "0 0 43080 26600",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#ffec00",
+        "#ffff00"
+      ],
+      "commande_generation": "signal XD41",
+      "taille_octets": 54806,
+      "sha256": "570087457220a9c7ae4b6d1c33a138e732d179396b508a5b8ff943596093c9df",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Exemple de la figure, recomposé avec les polices du dépôt. Dimensions indicatives, relevées en proportion sur la figure."
+    },
+    {
+      "code": "XK3",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XK3.svg",
+      "largeur_mm_svg": 1234.0,
+      "hauteur_mm_svg": 256.0,
+      "dimensions_reelles_mm": [
+        6170,
+        1280
+      ],
+      "viewbox": "0 0 123400 25600",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#e0e0e0",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "signal XK3",
+      "taille_octets": 1825,
+      "sha256": "4acfbe86a5fc591777a23b347d0a08e89befeba970b0ce6f256a1637be3a72d4",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Rectangles de 300 × 240 mm ; longueur indicative."
+    },
+    {
+      "code": "XK3_equipee",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XK3_equipee.svg",
+      "largeur_mm_svg": 1234.0,
+      "hauteur_mm_svg": 300.0,
+      "dimensions_reelles_mm": [
+        6170,
+        1500
+      ],
+      "viewbox": "0 0 123400 30000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#808080",
+        "#e0e0e0",
+        "#fefefe",
+        "#ff0000",
+        "#ffcc00"
+      ],
+      "commande_generation": "signal XK3_equipee",
+      "taille_octets": 4388,
+      "sha256": "9188620acbdf3c0da94d68b0b2b1c099bcf1e931720886dcbd852b4410dc86f3",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Avec un B1 de 850 mm et deux feux KR2 de 200 mm ; longueur indicative."
+    },
+    {
+      "code": "XK4",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XK4.svg",
+      "largeur_mm_svg": 600.0,
+      "hauteur_mm_svg": 309.2,
+      "dimensions_reelles_mm": [
+        3000,
+        1546
+      ],
+      "viewbox": "0 0 60000 30920",
+      "couleurs": [
+        "#1b1918",
+        "#4a4a4a",
+        "#959492",
+        "#a3a2a1",
+        "#aeadac",
+        "#d00000",
+        "#ee7f1a",
+        "#f4f4f4",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "signal XK4",
+      "taille_octets": 9691,
+      "sha256": "e72dd3b36a0448afef1fca3d8829c7deff7c81c9af188717e23d36cf5aed50e2",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Position active, avec feux KR1 ; vue en perspective, non à l'échelle."
+    },
+    {
+      "code": "XKD10a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XKD10a.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XKD10a",
+      "taille_octets": 11387,
+      "sha256": "209e8a823fcae2901c60a1c1bdf71e33c32a46e9ea444934a0ea13c5984bb702",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "XKD10b",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XKD10b.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XKD10b",
+      "taille_octets": 10338,
+      "sha256": "22cf4e3df133ba747805aea69d3aa6650f89173739b8daffe49a1221bacf891c",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "XKD8",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XKD8.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XKD8",
+      "taille_octets": 7940,
+      "sha256": "ab2f5ed0b4e157ca69ef700630202894aeac0781b6fb30d1fd369a90108cdcd4",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "XKD9_ex1",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XKD9_ex1.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XKD9_ex1",
+      "taille_octets": 11567,
+      "sha256": "bf150c580664b2c3cd727e50c213bd0a4a393d0e8f680f0e5576172737219483",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "XKD9_ex2",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XKD9_ex2.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XKD9_ex2",
+      "taille_octets": 14306,
+      "sha256": "df46723f55352bc1c705bf6c9702d1032750cd761863c0425c4d8c88da97dde1",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "XM1",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM1.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 41.509,
+      "dimensions_reelles_mm": [
+        1000.0,
+        207.5
+      ],
+      "viewbox": "0 0 20000 4150.94",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM1",
+      "taille_octets": 1068,
+      "sha256": "c7fc130f439bfe32a5a61c33a5a0c17679561e3b7181481107c16d8e5dcb5c99",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Caractères de 5 × 7 points ; dimensions indicatives."
+    },
+    {
+      "code": "XM2",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM2.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 41.509,
+      "dimensions_reelles_mm": [
+        1000.0,
+        207.5
+      ],
+      "viewbox": "0 0 20000 4150.94",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM2",
+      "taille_octets": 1341,
+      "sha256": "83a3c22794ce20076222b2f8c085a04bf25daaa2e1a09ea7c23f510ee6c1793b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Caractères de 5 × 7 points ; dimensions indicatives."
+    },
+    {
+      "code": "XM3a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM3a.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 103.448,
+      "dimensions_reelles_mm": [
+        1000.0,
+        517.2
+      ],
+      "viewbox": "0 0 20000 10344.8",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM3a",
+      "taille_octets": 887,
+      "sha256": "735b067a57d83e0fc686272136e02acca7a42821d4e0e8e32b9619a4d66ca01e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Flèche reprise point par point ; dimensions indicatives."
+    },
+    {
+      "code": "XM3d",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM3d.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 103.448,
+      "dimensions_reelles_mm": [
+        1000.0,
+        517.2
+      ],
+      "viewbox": "0 0 20000 10344.8",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM3d",
+      "taille_octets": 1130,
+      "sha256": "b8ff2ce61640c3adb6a296eea5dbf9758061081c39ed91921efda44638997188",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Flèche reprise point par point ; dimensions indicatives."
+    },
+    {
+      "code": "XM4a",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4a.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 63.438,
+      "dimensions_reelles_mm": [
+        700.0,
+        317.2
+      ],
+      "viewbox": "0 0 14000 6343.75",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4a",
+      "taille_octets": 7362,
+      "sha256": "941924bab61e147137a9fb20ca9e9c02e4c6925113abdfc171bb3b790a0f37c9",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM4b",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4b.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 63.438,
+      "dimensions_reelles_mm": [
+        700.0,
+        317.2
+      ],
+      "viewbox": "0 0 14000 6343.75",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4b",
+      "taille_octets": 9434,
+      "sha256": "de80926329613e7d10ca6b7b1eb243bea9236c2339b2b3e15127714333fb9b13",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM4c",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4c.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 63.438,
+      "dimensions_reelles_mm": [
+        700.0,
+        317.2
+      ],
+      "viewbox": "0 0 14000 6343.75",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4c",
+      "taille_octets": 5561,
+      "sha256": "3f913fb7d771f7537e14bfc9eec2deb84665061c27f07d0407b3618af6721e78",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM4d1",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4d1.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 63.438,
+      "dimensions_reelles_mm": [
+        700.0,
+        317.2
+      ],
+      "viewbox": "0 0 14000 6343.75",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4d1",
+      "taille_octets": 2776,
+      "sha256": "63e4d251d0ea7040b918e15a8cd368ae1fbd1d85f059c07a58959d709395ff08",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM4f",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4f.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 41.509,
+      "dimensions_reelles_mm": [
+        1000.0,
+        207.5
+      ],
+      "viewbox": "0 0 20000 4150.94",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4f",
+      "taille_octets": 860,
+      "sha256": "a6417a4f16bfdfaf163ab345fa6ad33ff273b97bc01d13bbce836093d942a8c2",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Caractères de 5 × 7 points ; dimensions indicatives."
+    },
+    {
+      "code": "XM4g",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4g.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 94.062,
+      "dimensions_reelles_mm": [
+        700.0,
+        470.3
+      ],
+      "viewbox": "0 0 14000 9406.25",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4g",
+      "taille_octets": 18813,
+      "sha256": "ba988350e5be9273b77c975de20e08c48e37cba2b00b04f04e75fa500ea3a028",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM4p",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4p.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 107.188,
+      "dimensions_reelles_mm": [
+        700.0,
+        535.9
+      ],
+      "viewbox": "0 0 14000 10718.8",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4p",
+      "taille_octets": 5004,
+      "sha256": "0d7b9ae83b64dc9388c99faf2075fc83787cd6d1092526905fabc5db6fe4a88b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM4r",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4r.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 107.188,
+      "dimensions_reelles_mm": [
+        700.0,
+        535.9
+      ],
+      "viewbox": "0 0 14000 10718.8",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4r",
+      "taille_octets": 7754,
+      "sha256": "e3f13ce6ec855ef8472ac1a14fdbdc6c8f7822d0f0075aaa168530a93536fe06",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM4w",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4w.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 63.438,
+      "dimensions_reelles_mm": [
+        700.0,
+        317.2
+      ],
+      "viewbox": "0 0 14000 6343.75",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4w",
+      "taille_octets": 7049,
+      "sha256": "0520b660e78ce8cdf614bf2d3fb59cdbe1c1594f0b7475dce64427a061861cb8",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM4x",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4x.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 63.438,
+      "dimensions_reelles_mm": [
+        700.0,
+        317.2
+      ],
+      "viewbox": "0 0 14000 6343.75",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4x",
+      "taille_octets": 5628,
+      "sha256": "4b121751099fc3d2c5415bab8998b16c2984c3fcf6ca37956f40fa1b368574a2",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM9z_FERMEE",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM9z_FERMEE.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 41.509,
+      "dimensions_reelles_mm": [
+        1000.0,
+        207.5
+      ],
+      "viewbox": "0 0 20000 4150.94",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM9z_FERMEE",
+      "taille_octets": 1676,
+      "sha256": "f96913565a2bb113f9c7bae9bf8c450794cb5ddb6425642394e2792fc7e68434",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Affiché avec le XA7. Caractères de 5 × 7 points ; dimensions indicatives."
+    },
+    {
+      "code": "XM9z_RAPPEL",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM9z_RAPPEL.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 41.509,
+      "dimensions_reelles_mm": [
+        1000.0,
+        207.5
+      ],
+      "viewbox": "0 0 20000 4150.94",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM9z_RAPPEL",
+      "taille_octets": 1563,
+      "sha256": "02a3cf7acb815abaf7f0ee264160b36d8d2269b14bbe06d0e9a6e6f79155b73e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Caractères de 5 × 7 points ; dimensions indicatives."
     },
     {
       "code": "R11j",
