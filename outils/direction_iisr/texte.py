@@ -28,10 +28,11 @@ SUR_SOUS_RE = re.compile(r"(S/|/S)", re.IGNORECASE)
 PETITS_MOTS_RE = re.compile(r"(?<=\s)(DE|DU|DES|LE|LA|LES|LÈS|LEZ|EN|ET|À|AU|AUX|SUR|SOUS)(?=\s+\S)|(?<=\s)([DL]’)(?=\S)")
 # Petit mot marqué à la main, utile quand un nom est coupé sur deux lignes (« MONTAGNY » / « _LES_ BEAUNE »).
 PETIT_MOT_MARQUE_RE = re.compile(r"_([^_]+)_")
-# Traits d'union à ne pas tracer : contre un article, une préposition ou une abréviation (IISR-5, art. 81-1 § A.a).
+# Traits d'union à ne pas tracer : contre un article, une préposition ou une abréviation
+# courante, soit Saint, Sainte, sur et sous (IISR-5, art. 81-1 § A.a) ; « CLERMONT-F^D » garde le sien (`D42A.svg`).
 _MOT_SANS_TRAIT = r"DE|DU|DES|LE|LA|LES|LÈS|LEZ|EN|ET|À|AU|AUX|SUR|SOUS|S/|/S"
-TRAIT_AVANT_RE = re.compile(rf"(?<=[^\s-])-(?=(?:{_MOT_SANS_TRAIT})(?:[\s-]|$)|[DL]’|_|[^\s^-]+\^)")
-TRAIT_APRES_RE = re.compile(rf"((?:^|(?<=\s))(?:{_MOT_SANS_TRAIT})|\^[^\s^-]+|\.|_)-(?=\S)")
+TRAIT_AVANT_RE = re.compile(rf"(?<=[^\s-])-(?=(?:{_MOT_SANS_TRAIT})(?:[\s-]|$)|[DL]’|_|S\^TE?\b)")
+TRAIT_APRES_RE = re.compile(rf"((?:^|(?<=\s))(?:{_MOT_SANS_TRAIT})|\bS\^TE?|_)-(?=\S)")
 ESPACE_PETIT_MOT = 0.55  # blanc de part et d'autre d'un petit mot, en hauteur de capitale (`D31E.svg`)
 ESPACE_EXPOSANT = 0.43  # blanc entre un exposant et le mot suivant, en hauteur de capitale (« Sᵀ ÉLOI », `D63C.svg`)
 

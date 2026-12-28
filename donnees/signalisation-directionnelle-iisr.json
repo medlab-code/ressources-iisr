@@ -106,7 +106,7 @@
       "diacritiques": "Accents, trémas et cédilles obligatoires sur minuscules et majuscules ; pas de point sur I et J majuscules (IISR-1, art. 11 § A.2, p. 31).",
       "traits_union": "Pas de trait d'union entre mots composés lorsque le mot jouxte un article, une préposition, une abréviation courante ou un des mots concernés par cette abréviation (IISR-5, art. 81-1 § A a, p. 42).",
       "exposant": "Lettres d'une abréviation portées en exposant : caractères réduits de deux gammes (IISR-5, art. 81-1 § A b, pp. 42–43).",
-      "traits_d_union": "En L1 et L2 (panneaux D), trait d'union remplacé par un blanc contre un article, une préposition ou une abréviation : « ARNAY-LE-DUC » devient « ARNAY LE DUC », « NUITS-SAINT-GEORGES » garde les siens (IISR-5, art. 81-1 § A a, p. 42). Les EB gardent l'orthographe officielle.",
+      "traits_d_union": "En L1 et L2 (panneaux D), trait d'union remplacé par un blanc contre un article, une préposition ou une abréviation courante (Saint, Sainte, sur, sous) : « ARNAY-LE-DUC » devient « ARNAY LE DUC », « NUITS-SAINT-GEORGES » garde les siens (IISR-5, art. 81-1 § A a, p. 42). Les EB gardent l'orthographe officielle.",
       "petits_mots": "Article ou préposition à l'intérieur d'un toponyme en L1 ou L2 (panneaux D) : réduit de deux gammes, sur la même ligne de base ; en tête, pleine hauteur. Relevé sur D31E.svg, D63C.svg et DA31A.svg (règle non énoncée par l'IISR). Blanc de 0,55 Hc de part et d'autre. Nom coupé sur deux lignes : petit mot marqué `_LES_`. Sans effet automatique en L4 ni sur les EB."
     },
     "regles_symboles": {
@@ -755,6 +755,7 @@
       "Dv44": "Dimensions du contenu (encart sans listel)."
     },
     "cotes_sur_hc": {"statut": "releve_sur_modeles", "listel": 0.125, "marge": 0.5, "interligne_de_base_a_base": 1.52, "symbole_deux_lignes": 2.5, "symbole_une_ligne": 1.43, "ecart_symbole_texte": 0.43, "decimales": 0.75},
+    "tronc_courbe_d42a_dv42a": {"statut": "releve_sur_modeles", "regle": "Direction principale (la plus proche de la verticale) oblique de 5 à 45° : tronc courbé vers elle, branches secondaires plus fines raccordées à des hauteurs différentes. Sinon, schéma en croix.", "cotes_sur_hb": {"tronc": 0.87, "hauteur_courbe": 2.73, "branche_secondaire": 0.5, "tete_secondaire": 0.54, "conge": 1.1}, "sources_svg": ["signaux/direction/d/D42A.svg", "signaux/direction/dv/Dv42a.svg"]},
     "encart_dv44_sur_d42": "Bloc « velo » d'une branche de D42a ou D42b : 1 ou 2 mentions et SC2 (cycliste dans le sens de la branche, à gauche si l'angle est nul ou négatif), sous les autres blocs, jamais seul (IISR-5, art. 91-5). Hc de 40 mm par défaut, 50 au plus, sans dépasser Hb (art. 91-1). Sans listel (arrêté, art. 5-6 et modèle Dv44.svg) ; listel vert fin en option, l'art. 5-3 parlant d'encarts « blancs à listel vert pour les itinéraires cyclables » : les deux textes se contredisent.",
     "ensembles": "1 à 6 panneaux Dv21a ou Dv21b de mêmes dimensions, jamais mélangés (IISR-5, art. 91-4).",
     "surmontes_de": "Cartouche E42, E43, E44 ou E47 (Dv21a, Dv21b, Dv61) ; Dv11 ou Dv12, qui remplace le symbole SC2 (Dv21a, Dv21b, Dv42, Dv43a, Dv43b, Dv61).",

@@ -6,6 +6,9 @@ Un bloc « velo » est un encart cyclable Dv44 (IISR-5, art. 91-1 et 91-5) : sou
 jamais seul, Hc de 40 mm par défaut et 50 mm au plus, sans dépasser Hb. Il est sans listel (arrêté, art. 5-6 et
 modèle `Dv44.svg`). L'art. 5-3 parle pourtant d'encarts « blancs à listel vert pour les itinéraires cyclables » :
 `listel_velo` ajoute ce listel. Sur les Dv42, le fond « velo » est celui du panneau, sans encart.
+
+Carrefour (D42a, Dv42a) : si la direction principale est oblique, le tronc se courbe vers elle et les autres
+branches, plus fines, s'y raccordent à des hauteurs différentes ; si elle est droite, le schéma est en croix.
 """
 
 from __future__ import annotations
@@ -72,6 +75,78 @@ def _chemin_fleche_branche_d42(
     x_pointe = x_fin_fut + 1.166 * hb_u * ux
     y_pointe = y_fin_fut + 1.166 * hb_u * uy
     return d, x_pointe, y_pointe
+
+
+class TroncCourbe:
+    """Tronc d'un carrefour courbé vers la direction principale (modèles `D42A.svg` et `Dv42a.svg`).
+
+    La courbe finit en (x_fin, 0) dans l'axe de la branche principale ; le tronc est vertical sous `y_debut`.
+    Cotes relevées sur les modèles, en multiples de Hb. `cote` vaut 1 à droite du tronc et -1 à gauche.
+    """
+
+    LARGEUR, HAUTEUR_COURBE, FUT_PRINCIPAL = 0.87, 2.73, 3.30
+    LARGEUR_LATERALE, TETE_LATERALE, CONGE = 0.50, 0.54, 1.10
+
+    def __init__(self, angle_deg: float, hb_u: float) -> None:
+        self.hb_u = hb_u
+        self.largeur = self.LARGEUR * hb_u
+        self.sens = 1.0 if angle_deg > 0.0 else -1.0
+        self.angle = math.radians(abs(angle_deg))
+        self.y_debut = self.HAUTEUR_COURBE * hb_u
+        self.rayon = self.y_debut / math.sin(self.angle)
+        self.x_fin = self.sens * self.rayon * (1.0 - math.cos(self.angle))
+
+    def axe(self, y: float) -> tuple[float, float]:
+        """Abscisse de l'axe à la hauteur y, et cap (radians, 0 = haut)."""
+        theta = math.asin(max(0.0, min(self.y_debut - y, self.y_debut)) / self.rayon)
+        return self.sens * self.rayon * (1.0 - math.cos(theta)), self.sens * theta
+
+    def _bord(self, y: float, cote: float) -> tuple[float, float, float]:
+        """Point du bord au droit de l'axe à la hauteur y, et cap de ce bord."""
+        x, cap = self.axe(y)
+        demi = cote * self.largeur / 2.0
+        return x + demi * math.cos(cap), y + demi * math.sin(cap), cap
+
+    def chemin(self, y_bas: float) -> str:
+        (xg0, yg0, _), (xg1, yg1, _) = self._bord(self.y_debut, -1.0), self._bord(0.0, -1.0)
+        (xd0, _, _), (xd1, yd1, _) = self._bord(self.y_debut, 1.0), self._bord(0.0, 1.0)
+        r_g, r_d = (self.rayon + s * self.sens * self.largeur / 2.0 for s in (1.0, -1.0))
+        aller, retour = (1, 0) if self.sens > 0 else (0, 1)
+        return (
+            f"M {xg0:.1f},{y_bas:.1f} V {yg0:.1f} A {r_g:.1f},{r_g:.1f} 0 0 {aller} {xg1:.1f},{yg1:.1f} "
+            f"L {xd1:.1f},{yd1:.1f} A {r_d:.1f},{r_d:.1f} 0 0 {retour} {xd0:.1f},{yg0:.1f} V {y_bas:.1f} Z"
+        )
+
+    def laterale(self, angle_deg: float, y: float, cote: float) -> tuple[list[str], float, float]:
+        """Branche secondaire partant de l'axe à la hauteur y : (tracés de la flèche et du congé, x_pointe, y_pointe)."""
+        b = math.radians(angle_deg)
+        ux, uy = math.sin(b), -math.cos(b)
+        x, _ = self.axe(y)
+        largeur, tete = self.LARGEUR_LATERALE * self.hb_u, self.TETE_LATERALE * self.hb_u
+        fut = self.longueur_laterale(y) - 1.166 * tete
+        d, xp, yp = _chemin_fleche_branche_d42(x, y, ux, uy, fut, largeur, tete)
+        # Congé sous la branche, tangent au bord du tronc et au bord inférieur de la branche.
+        xb, yb = x + cote * largeur / 2.0 * math.cos(b), y + cote * largeur / 2.0 * math.sin(b)
+
+        def rencontre(px: float, py: float, cap: float) -> tuple[float, float]:
+            """Intersection du bord du tronc (point, cap) et du bord inférieur de la branche."""
+            vx, vy = math.sin(cap), -math.cos(cap)
+            t = ((px - xb) * vy - (py - yb) * vx) / (ux * vy - uy * vx)
+            return xb + t * ux, yb + t * uy
+
+        px, py, cap = self._bord(y, cote)
+        tangente = self.CONGE * self.hb_u * math.tan(abs(b - cap) / 2.0)
+        x1, y1, cap1 = self._bord(rencontre(px, py, cap)[1] + tangente * math.cos(cap), cote)
+        xc, yc = rencontre(x1, y1, cap1)
+        conge = (
+            f"M {x:.1f},{y:.1f} L {x1:.1f},{y1:.1f} Q {xc:.1f},{yc:.1f} "
+            f"{xc + tangente * ux:.1f},{yc + tangente * uy:.1f} Z"
+        )
+        return [d, conge], xp, yp
+
+    def longueur_laterale(self, y: float) -> float:
+        """De l'axe à la pointe."""
+        return (4.80 if y >= self.y_debut else 4.60) * self.hb_u
 
 
 def _chemin_anneau_giratoire(cx: float, cy: float, r_int: float, r_ext: float) -> str:
@@ -276,6 +351,13 @@ def generer_d42(
     etats: list[dict] = []
     branches_hautes = [b for b in branches if -45.0 < b.angle_deg < 45.0]
     deux_hautes = len(branches_hautes) >= 2
+    # Carrefour dont la direction principale (la plus proche de la verticale) est oblique : tronc courbe.
+    principale = None if est_giratoire else min(branches, key=lambda b: abs(b.angle_deg))
+    if principale is not None and not 5.0 <= abs(principale.angle_deg) < 45.0:
+        principale = None
+    tronc = TroncCourbe(principale.angle_deg, hb_u) if principale else None
+    if tronc:
+        deux_hautes = False
 
     for br in branches:
         blocs = sorted(br.blocs, key=lambda b: b.fond == "velo") if avec_velo else br.blocs  # vélo en dessous
@@ -285,6 +367,31 @@ def generer_d42(
         if est_giratoire and deux_hautes and -45.0 < br.angle_deg < 45.0:
             l_fut = 3.20 * hb_u
         etats.append({"br": br, "infos": infos, "bw": bw, "bh": bh, "l_fut": l_fut})
+
+    for e in etats:
+        angle = e["br"].angle_deg
+        e["haute"] = e["br"] is principale if tronc else -45.0 < angle < 45.0
+        e["cote"] = (1.0 if angle >= principale.angle_deg else -1.0) if tronc else math.copysign(1.0, angle)
+
+    y_raccord_max = 0.0
+    if tronc:
+        # Du côté vers lequel le tronc se courbe, les branches partent sous la courbe ; en face, à sa fin.
+        # Sur un même côté, la plus écartée est la plus basse, et les mentions ne se touchent pas.
+        for cote in (-1.0, 1.0):
+            y = (4.43 if cote == tronc.sens else 0.42) * hb_u
+            precedente = None
+            for e in sorted(
+                (e for e in etats if not e["haute"] and e["cote"] == cote), key=lambda e: abs(e["br"].angle_deg)
+            ):
+                angle = math.radians(e["br"].angle_deg)
+                if precedente:
+                    y += 3.0 * hb_u
+                    voulu = precedente["y_pointe"] + (precedente["bh"] + e["bh"]) / 2.0 + 0.7 * hb_u
+                    y = max(y, voulu + tronc.longueur_laterale(tronc.y_debut) * math.cos(angle))
+                e["y_raccord"] = y
+                e["y_pointe"] = y - tronc.longueur_laterale(y) * math.cos(angle)
+                precedente = e
+                y_raccord_max = max(y_raccord_max, y)
 
     # Placement initial des pointes et boîtes de mentions (en repère centré sur le diagramme).
     def placer_tout(extra_h_hautes: float = 0.0) -> tuple[list[dict], list[str], float, float, float, float]:
@@ -300,7 +407,15 @@ def generer_d42(
             rad = math.radians(br.angle_deg)
             ux = math.sin(rad)
             uy = -math.cos(rad)
-            if est_giratoire:
+            extra = extra_h_hautes if e["haute"] else 0.0
+            if tronc and e["haute"]:
+                # Le fût recouvre à peine la fin de la courbe, sans couture visible.
+                x0, y0 = tronc.x_fin - 0.02 * hb_u * ux, -0.02 * hb_u * uy
+                fut = tronc.FUT_PRINCIPAL * hb_u + extra
+                d_br, xp, yp = _chemin_fleche_branche_d42(x0, y0, ux, uy, fut, tronc.largeur, hb_u)
+            elif tronc:
+                d_lat, xp, yp = tronc.laterale(br.angle_deg, e["y_raccord"], e["cote"])
+            elif est_giratoire:
                 x0 = cx + (r_ext_gir - 0.18 * hb_u) * ux
                 y0 = cy + (r_ext_gir - 0.18 * hb_u) * uy
                 larg_b = largeur_branche
@@ -309,20 +424,21 @@ def generer_d42(
                 y0 = cy
                 larg_b = 0.85 * hb_u if abs(br.angle_deg) < 5.0 else largeur_branche
 
-            l_fut = float(e["l_fut"]) + (extra_h_hautes if -45.0 < br.angle_deg < 45.0 else 0.0)
-            d_br, xp, yp = _chemin_fleche_branche_d42(x0, y0, ux, uy, l_fut, larg_b, hb_u)
-            diag_d.append(d_br)
+            if not tronc:
+                l_fut = float(e["l_fut"]) + extra
+                d_br, xp, yp = _chemin_fleche_branche_d42(x0, y0, ux, uy, l_fut, larg_b, hb_u)
+            diag_d.extend(d_lat if tronc and not e["haute"] else [d_br])
             min_x = min(min_x, xp - 1.1 * hb_u)
             max_x = max(max_x, xp + 1.1 * hb_u)
             min_y = min(min_y, yp - 1.1 * hb_u)
             max_y = max(max_y, yp + 1.1 * hb_u)
 
             bw, bh = float(e["bw"]), float(e["bh"])
-            if br.angle_deg <= -45.0:
+            if not e["haute"] and e["cote"] < 0.0:
                 align = "droite"
                 bx = xp - 0.72 * hb_u - bw
                 by = yp - bh / 2.0
-            elif br.angle_deg >= 45.0:
+            elif not e["haute"]:
                 align = "gauche"
                 bx = xp + 0.72 * hb_u
                 by = yp - bh / 2.0
@@ -349,8 +465,8 @@ def generer_d42(
 
     # Rehausser automatiquement les branches hautes si elles s'approchent trop des blocs latéraux.
     boites, diag_d, min_x, max_x, min_y, max_y = placer_tout(0.0)
-    hautes_b = [b for b in boites if -45.0 < b["e"]["br"].angle_deg < 45.0]
-    lat_b = [b for b in boites if abs(b["e"]["br"].angle_deg) >= 45.0]
+    hautes_b = [b for b in boites if b["e"]["haute"]]
+    lat_b = [b for b in boites if not b["e"]["haute"]]
     if hautes_b and lat_b:
         y_bas_hautes = max(b["by"] + b["bh"] for b in hautes_b)
         y_haut_lat = min(b["by"] for b in lat_b)
@@ -365,6 +481,8 @@ def generer_d42(
 
     # Espace minimal sous le diagramme pour le tronc d'entrée et la distance.
     y_entree_bas = max(max_y + 1.1 * hb_u, (r_ext_gir + 2.6 * hb_u) if est_giratoire else (3.4 * hb_u))
+    if tronc:
+        y_entree_bas = max(y_entree_bas, y_raccord_max + 2.2 * hb_u, tronc.y_debut + 1.1 * hb_u)
     # La distance est toujours encadrée dans l'angle bas gauche.
     w_enc = w_dist + 1.15 * hb_u
     h_enc = h_dist + 0.90 * hb_u
@@ -376,7 +494,7 @@ def generer_d42(
 
     # Évite que la distance d'implantation ne colle sous la mention d'une branche gauche.
     cote_dist = 1.0 if distance_a_droite else -1.0
-    blocs_gauche_bas = [b for b in boites if cote_dist * b["e"]["br"].angle_deg >= 45.0]
+    blocs_gauche_bas = [b for b in boites if not b["e"]["haute"] and cote_dist * b["e"]["cote"] > 0.0]
     if blocs_gauche_bas:
         y_bas_gauche = max(float(b["by"]) + float(b["bh"]) for b in blocs_gauche_bas)
         y_entree_bas = max(y_entree_bas, y_bas_gauche + h_zone_dist)
@@ -428,11 +546,13 @@ def generer_d42(
         y_entree_haut = cy
         w_entree = 0.85 * hb_u if any(abs(b.angle_deg) < 5.0 for b in branches) else largeur_branche
 
-    balises.append(
-        f'    <path fill="{teinte}" stroke="none" '
-        f'd="M {cx - w_entree / 2:.1f},{y_entree_haut:.1f} '
-        f'H {cx + w_entree / 2:.1f} V {y_entree_bas + 1.0:.1f} H {cx - w_entree / 2:.1f} Z" />'
+    d_tronc = (
+        f"M {cx - w_entree / 2:.1f},{y_entree_haut:.1f} "
+        f"H {cx + w_entree / 2:.1f} V {y_entree_bas + 1.0:.1f} H {cx - w_entree / 2:.1f} Z"
     )
+    if tronc:
+        d_tronc = tronc.chemin(y_entree_bas + 1.0)
+    balises.append(f'    <path fill="{teinte}" stroke="none" d="{d_tronc}" />')
     for d_br in diag_d:
         balises.append(f'    <path fill="{teinte}" stroke="none" d="{d_br}" />')
     balises.append("  </g>")
