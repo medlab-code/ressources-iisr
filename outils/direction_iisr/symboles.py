@@ -60,6 +60,15 @@ def lire_symbole(chemin: Path) -> tuple[float, float, str, list[str]]:
     return larg, haut, " ".join(translations), traces
 
 
+def fichier_ideogramme(code: str) -> str:
+    """Chemin, relatif à `signaux/`, d'un idéogramme `ID*` du Cerema ou, à défaut, de `signaux-generes/` (ID15f)."""
+    for dossier in ("ideogrammes", "../signaux-generes/ideogrammes"):
+        for chemin in (DOSSIER_SIGNAUX / dossier).glob("ID*.svg"):
+            if chemin.stem.lower() == code.lower():
+                return f"{dossier}/{chemin.name}"
+    raise ValueError(f"Idéogramme inconnu : {code!r} (voir signaux/ideogrammes/ et signaux-generes/ideogrammes/).")
+
+
 def charger_fichier(chemin: str) -> tuple[float, float, str, list[str]]:
     """Fichier SVG de `signaux/` désigné par son chemin relatif, avec cache."""
     if chemin not in _CACHE_SYMBOLES:

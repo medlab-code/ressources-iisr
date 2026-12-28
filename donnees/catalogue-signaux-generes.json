@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 18,
+  "nombre_signaux": 19,
   "signaux": [
     {
       "code": "J17",
@@ -28,6 +28,28 @@
       "source": "Arrêté du 24/11/1967, annexe, p. 47 ; arrêté IOMS2401910A du 15 mars 2024",
       "licence": "Etalab-2.0",
       "note": "Redessin d'après la figure officielle (SVG non fourni par le Cerema) ; vue en perspective, non à l'échelle."
+    },
+    {
+      "code": "ID15f",
+      "categorie": "ideogrammes",
+      "chemin": "signaux-generes/ideogrammes/ID15f.svg",
+      "largeur_mm_svg": 150.0,
+      "hauteur_mm_svg": 150.0,
+      "dimensions_reelles_mm": [
+        750.0,
+        750.0
+      ],
+      "viewbox": "0 0 15000 15000",
+      "couleurs": [
+        "#826500",
+        "#fefefe"
+      ],
+      "commande_generation": "id15f",
+      "taille_octets": 1414,
+      "sha256": "dd3811b2469ec034c83a0fb28b63808338526f8f5f89eafe3842561d3ed31c26",
+      "source": "IISR 5e partie, annexe 7 ; arrêté INTS1517203A du 31 juillet 2015",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema) avec le motif de signaux/ideogrammes/ID16b.svg."
     },
     {
       "code": "AB3a-seul",

@@ -15,7 +15,7 @@ from .cartouches import dessiner_rangee_cartouches, detecter_type_cartouche
 from .constantes import BLANC, BLEU, CONTOUR, DOSSIER_SIGNAUX, JAUNE, MARRON, NOIR, STYLES_FOND, UNITES_PAR_MM_REEL
 from .dimensions import dimensions_panneaux, gamme_inferieure, hc_pour_fond, normaliser_panneaux
 from .mentions import dessiner_ligne_mention, mesurer_mention, parser_mention
-from .symboles import SYMBOLES_E31, dessiner_symbole, lire_symbole
+from .symboles import SYMBOLES_E31, dessiner_symbole, fichier_ideogramme, lire_symbole
 from .texte import vectoriser_ligne
 from .trace import assembler_svg, barre_de_sortie, chemin_rect_arrondi
 
@@ -120,8 +120,8 @@ def generer_e30(
 
 
 # Idéogrammes des espaces protégés (E33) : parcs naturels régionaux ID15a1 à ID15a47 (Morvan : ID15a22),
-# parc national ID15b, réserve naturelle ID15c, Conservatoire du littoral ID15d.
-IDEOGRAMME_E33_RE = re.compile(r"ID15(a\d{1,2}|[bcd])", re.IGNORECASE)
+# parc national ID15b, réserve naturelle ID15c, Conservatoire du littoral ID15d, Grand Site de France ID15f.
+IDEOGRAMME_E33_RE = re.compile(r"ID15(a\d{1,2}|[bcdf])", re.IGNORECASE)
 PETITS_MOTS_RE = re.compile(r"_([^_]+)_")
 
 
@@ -140,15 +140,16 @@ def _est_cadre_id15(trace: str) -> bool:
 def _charger_ideogramme_e33(code: str) -> tuple[float, tuple[float, float], list[str]]:
     """Retourne (échelle pour une case de hauteur 1, centre, tracés) de l'emblème d'un idéogramme ID15, sans son cadre."""
     if not IDEOGRAMME_E33_RE.fullmatch(code):
-        raise ValueError(f"Idéogramme {code!r} non admis sur un E33 (ID15a1 à ID15a47, ID15b, ID15c ou ID15d).")
+        raise ValueError(f"Idéogramme {code!r} non admis sur un E33 (ID15a1 à ID15a47, ID15b, ID15c, ID15d ou ID15f).")
     code = "ID15" + code[4:].lower()
-    chemin = DOSSIER_SIGNAUX / "ideogrammes" / f"{code}.svg"
-    if not chemin.exists():
-        raise ValueError(f"Idéogramme absent du dépôt : {code}.")
-    larg, haut, translation, traces = lire_symbole(chemin)
+    larg, haut, translation, traces = lire_symbole(DOSSIER_SIGNAUX / fichier_ideogramme(code))
     tx, ty = (float(v) for v in re.fullmatch(r"translate\(([-\d.]+),([-\d.]+)\)", translation).groups())
     # Ovale des parcs régionaux : 14 000 unités pour 0,765 ; autres : carré blanc de 12 000 unités pour 0,84.
-    echelle = 0.765 / 14000.0 if code.startswith("ID15a") else 0.84 / 12000.0
+    # ID15f, au cadre plus fin : même côté hors tout que les autres (0,98), soit 15 000 unités.
+    if code.startswith("ID15a"):
+        echelle = 0.765 / 14000.0
+    else:
+        echelle = 0.98 / 15000.0 if code == "ID15f" else 0.84 / 12000.0
     return echelle, (larg / 2.0 - tx, haut / 2.0 - ty), [t for t in traces if not _est_cadre_id15(t)]
 
 

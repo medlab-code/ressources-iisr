@@ -619,7 +619,7 @@ def main() -> int:
         p_e33 = sub.add_parser(type_e33.lower(), help=aide)
         p_e33.set_defaults(type_e33=type_e33)
         p_e33.add_argument("texte", help="Lignes séparées par \\n ; petit mot de liaison entre soulignés (« _DU_ MORVAN »).")
-        p_e33.add_argument("--ideogramme", required=True, help="ID15a1 à ID15a47, ID15b, ID15c ou ID15d.")
+        p_e33.add_argument("--ideogramme", required=True, help="ID15a1 à ID15a47, ID15b, ID15c, ID15d ou ID15f.")
         p_e33.add_argument("--hb", type=float, default=100.0)
         p_e33.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_e33.add_argument("-o", "--sortie", type=Path, required=True)

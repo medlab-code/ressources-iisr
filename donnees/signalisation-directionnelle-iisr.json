@@ -505,7 +505,7 @@
     "E33a": "Parc national, parc naturel régional, réserve naturelle, terrain du Conservatoire du littoral ou Grand Site de France ; non utilisé sur autoroute ou voirie assimilée.",
     "E33b": "Appartenance d'une commune à l'un de ces espaces ; implanté après le panneau EB10.",
     "couleurs": "Fond marron, listel et inscriptions blancs, idéogramme de type ID15 correspondant au site.",
-    "ideogrammes": {"parc_naturel_regional": "ID15a1 à ID15a47 (Morvan : ID15a22)", "parc_national": "ID15b", "reserve_naturelle": "ID15c", "conservatoire_du_littoral": "ID15d"}
+    "ideogrammes": {"parc_naturel_regional": "ID15a1 à ID15a47 (Morvan : ID15a22)", "parc_national": "ID15b", "reserve_naturelle": "ID15c", "conservatoire_du_littoral": "ID15d", "grand_site_de_france": "ID15f"}
   },
   "panneaux_e34_e36": {
     "statut": "reglementaire_iisr",

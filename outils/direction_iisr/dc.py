@@ -18,10 +18,10 @@ import math
 import re
 import unicodedata
 
-from .constantes import BLANC, BLEU, CONTOUR, DOSSIER_SIGNAUX, JAUNE, NOIR, UNITES_PAR_MM_REEL, VERT
+from .constantes import BLANC, BLEU, CONTOUR, JAUNE, NOIR, UNITES_PAR_MM_REEL, VERT
 from .d43 import chemin_fleche_d43
 from .dimensions import dimensions_panneaux
-from .symboles import dessiner_fichier
+from .symboles import dessiner_fichier, fichier_ideogramme
 from .texte import vectoriser_ligne
 from .trace import assembler_svg, chemin_rect_arrondi
 
@@ -156,13 +156,6 @@ def couleur_fond(nom: str) -> tuple[str, str]:
     return fond, NOIR if 0.299 * r + 0.587 * v + 0.114 * b > 150 else BLANC
 
 
-def _fichier_ideogramme(code: str) -> str:
-    for chemin in (DOSSIER_SIGNAUX / "ideogrammes").glob("ID*.svg"):
-        if chemin.stem.lower() == code.lower():
-            return f"ideogrammes/{chemin.name}"
-    raise ValueError(f"Idéogramme inconnu : {code!r} (voir signaux/ideogrammes/).")
-
-
 def _ligne(police: str, texte: str, hb_u: float, couleur: str) -> tuple[float, Callable[[float, float], str]]:
     """Largeur d'une ligne et fonction de dessin depuis son bord gauche et sa ligne de base."""
     d, (xmin, _, xmax, _), _ = vectoriser_ligne(police, texte, hb_u)
@@ -216,7 +209,7 @@ def _mesurer(type_iisr: str, panneau: PanneauLocal, fond: str | None, hb_u: floa
     elements: list[tuple[float, float, Callable]] = []
     cote = IDEOGRAMME * hb_u
     for rang, code in enumerate(codes):
-        fichier = _fichier_ideogramme(code)
+        fichier = fichier_ideogramme(code)
 
         def poser(x: float, y: float, h: float, base: float, fichier: str = fichier) -> list[str]:
             return dessiner_fichier(fichier, x, y + (h - cote) / 2.0, cote)

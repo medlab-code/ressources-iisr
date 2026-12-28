@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="150mm" height="150mm" viewBox="0 0 15000 15000" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-linejoin="round">
+  <g transform="translate(-2654,-5771)">
+    <path fill="#826500" stroke="none" d="M 2654,5771 H 17654 V 20771 H 2654 Z" />
+    <path fill="#fefefe" stroke="none" d="M 3154,6271 H 17154 V 20271 H 3154 Z" />
+    <path fill="#826500" stroke="none" d="m 11578,12685 2605,4521 1361,-782 z" />
+    <path fill="#826500" stroke="none" d="m 11504,12727 -29,6042 1356,-781 z" />
+    <path fill="#826500" stroke="none" d="m 11384,14233 -2613,4517 1358,787 z" />
+    <path fill="#826500" stroke="none" d="m 11309,14190 -5247,2997 1354,782 z" />
+    <path fill="#826500" stroke="none" d="m 10324,11741 5217,4 3,-1570 z" />
+    <path fill="#826500" stroke="none" d="m 10324,11825 5218,3046 v -1565 z" />
+    <path fill="#826500" stroke="none" d="M 8885,12352 11498,7835 10140,7048 Z" />
+    <path fill="#826500" stroke="none" d="M 8959,12395 14206,9398 12851,8616 Z" />
+    <path fill="#826500" stroke="none" d="m 9963,14846 -5217,-4 -3,1570 z" />
+    <path fill="#826500" stroke="none" d="M 9964,14762 4745,11715 v 1565 z" />
+    <path fill="#826500" stroke="none" d="M 8709,13916 6104,9395 4743,10176 Z" />
+    <path fill="#826500" stroke="none" d="m 8783,13873 29,-6042 -1356,781 z" />
+  </g>
+</svg>
