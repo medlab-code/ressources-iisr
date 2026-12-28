@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 210,
+  "nombre_signaux": 212,
   "signaux": [
     {
       "code": "J17",
@@ -3611,6 +3611,57 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Sixième exemple du C24a. Figure du Journal officiel du 24 novembre 2026."
+    },
+    {
+      "code": "C65a",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C65a.svg",
+      "largeur_mm_svg": 138.4,
+      "hauteur_mm_svg": 173.549,
+      "dimensions_reelles_mm": [
+        692.0,
+        867.7
+      ],
+      "viewbox": "0 0 13840 17354.9",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#00b9ff",
+        "#282d87",
+        "#faab44",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C65a",
+      "taille_octets": 71762,
+      "sha256": "4c52cde0828cfb3aa71019ff211fc68d360670e8cb9b3aeaad469956abf0b545",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2521311A du 4 septembre 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Largeur du C65c, proportions de la figure de l'IISR (5e partie, p. 86) ; adresse et marques de l'exemple officiel. Le fichier du même nom du Cerema est une copie de son D46."
+    },
+    {
+      "code": "C65b",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C65b.svg",
+      "largeur_mm_svg": 138.4,
+      "hauteur_mm_svg": 134.43,
+      "dimensions_reelles_mm": [
+        692.0,
+        672.1
+      ],
+      "viewbox": "0 0 13840 13443",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#00b9ff",
+        "#282d87",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C65b",
+      "taille_octets": 80094,
+      "sha256": "44082fab466c82e9f65b518cef2193f40c4c1683d6085acd4cba38cbddc7a6d3",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2521311A du 4 septembre 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Largeur du C65c, proportions de la figure de l'IISR (5e partie, p. 86) ; adresse et marques de l'exemple officiel. Le fichier du même nom du Cerema est une copie de son D46."
     },
     {
       "code": "C65c",
