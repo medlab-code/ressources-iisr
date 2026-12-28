@@ -91,7 +91,7 @@ nom (violet, gris bleu, magenta, vert gris, vert pâle, rose, moutarde, taupe, b
 `non-accessible`) est ajouté d'office et `temps=` peut s'écrire `distance=`.
 
 Panneaux `Dv` : tout est vert sur fond blanc ; `--hc` vaut 40 mm (50 en présignalisation, 30 sur les `Dv21`).
-Une mention s'écrit `--mention "BEAUNE|12"` (`~` pour l'italique), 1 à 4 par panneau ; les distances sont
+Une mention s'écrit `--mention "BEAUNE|6,5"` (`~` pour l'italique), 1 à 4 par panneau ; les distances sont
 obligatoires sur `Dv21a`, `Dv43a` et `Dv61`, interdites sur les autres. Un ensemble `Dv21a` ou `Dv21b` (1 à 6
 panneaux de mêmes dimensions, jamais mélangés) se donne par des `--panneau "droite:mention|12"` répétés.
 `--symbole` ajoute `SC2` ; `--dv11` ou `--itineraire` place à la place un `Dv11` ou un `Dv12` au-dessus ;
@@ -155,8 +155,8 @@ Exemples :
     /usr/bin/python3 outils/generer-direction.py d51dr --sortie-numero 2 --sortie-numero 1 --distance "2000 m" \\
         --aire "aire de\\nGevrey Chambertin" --aire-sortie 2 -o D51dr.svg
     /usr/bin/python3 outils/generer-direction.py d52b --distance "2000 m" \\
-        --principale-route "N 274" --principale "vert:LANGRES" \\
-        --branche-route "A 38" --branche "bleu:PARIS" -o D52b.svg
+        --principale-route "D 974" --principale "vert:LANGRES" \\
+        --branche-route "A 31" --branche "bleu:NANCY" -o D52b.svg
     /usr/bin/python3 outils/generer-direction.py d29a --panneau "droite:Changey|2,5" -o D29a.svg
     /usr/bin/python3 outils/generer-direction.py d29b --panneau "droite:ferme de la Combe" \\
         --panneau "gauche:les Avots" -o D29b.svg
@@ -164,7 +164,7 @@ Exemples :
         --branche="-90:blanc:[D 970] AUTUN" \\
         --branche "0:vert:[D 974] DIJON" \\
         --branche "90:bleu:~A 31 {SC17}" -o D42b.svg
-    /usr/bin/python3 outils/generer-direction.py dv21a --mention "BEAUNE|12" --mention "~Pommard|2,5" \\
+    /usr/bin/python3 outils/generer-direction.py dv21a --mention "BEAUNE|6,5" --mention "~Pommard|2,5" \\
         --symbole --cartouche "D 974" -o Dv21a.svg
     /usr/bin/python3 outils/generer-direction.py dv21b --panneau "droite:DIJON" --panneau "gauche:~Lac Kir" \\
         --itineraire "Voie\\ndes Vignes" -o Dv21b.svg
@@ -200,7 +200,7 @@ Exemples :
     /usr/bin/python3 outils/generer-direction.py e38 "vous entrez sur\\nA 38" "bonne route" --logo logo.svg -o E38.svg
     /usr/bin/python3 outils/generer-direction.py e39 -o E39.svg
     /usr/bin/python3 outils/generer-direction.py e51 --pr 58,5 -o E51.svg
-    /usr/bin/python3 outils/generer-direction.py e52a --route "N 274" --pr 6 --rocade-sens exterieur --rocade -o E52a.svg
+    /usr/bin/python3 outils/generer-direction.py e57a --route "M 274" --pr 6 --rocade-sens exterieur --rocade -o E57a.svg
     /usr/bin/python3 outils/generer-direction.py e53b --route D971 --pr 13 --altitude 450 --cote -o E53b.svg
     /usr/bin/python3 outils/generer-direction.py e52c --route A31 --pr 14,200 --sens G -o E52c.svg
     /usr/bin/python3 outils/generer-direction.py dc29 --panneau "droite:mairie" \\

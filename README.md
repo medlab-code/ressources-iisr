@@ -121,8 +121,8 @@ python3 outils/generer-supports.py
     --branche="-90:velo:~Voie des Vignes" -o D42a_velo.svg
 /usr/bin/python3 outils/generer-direction.py d48c --ligne "49 km|1|2|A 7|LYON|logo.svg" -o D48c.svg
 /usr/bin/python3 outils/generer-direction.py d51c --sortie-numero 1 --distance "2000 m" -o D51c.svg
-/usr/bin/python3 outils/generer-direction.py d52b --distance "2000 m" --principale-route "N 274" --principale "vert:LANGRES" \
-    --branche-route "A 38" --branche "bleu:PARIS" -o D52b.svg
+/usr/bin/python3 outils/generer-direction.py d52b --distance "2000 m" --principale-route "D 974" --principale "vert:LANGRES" \
+    --branche-route "A 31" --branche "bleu:NANCY" -o D52b.svg
 /usr/bin/python3 outils/generer-direction.py d61a --hb 100 --cartouche "D 974" \
     --registre "vert:BEAUNE:38" --registre "blanc:NUITS S^T GEORGES:22" -o D61a.svg
 /usr/bin/python3 outils/generer-direction.py d62c --cartouche "E 17" --cartouche "A 31" \

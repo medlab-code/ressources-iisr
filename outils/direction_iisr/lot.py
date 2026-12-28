@@ -60,7 +60,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 158 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 159 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -80,8 +80,8 @@ def produire_lot_defaut() -> None:
             "D21a_vert_droite_BEAUNE",
             "d21",
             "direction/d21/D21a_vert_droite_BEAUNE.svg",
-            'd21 --sens droite --hb 100 --lame "vert:CHALON S/ SAÔNE:45\\nBEAUNE:18"',
-            generer_d21_ensemble([LameD21("vert", ["CHALON S/ SAÔNE:45", "BEAUNE:18"])], "droite", 100.0),
+            'd21 --sens droite --hb 100 --lame "vert:CHALON S/ SAÔNE:48\\nBEAUNE:18"',
+            generer_d21_ensemble([LameD21("vert", ["CHALON S/ SAÔNE:48", "BEAUNE:18"])], "droite", 100.0),
         ),
         (
             "D21a_blanc_gauche_NUITS",
@@ -220,7 +220,7 @@ def produire_lot_defaut() -> None:
          [RegistreD60("vert", ["BEAUNE:38"]), RegistreD60("blanc", ["NUITS S^T GEORGES:22", "GEVREY-CHAMBERTIN:12"])], {}),
         ("D61b_A31", "D61b", 200.0, ["E 17", "A 31"],
          [RegistreD60("bleu", ["BEAUNE:38"]), RegistreD60("bleu", ["NUITS S^T GEORGES:22"])], {}),
-        ("D62a_N274", "D62a", 100.0, ["N 274", "{SU4}"],
+        ("D62a_M274", "D62a", 100.0, ["M 274", "{SU4}"],
          [RegistreD60("vert", ["BEAUNE"]), RegistreD60("blanc", ["CHENÔVE", "LONGVIC"])], {}),
         ("D62b_A38", "D62b", 250.0, ["A 38"],
          [RegistreD60("bleu", ["DIJON"]), RegistreD60("bleu", ["SOMBERNON"])], {}),
@@ -339,12 +339,12 @@ def produire_lot_defaut() -> None:
     # D48b avec mentions de direction (1)
     lignes_dir = [
         LigneD48("2 km", 1, 2),
-        LigneD48("30 km", 1, 2, "A 6", "PARIS"),
-        LigneD48("33 km", 1, 2, "A 31", "DIJON"),
+        LigneD48("27 km", 1, 2, "A 6", "PARIS"),
+        LigneD48("35 km", 1, 2, "A 31", "DIJON"),
     ]
     taches.append((
         "D48b_direction", "d48", "direction/d48/D48b_direction.svg",
-        'd48b --hb 250 --ligne "2 km|1|2" --ligne "30 km|1|2|A 6|PARIS" --ligne "33 km|1|2|A 31|DIJON"',
+        'd48b --hb 250 --ligne "2 km|1|2" --ligne "27 km|1|2|A 6|PARIS" --ligne "35 km|1|2|A 31|DIJON"',
         generer_d48("D48b", lignes_dir, 250.0),
     ))  # fmt: skip
 
@@ -384,13 +384,13 @@ def produire_lot_defaut() -> None:
         taches.append((code, "d50", f"direction/d50/{code}.svg", cmd, svg_meta))
 
     a6 = (["A 6"], "bleu", "PARIS"), (["E 17", "A 31"], "bleu", "DIJON")
-    n274 = (["N 274"], "vert", "LANGRES"), (["A 38"], "bleu", "PARIS")
+    d974 = (["D 974"], "vert", "LANGRES"), (["A 31"], "bleu", "NANCY")
     exemples_d52: list[tuple[str, str, tuple, str, str | None]] = [
         ("D52a_A6", "D52a", a6, "2000 m", None),
-        ("D52b_N274", "D52b", n274, "2000 m", None),
+        ("D52b_D974", "D52b", d974, "2000 m", None),
         ("D52c_A6", "D52c", a6, "2000 m", "24"),
         ("Da52a_A6", "Da52a", a6, "1000 m", None),
-        ("Da52b_N274", "Da52b", n274, "1000 m", None),
+        ("Da52b_D974", "Da52b", d974, "1000 m", None),
     ]
     for code, type_d52, directions, distance, numero in exemples_d52:
         cmd = f'{type_d52.lower()} --hb 250 --distance "{distance}"' + (f" --sortie-numero {numero}" if numero else "")
@@ -562,10 +562,10 @@ def produire_lot_defaut() -> None:
             "haut:office de tourisme|ID6", "gauche:camping municipal|ID8|etoiles=3", "haut-droite:piscine|ID20c",
         ]),
         ("Dp29_Dijon", "Dp29", 50.0, [
-            "droite:palais des Ducs|temps=5 min", "droite:gare|temps=12 min", "gauche:les Halles",
+            "droite:palais des Ducs|temps=5 min", "droite:gare|temps=18 min", "gauche:les Halles",
         ]),
         ("Dp43_Dijon", "Dp43", 50.0, [
-            "droite:palais des Ducs|temps=5 min|fond=brun foncé", "droite:gare|temps=12 min|fond=brun foncé",
+            "droite:palais des Ducs|temps=5 min|fond=brun foncé", "droite:gare|temps=18 min|fond=brun foncé",
             "gauche:les Halles|fond=brun foncé",
         ]),
     ]  # fmt: skip
@@ -598,18 +598,18 @@ def produire_lot_defaut() -> None:
     taches.append(("E51_58_5", "e50", "direction/e50/E51_58_5.svg", 'e51 --pr "58,5"', generer_e51("58,5")))
     exemples_e50: list[tuple[str, str, str, str, dict]] = [
         ("E52a_A38", "E52a", "A38", "12", {"sens": "D"}),
-        ("E52a_N274_rocade", "E52a", "N274", "6", {"rocade_sens": "exterieur", "rocade": True}),
-        ("E52b_A38", "E52b", "A38", "20", {"altitude": "560"}),
+        ("E52b_A38", "E52b", "A38", "10", {"altitude": "555"}),
         ("E52c_A31", "E52c", "A31", "14,200", {"sens": "G"}),
         ("E53a_D974", "E53a", "D974", "22", {}),
-        ("E53b_D971", "E53b", "D971", "13", {"altitude": "450", "cote": True}),
+        ("E53b_D971", "E53b", "D971", "13", {"altitude": "512", "cote": True}),
         ("E53c_D974", "E53c", "D974", "24", {"fleche": "gauche"}),
         ("E54a_C6", "E54a", "C6", "13", {}),
         ("E54b_C6", "E54b", "C6", "13", {"altitude": "450"}),
         ("E54c_C8", "E54c", "C8", "5", {"fleche": "gauche"}),
-        ("E57a_M974", "E57a", "M974", "14", {}),
-        ("E57b_M971", "E57b", "M971", "22", {"altitude": "450"}),
-        ("E57c_M974", "E57c", "M974", "24", {"fleche": "gauche"}),
+        ("E57a_M974", "E57a", "M974", "46", {}),
+        ("E57a_M274_rocade", "E57a", "M274", "6", {"rocade_sens": "exterieur", "rocade": True}),
+        ("E57b_M971", "E57b", "M971", "9", {"altitude": "467"}),
+        ("E57c_M974", "E57c", "M974", "48", {"fleche": "gauche"}),
     ]
     for code, type_e50, route, pr, options in exemples_e50:
         cmd = f'{type_e50.lower()} --route "{route}" --pr "{pr}"' + "".join(
@@ -619,8 +619,8 @@ def produire_lot_defaut() -> None:
         taches.append((code, "e50", f"direction/e50/{code}.svg", cmd, generer_e50(type_e50, route, pr, **options)))
 
     # Signalisation des itinéraires cyclables Dv (15)
-    deux = ["BEAUNE|12", "~Pommard|2,5"]
-    cmd_deux = '--mention "BEAUNE|12" --mention "~Pommard|2,5"'
+    deux = ["BEAUNE|6,5", "~Pommard|2,5"]
+    cmd_deux = '--mention "BEAUNE|6,5" --mention "~Pommard|2,5"'
     branches_dv = [
         BrancheD42(-60.0, [BlocD42("velo", ["~Pommard"])]),
         BrancheD42(20.0, [BlocD42("velo", ["BEAUNE", "~Hospices"])]),
@@ -633,8 +633,8 @@ def produire_lot_defaut() -> None:
         ("Dv21a_Beaune", f"dv21a {cmd_deux} --symbole", generer_dv21("Dv21a", [PanneauDv(deux)], symbole=True)),
         (
             "Dv21a_ensemble",
-            'dv21a --panneau "droite:~Meursault|6" --panneau "gauche:~Volnay|3"',
-            generer_dv21("Dv21a", [PanneauDv(["~Meursault|6"]), PanneauDv(["~Volnay|3"], "gauche")]),
+            'dv21a --panneau "droite:~Meursault|2" --panneau "gauche:~Volnay|1"',
+            generer_dv21("Dv21a", [PanneauDv(["~Meursault|2"]), PanneauDv(["~Volnay|1"], "gauche")]),
         ),
         (
             "Dv21b_Dijon",
@@ -647,8 +647,8 @@ def produire_lot_defaut() -> None:
         ("Dv42b_Beaune", f"dv42b {cmd_branches}", generer_dv42("Dv42b", branches_dv)),
         (
             "Dv43a_Dijon",
-            'dv43a --direction gauche --mention "DIJON|45" --mention "~Lac Kir|2,5" --symbole',
-            generer_dv43("Dv43a", ["DIJON|45", "~Lac Kir|2,5"], "gauche", symbole=True),
+            'dv43a --direction gauche --mention "DIJON|7,5" --mention "~Lac Kir|2,5" --symbole',
+            generer_dv43("Dv43a", ["DIJON|7,5", "~Lac Kir|2,5"], "gauche", symbole=True),
         ),
         (
             "Dv43b_Dijon",

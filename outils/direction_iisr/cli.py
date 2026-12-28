@@ -720,7 +720,7 @@ def main() -> int:
     _ajouter_commandes_dv(sub)
     _ajouter_commandes_h(sub)
 
-    sub.add_parser("lot", help="Génère les 158 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 159 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
