@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="500cm" height="762cm" viewBox="0 0 500 762">
+  <title>Trois places perpendiculaires (dimensions indicatives)</title>
+  <desc>Source : IISR 7e partie, art. 118-2 § A (p. 46). Unité : 1 unité SVG = 1 cm.</desc>
+  <rect x="0" y="0" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="100" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="200" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="300" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="400" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="500" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="600" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="700" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="0" width="500" height="12" fill="#ffffff"/>
+  <rect x="0" y="250" width="500" height="12" fill="#ffffff"/>
+  <rect x="0" y="500" width="500" height="12" fill="#ffffff"/>
+  <rect x="0" y="750" width="500" height="12" fill="#ffffff"/>
+</svg>

@@ -22,7 +22,7 @@ Les figurines (`D.1`, `E.1`, `E.2`) reprennent les silhouettes vectorielles des 
 Convention SVG du catalogue :
 - `version="1.1"`, `1 unité SVG = 1 cm` (échelle réelle documentée).
 - Sens de circulation orienté vers le haut (`-y`).
-- Formes blanches (`#ffffff`) sur fond transparent pour l'incrustation directe.
+- Formes blanches (`#ffffff`), ou jaunes (`#ffec00`) pour l'arrêt gênant et les livraisons, sur fond transparent.
 
 Dépendances :
 - Python 3 (bibliothèque standard uniquement pour les motifs géométriques).
@@ -52,9 +52,11 @@ import xml.etree.ElementTree as ET
 
 RACINE = Path(__file__).resolve().parent.parent
 POLICE_7R = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute88-7R.ttf"
+POLICE_L1 = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute2002-L1_100.ttf"
 POLICE_7U = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute88-7U.ttf"
 
 BLANC_PUR = "#ffffff"
+JAUNE = "#ffec00"
 SOURCE_IISR7 = "reglementation/iisr/iisr-7-marques-chaussees-2025-04-04.pdf"
 ARRETE_2026 = "arrêté INTS2627334A du 6 novembre 2026"
 
@@ -788,6 +790,163 @@ def construire_rappel_zone_30_e1() -> tuple[str, float, float]:
     return "\n".join([f'  <path d="{anneau}" fill="{BLANC_PUR}" fill-rule="evenodd"/>', *trois, *zero]), 90.0, 106.6
 
 
+# --- Marques relatives au stationnement (art. 118-2) ---
+
+U_CM = 6.0
+
+# Fauteuil roulant relevé sur la figure de la p. 48, dans ses pixels : la grille de 5 x 6 carreaux va de (35, 38)
+# à (584, 694) et vaut 1,00 x 1,20 m.
+FAUTEUIL = (
+    "M 171,111 A 75.5,73 0 1 1 322,111 A 75.5,73 0 1 1 171,111 Z",
+    "M 190,148 L 201,395 C 202,418 215,430 235,430 H 385 C 395,430 399,433 403,443 L 470,600 C 473,608 478,609 486,606 "
+    "L 570,570 C 591,560 586,527 558,533 L 522,543 C 514,545 510,543 507,536 L 447,393 C 440,378 430,370 413,370 H 285 "
+    "C 268,370 263,360 262,345 V 320 H 367 C 399,320 399,271 367,271 H 259 L 256,148 Z",
+    "M 172,281 A 219,216 0 1 0 443,594 L 411,518 A 152,150 0 1 1 177,354 Z",
+)
+
+# Voiture électrique de la même page, relevée de même : (632, 125) à (1285, 450) pour 0,60 x 0,30 m.
+VEHICULE_ELECTRIQUE = (
+    "M 1177,421 C 1250,416 1288,385 1285,330 C 1280,270 1225,240 1180,210 C 1110,165 1050,125 957,125 "
+    "C 860,125 815,170 790,220 C 772,260 775,300 787,345 C 790,362 785,368 773,362 L 748,343 L 731,370 L 765,398 "
+    "C 785,415 805,415 818,408 C 832,398 830,380 826,355 C 818,310 808,280 822,245 C 840,195 880,165 957,165 "
+    "C 1020,165 1060,200 1105,232 C 1140,258 1180,272 1215,295 C 1245,315 1245,345 1225,362 "
+    "C 1205,378 1190,381 1177,382 Z",
+    "M 712,270 C 735,285 752,300 755,325 V 345 L 733,373 C 710,375 690,365 680,355 L 655,335 Z",
+    "M 645,277 L 632,290 L 672,328 L 685,314 Z",
+    "M 662,251 L 650,263 L 690,302 L 703,289 Z",
+    "M 844,400 A 49,50 0 1 1 942,400 A 49,50 0 1 1 844,400 Z",
+    "M 1082,400 A 49,50 0 1 1 1180,400 A 49,50 0 1 1 1082,400 Z",
+    "M 935,381 H 1093 V 421 H 935 Z",
+)
+
+
+def _rect(x: float, y: float, largeur: float, hauteur: float, couleur: str = BLANC_PUR) -> str:
+    return f'  <rect x="{_fmt(x)}" y="{_fmt(y)}" width="{_fmt(largeur)}" height="{_fmt(hauteur)}" fill="{couleur}"/>'
+
+
+def _ligne_tp2(longueur: float, couleur: str = BLANC_PUR) -> list[str]:
+    """Ligne verticale T'2 de largeur 2u, à gauche du motif ; elle commence et finit par un trait plein ou écourté."""
+    y, traits = 0.0, []
+    while y < longueur:
+        traits.append(_rect(0, y, 2 * U_CM, min(50.0, longueur - y), couleur))
+        y += 100.0
+    return traits
+
+
+def _depuis_figure(traces: tuple[str, ...], largeur_cm: float, hauteur_cm: float) -> str:
+    """Met des tracés relevés dans les pixels d'une figure à la taille demandée."""
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.svgLib.path import parse_path
+
+    bornes = BoundsPen(None)
+    for d in traces:
+        parse_path(d, bornes)
+    x0, y0, x1, y1 = bornes.bounds
+    kx, ky = largeur_cm / (x1 - x0), hauteur_cm / (y1 - y0)
+    paths = []
+    for d in traces:
+        stylo = SVGPathPen(None, ntos=_fmt)
+        parse_path(d, TransformPen(stylo, (kx, 0.0, 0.0, ky, -x0 * kx, -y0 * ky)))
+        paths.append(f'  <path d="{stylo.getCommands()}" fill="{BLANC_PUR}"/>')
+    return "\n".join(paths)
+
+
+def construire_fauteuil(largeur_cm: float) -> tuple[str, float, float]:
+    """Pictogramme des emplacements réservés aux titulaires de la carte de stationnement (art. 118-2 § C, p. 48)."""
+    hauteur_cm = largeur_cm * 1.2
+    return _depuis_figure(FAUTEUIL, largeur_cm, hauteur_cm), largeur_cm, hauteur_cm
+
+
+def construire_vehicule_electrique() -> tuple[str, float, float]:
+    """Pictogramme des emplacements de recharge, 0,60 x 0,30 m (art. 118-2 § C, p. 48)."""
+    return _depuis_figure(VEHICULE_ELECTRIQUE, 60.0, 30.0), 60.0, 30.0
+
+
+def construire_ligne_jaune(continue_: bool) -> tuple[str, float, float]:
+    """Arrêt (ligne continue) ou stationnement (T'2) gênant ou très gênant, largeur 2u (art. 118-2 § B, p. 47)."""
+    corps, largeur, hauteur = construire_ligne_longitudinale(
+        "continue" if continue_ else "T'2", 2.0, U_CM, 5, 500.0
+    )
+    return corps.replace(BLANC_PUR, JAUNE), largeur, hauteur
+
+
+def construire_places(disposition: str) -> tuple[str, float, float]:
+    """Trois places à droite de la voie (art. 118-2 § A, p. 46) ; dimensions des places indicatives, non cotées.
+
+    Perpendiculaires 2,50 x 5,00 m, en épi à 60° 2,50 m entre lignes, longitudinales 2,00 x 5,00 m.
+    """
+    e = 2 * U_CM
+    if disposition == "epi":
+        pas, profondeur = 250.0 / math.sin(math.radians(60)), 500.0
+        glissement = profondeur / math.tan(math.radians(60))
+        haut = e / math.sin(math.radians(60))
+        longueur = 3 * pas + haut
+        lignes = [
+            f'  <path d="{_pts_path([(0, y), (profondeur, y + glissement), (profondeur, y + glissement + haut), (0, y + haut)])}" '
+            f'fill="{BLANC_PUR}"/>'
+            for y in (i * pas for i in range(4))
+        ]
+        return "\n".join([*_ligne_tp2(longueur), *lignes]), profondeur, longueur + glissement
+    if disposition == "perpendiculaire":
+        pas, profondeur = 250.0, 500.0
+        longueur = 3 * pas + e
+        lignes = [_rect(0, i * pas, profondeur, e) for i in range(4)]
+    else:
+        pas, profondeur = 500.0, 200.0
+        longueur = 3 * pas + e
+        lignes = [_rect(x, i * pas, 50.0, e) for i in range(4) for x in (0.0, 100.0)]
+    return "\n".join([*_ligne_tp2(longueur), *lignes]), profondeur, longueur
+
+
+def _mot_empile(mot: str, x_centre: float, y_haut: float, cap: float, pas: float, couleur: str) -> list[str]:
+    """Lettres droites posées l'une sous l'autre : le conducteur rencontre d'abord la dernière."""
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.ttLib import TTFont
+
+    font = TTFont(str(POLICE_L1))
+    glyphes, cmap = font.getGlyphSet(), font.getBestCmap()
+    k = cap / font["OS/2"].sCapHeight
+    paths = []
+    for i, lettre in enumerate(mot):
+        glyphe = glyphes[cmap[ord(lettre)]]
+        bornes = BoundsPen(glyphes)
+        glyphe.draw(bornes)
+        x = x_centre - k * (bornes.bounds[0] + bornes.bounds[2]) / 2.0
+        stylo = SVGPathPen(glyphes, ntos=_fmt)
+        glyphe.draw(TransformPen(stylo, (k, 0.0, 0.0, -k, x, y_haut + i * pas + cap)))
+        paths.append(f'  <path d="{stylo.getCommands()}" fill="{couleur}"/>')
+    return paths
+
+
+def construire_livraison(permanente: bool) -> tuple[str, float, float]:
+    """Emplacement de livraison, trottoir à droite (art. 118-2 § C, p. 48-49, fig. 1 et 3).
+
+    Lignes jaunes de largeur 2u. Longueur (14,50 m), largeur (2,00 m) et lettres, non cotées, suivent les
+    proportions des figures, dont la ligne T'2 donne l'échelle.
+    """
+    larg, long, e = 200.0, 1450.0, 2 * U_CM
+    x0 = 66.0 if permanente else 48.0  # place du mot et, s'il y a lieu, de la seconde ligne
+    biais = e * math.hypot(larg, long) / long
+    corps = []
+    if permanente:
+        corps += [_rect(-3 * U_CM, 0, e, long, JAUNE), _rect(0, 0, e, long, JAUNE)]
+        corps += [_rect(0, y, larg, e, JAUNE) for y in (0.0, long - e)]
+    else:
+        corps += _ligne_tp2(long, JAUNE)
+        corps += [_rect(x, y, 75.0, e, JAUNE) for y in (0.0, long - e) for x in (0.0, 125.0)]
+    for pts in (
+        [(0, 0), (biais, 0), (larg, long), (larg - biais, long)],
+        [(larg, 0), (larg - biais, 0), (0, long), (biais, long)],
+    ):
+        corps.append(f'  <path d="{_pts_path(pts)}" fill="{JAUNE}"/>')
+    mot = _mot_empile("LIVRAISON", 15.0, (long - 440.0) / 2.0, 40.0, 50.0, JAUNE)
+    return "\n".join([*mot, f'  <g transform="translate({_fmt(x0)},0)">', *corps, "  </g>"]), x0 + larg, long
+
+
 def _sha256(chemin: Path) -> str:
     return hashlib.sha256(chemin.read_bytes()).hexdigest()
 
@@ -1250,6 +1409,97 @@ def generer_lot() -> int:
             "IISR 7e partie, art. 113-2 (p. 8)",
             ["peinture", "enduit_a_chaud"],
             lambda: construire_ligne_mixte("T3", 2.0, 6.0, 2.0, 3, False),
+        ),
+        # Stationnement (art. 118-2)
+        (
+            "marquage/stationnement/fauteuil-roulant-50cm.svg",
+            "stationnement",
+            "118-2",
+            "Pictogramme des places réservées aux personnes handicapées, sur les limites (0,50 × 0,60 m)",
+            "IISR 7e partie, art. 118-2 § C (p. 48)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_fauteuil(50.0),
+        ),
+        (
+            "marquage/stationnement/fauteuil-roulant-1m.svg",
+            "stationnement",
+            "118-2",
+            "Pictogramme des places réservées aux personnes handicapées, au milieu de l'emplacement (1,00 × 1,20 m)",
+            "IISR 7e partie, art. 118-2 § C (p. 48)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_fauteuil(100.0),
+        ),
+        (
+            "marquage/stationnement/vehicule-electrique-60cm.svg",
+            "stationnement",
+            "118-2",
+            "Pictogramme des places de recharge des véhicules électriques (0,60 × 0,30 m)",
+            "IISR 7e partie, art. 118-2 § C (p. 48)",
+            ["peinture", "thermocolle_prefabrique"],
+            lambda: construire_vehicule_electrique(),
+        ),
+        (
+            "marquage/stationnement/livraison-periodique.svg",
+            "stationnement",
+            "118-2",
+            "Emplacement de livraison réservé de manière périodique (dimensions indicatives)",
+            "IISR 7e partie, art. 118-2 § C (p. 48-49), fig. 1",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_livraison(False),
+        ),
+        (
+            "marquage/stationnement/livraison-permanente.svg",
+            "stationnement",
+            "118-2",
+            "Emplacement de livraison réservé de manière permanente (dimensions indicatives)",
+            "IISR 7e partie, art. 118-2 § C (p. 49), fig. 3",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_livraison(True),
+        ),
+        (
+            "marquage/stationnement/places-perpendiculaires.svg",
+            "stationnement",
+            "118-2",
+            "Trois places perpendiculaires (dimensions indicatives)",
+            "IISR 7e partie, art. 118-2 § A (p. 46)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_places("perpendiculaire"),
+        ),
+        (
+            "marquage/stationnement/places-en-epi.svg",
+            "stationnement",
+            "118-2",
+            "Trois places en épi à 60° (dimensions indicatives)",
+            "IISR 7e partie, art. 118-2 § A (p. 46)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_places("epi"),
+        ),
+        (
+            "marquage/stationnement/places-longitudinales.svg",
+            "stationnement",
+            "118-2",
+            "Trois places longitudinales (dimensions indicatives)",
+            "IISR 7e partie, art. 118-2 § A (p. 46)",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_places("longitudinal"),
+        ),
+        (
+            "marquage/stationnement/arret-genant-continue-2u-u6.svg",
+            "stationnement",
+            "118-2",
+            "Ligne jaune continue d'arrêt gênant ou très gênant (module 5,00 m, largeur 2u = 12 cm)",
+            "IISR 7e partie, art. 118-2 § B (p. 47)",
+            ["peinture"],
+            lambda: construire_ligne_jaune(True),
+        ),
+        (
+            "marquage/stationnement/stationnement-genant-Tp2-2u-u6.svg",
+            "stationnement",
+            "118-2",
+            "Ligne jaune T'2 de stationnement gênant ou très gênant (0,50 / 0,50 m, largeur 2u = 12 cm)",
+            "IISR 7e partie, art. 118-2 § B (p. 47)",
+            ["peinture"],
+            lambda: construire_ligne_jaune(False),
         ),
     ]
 

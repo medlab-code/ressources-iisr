@@ -4,7 +4,7 @@
   "unite": "1 unité SVG = 1 cm",
   "sens_circulation": "vers le haut (-y)",
   "materiaux_reference": "donnees/materiaux-marquage.json",
-  "nombre_motifs": 50,
+  "nombre_motifs": 60,
   "motifs": [
     {
       "chemin": "marquage/fleches/B1-rabattement-droite.svg",
@@ -714,6 +714,144 @@
         "enduit_a_chaud"
       ],
       "sha256": "f76f1535e4188a2dd3e639a2e9cfb483625f6b9fa1e484d3bb69b4dd36442872"
+    },
+    {
+      "chemin": "marquage/stationnement/fauteuil-roulant-50cm.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Pictogramme des places réservées aux personnes handicapées, sur les limites (0,50 × 0,60 m)",
+      "largeur_m": 0.5,
+      "hauteur_m": 0.6,
+      "source_iisr": "IISR 7e partie, art. 118-2 § C (p. 48)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "d59327fc0712a67b6408b3e220daefbfe474cfb1224ea7fe2cf3eb530469f7df"
+    },
+    {
+      "chemin": "marquage/stationnement/fauteuil-roulant-1m.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Pictogramme des places réservées aux personnes handicapées, au milieu de l'emplacement (1,00 × 1,20 m)",
+      "largeur_m": 1.0,
+      "hauteur_m": 1.2,
+      "source_iisr": "IISR 7e partie, art. 118-2 § C (p. 48)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "84eee7999b0559953a4caa881bcdf4c0320db07fa07699a584ee5ea34ec50fc5"
+    },
+    {
+      "chemin": "marquage/stationnement/vehicule-electrique-60cm.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Pictogramme des places de recharge des véhicules électriques (0,60 × 0,30 m)",
+      "largeur_m": 0.6,
+      "hauteur_m": 0.3,
+      "source_iisr": "IISR 7e partie, art. 118-2 § C (p. 48)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "d8b6557a396c60b239fbd858c706a2fec814558b736ab870b7f44186c0430c99"
+    },
+    {
+      "chemin": "marquage/stationnement/livraison-periodique.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Emplacement de livraison réservé de manière périodique (dimensions indicatives)",
+      "largeur_m": 2.48,
+      "hauteur_m": 14.5,
+      "source_iisr": "IISR 7e partie, art. 118-2 § C (p. 48-49), fig. 1",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "71fb2d59195f6951de0482e737e980165734ce70b0fddf2161de82a3205fbd80"
+    },
+    {
+      "chemin": "marquage/stationnement/livraison-permanente.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Emplacement de livraison réservé de manière permanente (dimensions indicatives)",
+      "largeur_m": 2.66,
+      "hauteur_m": 14.5,
+      "source_iisr": "IISR 7e partie, art. 118-2 § C (p. 49), fig. 3",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "854b228dfcbb4dbc7a4f3bc8369b40de57afbe24f121832d263b466d6562894c"
+    },
+    {
+      "chemin": "marquage/stationnement/places-perpendiculaires.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Trois places perpendiculaires (dimensions indicatives)",
+      "largeur_m": 5.0,
+      "hauteur_m": 7.62,
+      "source_iisr": "IISR 7e partie, art. 118-2 § A (p. 46)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "680f6e8b719b28249fe0c54810f3969da7aa7c7b15c7b62ef212be1ca71b5724"
+    },
+    {
+      "chemin": "marquage/stationnement/places-en-epi.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Trois places en épi à 60° (dimensions indicatives)",
+      "largeur_m": 5.0,
+      "hauteur_m": 11.686,
+      "source_iisr": "IISR 7e partie, art. 118-2 § A (p. 46)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "6f2269563a37c2d773aef4b2affcf737b5c3055d09225afc700fca8ec81c12c8"
+    },
+    {
+      "chemin": "marquage/stationnement/places-longitudinales.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Trois places longitudinales (dimensions indicatives)",
+      "largeur_m": 2.0,
+      "hauteur_m": 15.12,
+      "source_iisr": "IISR 7e partie, art. 118-2 § A (p. 46)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "8eb804cc7c68d0b0b6aab29c5fcd36a8dee979645f8442f6889c991edc5bc06b"
+    },
+    {
+      "chemin": "marquage/stationnement/arret-genant-continue-2u-u6.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Ligne jaune continue d'arrêt gênant ou très gênant (module 5,00 m, largeur 2u = 12 cm)",
+      "largeur_m": 0.12,
+      "hauteur_m": 5.0,
+      "source_iisr": "IISR 7e partie, art. 118-2 § B (p. 47)",
+      "materiaux_recommandes": [
+        "peinture"
+      ],
+      "sha256": "3db5cb9ec6e915357e9d0134b5d18678e878d8e6ba20635ee1070b00b63575cd"
+    },
+    {
+      "chemin": "marquage/stationnement/stationnement-genant-Tp2-2u-u6.svg",
+      "categorie": "stationnement",
+      "code_annexe": "118-2",
+      "designation": "Ligne jaune T'2 de stationnement gênant ou très gênant (0,50 / 0,50 m, largeur 2u = 12 cm)",
+      "largeur_m": 0.12,
+      "hauteur_m": 5.0,
+      "source_iisr": "IISR 7e partie, art. 118-2 § B (p. 47)",
+      "materiaux_recommandes": [
+        "peinture"
+      ],
+      "sha256": "241021b78be0e39031a2d3d8fcb43cabdbad5b8880fbaf334e2d3663aa85b085"
     }
   ]
 }

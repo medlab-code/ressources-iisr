@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="500cm" height="1168.56cm" viewBox="0 0 500 1168.56">
+  <title>Trois places en épi à 60° (dimensions indicatives)</title>
+  <desc>Source : IISR 7e partie, art. 118-2 § A (p. 46). Unité : 1 unité SVG = 1 cm.</desc>
+  <rect x="0" y="0" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="100" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="200" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="300" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="400" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="500" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="600" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="700" width="12" height="50" fill="#ffffff"/>
+  <rect x="0" y="800" width="12" height="50" fill="#ffffff"/>
+  <path d="M 0,0 L 500,288.68 L 500,302.53 L 0,13.86 Z" fill="#ffffff"/>
+  <path d="M 0,288.68 L 500,577.35 L 500,591.21 L 0,302.53 Z" fill="#ffffff"/>
+  <path d="M 0,577.35 L 500,866.03 L 500,879.88 L 0,591.21 Z" fill="#ffffff"/>
+  <path d="M 0,866.03 L 500,1154.7 L 500,1168.56 L 0,879.88 Z" fill="#ffffff"/>
+</svg>
