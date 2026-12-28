@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 46,
+  "nombre_signaux": 56,
   "signaux": [
     {
       "code": "J17",
@@ -927,6 +927,255 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2115387A du 23 juin 2021",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."
+    },
+    {
+      "code": "SR3b",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR3b.svg",
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 360.0,
+      "dimensions_reelles_mm": [
+        1200,
+        1800
+      ],
+      "viewbox": "0 0 24000 36000",
+      "couleurs": [
+        "#000000",
+        "#757575",
+        "#fefefe",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR3b",
+      "taille_octets": 62610,
+      "sha256": "25df55de7a15167ca81f9f02ccf26f39212d6ff58cc8c529ecde968b9c6ef473",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1305701A du 4 mars 2013",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Fond, moto et voiture du SR3a, camion du M4g ; ondes redessinées."
+    },
+    {
+      "code": "SR3c1",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR3c1.svg",
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 360.0,
+      "dimensions_reelles_mm": [
+        1200,
+        1800
+      ],
+      "viewbox": "0 0 24000 36000",
+      "couleurs": [
+        "#000000",
+        "#757575",
+        "#fefefe",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR3c1",
+      "taille_octets": 117348,
+      "sha256": "ab29163c0209673305e29a8fc88849e2e636cb0f3485c58bc2a5972a48f7940b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1514451A du 29 juin 2015",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Fond, moto et voiture du SR3a, camion du M4g ; ondes redessinées."
+    },
+    {
+      "code": "SR3c2",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR3c2.svg",
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 360.0,
+      "dimensions_reelles_mm": [
+        1200,
+        1800
+      ],
+      "viewbox": "0 0 24000 36000",
+      "couleurs": [
+        "#000000",
+        "#757575",
+        "#fefefe",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR3c2",
+      "taille_octets": 124278,
+      "sha256": "fe903d2ef36d258a883118498db17c716a415e54592205627a9c062ec8bd1c94",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1514451A du 29 juin 2015",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Fond, moto et voiture du SR3a, camion du M4g ; ondes redessinées."
+    },
+    {
+      "code": "SR3c3",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR3c3.svg",
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 360.0,
+      "dimensions_reelles_mm": [
+        1200,
+        1800
+      ],
+      "viewbox": "0 0 24000 36000",
+      "couleurs": [
+        "#000000",
+        "#757575",
+        "#fefefe",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR3c3",
+      "taille_octets": 114392,
+      "sha256": "89f47e3e628176cf6fb6e2539536f54964de3554bad07cc641b0eab10c0a9e3e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1514451A du 29 juin 2015",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Fond, moto et voiture du SR3a, camion du M4g ; ondes redessinées."
+    },
+    {
+      "code": "SR51",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR51.svg",
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 278.0,
+      "dimensions_reelles_mm": [
+        1200,
+        1390
+      ],
+      "viewbox": "0 0 24000 27800",
+      "couleurs": [
+        "#000000",
+        "#757575",
+        "#fefefe",
+        "#ff0000",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR51",
+      "taille_octets": 65350,
+      "sha256": "1fe13d5e80d53516cde3552716c1370619072b31352f7f3d6c0a67bff0a61b03",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2521311A du 4 septembre 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voitures du SR3a ; le reste est redessiné. Dimensions non réglementées, déduites de la figure."
+    },
+    {
+      "code": "SR52a",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR52a.svg",
+      "largeur_mm_svg": 210.0,
+      "hauteur_mm_svg": 210.0,
+      "dimensions_reelles_mm": [
+        1050,
+        1050
+      ],
+      "viewbox": "0 0 21000 21000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#757575",
+        "#fefefe",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR52a",
+      "taille_octets": 86243,
+      "sha256": "726e060ce2a26f957d33bcdf77ea2acf0be841779766bef612721eccf3ccd0ba",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INST2212512A du 13 juin 2022",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Arche du C111, véhicules des M4 ; proportions de la figure adaptées aux dimensions réglementaires."
+    },
+    {
+      "code": "SR52b",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR52b.svg",
+      "largeur_mm_svg": 210.0,
+      "hauteur_mm_svg": 300.0,
+      "dimensions_reelles_mm": [
+        1050,
+        1500
+      ],
+      "viewbox": "0 0 21000 30000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#757575",
+        "#fefefe",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR52b",
+      "taille_octets": 96782,
+      "sha256": "4f716f05179f3f76b2f3574782d7364898d019b7d5519780181cb0ca67e0e5eb",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INST2212512A du 13 juin 2022",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Arche du C111, véhicules des M4 ; proportions de la figure adaptées aux dimensions réglementaires."
+    },
+    {
+      "code": "SR53a",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR53a.svg",
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 600.0,
+      "dimensions_reelles_mm": [
+        3500,
+        3000
+      ],
+      "viewbox": "0 0 70000 60000",
+      "couleurs": [
+        "#35b135",
+        "#757575",
+        "#fefefe",
+        "#ff0000",
+        "#ff9512",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR53a",
+      "taille_octets": 67918,
+      "sha256": "cf2e0f13b8eeef36195acc708e21ee754b9878bc5b4a90cb6ab59b0abc79e88e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INST2510065A du 4 avril 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voiture du SR3a ; chaussée et véhicule de service redessinés."
+    },
+    {
+      "code": "SR53b",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR53b.svg",
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 600.0,
+      "dimensions_reelles_mm": [
+        3500,
+        3000
+      ],
+      "viewbox": "0 0 70000 60000",
+      "couleurs": [
+        "#35b135",
+        "#757575",
+        "#fefefe",
+        "#ff0000",
+        "#ff9512",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR53b",
+      "taille_octets": 81394,
+      "sha256": "471f087efa96013fb14a5a9bb1e6d57cb3e411a6e186bb2cc85bc537767c514a",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INST2510065A du 4 avril 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voiture du SR3a ; chaussée et véhicule de service redessinés."
+    },
+    {
+      "code": "SR53c",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR53c.svg",
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 600.0,
+      "dimensions_reelles_mm": [
+        3500,
+        3000
+      ],
+      "viewbox": "0 0 70000 60000",
+      "couleurs": [
+        "#35b135",
+        "#757575",
+        "#fefefe",
+        "#ff0000",
+        "#ff9512",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR53c",
+      "taille_octets": 87541,
+      "sha256": "454babc8c3962f94576d99c7f007c9faebb44a910af65e3b365984890e7c4d43",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INST2510065A du 4 avril 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voiture du SR3a ; chaussée et véhicule de service redessinés."
     },
     {
       "code": "CE15g",

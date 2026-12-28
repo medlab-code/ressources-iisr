@@ -337,24 +337,24 @@ PNEU = (
 )
 
 
-def _bornes(d: str) -> tuple[float, float, float, float]:
+def bornes(d: str) -> tuple[float, float, float, float]:
     stylo = BoundsPen(None)
     parse_path(d, stylo)
     return stylo.bounds
 
 
-def _transformer(d: str, kx: float, ky: float, tx: float, ty: float) -> str:
+def transformer(d: str, kx: float, ky: float, tx: float, ty: float) -> str:
     stylo = SVGPathPen(None, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
     parse_path(d, TransformPen(stylo, (kx, 0, 0, ky, tx, ty)))
     return stylo.getCommands()
 
 
-def _caler(d: str, x0: float, y0: float, x1: float, y1: float | None = None) -> str:
+def caler(d: str, x0: float, y0: float, x1: float, y1: float | None = None) -> str:
     """Place un tracé dans la boîte (x0, y0)-(x1, y1) ; sans `y1`, garde ses proportions."""
-    xa, ya, xb, yb = _bornes(d)
+    xa, ya, xb, yb = bornes(d)
     kx = (x1 - x0) / (xb - xa)
     ky = kx if y1 is None else (y1 - y0) / (yb - ya)
-    return _transformer(d, kx, ky, x0 - kx * xa, y0 - ky * ya)
+    return transformer(d, kx, ky, x0 - kx * xa, y0 - ky * ya)
 
 
 def _contours(d: str, garder: Callable[[tuple[float, float, float, float]], bool]) -> str:
@@ -375,7 +375,7 @@ def _contours(d: str, garder: Callable[[tuple[float, float, float, float]], bool
     return sortie.getCommands()
 
 
-def _cercle(cx: float, cy: float, r: float) -> str:
+def cercle(cx: float, cy: float, r: float) -> str:
     return f"M {cx - r:.1f},{cy:.1f} A {r:.1f},{r:.1f} 0 1 0 {cx + r:.1f},{cy:.1f} A {r:.1f},{r:.1f} 0 1 0 {cx - r:.1f},{cy:.1f} Z"
 
 
@@ -395,10 +395,10 @@ def _heure(cap: float) -> tuple[str, tuple[float, float, float, float]]:
     k = cap / police["OS/2"].sCapHeight
     police.getGlyphSet()[police.getBestCmap()[ord("h")]].draw(TransformPen(stylo, (k, 0, 0, -k, 0, 0)))
     d = stylo.getCommands()
-    return d, _bornes(d)
+    return d, bornes(d)
 
 
-def _ligne(parties: list[tuple[str, float]], police: str = "L1", ecart: float = 0.42) -> tuple[list[tuple[str, float]], float]:
+def composer(parties: list[tuple[str, float]], police: str = "L1", ecart: float = 0.42) -> tuple[list[tuple[str, float]], float]:
     """Morceaux de texte de tailles différentes sur une même ligne de base, écartés de `ecart` fois le premier."""
     pieces, x = [], 0.0
     for i, (texte, cap) in enumerate(parties):
@@ -413,19 +413,19 @@ def _ligne(parties: list[tuple[str, float]], police: str = "L1", ecart: float = 
 
 def _ajustee(parties: list[tuple[str, float]], largeur: float, ecart: float = 0.42) -> tuple[list[tuple[str, float]], float]:
     """Ligne L1 dont les tailles, données en proportion, sont réglées pour occuper `largeur`."""
-    k = largeur / _ligne([(t, 1000.0 * c) for t, c in parties], ecart=ecart)[1]
-    return _ligne([(t, 1000.0 * c * k) for t, c in parties], ecart=ecart)
+    k = largeur / composer([(t, 1000.0 * c) for t, c in parties], ecart=ecart)[1]
+    return composer([(t, 1000.0 * c * k) for t, c in parties], ecart=ecart)
 
 
-def _ecrire(ligne: tuple[list[tuple[str, float]], float], x: float, base: float, couleur: str = NOIR) -> list[str]:
+def ecrire(ligne: tuple[list[tuple[str, float]], float], x: float, base: float, couleur: str = NOIR) -> list[str]:
     return [
         f'  <path fill="{couleur}" stroke="none" transform="translate({x + dx:.1f},{base:.1f})" d="{d}" />'
         for d, dx in ligne[0]
     ]
 
 
-def _centrer(ligne: tuple[list[tuple[str, float]], float], cx: float, base: float, couleur: str = NOIR) -> list[str]:
-    return _ecrire(ligne, cx - ligne[1] / 2.0, base, couleur)
+def centrer(ligne: tuple[list[tuple[str, float]], float], cx: float, base: float, couleur: str = NOIR) -> list[str]:
+    return ecrire(ligne, cx - ligne[1] / 2.0, base, couleur)
 
 
 def _espacee(texte: str, cap: float, largeur: float) -> tuple[list[tuple[str, float]], float]:
@@ -459,14 +459,14 @@ def _bus() -> str:
 def a9a() -> Dessin:
     """Traversée de voie de véhicules des services réguliers de transport en commun."""
     fond = _balises(lire_traces("danger/A9.svg"), 13, 14, 15, 16, 17, 18)
-    bus = path_plein(NOIR, _caler(_bus(), 5562, 16101, 15199))
+    bus = path_plein(NOIR, caler(_bus(), 5562, 16101, 15199))
     return _groupe([*fond, bus], 1153, 5223), 925.65, 815.15
 
 
 def c20b() -> Dessin:
     """Traversée de voie de véhicules des services réguliers de transport en commun (indication)."""
     fond = _balises(lire_traces("indication/C20c.svg"), 14, 15, 16, 17)
-    bus = path_plein(NOIR, _caler(_bus(), 5224, 16096, 13136))
+    bus = path_plein(NOIR, caler(_bus(), 5224, 16096, 13136))
     return _groupe([*fond, bus], 2221, 7291), 700.6, 700.6
 
 
@@ -481,7 +481,7 @@ def b1j() -> Dessin:
 def _disque_b0(traces: dict[str, tuple[str, str]]) -> list[str]:
     """Anneau d'un B30 ou B51 et son disque blanc, ramené aux proportions du B0 (0,63 du diamètre)."""
     cx, cy, k = 10150.0, 16076.0, 0.6297 * 8576.0 / 6036.0
-    centre = _transformer(traces["path18"][1], k, k, cx * (1 - k), cy * (1 - k))
+    centre = transformer(traces["path18"][1], k, k, cx * (1 - k), cy * (1 - k))
     return [traces["path17"][0], path_plein(BLANC, centre)]
 
 
@@ -520,14 +520,14 @@ def _equipements_hiver(symbole_neige: bool) -> list[str]:
     k = 14000.0 / 794.0
 
     def figure(d: str) -> str:
-        return _transformer(d, k, k, -12.0 * k, -12.0 * k)
+        return transformer(d, k, k, -12.0 * k, -12.0 * k)
 
     chaine = lire_traces("prescription/obligation/B26.svg")["path16"][1]
     traces = [
         MONTAGNE,
         figure(VALISE),
         figure(POIGNEE),
-        _caler(chaine, (167 - 12) * k, (712 - 12) * k, (343 - 12) * k, (962 - 12) * k),
+        caler(chaine, (167 - 12) * k, (712 - 12) * k, (343 - 12) * k, (962 - 12) * k),
         PNEU,
     ]
     if symbole_neige:
@@ -551,7 +551,7 @@ def _cadre_zone(couleur: str) -> list[str]:
 def b58() -> Dessin:
     """Entrée de zone d'obligation d'équipements en période hivernale."""
     zone = lire_traces("prescription/prescription-zonale/B30.svg")["path16"][1]
-    corps = [*_cadre_zone(ROUGE), *_equipements_hiver(True), path_plein(NOIR, _caler(zone, 2610, 5790, 11390))]
+    corps = [*_cadre_zone(ROUGE), *_equipements_hiver(True), path_plein(NOIR, caler(zone, 2610, 5790, 11390))]
     return corps, 700.0, 1050.0
 
 
@@ -565,7 +565,7 @@ def b59() -> Dessin:
         f'  <path fill="{NOIR}" stroke="{BLANC}" stroke-width="130" d="M 400,18766 L 9210,8210 H 12330 L 1880,20600" />',
         path_plein(NOIR, barre),
         path_plein(NOIR, "M 13620,3000 V 5800 H 11280 Z"),
-        path_plein(NOIR, _caler(fin, 1680, 6290, 12320)),
+        path_plein(NOIR, caler(fin, 1680, 6290, 12320)),
         # Le bord du panneau repasse sur le liseré blanc de la barre.
         f'  <path fill="{NOIR}" fill-rule="evenodd" stroke="none" d="{chemin_rect_arrondi(0, 0, 14000, 21000, 1000)} '
         f'{chemin_rect_arrondi(400, 400, 13200, 20200, 600)}" />',
@@ -577,11 +577,11 @@ def c65c() -> Dessin:
     """Rappel à l'usager sortant d'une zone à péage en flux libre."""
     fond = _balises(lire_traces("indication/C65a.svg"), 17, 18, 19)
     cap = 1355.0
-    lignes = [_ligne([(texte, cap)], "L4-fonce") for texte in ("pensez à payer", "votre péage")]
+    lignes = [composer([(texte, cap)], "L4-fonce") for texte in ("pensez à payer", "votre péage")]
     k = 11250.0 / lignes[0][1]
-    lignes = [_ligne([(texte, cap * k)], "L4-fonce") for texte in ("pensez à payer", "votre péage")]
+    lignes = [composer([(texte, cap * k)], "L4-fonce") for texte in ("pensez à payer", "votre péage")]
     centre = (3661 + 17499) / 2.0
-    corps = [*fond, *_centrer(lignes[0], centre, 10227, BLANC), *_centrer(lignes[1], centre, 12518, BLANC)]
+    corps = [*fond, *centrer(lignes[0], centre, 10227, BLANC), *centrer(lignes[1], centre, 12518, BLANC)]
     return _groupe(corps, 3659, 7774), 692.1, 295.4
 
 
@@ -607,46 +607,46 @@ def _plus_gpl() -> str:
 
 
 def _plus() -> str:
-    gauche = _bornes(_plus_gpl())[0]
+    gauche = bornes(_plus_gpl())[0]
     return _contours(_plus_gpl(), lambda b: b[0] < gauche + 100)
 
 
 def ce15g() -> Dessin:
     """Carburant et recharge des véhicules électriques."""
     return _service([
-        _caler(_pompe(), 8086, 9396, 11444),
-        _caler(_plus(), 6878, 14315, 8351),
-        _caler(_voiture_electrique(), 7409, 15081, 13450),
+        caler(_pompe(), 8086, 9396, 11444),
+        caler(_plus(), 6878, 14315, 8351),
+        caler(_voiture_electrique(), 7409, 15081, 13450),
     ])
 
 
 def ce15h() -> Dessin:
     """Carburant, GPL et recharge des véhicules électriques."""
     return _service([
-        _caler(_pompe(), 8498, 9337, 11031),
-        _caler(_plus_gpl(), 7261, 14020, 11621),
-        _caler(_plus(), 7291, 16570, 8234),
-        _caler(_voiture_electrique(), 8764, 15964, 13245),
+        caler(_pompe(), 8498, 9337, 11031),
+        caler(_plus_gpl(), 7261, 14020, 11621),
+        caler(_plus(), 7291, 16570, 8234),
+        caler(_voiture_electrique(), 8764, 15964, 13245),
     ])
 
 
 def ce15i() -> Dessin:
     """Recharge des véhicules électriques."""
-    return _service([_caler(_voiture_electrique(), 5995, 12060, 14036)])
+    return _service([caler(_voiture_electrique(), 5995, 12060, 14036)])
 
 
 def ce15j() -> Dessin:
     """Recharge des véhicules électriques et GPL."""
     return _service([
-        _caler(_voiture_electrique(), 5995, 11472, 14036),
-        _caler(_plus_gpl(), 7320, 16778, 12800),
+        caler(_voiture_electrique(), 5995, 11472, 14036),
+        caler(_plus_gpl(), 7320, 16778, 12800),
     ])
 
 
 def ce52() -> Dessin:
     """Lieu aménagé pour la pratique du covoiturage."""
-    corps, larg, haut = _service([_caler(VOITURE_2_PLUS, 6800, 12238, 13231)])
-    return [*corps, *_ecrire(_espacee("COVOITURAGE", 809, 8807), 5612 - 3010, 11130 - 7003)], larg, haut
+    corps, larg, haut = _service([caler(VOITURE_2_PLUS, 6800, 12238, 13231)])
+    return [*corps, *ecrire(_espacee("COVOITURAGE", 809, 8807), 5612 - 3010, 11130 - 7003)], larg, haut
 
 
 # --- Panonceaux ---
@@ -658,24 +658,24 @@ def m6g() -> Dessin:
     corps = _panonceau(500, 150)
     for base, nombre, mot, prix in ((1330.0, "1", "HEURE", [("0", cap), ("+,3€", petit)]),
                                     (2550.0, "6", "HEURES", [("1", cap), ("+€", petit)])):
-        corps += _ecrire(_ligne([(nombre, cap)]), 520, base)
-        corps += _ecrire(_ligne([(mot, cap)]), 1750, base)
-        corps += _ecrire(_ligne([(":", cap)]), 6950, base)
-        ligne = _ligne(prix)
-        corps += _ecrire(ligne, 9480 - ligne[1], base)
+        corps += ecrire(composer([(nombre, cap)]), 520, base)
+        corps += ecrire(composer([(mot, cap)]), 1750, base)
+        corps += ecrire(composer([(":", cap)]), 6950, base)
+        ligne = composer(prix)
+        corps += ecrire(ligne, 9480 - ligne[1], base)
     return corps, 500.0, 150.0
 
 
 def m6k1() -> Dessin:
     """Stationnement réservé aux usagers pratiquant le covoiturage."""
-    voiture = _caler(VOITURE_2_PLUS, 2070, 440, 7930)
+    voiture = caler(VOITURE_2_PLUS, 2070, 440, 7930)
     return [*_panonceau(500, 300), path_plein(NOIR, voiture)], 500.0, 300.0
 
 
 def m6k2() -> Dessin:
     """Arrêt ou stationnement autorisé aux seuls usagers pratiquant le covoiturage."""
     sauf = lire_traces("panonceaux/m6/M6h.svg")["path15"][1]
-    corps = [path_plein(NOIR, _caler(sauf, 610, 740, 5980)), path_plein(NOIR, _caler(VOITURE_2_PLUS, 6730, 362, 9333))]
+    corps = [path_plein(NOIR, caler(sauf, 610, 740, 5980)), path_plein(NOIR, caler(VOITURE_2_PLUS, 6730, 362, 9333))]
     return [*_panonceau(500, 150, 70), *corps], 500.0, 150.0
 
 
@@ -685,26 +685,26 @@ def _heures(debut: str, fin: str) -> list[tuple[str, float]]:
 
 def m11b1() -> Dessin:
     """Période d'application (exemple : heures de la journée)."""
-    return [*_panonceau(500, 150, 70), *_centrer(_ajustee(_heures("9", "17"), 8490, 0.5), 5000, 2060)], 500.0, 150.0
+    return [*_panonceau(500, 150, 70), *centrer(_ajustee(_heures("9", "17"), 8490, 0.5), 5000, 2060)], 500.0, 150.0
 
 
 def m11b1_dates() -> Dessin:
     """Période d'application (exemple : dates de la période hivernale)."""
     parties = [("DU", 0.75), ("01", 1.0), ("+/", 1.0), ("+11", 1.0), ("AU", 0.75), ("31", 1.0), ("+/", 1.0), ("+03", 1.0)]
-    return [*_panonceau(500, 150), *_centrer(_ajustee(parties, 7800, 0.7), 5000, 1850)], 500.0, 150.0
+    return [*_panonceau(500, 150), *centrer(_ajustee(parties, 7800, 0.7), 5000, 1850)], 500.0, 150.0
 
 
 def m11b2() -> Dessin:
     """Prescriptions propres à une aire piétonne, une zone de rencontre ou une zone 30 (exemple)."""
     haut = _ajustee([("LIVRAISONS AUTORISÉES", 1.0)], 9000)
     bas = _ajustee(_heures("7", "12"), 4600, 0.5)
-    return [*_panonceau(500, 150, 70), *_centrer(haut, 5000, 1330), *_centrer(bas, 5000, 2440)], 500.0, 150.0
+    return [*_panonceau(500, 150, 70), *centrer(haut, 5000, 1330), *centrer(bas, 5000, 2440)], 500.0, 150.0
 
 
 def m11c1() -> Dessin:
     """Catégorie d'un tunnel pour les marchandises dangereuses (exemple : D)."""
     cap = 3050.0
-    return [*_panonceau(350, 250), *_centrer(_ligne([("D", cap)]), 3500, (5000 + cap) / 2)], 350.0, 250.0
+    return [*_panonceau(350, 250), *centrer(composer([("D", cap)]), 3500, (5000 + cap) / 2)], 350.0, 250.0
 
 
 # Fourgonnette du M11d, redessinée dans les pixels de la figure agrandie dix fois.
@@ -735,21 +735,21 @@ def m11d() -> Dessin:
     camion_d = max((d for _, d in camion.values() if "#fefefe" not in _), key=len)
     corps = [
         *_panonceau(700, 350),
-        path_plein(NOIR, _caler(camion_d, x(283), x(90), x(740))),
-        path_plein(NOIR, _transformer(FOURGONNETTE, k, k, -14 * k, -14 * k)),
+        path_plein(NOIR, caler(camion_d, x(283), x(90), x(740))),
+        path_plein(NOIR, transformer(FOURGONNETTE, k, k, -14 * k, -14 * k)),
     ]
     for roue in (1088.0, 1357.0):
-        corps += [path_plein(BLANC, _cercle(x(roue), x(312), 40 * k)), path_plein(NOIR, _cercle(x(roue), x(312), 29 * k))]
-    texte = _ligne([("SAUF CATÉGORIES", 939.0)])
-    texte = _ligne([("SAUF CATÉGORIES", 939.0 * min(1.0, 12450.0 / texte[1]))])
-    corps += _centrer(texte, 7000, x(560))
+        corps += [path_plein(BLANC, cercle(x(roue), x(312), 40 * k)), path_plein(NOIR, cercle(x(roue), x(312), 29 * k))]
+    texte = composer([("SAUF CATÉGORIES", 939.0)])
+    texte = composer([("SAUF CATÉGORIES", 939.0 * min(1.0, 12450.0 / texte[1]))])
+    corps += centrer(texte, 7000, x(560))
     for i, (fond, bord, chiffre, couleur) in enumerate(VIGNETTES):
         cx, cy, r = 7000 + (i - 2.5) * 242 * k, x(694), 84 * k
-        corps += [path_plein(bord, _cercle(cx, cy, r)), path_plein(fond, _cercle(cx, cy, 0.86 * r))]
+        corps += [path_plein(bord, cercle(cx, cy, r)), path_plein(fond, cercle(cx, cy, 0.86 * r))]
         if chiffre:
-            corps += _centrer(_ligne([(chiffre, 0.8 * r)]), cx, cy + 0.4 * r, couleur)
+            corps += centrer(composer([(chiffre, 0.8 * r)]), cx, cy + 0.4 * r, couleur)
         else:
-            corps.append(path_plein("#1f9d6a", _caler(_voiture_electrique(), cx - 0.6 * r, cy - 0.3 * r, cx + 0.6 * r)))
+            corps.append(path_plein("#1f9d6a", caler(_voiture_electrique(), cx - 0.6 * r, cy - 0.3 * r, cx + 0.6 * r)))
     return corps, 700.0, 350.0
 
 
@@ -779,4 +779,4 @@ SIGNAUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
 }
 
 # Signaux dont le texte est composé en Typoroute L1.
-AVEC_TYPOROUTE = {"CE52", "M6g", "M11b1", "M11b1_dates", "M11b2", "M11c1", "M11d"}
+AVEC_TYPOROUTE = {"CE52", "M6g", "M11b1", "M11b1_dates", "M11b2", "M11c1", "M11d", "SR3b"}
