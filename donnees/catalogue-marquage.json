@@ -4,7 +4,7 @@
   "unite": "1 unité SVG = 1 cm",
   "sens_circulation": "vers le haut (-y)",
   "materiaux_reference": "donnees/materiaux-marquage.json",
-  "nombre_motifs": 60,
+  "nombre_motifs": 64,
   "motifs": [
     {
       "chemin": "marquage/fleches/B1-rabattement-droite.svg",
@@ -852,6 +852,62 @@
         "peinture"
       ],
       "sha256": "241021b78be0e39031a2d3d8fcb43cabdbad5b8880fbaf334e2d3663aa85b085"
+    },
+    {
+      "chemin": "marquage/speciaux/zigzag-arret-autobus.svg",
+      "categorie": "speciaux",
+      "code_annexe": "118-3",
+      "designation": "Ligne jaune zigzag d'arrêt d'autobus (15,00 m, largeur 2u = 12 cm)",
+      "largeur_m": 2.5,
+      "hauteur_m": 15.0,
+      "source_iisr": "IISR 7e partie, art. 118-3 § C (p. 51)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "8a5173673d82d49e4ac9fc48f9f4cbeac235e88e27d01b1f8a2543254d7f8ba2"
+    },
+    {
+      "chemin": "marquage/speciaux/damier-voie-bus.svg",
+      "categorie": "speciaux",
+      "code_annexe": "118-3",
+      "designation": "Damier d'une voie de bus dans un carrefour (carrés de 1,00 m)",
+      "largeur_m": 3.0,
+      "hauteur_m": 5.0,
+      "source_iisr": "IISR 7e partie, art. 118-3 § D (p. 51-52)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "c8454393a68c90c6f4c0d725e690fc0fa381c1f3d9d5fbbfd8af60ab7fa9f76c"
+    },
+    {
+      "chemin": "marquage/speciaux/surlargeur-accotement-droit.svg",
+      "categorie": "speciaux",
+      "code_annexe": "118-14",
+      "designation": "Série de trois bandes de surlargeur d'accotement (1,12 m tous les 4,12 m, profondeur indicative)",
+      "largeur_m": 1.9,
+      "hauteur_m": 13.16,
+      "source_iisr": "IISR 7e partie, art. 118-14 (p. 56-57)",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "c0197fd25edeb02ed4f7d641956109b167e9545d82b38b404d6d49d476b99f80"
+    },
+    {
+      "chemin": "marquage/figurines/D1-doubles-chevrons-numero.svg",
+      "categorie": "figurines",
+      "code_annexe": "D.1",
+      "designation": "Doubles chevrons complétés par un numéro d'itinéraire cyclable (exemple : 54)",
+      "largeur_m": 0.8,
+      "hauteur_m": 1.12,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "4e68a01ddbac5b8752bf8ff8213f99679064af37eedb75833260b9f52eac2c76"
     }
   ]
 }

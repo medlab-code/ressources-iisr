@@ -22,7 +22,7 @@ Les figurines (`D.1`, `E.1`, `E.2`) reprennent les silhouettes vectorielles des 
 Convention SVG du catalogue :
 - `version="1.1"`, `1 unité SVG = 1 cm` (échelle réelle documentée).
 - Sens de circulation orienté vers le haut (`-y`).
-- Formes blanches (`#ffffff`), ou jaunes (`#ffec00`) pour l'arrêt gênant et les livraisons, sur fond transparent.
+- Formes blanches (`#ffffff`), ou jaunes (`#ffec00`) pour l'arrêt gênant, les livraisons et les arrêts d'autobus, sur fond transparent.
 
 Dépendances :
 - Python 3 (bibliothèque standard uniquement pour les motifs géométriques).
@@ -947,6 +947,58 @@ def construire_livraison(permanente: bool) -> tuple[str, float, float]:
     return "\n".join([*mot, f'  <g transform="translate({_fmt(x0)},0)">', *corps, "  </g>"]), x0 + larg, long
 
 
+def construire_zigzag_bus(nb_periodes: int = 3) -> tuple[str, float, float]:
+    """Ligne jaune zigzag d'un arrêt d'autobus, trottoir à droite (art. 118-3 § C, p. 51).
+
+    Cotes de la figure : 2,50 m de large, trait 2u, biais à 45° ; une période vaut donc 5,00 m et l'arrêt fait
+    au moins 10 m. La figure en montre trois, soit 15 m.
+    """
+    larg, e = 250.0, 2 * U_CM
+    b = e * math.sqrt(2.0)
+    long = nb_periodes * 2 * larg
+    traits = [[(0, 0), (larg, larg), (larg, larg - b), (b, 0)]]
+    for i in range(1, nb_periodes):
+        y = i * 2 * larg
+        traits.append([(0, y), (larg, y + larg), (larg, y + larg - b), (b, y), (larg, y - larg + b), (larg, y - larg)])
+    traits.append([(0, long), (larg, long - larg), (larg, long - larg + b), (b, long)])
+    # Traits des deux bouts, taillés à 45° côté chaussée.
+    traits += [[(0, 0), (larg, 0), (larg, e), (e, e)], [(0, long), (larg, long), (larg, long - e), (e, long - e)]]
+    corps = [f'  <path d="{_pts_path(pts)}" fill="{JAUNE}"/>' for pts in traits]
+    return "\n".join(corps), larg, long
+
+
+def construire_damier_bus(cote: float = 100.0) -> tuple[str, float, float]:
+    """Damier d'une voie de bus dans un carrefour (art. 118-3 § D, p. 51-52) : 3 x 5 cases, carrés de 0,80 à 1,20 m."""
+    carres = [_rect(i * cote, j * cote, cote, cote) for j in range(5) for i in range(3) if (i + j) % 2 == 0]
+    return "\n".join(carres), 3 * cote, 5 * cote
+
+
+def construire_surlargeur(profondeur: float = 190.0) -> tuple[str, float, float]:
+    """Série de trois bandes sur la surlargeur de l'accotement droit (art. 118-14, p. 57).
+
+    Cotes de la figure, dans le sens de la marche : bandes de 1,12 m, intervalles de 3,00 m, pente de 1 pour 2.
+    La profondeur, liée à la surlargeur, est relevée sur la figure.
+    """
+    avance = 2.0 * profondeur
+    bandes = [
+        f'  <path d="{_pts_path([(0, y), (profondeur, y + avance), (profondeur, y + avance + 112), (0, y + 112)])}" '
+        f'fill="{BLANC_PUR}"/>'
+        for y in (0.0, 412.0, 824.0)
+    ]
+    return "\n".join(bandes), profondeur, 936.0 + avance
+
+
+def construire_doubles_chevrons_numero(numero: str = "54") -> tuple[str, float, float]:
+    """Doubles chevrons complétés par un numéro d'itinéraire (annexe D.1, p. 68) ; chiffres de 28 cm en Typoroute L1."""
+    pas = 24.2
+    chiffres = [
+        trace
+        for i, c in enumerate(numero)
+        for trace in _mot_empile(c, 40.0 + (i - (len(numero) - 1) / 2.0) * pas, 83.6, 28.0, 0.0, BLANC_PUR)
+    ]
+    return "\n".join([*_doubles_chevrons(), *chiffres]), 80.0, 112.0
+
+
 def _sha256(chemin: Path) -> str:
     return hashlib.sha256(chemin.read_bytes()).hexdigest()
 
@@ -1500,6 +1552,43 @@ def generer_lot() -> int:
             "IISR 7e partie, art. 118-2 § B (p. 47)",
             ["peinture"],
             lambda: construire_ligne_jaune(False),
+        ),
+        # Autobus, surlargeur et itinéraire cyclable numéroté
+        (
+            "marquage/speciaux/zigzag-arret-autobus.svg",
+            "speciaux",
+            "118-3",
+            "Ligne jaune zigzag d'arrêt d'autobus (15,00 m, largeur 2u = 12 cm)",
+            "IISR 7e partie, art. 118-3 § C (p. 51)",
+            ["peinture", "enduit_a_chaud"],
+            construire_zigzag_bus,
+        ),
+        (
+            "marquage/speciaux/damier-voie-bus.svg",
+            "speciaux",
+            "118-3",
+            "Damier d'une voie de bus dans un carrefour (carrés de 1,00 m)",
+            "IISR 7e partie, art. 118-3 § D (p. 51-52)",
+            ["peinture", "enduit_a_chaud"],
+            construire_damier_bus,
+        ),
+        (
+            "marquage/speciaux/surlargeur-accotement-droit.svg",
+            "speciaux",
+            "118-14",
+            "Série de trois bandes de surlargeur d'accotement (1,12 m tous les 4,12 m, profondeur indicative)",
+            "IISR 7e partie, art. 118-14 (p. 56-57)",
+            ["peinture", "enduit_a_chaud"],
+            construire_surlargeur,
+        ),
+        (
+            "marquage/figurines/D1-doubles-chevrons-numero.svg",
+            "figurines",
+            "D.1",
+            "Doubles chevrons complétés par un numéro d'itinéraire cyclable (exemple : 54)",
+            "IISR 7e partie, art. 118-1 § C (p. 45) et annexe D.1 (p. 68)",
+            ["peinture", "thermocolle_prefabrique"],
+            construire_doubles_chevrons_numero,
         ),
     ]
 

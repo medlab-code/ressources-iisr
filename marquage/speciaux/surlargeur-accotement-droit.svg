@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="190cm" height="1316cm" viewBox="0 0 190 1316">
+  <title>Série de trois bandes de surlargeur d'accotement (1,12 m tous les 4,12 m, profondeur indicative)</title>
+  <desc>Source : IISR 7e partie, art. 118-14 (p. 56-57). Unité : 1 unité SVG = 1 cm.</desc>
+  <path d="M 0,0 L 190,380 L 190,492 L 0,112 Z" fill="#ffffff"/>
+  <path d="M 0,412 L 190,792 L 190,904 L 0,524 Z" fill="#ffffff"/>
+  <path d="M 0,824 L 190,1204 L 190,1316 L 0,936 Z" fill="#ffffff"/>
+</svg>
