@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="96mm" height="71.0823mm" viewBox="0 0 9600 7108.23" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-linejoin="round">
+  <g transform="translate(4800.0,3554.1)">
+    <path fill="#1b1918" stroke="none" d="M -2000.0,-2000.0 H 2000.0 V 2000.0 H -2000.0 V -2000.0 Z" />
+    <path fill="#ffec00" stroke="none" d="M -1336.4,-1031.0 L -1031.0,-1336.4 L 458.2,152.7 L 152.7,458.2 Z" />
+    <path fill="#ffec00" stroke="none" d="M 1171.0,1171.0 L -420.0,1565.5 L -521.8,1132.8 L 801.9,801.9 L 1132.8,-521.8 L 1565.5,-420.0 Z" />
+  <path fill="none" stroke="#ffec00" stroke-width="340.0" d="M 2000.0,0.0 L 4800.0,0.0" />
+  <path fill="none" stroke="#ffec00" stroke-width="340.0" d="M 2084.9,2084.9 L 3394.1,3394.1" />
+  <path fill="none" stroke="#ffec00" stroke-width="340.0" d="M -2084.9,2084.9 L -3394.1,3394.1" />
+  <path fill="none" stroke="#ffec00" stroke-width="340.0" d="M -2000.0,0.0 L -4800.0,0.0" />
+  <path fill="none" stroke="#ffec00" stroke-width="340.0" d="M -2084.9,-2084.9 L -3394.1,-3394.1" />
+  <path fill="none" stroke="#ffec00" stroke-width="340.0" d="M 2084.9,-2084.9 L 3394.1,-3394.1" />
+  </g>
+</svg>

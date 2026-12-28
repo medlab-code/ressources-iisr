@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 56,
+  "nombre_signaux": 99,
   "signaux": [
     {
       "code": "J17",
@@ -53,6 +53,1026 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Triangle de l'A9 et autobus du C6."
+    },
+    {
+      "code": "R11j",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R11j.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        480.0,
+        828.7
+      ],
+      "viewbox": "0 0 9600 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R11j",
+      "taille_octets": 1819,
+      "sha256": "c9ac57c1d321776096d388e94c8fa538bd10a44be20dd2431d67882eb38c011b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R11v",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R11v.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R11v",
+      "taille_octets": 1226,
+      "sha256": "f1b345b4510cfe8595ff6009a2d052a6d653801ccdd25b49a9e91b9cf264d1cc",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R11v_arriere",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R11v_arriere.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#1b1918",
+        "#e30016",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R11v_arriere",
+      "taille_octets": 877,
+      "sha256": "5d6c5e8879b59374cf208dfc331920d0ac3182c5a4b148e012aac8b7b88b131b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Répétition arrière facultative. Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R12",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R12.svg",
+      "largeur_mm_svg": 108.4,
+      "hauteur_mm_svg": 93.6,
+      "dimensions_reelles_mm": [
+        542.0,
+        468.0
+      ],
+      "viewbox": "0 0 10840 9360",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R12",
+      "taille_octets": 3277,
+      "sha256": "176b2a5cbea3a3c47eafad2c120e6d91443ac0510bbd9f9f5af533930a64a331",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Figurines redessinées ; dimensions indicatives."
+    },
+    {
+      "code": "R12dt_rouge",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R12dt_rouge.svg",
+      "largeur_mm_svg": 80.0,
+      "hauteur_mm_svg": 72.829,
+      "dimensions_reelles_mm": [
+        400.0,
+        364.1
+      ],
+      "viewbox": "0 0 8000 7282.91",
+      "couleurs": [
+        "#1b1918",
+        "#e30016"
+      ],
+      "commande_generation": "signal R12dt_rouge",
+      "taille_octets": 1026,
+      "sha256": "798d860ed790b66266821b0fb00a4d2f009ba813d9c64109d663bf7fef31733c",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2212512A du 13 juin 2022",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Chiffres redessinés ; dimensions indicatives."
+    },
+    {
+      "code": "R12dt_vert",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R12dt_vert.svg",
+      "largeur_mm_svg": 80.0,
+      "hauteur_mm_svg": 72.829,
+      "dimensions_reelles_mm": [
+        400.0,
+        364.1
+      ],
+      "viewbox": "0 0 8000 7282.91",
+      "couleurs": [
+        "#009035",
+        "#1b1918"
+      ],
+      "commande_generation": "signal R12dt_vert",
+      "taille_octets": 1026,
+      "sha256": "57e486239b41491aae2e105b69c2aad4ca364ac89e5c72ed30b11ef7f4f1d0e8",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2212512A du 13 juin 2022",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Chiffres redessinés ; dimensions indicatives."
+    },
+    {
+      "code": "R12m",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R12m.svg",
+      "largeur_mm_svg": 80.0,
+      "hauteur_mm_svg": 98.156,
+      "dimensions_reelles_mm": [
+        400.0,
+        490.8
+      ],
+      "viewbox": "0 0 8000 9815.6",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R12m",
+      "taille_octets": 5276,
+      "sha256": "0df5b32c1d0c089e822b6ef7f7849fcf8cf8d8d6b70c5ce181ab51a841644674",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2212512A du 13 juin 2022",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cycle du M12a. Figurines redessinées ; dimensions indicatives."
+    },
+    {
+      "code": "R12pps",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R12pps.svg",
+      "largeur_mm_svg": 80.0,
+      "hauteur_mm_svg": 55.013,
+      "dimensions_reelles_mm": [
+        400.0,
+        275.1
+      ],
+      "viewbox": "0 0 8000 5501.26",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00"
+      ],
+      "commande_generation": "signal R12pps",
+      "taille_octets": 4869,
+      "sha256": "bd9f13d40f3a7dbc63bb3a74120d14dbd0536a0ea4801e62f6c979ced5f284f4",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1522163A du 23 septembre 2015",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Figurines redessinées ; dimensions indicatives."
+    },
+    {
+      "code": "R13b",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R13b.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R13b",
+      "taille_octets": 17015,
+      "sha256": "ab94cd6519349d71430dfc2f395739a2c2b0a3d3c6a03f7df6c4ac7fe645f416",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes du KR11v, mention en Typoroute L1 ; feux de 200 mm."
+    },
+    {
+      "code": "R13bj",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R13bj.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        480.0,
+        828.7
+      ],
+      "viewbox": "0 0 9600 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R13bj",
+      "taille_octets": 17608,
+      "sha256": "aecb462136b533ca6a48272e543605facda27d1df19f595377279f4592c56de1",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Sans figure officielle, d'après le texte de l'IISR. Cotes du KR11v, mention en Typoroute L1 ; feux de 200 mm."
+    },
+    {
+      "code": "R13c",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R13c.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R13c",
+      "taille_octets": 5102,
+      "sha256": "50bb83dc1a2692c80a7eb8491c7333a03a983e3e83c8c40408a176f95febe1a7",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes du KR11v, cycle du M12a ; feux de 200 mm."
+    },
+    {
+      "code": "R13cj",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R13cj.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        480.0,
+        828.7
+      ],
+      "viewbox": "0 0 9600 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R13cj",
+      "taille_octets": 5695,
+      "sha256": "107788a6ce7ad632147efbba357db6cb6007593e3c7f195872863b6cb6b27de0",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Sans figure officielle, d'après le texte de l'IISR. Cotes du KR11v, cycle du M12a ; feux de 200 mm."
+    },
+    {
+      "code": "R14d",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R14d.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R14d",
+      "taille_octets": 2448,
+      "sha256": "235ea5995dace4e3877ff7189ebabb6c20c37b6e7205d1b04d5516f3dded1936",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R14dtd",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R14dtd.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R14dtd",
+      "taille_octets": 3218,
+      "sha256": "e48ff31bacb9d5f2cc01c5a2a1d44d093874af7f93d7917935260bb7de95f636",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R14dtg",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R14dtg.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R14dtg",
+      "taille_octets": 3218,
+      "sha256": "fc988863528feb4ea66a1a041ca06a115d089b4a6975c3eb1023c5465d4b57c5",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R14td",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R14td.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R14td",
+      "taille_octets": 2444,
+      "sha256": "f364939d2f263faa36d803402069b8507eefde8efa670597262034502532afe1",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R14tg",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R14tg.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R14tg",
+      "taille_octets": 2460,
+      "sha256": "f9fcbad63fc01f7bba01c8af7cd5902fedaa381fb238089bd10af3b8d2897ed2",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R15b",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R15b.svg",
+      "largeur_mm_svg": 135.78,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        678.9,
+        828.7
+      ],
+      "viewbox": "0 0 13578 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#b3b3b3",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R15b",
+      "taille_octets": 7469,
+      "sha256": "3b25e9b9749e1f547afdac4f080977f0c5f4fc31dd940d8ac7ef55ec98adcbaa",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes du KR11v, mention en Typoroute L1 ; feux de 200 mm."
+    },
+    {
+      "code": "R15c",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R15c.svg",
+      "largeur_mm_svg": 135.78,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        678.9,
+        828.7
+      ],
+      "viewbox": "0 0 13578 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#b3b3b3",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R15c",
+      "taille_octets": 3562,
+      "sha256": "f3e9bc78995f7f09db1425dc9017e9a6d8379f25d3f7ea32efb9d70ab09f651e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes du KR11v, cycle du M12a ; feux de 200 mm."
+    },
+    {
+      "code": "R16d",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R16d.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 215.541,
+      "dimensions_reelles_mm": [
+        480.0,
+        1077.7
+      ],
+      "viewbox": "0 0 9600 21554.1",
+      "couleurs": [
+        "#1b1918",
+        "#b3b3b3",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R16d",
+      "taille_octets": 2540,
+      "sha256": "122b3789015142df91bed58f7ca068ebf7c553e80687a46c50b5e684f2595a98",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R16dtd",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R16dtd.svg",
+      "largeur_mm_svg": 135.78,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        678.9,
+        828.7
+      ],
+      "viewbox": "0 0 13578 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#b3b3b3",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R16dtd",
+      "taille_octets": 2878,
+      "sha256": "13ec1fdc0bf63f7459521d2f32132aa09e43ce6c82b14d28adc3cca9babd1077",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R16dtg",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R16dtg.svg",
+      "largeur_mm_svg": 135.78,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        678.9,
+        828.7
+      ],
+      "viewbox": "0 0 13578 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#b3b3b3",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R16dtg",
+      "taille_octets": 2924,
+      "sha256": "e6ebc6bb7d1a7832f61cdfdf4c0bb4d56051dc2c54c40814d9a641633a8eec49",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R16td",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R16td.svg",
+      "largeur_mm_svg": 135.78,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        678.9,
+        828.7
+      ],
+      "viewbox": "0 0 13578 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#b3b3b3",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R16td",
+      "taille_octets": 2616,
+      "sha256": "231a4fce3c5398c42de60b143d8be105ebe9a54586b5597b9e4beacf70cd4712",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R16tg",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R16tg.svg",
+      "largeur_mm_svg": 135.78,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        678.9,
+        828.7
+      ],
+      "viewbox": "0 0 13578 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#b3b3b3",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R16tg",
+      "taille_octets": 2652,
+      "sha256": "960d19e3234f9b59bf5d78ecb32201f5d479d5c8c208d4b45910b6bee21dbdd5",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R17",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R17.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#1b1918",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R17",
+      "taille_octets": 2043,
+      "sha256": "75e0735f771c06cc32ef7715e66ad13f88840231c98af4a0ebec43f6a1582a3d",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R18td",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R18td.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#1b1918",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R18td",
+      "taille_octets": 2045,
+      "sha256": "8152ac4e603332906d5a7e2f5d7f5c479b33fcaa5b97dcfa0d31fd4a2414f42d",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R18tg",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R18tg.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#1b1918",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R18tg",
+      "taille_octets": 2045,
+      "sha256": "9df82da4efa87ae68a500dac6d62e7c452b4af8346821f6e044c7d3aa87d0703",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R19_dtd",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R19_dtd.svg",
+      "largeur_mm_svg": 135.78,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        678.9,
+        828.7
+      ],
+      "viewbox": "0 0 13578 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#b3b3b3",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R19_dtd",
+      "taille_octets": 4086,
+      "sha256": "2228cf834011a3b7c471c7f182f962b6061e979957648362ae6eb1349cd51b0b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1522163A du 23 septembre 2015",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes du KR11v, cycle du M12a ; feux de 200 mm."
+    },
+    {
+      "code": "R19_td",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R19_td.svg",
+      "largeur_mm_svg": 135.78,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        678.9,
+        828.7
+      ],
+      "viewbox": "0 0 13578 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#b3b3b3",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R19_td",
+      "taille_octets": 3820,
+      "sha256": "576c12679e42c6add176d51b608b404c7fd64691ca97ed977e6c5031b131df41",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1522163A du 23 septembre 2015",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes du KR11v, cycle du M12a ; feux de 200 mm."
+    },
+    {
+      "code": "R21a",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R21a.svg",
+      "largeur_mm_svg": 40.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        200.0,
+        200.0
+      ],
+      "viewbox": "0 0 4000 4000",
+      "couleurs": [
+        "#1b1918",
+        "#e30016"
+      ],
+      "commande_generation": "signal R21a",
+      "taille_octets": 579,
+      "sha256": "d1060870ff315727e45be75c1dae78868b16eaff4e03934b9489d71131d700f7",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Redessin ; dimensions indicatives."
+    },
+    {
+      "code": "R21a_rond",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R21a_rond.svg",
+      "largeur_mm_svg": 40.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        200.0,
+        200.0
+      ],
+      "viewbox": "0 0 4000 4000",
+      "couleurs": [
+        "#1b1918",
+        "#e30016"
+      ],
+      "commande_generation": "signal R21a_rond",
+      "taille_octets": 604,
+      "sha256": "d1c5cf271312e466c01d0549dde26f573f790d733a308ba37583178c6fc6ef48",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Redessin ; dimensions indicatives."
+    },
+    {
+      "code": "R21b",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R21b.svg",
+      "largeur_mm_svg": 40.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        200.0,
+        200.0
+      ],
+      "viewbox": "0 0 4000 4000",
+      "couleurs": [
+        "#009035",
+        "#1b1918"
+      ],
+      "commande_generation": "signal R21b",
+      "taille_octets": 627,
+      "sha256": "d68200166cb6a29306174f36378cc96b4aff526f8c8c3936f4ac3efa244763e8",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Redessin ; dimensions indicatives."
+    },
+    {
+      "code": "R21b_rond",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R21b_rond.svg",
+      "largeur_mm_svg": 40.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        200.0,
+        200.0
+      ],
+      "viewbox": "0 0 4000 4000",
+      "couleurs": [
+        "#009035",
+        "#1b1918"
+      ],
+      "commande_generation": "signal R21b_rond",
+      "taille_octets": 652,
+      "sha256": "ae5db2062239ba485be352b5c91a010f7fe57e5d948ca1774711e9cb7e1d0288",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Redessin ; dimensions indicatives."
+    },
+    {
+      "code": "R21c_droite",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R21c_droite.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 71.082,
+      "dimensions_reelles_mm": [
+        480.0,
+        355.4
+      ],
+      "viewbox": "0 0 9600 7108.23",
+      "couleurs": [
+        "#1b1918",
+        "#ffec00"
+      ],
+      "commande_generation": "signal R21c_droite",
+      "taille_octets": 1223,
+      "sha256": "f35f45789f694ededf93359058a947be1415bbc63a32bbf4ab99cc15653dd820",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Redessin ; dimensions indicatives."
+    },
+    {
+      "code": "R21c_droite_rond",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R21c_droite_rond.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 71.082,
+      "dimensions_reelles_mm": [
+        480.0,
+        355.4
+      ],
+      "viewbox": "0 0 9600 7108.23",
+      "couleurs": [
+        "#1b1918",
+        "#ffec00"
+      ],
+      "commande_generation": "signal R21c_droite_rond",
+      "taille_octets": 1248,
+      "sha256": "76647e24c9d0e1cb749c1421c0c18cd05d134025f09bcad77f97dadcb1f5e5ba",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Redessin ; dimensions indicatives."
+    },
+    {
+      "code": "R21c_gauche",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R21c_gauche.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 71.082,
+      "dimensions_reelles_mm": [
+        480.0,
+        355.4
+      ],
+      "viewbox": "0 0 9600 7108.23",
+      "couleurs": [
+        "#1b1918",
+        "#ffec00"
+      ],
+      "commande_generation": "signal R21c_gauche",
+      "taille_octets": 1225,
+      "sha256": "a04b66b983ee2e299da5e05688540a41543872bb2f23d77fa70813e4930b7d6c",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Redessin ; dimensions indicatives."
+    },
+    {
+      "code": "R21c_gauche_rond",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R21c_gauche_rond.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 71.082,
+      "dimensions_reelles_mm": [
+        480.0,
+        355.4
+      ],
+      "viewbox": "0 0 9600 7108.23",
+      "couleurs": [
+        "#1b1918",
+        "#ffec00"
+      ],
+      "commande_generation": "signal R21c_gauche_rond",
+      "taille_octets": 1250,
+      "sha256": "23107636b2e03a0e77cb6d289f13b118b83d00046e302901835a90a31202aaae",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Redessin ; dimensions indicatives."
+    },
+    {
+      "code": "R22j",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R22j.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 165.741,
+      "dimensions_reelles_mm": [
+        480.0,
+        828.7
+      ],
+      "viewbox": "0 0 9600 16574.1",
+      "couleurs": [
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R22j",
+      "taille_octets": 1819,
+      "sha256": "c9ac57c1d321776096d388e94c8fa538bd10a44be20dd2431d67882eb38c011b",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R22v",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R22v.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 154.2,
+      "dimensions_reelles_mm": [
+        292.6,
+        771.0
+      ],
+      "viewbox": "0 0 5852 15420",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R22v",
+      "taille_octets": 1226,
+      "sha256": "f1b345b4510cfe8595ff6009a2d052a6d653801ccdd25b49a9e91b9cf264d1cc",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R23j",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R23j.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 115.941,
+      "dimensions_reelles_mm": [
+        480.0,
+        579.7
+      ],
+      "viewbox": "0 0 9600 11594.1",
+      "couleurs": [
+        "#1b1918",
+        "#e30016",
+        "#ffec00",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R23j",
+      "taille_octets": 1529,
+      "sha256": "292fdc4078e46c57f8d32fa00ccee11e4a2dccffc91f75d5f37e122fae24a434",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R23v",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R23v.svg",
+      "largeur_mm_svg": 58.52,
+      "hauteur_mm_svg": 104.4,
+      "dimensions_reelles_mm": [
+        292.6,
+        522.0
+      ],
+      "viewbox": "0 0 5852 10440",
+      "couleurs": [
+        "#009035",
+        "#1b1918",
+        "#e30016",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R23v",
+      "taille_octets": 940,
+      "sha256": "9578a7d961c99d2e8fecf5dc7c28f3b21a1fad621b8763ab9fd9838a1bf755eb",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R24",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R24.svg",
+      "largeur_mm_svg": 96.0,
+      "hauteur_mm_svg": 71.082,
+      "dimensions_reelles_mm": [
+        480.0,
+        355.4
+      ],
+      "viewbox": "0 0 9600 7108.23",
+      "couleurs": [
+        "#1b1918",
+        "#e30016",
+        "#ffffff"
+      ],
+      "commande_generation": "signal R24",
+      "taille_octets": 1236,
+      "sha256": "df7e184b0b1644efc7b2e0d8d336bd614074294abf6fa97a6a3254c40245dfe7",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes et couleurs du KR11v ; feux de 200 mm."
+    },
+    {
+      "code": "R25",
+      "categorie": "feux",
+      "chemin": "signaux-generes/feux/R25.svg",
+      "largeur_mm_svg": 80.0,
+      "hauteur_mm_svg": 102.079,
+      "dimensions_reelles_mm": [
+        400.0,
+        510.4
+      ],
+      "viewbox": "0 0 8000 10207.9",
+      "couleurs": [
+        "#1b1918",
+        "#e30016"
+      ],
+      "commande_generation": "signal R25",
+      "taille_octets": 6847,
+      "sha256": "887b11284f369c55eefdea994242d33589f3c2830eb0a847a1232592910d65ef",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté du 24 novembre 1967",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Figurine redessinée, « STOP » en Typoroute L1 ; dimensions indicatives."
     },
     {
       "code": "ID14d",

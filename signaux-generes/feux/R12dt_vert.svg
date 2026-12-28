@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="80mm" height="72.8291mm" viewBox="0 0 8000 7282.91" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-linejoin="round">
+  <g transform="translate(0.0,0.0)">
+    <path fill="#1b1918" stroke="none" d="M 1389.4,0.0 H 6610.6 A 1389.4,1389.4 0 0 1 8000.0,1389.4 V 5893.6 A 1389.4,1389.4 0 0 1 6610.6,7282.9 H 1389.4 A 1389.4,1389.4 0 0 1 0.0,5893.6 V 1389.4 A 1389.4,1389.4 0 0 1 1389.4,0.0 Z" />
+  <path fill="none" stroke="#009035" stroke-width="605.0" d="M 2543.4,2252.1 H 2565.8 A 851.5,851.5 0 0 1 3417.4,3103.6 V 4044.8 A 851.5,851.5 0 0 1 2565.8,4896.4 H 2543.4 A 851.5,851.5 0 0 1 1691.9,4044.8 V 3103.6 A 851.5,851.5 0 0 1 2543.4,2252.1 Z" />
+  <path fill="none" stroke="#009035" stroke-width="291.3" d="M 1972.0,4145.7 L 3114.8,2577.0" />
+    <path fill="#009035" stroke="none" d="M 4257.7,1949.6 L 6498.6,1949.6 L 6498.6,2487.4 L 5310.9,5198.9 L 4593.8,5198.9 L 5736.7,2554.6 L 4257.7,2554.6 Z" />
+  </g>
+</svg>

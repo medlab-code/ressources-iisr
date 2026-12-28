@@ -45,6 +45,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from direction_iisr.eb import TailleInsuffisante, generer_eb as generer_eb_direction
+from feux import FEUX
 from ideogrammes_complementaires import IDEOGRAMMES
 from signaux_complementaires import AVEC_TYPOROUTE, SIGNAUX as SIGNAUX_PERMANENTS
 from signaux_securite import SIGNAUX_SECURITE
@@ -642,11 +643,11 @@ def generer_ideogramme(code: str) -> tuple[str, tuple[float, float]]:
     return assembler_svg(cote_mm, cote_mm, IDEOGRAMMES[code][0]()), (cote_mm, cote_mm)
 
 
-SIGNAUX = {**SIGNAUX_PERMANENTS, **SIGNAUX_SECURITE}
+SIGNAUX = {**SIGNAUX_PERMANENTS, **SIGNAUX_SECURITE, **FEUX}
 
 
 def generer_signal(code: str) -> tuple[str, tuple[float, float]]:
-    """Signal permanent absent des SVG du Cerema (voir `signaux_complementaires.py` et `signaux_securite.py`)."""
+    """Signal ou feu absent des SVG du Cerema (voir `signaux_complementaires.py`, `signaux_securite.py` et `feux.py`)."""
     corps, larg_mm, haut_mm = SIGNAUX[code][1]()
     return assembler_svg(larg_mm, haut_mm, corps), (larg_mm, haut_mm)
 
@@ -803,11 +804,11 @@ def main() -> int:
     p_id.add_argument("code", choices=sorted(IDEOGRAMMES))
     p_id.add_argument("-o", "--sortie", type=Path, required=True)
 
-    p_signal = sub.add_parser("signal", help="Signal permanent absent des SVG du Cerema (ex. B56).")
+    p_signal = sub.add_parser("signal", help="Signal ou feu absent des SVG du Cerema (ex. B56, R11v).")
     p_signal.add_argument("code", choices=sorted(SIGNAUX))
     p_signal.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot-defaut", help="Génère les 56 fichiers du lot par défaut dans signaux-generes/.")
+    sub.add_parser("lot-defaut", help="Génère les 99 fichiers du lot par défaut dans signaux-generes/.")
 
     args = parser.parse_args()
     font = TTFont(str(POLICE_L1))

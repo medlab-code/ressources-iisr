@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="58.52mm" height="154.2mm" viewBox="0 0 5852 15420" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-linejoin="round">
+  <g transform="translate(2926.0,3060.0)">
+    <path fill="#1b1918" stroke="none" d="M -2926.0,-3060.0 H 2926.0 V 12360.0 H -2926.0 V -3060.0 Z" />
+    <path fill="#ffffff" stroke="none" d="M -2668.0,0.0 A 2668.0,2668.0 0 0 1 2668.0,0.0 H 2338.0 A 2338.0,2338.0 0 0 0 -2338.0,0.0 Z" />
+    <path fill="#1b1918" stroke="none" d="M -2000.0,0.0 A 2000.0,2000.0 0 1 0 2000.0,0.0 A 2000.0,2000.0 0 1 0 -2000.0,0.0 Z" />
+  <path fill="none" stroke="#ffffff" stroke-width="220.0" d="M -1890.0,0.0 A 1890.0,1890.0 0 1 0 1890.0,0.0 A 1890.0,1890.0 0 1 0 -1890.0,0.0 Z" />
+    <path fill="#ffffff" stroke="none" d="M -1480.0,-400.0 L 1480.0,-400.0 L 1480.0,400.0 L -1480.0,400.0 Z" />
+    <path fill="#ffffff" stroke="none" d="M -2668.0,4980.0 A 2668.0,2668.0 0 0 1 2668.0,4980.0 H 2338.0 A 2338.0,2338.0 0 0 0 -2338.0,4980.0 Z" />
+    <path fill="#1b1918" stroke="none" d="M -2000.0,4980.0 A 2000.0,2000.0 0 1 0 2000.0,4980.0 A 2000.0,2000.0 0 1 0 -2000.0,4980.0 Z" />
+  <path fill="none" stroke="#ffffff" stroke-width="220.0" d="M -1890.0,4980.0 A 1890.0,1890.0 0 1 0 1890.0,4980.0 A 1890.0,1890.0 0 1 0 -1890.0,4980.0 Z" />
+    <path fill="#ffffff" stroke="none" d="M -760.0,4980.0 A 760.0,760.0 0 1 0 760.0,4980.0 A 760.0,760.0 0 1 0 -760.0,4980.0 Z" />
+    <path fill="#ffffff" stroke="none" d="M -2668.0,9960.0 A 2668.0,2668.0 0 0 1 2668.0,9960.0 H 2338.0 A 2338.0,2338.0 0 0 0 -2338.0,9960.0 Z" />
+    <path fill="#1b1918" stroke="none" d="M -2000.0,9960.0 A 2000.0,2000.0 0 1 0 2000.0,9960.0 A 2000.0,2000.0 0 1 0 -2000.0,9960.0 Z" />
+  <path fill="none" stroke="#ffffff" stroke-width="220.0" d="M -1890.0,9960.0 A 1890.0,1890.0 0 1 0 1890.0,9960.0 A 1890.0,1890.0 0 1 0 -1890.0,9960.0 Z" />
+    <path fill="#ffffff" stroke="none" d="M -419.4,8485.4 L 1105.1,11022.6 L 419.4,11434.6 L -1105.1,8897.4 Z" />
+  </g>
+</svg>

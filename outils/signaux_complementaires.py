@@ -779,4 +779,4 @@ SIGNAUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
 }
 
 # Signaux dont le texte est composé en Typoroute L1.
-AVEC_TYPOROUTE = {"CE52", "M6g", "M11b1", "M11b1_dates", "M11b2", "M11c1", "M11d", "SR3b"}
+AVEC_TYPOROUTE = {"CE52", "M6g", "M11b1", "M11b1_dates", "M11b2", "M11c1", "M11d", "SR3b", "R13b", "R13bj", "R15b", "R25"}
