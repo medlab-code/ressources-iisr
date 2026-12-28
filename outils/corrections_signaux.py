@@ -2,11 +2,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Corrections déclarées des signaux Cerema, appliquées par `nettoyer-svg.py`.
 
-Trois sortes de corrections, toutes décrites par les tables ci-dessous :
+Corrections toutes décrites par les tables ci-dessous :
 - `ELEMENTS_A_RETIRER` : cotes, légendes, débris et dessins superposés ;
 - `TEXTES` : `<text>` convertis en tracés (police incluse dans le fichier d'origine quand elle
   est exacte, sinon Typoroute L1 ou polices provisoires IISR 2002 du dépôt) ;
-- `REMPLISSAGES` et `DESSINS` : dessins défectueux repris d'après l'annexe de l'arrêté de 1967.
+- `REMPLISSAGES`, `DESSINS`, `FACES_A_COMPLETER` et `DEPLACEMENTS` : dessins défectueux repris
+  d'après l'annexe de l'arrêté de 1967 ou l'IISR.
 
 Coordonnées des textes : repère d'affichage du fichier d'origine (viewBox commençant à 0,0).
 """
@@ -74,8 +75,20 @@ ELEMENTS_A_RETIRER: dict[str, tuple[str, ...]] = {
         "text125", "text136",
     ),
     "symboles/su-se/SU3.svg": _p(30, 66) + ("text51", "text60"),
-    "temporaire/k/K14.svg": ("image13", "path31"),
+    # Tout le dessin d'origine, et le premier redessin (« correction-dessin-N »).
+    "temporaire/k/K14.svg": ("image13",) + _p(15, 31)
+                            + tuple(f"correction-dessin-{n}" for n in range(1, 9)),
     "temporaire/k/K2_ex1.svg": ("text20", "text23"),
+    "temporaire/kd/KD22a.svg": _p(13, 20),
+    "temporaire/kd/KD22a_1.svg": _p(13, 20),
+    # Tout le dessin d'origine, remplacé par le panneau « Dév.2 » (voir DESSINS).
+    "temporaire/kd/KD22a_2.svg": (
+        "path13", "path14", "path15", "path16", "path17", "path18", "path19", "path21",
+        "path22", "path24", "path25", "path27", "path28", "path29", "path31", "path32",
+        "path33", "path34", "path39", "path40", "path41", "path42", "path44", "path45",
+        "path46", "path48", "path49", "path51", "path52", "path54", "path55", "path56",
+        "path58", "path59", "path60", "path61",
+    ),
     "temporaire/kd/KS1.svg": ("path13",),
     "temporaire/km/KM.svg": _p(23, 27) + ("text33", "text36", "text82", "text85"),
     "temporaire/kr/KR41.svg": _p(26, 28),
@@ -207,6 +220,24 @@ REMPLISSAGES: dict[str, dict[str, str]] = {
         "path20": "#000000", "path22": "#000000", "path24": "#000000", "path26": "#000000",
         "path28": "#fefefe",
     },
+    "temporaire/k/K16.svg": {f"path{n}": "#ffec00" for n in (102, 109, 116, 123)},
+}
+
+# Tracés pleins dont la face a été coupée ; le contour (identifiant + 2) reprend le même tracé.
+FACES_A_COMPLETER: dict[str, tuple[int, ...]] = {
+    "temporaire/k/K16.svg": (
+        13, 29, 43, 57, 72, 88, 102, 116, 131, 147, 161, 175,  # séparateurs colorés
+        196, 204, 210, 218,  # séparateurs gris
+    ),
+}
+
+# Tracés à déplacer : {fichier: {transform: identifiants}} (identifiants absents ignorés).
+DEPLACEMENTS: dict[str, dict[str, tuple[str, ...]]] = {
+    # Blocs et traits des 2e et 3e rangées tombés sur la première.
+    "temporaire/k/K16.svg": {
+        "translate(-2,12827)": _p(72, 87) + _p(97, 100) + _p(111, 114) + _p(125, 128),
+        "translate(-2,6048)": _p(131, 146) + _p(156, 159) + _p(170, 173) + _p(184, 187),
+    },
 }
 
 NOTES: dict[str, str] = {
@@ -222,49 +253,47 @@ NOTES: dict[str, str] = {
     "balises/J15b.svg": "Plot redessiné : retouches de l'original supprimées, socle complété.",
     "localisation/e/E34B_dc.svg": "Fond du cartouche N 89 remis en rouge d'après l'annexe de l'arrêté du 24 novembre 1967.",
     "ideogrammes/ID21b.svg": "Skieur rempli en noir d'après l'annexe de l'arrêté du 24 novembre 1967.",
+    "temporaire/k/K16.svg": "Faces des séparateurs complétées, rangées superposées remises en place, "
+                            "troisième rangée en rouge et jaune (orange-rouge non admis).",
+    "temporaire/kd/KD22a.svg": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé.",
+    "temporaire/kd/KD22a_1.svg": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé.",
+    "temporaire/kd/KD22a_2.svg": "Dessin remplacé par le panneau « Dév.2 » (exemple 2, symbole KS1).",
     "services/CE29.svg": "Dessins superposés retirés ; version conforme à l'annexe de l'arrêté du 24 novembre 1967.",
-    "temporaire/k/K14.svg": "Ruban torsadé, fourni en image, redessiné en vectoriel.",
+    "temporaire/k/K14.svg": "Rubans redessinés à plat ; l'IISR (8e partie, annexe II) ne montre des rubans "
+                            "torsadés qu'à titre d'exemple.",
 }
 
-# Ruban K14 : bords relevés sur l'image d'origine (1500 × 370 points).
-_BORD_A = [(5, 296), (70, 294), (210, 275), (350, 243), (485, 213), (625, 193), (740, 189),
-           (905, 181), (1045, 158), (1190, 120), (1325, 92), (1465, 78), (1495, 77)]
-_BORD_B = [(8, 364), (145, 354), (290, 323), (430, 285), (570, 237), (740, 189), (850, 158),
-           (985, 120), (1125, 74), (1262, 35), (1400, 10), (1495, 5)]
-_BANDES = [((1, 2), (0, 1)), ((3, 4), (2, 3)), ((5, 6), (4, 5)),
-           ((7, 8), (6, 7)), ((9, 10), (8, 9)), ((11, 12), (10, 11))]
+def _rubans_k14() -> list[dict[str, str]]:
+    """Deux rubans à plat, à bandes obliques à 45° de largeurs égales."""
+    gauche, haut, longueur, hauteur, ecart, bandes = 4724, 4709, 10784, 488, 976, 11
+    largeur = longueur / bandes
 
+    def couper(points: list, borne: float, sens: int) -> list:
+        """Garde la partie du polygone située du côté `sens` de la verticale x = borne."""
+        sortie = []
+        for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
+            dedans1, dedans2 = (x1 - borne) * sens >= 0, (x2 - borne) * sens >= 0
+            if dedans1:
+                sortie.append((x1, y1))
+            if dedans1 != dedans2:
+                sortie.append((borne, y1 + (y2 - y1) * (borne - x1) / (x2 - x1)))
+        return sortie
 
-def _courbe(points: list[tuple[float, float]], i: int, j: int) -> list[str]:
-    """Segments cubiques (Catmull-Rom) du point i au point j (dans un sens ou dans l'autre)."""
-    def pt(k: int) -> tuple[float, float]:
-        return points[max(0, min(len(points) - 1, k))]
+    def chemin(points: list) -> str:
+        return "M " + " L ".join(f"{x:.0f},{y:.0f}" for x, y in points) + " Z"
 
-    sortie = []
-    pas = 1 if j > i else -1
-    for k in range(i, j, pas):
-        a, b, c, d = pt(k - pas), pt(k), pt(k + pas), pt(k + 2 * pas)
-        c1 = (b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6)
-        c2 = (c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6)
-        sortie.append("C " + " ".join(f"{x:.0f},{y:.0f}" for x, y in (c1, c2, c)))
-    return sortie
-
-
-def _ruban_k14() -> list[dict[str, str]]:
-    a, b = ([(5208 + 7.056 * x, 13545 + 7.06 * y) for x, y in bord] for bord in (_BORD_A, _BORD_B))
-
-    def bande(ia: int, ja: int, ib: int, jb: int) -> str:
-        return " ".join([
-            f"M {a[ia][0]:.0f},{a[ia][1]:.0f}", *_courbe(a, ia, ja),
-            f"L {b[jb][0]:.0f},{b[jb][1]:.0f}", *_courbe(b, jb, ib), "Z",
-        ])
-
-    entier = bande(0, len(a) - 1, 0, len(b) - 1)
-    return [
-        {"fill": "#fefefe", "fill-rule": "nonzero", "stroke": "none", "d": entier},
-        *({"fill": "#ff0000", "stroke": "none", "d": bande(*ba, *bb)} for ba, bb in _BANDES),
-        {"fill": "none", "stroke": "#1b1918", "stroke-width": "28", "d": entier},
-    ]
+    traces = []
+    for y, fond in ((haut, "#fefefe"), (haut + hauteur + ecart, "#ffff00")):
+        bas, droite = y + hauteur, gauche + longueur
+        cadre = chemin([(gauche, y), (droite, y), (droite, bas), (gauche, bas)])
+        traces.append({"fill": fond, "stroke": "none", "d": cadre})
+        for k in range(-1, bandes, 2):  # une bande sur deux en rouge
+            x = gauche + k * largeur
+            bande = [(x, bas), (x + largeur, bas), (x + largeur + hauteur, y), (x + hauteur, y)]
+            bande = couper(couper(bande, gauche, 1), droite, -1)
+            traces.append({"fill": "#ff0000", "stroke": "none", "d": chemin(bande)})
+        traces.append({"fill": "none", "stroke": "#1b1918", "stroke-width": "28", "d": cadre})
+    return traces
 
 
 def _manche_j7() -> list[dict[str, str]]:
@@ -314,15 +343,47 @@ def _plot_j15b() -> list[dict[str, str]]:
     ]
 
 
+# Panneau « Dév.2 », repris à l'identique du fichier KD22a d'origine : (couleur, tracé).
+_TRACES_DEV2 = (
+    ("#1b1918",
+     "m 5326,14638 c -219,-4 -426,-197 -426,-398 l 1,-3201 c 0,-165 177,-402 396,-402 l 10039,1 c 90,0 179,30 249,81 l 2055,1579 c 231,178 212,515 26,658 l -2074,1592 c -65,49 -153,88 -226,88 z"),
+    ("#ffec00",
+     "m 5345,14421 c -147,0 -227,-105 -228,-213 -1,-107 -4,-3062 -3,-3157 3,-94 101,-198 208,-198 108,0 9962,0 10019,0 57,0 110,31 127,51 l 1457,1731 -1414,1687 c -36,47 -101,100 -165,100 z"),
+    ("#1b1918",
+     "m 5787,11543 v 2188 h 6876 v -2188 z"),
+    ("#ffec00",
+     "m 10884,13446 43,-262 c 101,-66 199,-137 296,-212 96,-75 187,-155 275,-240 84,-78 157,-166 219,-263 31,-51 56,-106 75,-165 5,-18 7,-36 6,-54 -2,-18 -6,-36 -14,-54 -10,-24 -23,-45 -41,-63 -19,-19 -40,-33 -64,-43 -26,-10 -54,-16 -83,-17 -29,-1 -57,3 -85,13 -17,6 -32,13 -46,22 -14,10 -26,20 -36,32 -11,12 -20,26 -27,41 -7,15 -12,31 -14,47 l -290,-3 c 1,-27 5,-53 12,-79 7,-26 16,-51 28,-74 12,-23 27,-45 44,-65 18,-20 37,-38 58,-55 28,-24 59,-44 92,-61 34,-17 68,-30 103,-39 49,-13 99,-20 150,-22 52,-1 102,2 153,10 35,8 71,18 105,32 34,13 66,30 96,50 35,24 63,53 88,89 23,35 39,73 47,115 6,37 8,73 6,110 -2,36 -8,72 -20,108 -11,43 -27,84 -48,124 -21,39 -45,76 -73,110 -45,54 -92,108 -141,160 -51,52 -102,102 -155,149 -63,59 -129,114 -198,166 -70,52 -142,101 -216,145 h 688 l -44,248 z"),
+    ("#ffec00",
+     "m 10268,13427 47,-243 219,1 -52,242 z"),
+    ("#ffec00",
+     "m 9314,13429 -101,-1127 h 217 l 62,924 395,-924 h 236 l -533,1127 z"),
+    ("#ffec00",
+     "m 6648,13161 h 267 c 28,-1 54,-6 80,-15 26,-9 50,-22 72,-39 25,-19 48,-39 68,-62 21,-23 38,-48 53,-76 40,-70 69,-144 88,-221 18,-65 31,-132 40,-199 8,-66 12,-133 11,-200 0,-26 -3,-52 -10,-78 -7,-26 -18,-50 -33,-72 -8,-13 -17,-26 -28,-37 -10,-11 -22,-21 -35,-28 -13,-7 -27,-14 -42,-18 -15,-4 -30,-6 -46,-4 h -294 z m 0,0 z m -328,275 293,-1597 h 520 c 40,0 80,5 118,16 40,11 76,27 110,47 34,20 65,44 93,72 28,28 52,60 72,95 23,43 41,89 53,136 13,47 19,94 19,143 1,78 -3,156 -13,235 -10,80 -25,157 -45,232 -12,50 -27,99 -47,146 -19,48 -40,95 -64,140 -23,41 -51,80 -83,117 -31,36 -66,69 -106,99 -22,19 -46,35 -71,48 -26,14 -52,26 -80,36 -28,10 -56,17 -85,22 -28,5 -57,7 -87,7 z"),
+    ("#ffec00",
+     "m 8310,12208 197,-355 h 260 l -308,355 z m 0,0 z m 244,518 c 4,-23 5,-48 5,-74 0,-11 0,-22 1,-35 1,-12 1,-24 1,-37 0,-10 -2,-23 -7,-40 -4,-8 -9,-19 -17,-34 -7,-11 -17,-20 -28,-28 -6,-4 -17,-11 -35,-18 -20,-5 -34,-8 -44,-8 -17,0 -32,2 -44,6 -17,5 -31,11 -43,17 -5,2 -17,12 -35,28 -15,15 -26,31 -34,46 -6,10 -14,26 -24,48 -11,25 -19,47 -25,68 -10,30 -18,53 -23,69 z m 0,0 z m -74,329 h 271 c -8,22 -13,39 -17,51 -3,9 -7,17 -10,26 -3,9 -6,17 -8,24 -16,40 -36,73 -58,100 -21,28 -47,54 -80,78 -36,28 -73,50 -111,65 -46,17 -87,26 -124,29 -40,3 -82,1 -126,-3 -44,-8 -87,-21 -127,-39 -17,-7 -33,-17 -48,-32 -18,-12 -31,-26 -38,-42 -16,-20 -31,-44 -45,-71 -15,-34 -25,-60 -30,-77 -8,-29 -13,-54 -14,-78 -3,-23 -3,-52 -2,-82 4,-78 14,-150 29,-217 16,-73 39,-142 67,-209 16,-42 41,-83 74,-124 32,-37 69,-68 108,-94 41,-27 84,-46 130,-57 43,-12 92,-19 146,-19 14,3 27,4 39,4 6,1 12,2 18,3 6,1 13,1 21,1 25,5 52,12 76,22 25,12 47,26 67,41 19,16 35,30 46,44 9,11 20,29 35,53 9,20 16,39 22,58 6,19 11,40 13,65 4,59 4,118 0,177 -3,59 -11,119 -22,178 l -620,5 c -1,9 -2,17 -3,24 -1,8 -1,15 -1,21 0,7 0,14 -1,22 -1,7 -1,14 -1,22 0,17 1,40 4,69 4,23 9,45 17,67 1,14 7,27 20,41 8,13 21,24 37,31 12,9 27,14 46,15 12,4 29,3 48,-2 16,-6 31,-14 45,-24 17,-12 32,-28 46,-46 12,-15 24,-35 35,-59 3,-6 8,-17 13,-32 1,-3 5,-14 13,-29 z"),
+)
+
+
+def _dev2_kd22a() -> list[dict[str, str]]:
+    # Écart entre les translations de groupe des deux fichiers d'origine.
+    return [{"fill": fill, "stroke": "none", "d": d, "transform": "translate(1641,-1261)"}
+            for fill, d in _TRACES_DEV2]
+
+
 # {fichier: (identifiant remplacé, fonction de dessin)}
 DESSINS = {
-    "temporaire/k/K14.svg": ("image13", _ruban_k14),
+    "temporaire/k/K14.svg": ("path15", _rubans_k14),
     "balises/J7.svg": ("path13", _manche_j7),
     "balises/J15b.svg": ("path13", _plot_j15b),
+    "temporaire/kd/KD22a_2.svg": ("path13", _dev2_kd22a),
 }
 
-FICHIERS = set(ELEMENTS_A_RETIRER) | set(TEXTES) | set(REMPLISSAGES) | set(DESSINS)
+FICHIERS = (set(ELEMENTS_A_RETIRER) | set(TEXTES) | set(REMPLISSAGES) | set(DESSINS)
+            | set(FACES_A_COMPLETER) | set(DEPLACEMENTS))
 PREFIXE_AJOUT = "correction-"
+# Nom des tracés ajoutés par DESSINS (« dessin » par défaut) ; distinct quand d'anciens
+# « correction-dessin-N » sont à retirer.
+NOMS_DESSINS = {"temporaire/k/K14.svg": "rubans"}
 
 
 def note(cle: str) -> str:
@@ -406,6 +467,23 @@ def _texte_inclus(root: ET.Element, texte: ET.Element) -> list[dict[str, str]]:
     return sortie
 
 
+def _completer_face(d: str) -> str:
+    """Recoud une face coupée en deux sous-tracés (sans effet sur un tracé déjà complet)."""
+    # Face droite : « h L z m 0,0 X,Y » devient « h L l X-L,Y ».
+    d = re.sub(
+        r"h (\d+) z m 0,0 (\d+),(\d+)",
+        lambda m: f"h {m[1]} l {int(m[2]) - int(m[1])},{m[3]}", d,
+    )
+
+    # Face courbe : la seconde courbe repart de la fin de la première (W,H).
+    def courbe(m: re.Match) -> str:
+        w, h = int(m[2]), int(m[3])
+        points = (p.split(",") for p in m[4].split())
+        return m[1] + " c " + " ".join(f"{int(x) - w},{int(y) - h}" for x, y in points)
+
+    return re.sub(r"(c \S+ \S+ (-?\d+),(-?\d+)) z m 0,0 c (\S+ \S+ \S+)", courbe, d)
+
+
 def appliquer(root: ET.Element, cle: str) -> Counter:
     """Applique les corrections de `cle` ; retourne la variation du nombre de primitives par balise.
 
@@ -418,7 +496,8 @@ def appliquer(root: ET.Element, cle: str) -> Counter:
     parents = {enfant: parent for parent in root.iter() for enfant in parent}
     presents = [i for i in ELEMENTS_A_RETIRER.get(cle, ()) if i in par_id]
     textes = {i: v for i, v in TEXTES.get(cle, {}).items()}
-    if not presents and not any(i in par_id for i in textes) and cle not in REMPLISSAGES:
+    reprises = (REMPLISSAGES, FACES_A_COMPLETER, DEPLACEMENTS)
+    if not presents and not any(i in par_id for i in textes) and not any(cle in t for t in reprises):
         return delta
 
     def ajouter(attributs: list[dict[str, str]], parent: ET.Element, rang: int, base: str) -> None:
@@ -463,10 +542,20 @@ def appliquer(root: ET.Element, cle: str) -> Counter:
         if elem.tag != f"{NS}defs":  # les définitions ne sont pas des primitives
             delta[elem.tag.removeprefix(NS)] -= 1
         if cle in DESSINS and ident == DESSINS[cle][0]:
-            ajouter(DESSINS[cle][1](), parent, rang, "dessin")
+            ajouter(DESSINS[cle][1](), parent, rang, NOMS_DESSINS.get(cle, "dessin"))
 
     for ident, couleur in REMPLISSAGES.get(cle, {}).items():
         par_id[ident].set("fill", couleur)
+
+    for n in FACES_A_COMPLETER.get(cle, ()):
+        d = _completer_face(par_id[f"path{n}"].get("d"))
+        for ident in (f"path{n}", f"path{n + 2}"):
+            par_id[ident].set("d", d)
+
+    for transform, identifiants in DEPLACEMENTS.get(cle, {}).items():
+        for ident in identifiants:
+            if ident in par_id:
+                par_id[ident].set("transform", transform)
 
     # Polices incluses devenues inutiles.
     if not any(e.tag == f"{NS}text" for e in root.iter()):

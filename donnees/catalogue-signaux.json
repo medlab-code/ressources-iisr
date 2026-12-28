@@ -8,7 +8,7 @@
   },
   "nombre_signaux": 832,
   "taille_brute_octets": 15403035,
-  "taille_nettoyee_octets": 6831504,
+  "taille_nettoyee_octets": 6814852,
   "signaux": [
     {
       "code": "J1",
@@ -15275,9 +15275,9 @@
       "sous_categorie": "k",
       "chemin": "signaux/temporaire/k/K14.svg",
       "source_cerema": "panneaux_K/signaux_K/K14.svg",
-      "largeur_mm_svg": 114.58,
-      "hauteur_mm_svg": 114.63,
-      "viewbox": "0 0 11458 11463",
+      "largeur_mm_svg": 108.12,
+      "hauteur_mm_svg": 19.8,
+      "viewbox": "0 0 10812 1980",
       "couleurs": [
         "#1b1918",
         "#fefefe",
@@ -15286,9 +15286,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8147,
-      "sha256": "3ba7fdd04902a98202682a0ee56b4476a4ce088bdf0507738304ab88dc6feee5",
-      "note": "Ruban torsadé, fourni en image, redessiné en vectoriel.",
+      "taille_octets": 2373,
+      "sha256": "9240872060efaa4027c69a148d9e14dcf4a62b23d1bc1b3229f5cc221fdc2501",
+      "note": "Rubans redessinés à plat ; l'IISR (8e partie, annexe II) ne montre des rubans torsadés qu'à titre d'exemple. Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -15348,13 +15348,16 @@
         "#c0c0c0",
         "#e30016",
         "#f07c00",
+        "#ffec00",
         "#ffff00",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 30337,
-      "sha256": "28ba5380381d834b9373c440e0e813399875f1fc08c88105a49e0d483d041d11"
+      "taille_octets": 32189,
+      "sha256": "1f4e01f983c0d075b2ec36325e1afb5d5636eb1031aa45e4bcb1a6fe84d7a279",
+      "note": "Faces des séparateurs complétées, rangées superposées remises en place, troisième rangée en rouge et jaune (orange-rouge non admis).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "K2_ex1",
@@ -15712,17 +15715,19 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD22a.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD22a.svg",
-      "largeur_mm_svg": 146.12,
-      "hauteur_mm_svg": 43.93,
-      "viewbox": "0 0 14612 4393",
+      "largeur_mm_svg": 129.44,
+      "hauteur_mm_svg": 30.15,
+      "viewbox": "1668 1378 12944 3015",
       "couleurs": [
         "#1b1918",
         "#ffec00"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8792,
-      "sha256": "e729a0fcaf4ac4a0f68287219fe19444aab0b4f96f4473aa738115388dd21c97"
+      "taille_octets": 5052,
+      "sha256": "4ee3e1520e57f738fd737c6bce8f59486bb3c611be8539439002a5358998e979",
+      "note": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé. Cadre corrigé.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD22a_1",
@@ -15730,17 +15735,19 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD22a_1.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD22a_1.svg",
-      "largeur_mm_svg": 146.12,
-      "hauteur_mm_svg": 43.93,
-      "viewbox": "0 0 14612 4393",
+      "largeur_mm_svg": 129.44,
+      "hauteur_mm_svg": 30.15,
+      "viewbox": "1668 1378 12944 3015",
       "couleurs": [
         "#1b1918",
         "#ffec00"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8792,
-      "sha256": "e729a0fcaf4ac4a0f68287219fe19444aab0b4f96f4473aa738115388dd21c97"
+      "taille_octets": 5052,
+      "sha256": "4ee3e1520e57f738fd737c6bce8f59486bb3c611be8539439002a5358998e979",
+      "note": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé. Cadre corrigé.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD22a_2",
@@ -15748,17 +15755,19 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD22a_2.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD22a_2.svg",
-      "largeur_mm_svg": 129.71,
-      "hauteur_mm_svg": 56.54,
-      "viewbox": "0 0 12971.001 5654.0001",
+      "largeur_mm_svg": 129.1,
+      "hauteur_mm_svg": 40.01,
+      "viewbox": "0 0 12910 4001",
       "couleurs": [
         "#1b1918",
         "#ffec00"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 9736,
-      "sha256": "c42ab92b45dd85cb5988fb2173379c70552987ebeac92816ece76369c72b3982"
+      "taille_octets": 4486,
+      "sha256": "3e33f31ee42afa765a0ab52521a8a9d136d71b42374e819ef111e2e139aa7dba",
+      "note": "Dessin remplacé par le panneau « Dév.2 » (exemple 2, symbole KS1). Cadre corrigé.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD22b",
