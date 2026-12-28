@@ -7,7 +7,7 @@
   },
   "echelle_svg_cerema": {
     "facteur_echantillon": 5,
-    "explication": "Les dimensions physiques (attributs width/height en mm) des SVG officiels du Cerema correspondent en général à l'échelle 1:5 de la gamme normale (ex. AB4 160 mm → 800 mm, disques B 170 mm → 850 mm, triangles A 185,18 × 163,08 mm → côté nominal 1 000 mm)."
+    "explication": "Les dimensions physiques (attributs width/height en mm) des SVG officiels du Cerema correspondent en général à l'échelle 1:5 de la gamme normale (ex. AB4 160 mm → 800 mm, disques B 170 mm → 850 mm, triangles A 185,18 × 163,08 mm → côté nominal 1 000 mm). Les fichiers du dépôt que le Cerema fournit à une autre échelle, cote établie, sont ramenés au 1:5 (`outils/corrections_signaux.py`, table ECHELLES)."
   },
   "gammes_a_ab_b_c_ce": {
     "source": "iisr-1-generalites-2025-09-04.pdf, article 5-3, § 1, p. 10-11",
@@ -110,6 +110,28 @@
       [1600, 300],
       [2400, 600]
     ]
+  },
+  "balises": {
+    "source": "iisr-1-generalites-2025-09-04.pdf, article 9-2, p. 23-30",
+    "unites": "selon le suffixe de chaque clé",
+    "types": {
+      "J1": {"page": "23-24", "diametre_mm": 200, "hauteur_au_dessus_accotement_mm": 1300, "bande_retroreflechissante": {"couleur": "blanche", "classe": 2, "hauteur_mm": 200, "distance_tete_mm": 300}, "hauteur_corps_sur_barriere_de_securite_mm": 550, "intervalle_min_m": 8, "note": "Intervalle constant, déterminé par deux balises implantées dans le prolongement des axes des voies."},
+      "J1bis": {"page": "23", "comme": "J1", "note": "Partie au-dessus de la bande rétroréfléchissante de couleur rouge possible (sections fréquemment enneigées) ; mêmes règles d'implantation que la J1."},
+      "J3": {"page": "24", "diametre_mm": 200, "hauteur_au_dessus_accotement_mm": 1300, "bande_retroreflechissante": {"couleur": "rouge", "classe": 2, "hauteur_mm": 200, "distance_tete_mm": 300}},
+      "J4": {"page": "24-25", "hauteurs_mm": [400, 600, 800, 1000], "hauteur_par_type_de_route": [{"hauteur_mm": 1000, "type_de_route": "Autoroute et routes à chaussées séparées, avec échanges dénivelés, sans accès riverain"}, {"hauteur_mm": 800, "type_de_route": "Routes à chaussées séparées avec carrefours plans sans traversée de TPC"}, {"hauteur_mm": 600, "type_de_route": "Routes bidirectionnelles de largeur supérieure ou égale à 5,20 m"}, {"hauteur_mm": 400, "type_de_route": "Routes bidirectionnelles de largeur inférieure à 5,20 m"}], "formes": {"multichevrons": "rectangulaire, grand côté horizontal, trois chevrons sauf contrainte d'implantation", "monochevron": "carrée"}, "hauteur_sous_balise_m": 1.0, "note": "Hauteur sous balise du bord inférieur ; elle peut être augmentée en cas de perte de tracé. La longueur des J4 multichevrons n'est pas fixée par l'article."},
+      "J5": {"page": "25", "forme": "carrée", "dimensions": "identiques à celles des panneaux carrés (art. 5-3)", "hauteur_sous_balise_m": 1.0},
+      "J6": {"page": "25-26", "hauteur_hors_sol_petite_base_mm": 1000, "largeur_mm": 150, "bande_noire": {"angle_deg": 30, "hauteur_mm": 200}, "retroreflecteur_mm": [80, 120]},
+      "J7": {"page": "26", "longueur_min_m": 1.0, "note": "D étant la distance de vision : longueur D/200 (au moins 1 m), grand diamètre D/600, petit diamètre D/1000."},
+      "J10": {"page": "26", "largeur_mm": 200, "hauteur_mm": 1000, "largeur_bande_rouge_mm": 70, "espacement_bandes_mm": 60, "hauteur_retroreflechissante_depuis_sommet_mm": 700},
+      "J11": {"page": "26-27", "hauteur_mm": [700, 850], "hauteur_min_exceptionnelle_agglomeration_mm": 500, "largeur_apparente_mm": [150, 200], "bandes_retroreflechissantes": {"nombre": 2, "hauteur_mm": 100, "espacement_mm": [50, 100]}, "distance_au_dela_ligne_continue_m": 0.5},
+      "J12": {"page": "27", "hauteur_mm": [700, 850], "hauteur_min_exceptionnelle_agglomeration_mm": 500, "largeur_apparente_mm": [150, 200], "bandes_retroreflechissantes": {"nombre": 2, "hauteur_mm": 100, "espacement_mm": [50, 100]}, "distance_au_dela_ligne_continue_m": 0.5},
+      "J13": {"page": "27", "hauteur_hors_sol_mm": 1200, "largeur_mm": 250, "bandes_obliques": {"angle_deg": 30, "largeur_et_hauteur_mm": 200}},
+      "J14a": {"page": "28", "diametre_mm": {"petit_modele": 1000, "modele_normal": 2000}},
+      "J14b": {"page": "28", "nombre_elements": [6, 8, 10, 12], "petit_modele": {"largeur_element_m": 0.32, "hauteur_elements_m": [0.71, 1.66]}, "modele_normal": {"largeur_element_m": 0.4, "hauteur_elements_m": [0.95, 2.2]}},
+      "J15a": {"page": "28-29", "hauteur_max_mm": 20, "surface_au_sol_max_cm2": 150},
+      "J16": {"page": "29", "retroreflecteur": {"inscrit_dans_carre_de_cote_mm": 130, "surface_min_cm2": 90}, "hauteur_hors_sol_m": [0.5, 1.0]},
+      "J17": {"page": "30", "hauteur_max_mm": 20, "distance_entre_deux_balises_m": 6.5, "note": "Diamètre limité à la largeur du trait."}
+    }
   },
   "implantation": {
     "distance_laterale": {

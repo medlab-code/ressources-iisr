@@ -7,7 +7,9 @@ Corrections toutes décrites par les tables ci-dessous :
 - `TEXTES` : `<text>` convertis en tracés (police incluse dans le fichier d'origine quand elle
   est exacte, sinon Typoroute L1 ou polices provisoires IISR 2002 du dépôt) ;
 - `REMPLISSAGES`, `DESSINS`, `FACES_A_COMPLETER` et `DEPLACEMENTS` : dessins défectueux repris
-  d'après l'annexe de l'arrêté de 1967 ou l'IISR.
+  d'après l'annexe de l'arrêté de 1967 ou l'IISR ;
+- `DECOUPES` : planches de deux panonceaux séparées en un fichier par panonceau ;
+- `ECHELLES` : `width` / `height` ramenées au 1:5 (`viewBox` et tracés inchangés).
 
 Coordonnées des textes : repère d'affichage du fichier d'origine (viewBox commençant à 0,0).
 """
@@ -66,6 +68,15 @@ ELEMENTS_A_RETIRER: dict[str, tuple[str, ...]] = {
         "text121", "text124",
     ),
     "panonceaux/m11/M11a.svg": ("text26",),
+    # Planches de deux panonceaux (voir DECOUPES) : chaque fichier ne garde que le sien.
+    "panonceaux/m3/M3a1.svg": _p(14, 16),
+    "panonceaux/m3/M3a1_350x350.svg": _p(17, 19),
+    "panonceaux/m3/M3a2.svg": _p(14, 16),
+    "panonceaux/m3/M3a2_350x350.svg": ("complement-blanc-1", "path17", "path18"),
+    "panonceaux/m3/M3b1.svg": _p(14, 16),
+    "panonceaux/m3/M3b1_500x200.svg": ("complement-blanc-1", "path17", "path18"),
+    "panonceaux/m3/M3b2.svg": _p(14, 16),
+    "panonceaux/m3/M3b2_500x200.svg": ("complement-blanc-1", "path17", "path18"),
     "passages-niveau/G2.svg": ("text229", "path226"),
     "passages-niveau/G3.svg": ("text206", "path206"),
     # Barre du C114, chiffres du C25a et « vidéosurveillance » des SR4 (voir DESSINS).
@@ -249,9 +260,60 @@ DEPLACEMENTS: dict[str, dict[str, tuple[str, ...]]] = {
     },
 }
 
+# Fichiers du Cerema réunissant deux panonceaux : {fichier ajouté: fichier qui garde le nom d'origine, le plus large}.
+DECOUPES: dict[str, str] = {
+    f"panonceaux/m3/{nom}_{format_}.svg": f"panonceaux/m3/{nom}.svg"
+    for nom, format_ in (("M3a1", "350x350"), ("M3a2", "350x350"), ("M3b1", "500x200"), ("M3b2", "500x200"))
+}
+
+
+def _echelle(denominateur: int, dossier: str, *noms: str) -> dict[str, int]:
+    return {f"{dossier}/{nom}.svg": denominateur for nom in noms}
+
+
+# Fichiers dont les `width` / `height` d'origine ne sont pas au 1:5 : {fichier: dénominateur d'origine}.
+# Preuve : cotes de l'IISR (1re partie, art. 5-3, 9-1 et 9-2 ; 8e partie, annexes II, III et V).
+# Les bornes et plaquettes E52 à E54, sans cote réglementaire, suivent les formats des fabricants.
+ECHELLES: dict[str, int] = {
+    **_echelle(10, "balises", "J1", "J1_bis", "J3", "J4-d", "J4-g", "J4ex2", "J6", "J10-d", "J10-g", "J11", "J12",
+               "J13"),
+    **_echelle(10, "indication", "C14_ex1", "C14_ex2", "C14_ex3", "C14_ex4"),
+    **_echelle(20, "indication", "C25a", "C25b"),
+    **_echelle(10, "localisation/e", "E52a_ex1", "E52a_ex2", "E52a_ex3", "E52b_ex2", "E52c_ex1", "E52c_ex2",
+               "E53a_ex1", "E53a_ex2", "E53b_ex1", "E53b_ex2", "E53c_ex1", "E53c_ex2", "E54a_ex", "E54b_ex1",
+               "E54b_ex2", "E54c_ex"),
+    **_echelle(10, "panonceaux/m3", "M3a1", "M3a1_350x350", "M3a2", "M3a2_350x350", "M3b1", "M3b1_500x200",
+               "M3b2", "M3b2_500x200", "M3b3", "M3b4"),
+    **_echelle(10, "panonceaux/m4", "M4g", "M4y"),
+    **_echelle(10, "panonceaux/m7", "M7_ex1", "M7_ex2", "M7_ex3"),
+    **_echelle(10, "panonceaux/m9", "M9g", "M9zG2", "M9zex1cdr"),
+    **_echelle(10, "panonceaux/m10", "M10a_ex2", "M10z"),
+    **_echelle(15, "securite-routiere", "SR3_18_12", "SR3_24_16", "SR3_36_24"),
+    **_echelle(10, "securite-routiere", "SR3d", "SR3e"),
+    **_echelle(10, "temporaire/k", "K1", "K2_ex1", "K2_ex2", "K5A", "K5B", "K5D", "K5c"),
+    **_echelle(20, "temporaire/k", "K8"),
+    **_echelle(10, "temporaire/kc", "KC1_ex1", "KC1_ex2", "KC1_ex3"),
+    **_echelle(20, "temporaire/kd", "KD8_ex1", "KD8_ex2", "KD8_ex3", "KD8_ex4", "KD8_ex5", "KD8_ex6"),
+    **_echelle(10, "temporaire/kd", "KD9_ex4", "KD10_a_dc", "KD10_ex1", "KD10_ex2", "KD10_ex3", "KD10b_ex1",
+               "KD10b_ex2", "KD21a", "KD21b", "KD22a", "KD22a_1", "KD22a_2", "KD22b", "KD22b_2", "KD42a",
+               "KD42a_ex1", "KD42a_ex2", "KD42b", "KD42c", "KD42d", "KD42e", "KD43a", "KD43a_ex1", "KD43a_ex2",
+               "KD43b", "KD43c", "KD43d", "KD69a"),
+}
+
+_FORMATS_M3 = {"M3a1": ("700 × 350", "350 × 350"), "M3a2": ("700 × 350", "350 × 350"),
+               "M3b1": ("700 × 200", "500 × 200"), "M3b2": ("700 × 200", "500 × 200")}
+
 NOTES: dict[str, str] = {
     **{
-        f"panonceaux/m3/{nom}.svg": "Flèche du second panonceau, vide dans l'original, remplie d'après l'annexe de l'arrêté."
+        f"panonceaux/m3/{nom}{suffixe}.svg":
+            f"Panonceau de {format_} mm, séparé de la planche de deux panonceaux du Cerema."
+        for nom, formats in _FORMATS_M3.items()
+        for suffixe, format_ in (("", formats[0]), ("_" + formats[1].replace(" × ", "x"), formats[1]))
+    },
+    **{
+        f"panonceaux/m3/{nom}.svg":
+            f"Panonceau de {_FORMATS_M3[nom][0]} mm, séparé de la planche de deux panonceaux du Cerema. "
+            "Flèche vide dans l'original, remplie d'après l'annexe de l'arrêté."
         for nom in ("M3a2", "M3b1", "M3b2")
     },
     "balises/J1.svg": "Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré.",
@@ -475,7 +537,7 @@ DESSINS = {
 }
 
 FICHIERS = (set(ELEMENTS_A_RETIRER) | set(TEXTES) | set(REMPLISSAGES) | set(DESSINS)
-            | set(FACES_A_COMPLETER) | set(DEPLACEMENTS))
+            | set(FACES_A_COMPLETER) | set(DEPLACEMENTS) | set(ECHELLES))
 PREFIXE_AJOUT = "correction-"
 # Nom des tracés ajoutés par DESSINS (« dessin » par défaut) ; distinct quand d'anciens
 # « correction-dessin-N » sont à retirer.
@@ -498,7 +560,18 @@ def note(cle: str) -> str:
         )
     if cle in STATUTS:
         morceaux.append(STATUTS[cle])
+    if cle in ECHELLES:
+        morceaux.append(f"Échelle ramenée au 1:5 (1:{ECHELLES[cle]} dans l'original).")
     return " ".join(morceaux)
+
+
+def mettre_a_l_echelle(root: ET.Element, cle: str) -> None:
+    """`width` / `height` au 1:5, calculées depuis la viewBox (100 unités = 1 mm dans l'original)."""
+    if cle not in ECHELLES:
+        return
+    _, _, largeur, hauteur = (float(v) for v in root.get("viewBox").split())
+    root.set("width", f"{round(largeur * ECHELLES[cle] / 500, 3):g}mm")
+    root.set("height", f"{round(hauteur * ECHELLES[cle] / 500, 3):g}mm")
 
 
 def _texte_police(ligne: tuple) -> tuple[str, float, float, str]:

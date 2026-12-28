@@ -5,7 +5,8 @@
 Arrêté du 24/11/1967, art. 5-7 § C ; IISR-5, art. 99-5 et annexe 25.
 
 L'IISR dit les bornes et plaquettes « normalisées » (art. 99-1) sans cote ni référence de norme. Les modèles de
-`signaux/localisation/e/` sont au 1:10, et non au 1:5 comme les autres signaux : borne de 350 × 650 mm (500 × 650 sur autoroute),
+`signaux/localisation/e/` sont au 1:10 dans l'original du Cerema (`width` / `height` ramenées au 1:5 dans le dépôt,
+`viewBox` inchangée) : borne de 350 × 650 mm (500 × 650 sur autoroute),
 plaquettes de 350 × 250 et 250 × 250 mm, comme aux catalogues des fabricants (BFC Signaux, Signaux Girod, Isosign). Le modèle de
 l'E51 n'est à aucune échelle utile : 300 mm de large par défaut, d'après les mêmes catalogues.
 `--largeur` (mm réels) met tout le dessin à l'échelle. Cotes ci-dessous en unités des modèles (10 = 1 mm réel, sauf E51).
@@ -47,7 +48,7 @@ L_E51, H_E51 = 10560.0, 5130.0
 # Blanc entre deux lettres voisines et entre deux mots, en hauteur de capitale (modèles plus serrés que la police).
 SERRE_ROUTE, SERRE_MENTION, ESPACE = 0.14, 0.16, 0.5
 
-# Échelle par défaut : unités SVG (20 = 1 mm réel) par unité d'un modèle au 1:10, et largeur de l'E51 en mm.
+# Échelle par défaut : unités SVG (20 = 1 mm réel) par unité d'un modèle (viewBox lue au 1:10), et largeur de l'E51 en mm.
 ECHELLE_MODELES = 2.0
 LARGEUR_E51_MM = 300.0
 

@@ -6,9 +6,9 @@
     "licence": "Etalab-2.0",
     "date_recuperation": "2026-12-27"
   },
-  "nombre_signaux": 830,
+  "nombre_signaux": 834,
   "taille_brute_octets": 15403035,
-  "taille_nettoyee_octets": 6786423,
+  "taille_nettoyee_octets": 6787203,
   "signaux": [
     {
       "code": "J1",
@@ -16,8 +16,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J1.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J1.svg",
-      "largeur_mm_svg": 20.03,
-      "hauteur_mm_svg": 130.05,
+      "largeur_mm_svg": 40.06,
+      "hauteur_mm_svg": 260.1,
       "viewbox": "3459 0 2003 13005",
       "couleurs": [
         "#1b1918",
@@ -26,9 +26,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1026,
-      "sha256": "0eff519cc31c9acadd7ee54a0a22f20b00b34524489e2cf7333a6a1661063f3b",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré. Cadre corrigé.",
+      "taille_octets": 1025,
+      "sha256": "0a506bd9076a80fc1002ce035b18dda7716e9473dea3f52031edd26c09a622d4",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "complete_hors_cerema": true,
       "corrige_hors_cerema": true
     },
@@ -38,8 +38,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J10-d.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J10-d.svg",
-      "largeur_mm_svg": 184.76,
-      "hauteur_mm_svg": 100.03,
+      "largeur_mm_svg": 369.52,
+      "hauteur_mm_svg": 200.06,
       "viewbox": "0 0 18476 10003",
       "couleurs": [
         "#1b1918",
@@ -48,10 +48,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2180,
-      "sha256": "2a36b3737167c0e196fea43731e8e05dc0de024a634d009e10c974ea6272ee5a",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 3).",
-      "complete_hors_cerema": true
+      "taille_octets": 2177,
+      "sha256": "23b932c2a8e140012923bb57e3990d7222d87a0ef7f8eb44d26eacf3facfc8a3",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 3). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "J10-g",
@@ -59,8 +60,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J10-g.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J10-g.svg",
-      "largeur_mm_svg": 184.76,
-      "hauteur_mm_svg": 100.03,
+      "largeur_mm_svg": 369.52,
+      "hauteur_mm_svg": 200.06,
       "viewbox": "0 0 18476 10003",
       "couleurs": [
         "#1b1918",
@@ -69,10 +70,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2174,
-      "sha256": "dc5b9967839a97ba04c4b42d8a8d2943d3ef9d7ef24ed932e3a84717e5b66d2c",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 3).",
-      "complete_hors_cerema": true
+      "taille_octets": 2171,
+      "sha256": "4a4eba70f85a27249667430b19608c52f0868c8c5e642adfec1fb5db6518ff2f",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 3). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "J11",
@@ -80,8 +82,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J11.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J11.svg",
-      "largeur_mm_svg": 20.06,
-      "hauteur_mm_svg": 80.01,
+      "largeur_mm_svg": 40.12,
+      "hauteur_mm_svg": 160.02,
       "viewbox": "1307 0 2006 8001",
       "couleurs": [
         "#1b1918",
@@ -90,9 +92,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1767,
-      "sha256": "2ea4888acea56b1c23be7f4e81f0422aee02df479385728e31d8503c632c3411",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps. Trait de sol retiré. Cadre corrigé.",
+      "taille_octets": 1768,
+      "sha256": "8b5ada09f8f7bd9b79d98f2b4ab275a00e373568e7d1e36e949da553400c7b79",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps. Trait de sol retiré. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "complete_hors_cerema": true,
       "corrige_hors_cerema": true
     },
@@ -102,8 +104,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J12.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J12.svg",
-      "largeur_mm_svg": 20.06,
-      "hauteur_mm_svg": 80.01,
+      "largeur_mm_svg": 40.12,
+      "hauteur_mm_svg": 160.02,
       "viewbox": "1307 0 2006 8001",
       "couleurs": [
         "#009035",
@@ -112,9 +114,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1761,
-      "sha256": "93a9c0d5b834376a22702896f9ff3d9a68f3e943cece1693892f16b70f66afdf",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Trait de sol retiré. Cadre corrigé.",
+      "taille_octets": 1762,
+      "sha256": "3a099698786396b821086a61d0de611f9e86f1a72549ce9c394334b85015f7da",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Trait de sol retiré. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "complete_hors_cerema": true,
       "corrige_hors_cerema": true
     },
@@ -124,8 +126,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J13.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J13.svg",
-      "largeur_mm_svg": 25.05,
-      "hauteur_mm_svg": 119.2,
+      "largeur_mm_svg": 50.1,
+      "hauteur_mm_svg": 238.4,
       "viewbox": "1854 0 2505 11920",
       "couleurs": [
         "#0000ff",
@@ -135,9 +137,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2147,
-      "sha256": "7e58557730349a3b42cb7e3d432e03189a5844ba37c77bc1934decf32b6740a0",
-      "note": "Trait de sol retiré. Cadre corrigé.",
+      "taille_octets": 2146,
+      "sha256": "5f4d7c8e460bfe306ff15e11d9d20a5415b1b907d658026c8f91a2b75d90f99e",
+      "note": "Trait de sol retiré. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -252,8 +254,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J1_bis.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J1_bis.svg",
-      "largeur_mm_svg": 20.03,
-      "hauteur_mm_svg": 130.05,
+      "largeur_mm_svg": 40.06,
+      "hauteur_mm_svg": 260.1,
       "viewbox": "3459 0 2003 13005",
       "couleurs": [
         "#1b1918",
@@ -263,9 +265,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 882,
-      "sha256": "da9423f3398ad8b0e90d203dfe9b8a85a3d9699a1da4adcf22834aec65d6c01a",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré. Cadre corrigé.",
+      "taille_octets": 881,
+      "sha256": "e467308ca2d2d2f55ed5704c32a0a86e4b7bf11cc8d68f2574bf7e4f36592193",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "complete_hors_cerema": true,
       "corrige_hors_cerema": true
     },
@@ -275,8 +277,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J3.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J3.svg",
-      "largeur_mm_svg": 20.03,
-      "hauteur_mm_svg": 130.05,
+      "largeur_mm_svg": 40.06,
+      "hauteur_mm_svg": 260.1,
       "viewbox": "5589 0 2003 13005",
       "couleurs": [
         "#1b1918",
@@ -285,9 +287,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 982,
-      "sha256": "fe855c71a7b34d476c9bea9566dad4b6d6565931ed5ae57f0cc4de29553ca30a",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Trait de sol retiré. Cadre corrigé.",
+      "taille_octets": 981,
+      "sha256": "dee8ec5e7ba1f8ea96b0f317b47c9ee07e73a9044bda06ea5d96ee102c33b746",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Trait de sol retiré. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "complete_hors_cerema": true,
       "corrige_hors_cerema": true
     },
@@ -297,8 +299,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J4-d.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J4-d.svg",
-      "largeur_mm_svg": 120.05,
-      "hauteur_mm_svg": 40.07,
+      "largeur_mm_svg": 240.1,
+      "hauteur_mm_svg": 80.14,
       "viewbox": "0 0 12005.001 4007",
       "couleurs": [
         "#006ab3",
@@ -307,8 +309,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1256,
-      "sha256": "58849231598d5466426ca1e4aab7dfbf3603734159e1233b19897443418ee38c"
+      "taille_octets": 1255,
+      "sha256": "8d6f933bc5faf1ffd4c7a434dd2003f55913f1e694701ebb79c541d9447ec7cc",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "J4-g",
@@ -316,8 +320,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J4-g.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J4-g.svg",
-      "largeur_mm_svg": 120.05,
-      "hauteur_mm_svg": 40.07,
+      "largeur_mm_svg": 240.1,
+      "hauteur_mm_svg": 80.14,
       "viewbox": "0 0 12005.001 4007",
       "couleurs": [
         "#006ab3",
@@ -326,8 +330,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1261,
-      "sha256": "758b2292d3a6a5e0602c135cb4f8461a4fb59627c7415bd9193714f4d64d5237"
+      "taille_octets": 1260,
+      "sha256": "be57557364ce7b99d3af88e2d0c6ec47640429e425f55fe180e835632c6a9f2c",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "J4ex2",
@@ -335,8 +341,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J4ex2.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J4ex2.svg",
-      "largeur_mm_svg": 40.43,
-      "hauteur_mm_svg": 40.43,
+      "largeur_mm_svg": 80.86,
+      "hauteur_mm_svg": 80.86,
       "viewbox": "0 0 4043 4043",
       "couleurs": [
         "#0000ff",
@@ -345,7 +351,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 755,
-      "sha256": "8fc8122aedbfbf32bfb413ed8c4ed9c884ee34246110b2619dde3aada0f2fc4d"
+      "sha256": "cfdb77eb062985c91c3670ef018c49a3ec2e9f8cc7d2dc5c5d7c05bb2bf29306",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "J5",
@@ -372,8 +380,8 @@
       "sous_categorie": null,
       "chemin": "signaux/balises/J6.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J6.svg",
-      "largeur_mm_svg": 172.37,
-      "hauteur_mm_svg": 107.9,
+      "largeur_mm_svg": 344.74,
+      "hauteur_mm_svg": 215.8,
       "viewbox": "0 0 17237 10790",
       "couleurs": [
         "#1b1918",
@@ -382,9 +390,10 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 1973,
-      "sha256": "512e365d75015dc56e464bb541f4f4071522870b02ef5b166d1836da912a4557",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2).",
-      "complete_hors_cerema": true
+      "sha256": "f14c32f339cbcf6a4f908867ea3d31e13b5a0210f1b106be8327519e83abb5ba",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "J7",
@@ -5657,8 +5666,8 @@
       "sous_categorie": null,
       "chemin": "signaux/indication/C14_ex1.svg",
       "source_cerema": "Panneaux_C/C14_ex1.svg",
-      "largeur_mm_svg": 90.05,
-      "hauteur_mm_svg": 130.03,
+      "largeur_mm_svg": 180.1,
+      "hauteur_mm_svg": 260.06,
       "viewbox": "0 0 9005.0005 13003",
       "couleurs": [
         "#000000",
@@ -5670,8 +5679,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 15108,
-      "sha256": "df804c0f2b9e5834de236c89e36c3811bfc1680fdeb2c01f693a7f8ec3025e94"
+      "taille_octets": 15104,
+      "sha256": "4b94c2c0151fdbd8281fe7c64b191c5a141ea0fbb97593463f25d609ac60d605",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "C14_ex2",
@@ -5679,8 +5690,8 @@
       "sous_categorie": null,
       "chemin": "signaux/indication/C14_ex2.svg",
       "source_cerema": "Panneaux_C/C14_ex2.svg",
-      "largeur_mm_svg": 90.15,
-      "hauteur_mm_svg": 130.08,
+      "largeur_mm_svg": 180.3,
+      "hauteur_mm_svg": 260.16,
       "viewbox": "0 0 9015.0004 13008",
       "couleurs": [
         "#000000",
@@ -5692,8 +5703,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 35465,
-      "sha256": "3b52582f0bee5b53df02d73afeddc35d7a1f90ca99cc79abe71e8593c41a64aa"
+      "taille_octets": 35461,
+      "sha256": "35cde16fc00bbbf14d1804d3c1d716c92b43a42189ec329cd0c3eabdc3905ec1",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "C14_ex3",
@@ -5701,8 +5714,8 @@
       "sous_categorie": null,
       "chemin": "signaux/indication/C14_ex3.svg",
       "source_cerema": "Panneaux_C/C14_ex3.svg",
-      "largeur_mm_svg": 90.05,
-      "hauteur_mm_svg": 130.03,
+      "largeur_mm_svg": 180.1,
+      "hauteur_mm_svg": 260.06,
       "viewbox": "0 0 9005.0005 13003",
       "couleurs": [
         "#0000ff",
@@ -5713,8 +5726,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 34276,
-      "sha256": "c315847153e87c5bd485acb0a85325ad5dcc3530a2a9022533359c9a6eb98cad"
+      "taille_octets": 34272,
+      "sha256": "83c6f125b09e2e483ad0f6626a66769cd7333854fd98bb26bf0705c381ed3f82",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "C14_ex4",
@@ -5722,8 +5737,8 @@
       "sous_categorie": null,
       "chemin": "signaux/indication/C14_ex4.svg",
       "source_cerema": "Panneaux_C/C14_ex4.svg",
-      "largeur_mm_svg": 90.05,
-      "hauteur_mm_svg": 130.03,
+      "largeur_mm_svg": 180.1,
+      "hauteur_mm_svg": 260.06,
       "viewbox": "0 0 9005.0005 13003",
       "couleurs": [
         "#000000",
@@ -5735,8 +5750,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 22434,
-      "sha256": "3b1b0b5b00ade989248a0cb0731fade87ebe9138936a0447c95edd50ec7d941b"
+      "taille_octets": 22430,
+      "sha256": "aba3b7fdc3100c28858ce12fc2c65df91a576ecef3c9fcbc703e34dd4a18a9e2",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "C18",
@@ -6099,8 +6116,8 @@
       "sous_categorie": null,
       "chemin": "signaux/indication/C25a.svg",
       "source_cerema": "Panneaux_C/C25a.svg",
-      "largeur_mm_svg": 80.1,
-      "hauteur_mm_svg": 120.06,
+      "largeur_mm_svg": 320.4,
+      "hauteur_mm_svg": 480.24,
       "viewbox": "0 0 8010.0001 12006",
       "couleurs": [
         "#000000",
@@ -6112,9 +6129,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 18083,
-      "sha256": "1ac11fce5689eb0c1a803bfc8a9c10f298856de352c385f974426c407d14eed6",
-      "note": "Limitation à 80 km/h hors agglomération (90 dans l'original), d'après l'annexe modifiée par l'arrêté du 12 décembre 2018.",
+      "taille_octets": 18079,
+      "sha256": "24c84bd32f991b133b3af9da4e5bed8cd544afaec3f15331f52a8cec40c84943",
+      "note": "Limitation à 80 km/h hors agglomération (90 dans l'original), d'après l'annexe modifiée par l'arrêté du 12 décembre 2018. Échelle ramenée au 1:5 (1:20 dans l'original).",
       "corrige_hors_cerema": true
     },
     {
@@ -6123,8 +6140,8 @@
       "sous_categorie": null,
       "chemin": "signaux/indication/C25b.svg",
       "source_cerema": "Panneaux_C/C25b.svg",
-      "largeur_mm_svg": 80.1,
-      "hauteur_mm_svg": 120.05,
+      "largeur_mm_svg": 320.4,
+      "hauteur_mm_svg": 480.2,
       "viewbox": "0 0 8010.0001 12005",
       "couleurs": [
         "#000000",
@@ -6135,8 +6152,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 13313,
-      "sha256": "f35e346051474add9bde95149f08e34fc80da532b91591832f466f7ed25fbde3"
+      "taille_octets": 13308,
+      "sha256": "e1ccb973c9247d0716636ee9229a87862b1a66c5dbce5d69194367a5f8bef822",
+      "note": "Échelle ramenée au 1:5 (1:20 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "C26a",
@@ -7730,8 +7749,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E52a_ex1.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E52a_ex1.svg",
-      "largeur_mm_svg": 35.79,
-      "hauteur_mm_svg": 65.52,
+      "largeur_mm_svg": 71.58,
+      "hauteur_mm_svg": 131.04,
       "viewbox": "0 0 3579.0002 6551.9997",
       "couleurs": [
         "#000000",
@@ -7742,9 +7761,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8654,
-      "sha256": "ac7f3f559c4bdaf6fcb4accb81e02f6b777733253ddb9f11ee489b3fd062e9a9",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 8647,
+      "sha256": "ec5d1525e05423f856c52b58ec71096280e58ca02cea5493431f583be834d8ed",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E52a_ex2",
@@ -7752,8 +7772,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E52a_ex2.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E52a_ex2.svg",
-      "largeur_mm_svg": 51.0,
-      "hauteur_mm_svg": 65.55,
+      "largeur_mm_svg": 102.0,
+      "hauteur_mm_svg": 131.1,
       "viewbox": "0 0 5100.0001 6555.0003",
       "couleurs": [
         "#000000",
@@ -7764,9 +7784,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 5339,
-      "sha256": "689f08dd0b1e1d5106acdcdee32417e9ba61ebf53243e27e1227422811e359b6",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 5336,
+      "sha256": "dd8f816d6755b4ce762b54d853154e3faa9d3d0fe481ea2a3fe3c1a785df6380",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E52a_ex3",
@@ -7774,8 +7795,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E52a_ex3.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E52a_ex3.svg",
-      "largeur_mm_svg": 79.12,
-      "hauteur_mm_svg": 65.46,
+      "largeur_mm_svg": 158.24,
+      "hauteur_mm_svg": 130.92,
       "viewbox": "0 0 7912.0005 6545.9999",
       "couleurs": [
         "#000000",
@@ -7786,9 +7807,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 14719,
-      "sha256": "8fd05d92a32d95360e6e885de2e493439d077edef152c9b76f99e52afb7a3620",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 14713,
+      "sha256": "f3f94d787491275e6e943b37d54316c532d1bef953adce027ef3d857aa449c32",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E52b_ex1",
@@ -7840,8 +7862,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E52b_ex2.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E52b_ex2.svg",
-      "largeur_mm_svg": 78.34,
-      "hauteur_mm_svg": 65.03,
+      "largeur_mm_svg": 156.68,
+      "hauteur_mm_svg": 130.06,
       "viewbox": "28 24 7834 6503",
       "couleurs": [
         "#000000",
@@ -7852,9 +7874,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 13446,
-      "sha256": "7af0b116f62ca139a63842a4ca680ac1503c3f0a3a6fbeb5f8e3cd411ce87d75",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Textes convertis en tracés avec la police incluse dans l'original. Cadre corrigé.",
+      "taille_octets": 13448,
+      "sha256": "36840aef09f076dfc8c9954f59c596eccf510462849c00e73a1e446e1632ea54",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Textes convertis en tracés avec la police incluse dans l'original. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -7882,8 +7904,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E52c_ex1.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E52c_ex1.svg",
-      "largeur_mm_svg": 25.1,
-      "hauteur_mm_svg": 25.1,
+      "largeur_mm_svg": 50.2,
+      "hauteur_mm_svg": 50.2,
       "viewbox": "4094 1946 2510 2510",
       "couleurs": [
         "#000000",
@@ -7894,8 +7916,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 11618,
-      "sha256": "9e41a7e7962ad1238f6d7d854d8151ad1420a0906a186ff2ea697fb6881945aa",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Cotes, légendes ou débris de l'original retirés. Cadre corrigé.",
+      "sha256": "e61f85b341292605d7a6c80ac2cbe30d3a40b4536cace898d1847142b6a84fdb",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Cotes, légendes ou débris de l'original retirés. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -7904,8 +7926,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E52c_ex2.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E52c_ex2.svg",
-      "largeur_mm_svg": 35.02,
-      "hauteur_mm_svg": 25.09,
+      "largeur_mm_svg": 70.04,
+      "hauteur_mm_svg": 50.18,
       "viewbox": "3892 1907 3502 2509",
       "couleurs": [
         "#000000",
@@ -7916,8 +7938,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 7655,
-      "sha256": "e54391e7c244d7ca5268f90bcfc84adcf6bcdb4213cf812cc852a72800733692",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Cotes, légendes ou débris de l'original retirés. Cadre corrigé.",
+      "sha256": "16865aee2665446e1f728dd3957fd0972244828a0fb0c98d9bc6c1f203782fea",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Cotes, légendes ou débris de l'original retirés. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -7926,8 +7948,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E53a_ex1.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E53a_ex1.svg",
-      "largeur_mm_svg": 35.66,
-      "hauteur_mm_svg": 65.65,
+      "largeur_mm_svg": 71.32,
+      "hauteur_mm_svg": 131.3,
       "viewbox": "0 0 3566.0001 6565.0002",
       "couleurs": [
         "#000000",
@@ -7938,9 +7960,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 9039,
-      "sha256": "5eb8175371e3a00c2965f1cf751645da03dbc813d886e59688d327a3eef15ad4",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 9035,
+      "sha256": "9f8b1cd1da56d3ad0a6500c8db42c59af9f9719a325d45bd00f3f36ad12f9874",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E53a_ex2",
@@ -7948,8 +7971,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E53a_ex2.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E53a_ex2.svg",
-      "largeur_mm_svg": 78.8,
-      "hauteur_mm_svg": 65.65,
+      "largeur_mm_svg": 157.6,
+      "hauteur_mm_svg": 131.3,
       "viewbox": "0 0 7880.0005 6565.0002",
       "couleurs": [
         "#000000",
@@ -7960,9 +7983,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 7295,
-      "sha256": "fcd9fb1ddc18106a8f4321e9c53882a23a7a2039b21765eb362938c114f789e1",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 7287,
+      "sha256": "be033d149c0f058d5e02e53b16465b41a2c668dd77dfeea638d93b8bd2b8f31f",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E53b_ex1",
@@ -7970,8 +7994,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E53b_ex1.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E53b_ex1.svg",
-      "largeur_mm_svg": 35.78,
-      "hauteur_mm_svg": 65.61,
+      "largeur_mm_svg": 71.56,
+      "hauteur_mm_svg": 131.22,
       "viewbox": "0 0 3578 6561.0001",
       "couleurs": [
         "#000000",
@@ -7982,9 +8006,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 11159,
-      "sha256": "1a9f06e519fd883faf5304ed4811c856625c6adc55ff40c591f0306c0c55e9a8",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 11152,
+      "sha256": "ed241d73ff9881cbf1e385cf4e04b6bf8014a6293145847cd5d6c2a3b02ad4eb",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E53b_ex2",
@@ -7992,8 +8017,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E53b_ex2.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E53b_ex2.svg",
-      "largeur_mm_svg": 79.13,
-      "hauteur_mm_svg": 65.61,
+      "largeur_mm_svg": 158.26,
+      "hauteur_mm_svg": 131.22,
       "viewbox": "0 0 7912.9999 6561.0001",
       "couleurs": [
         "#000000",
@@ -8004,9 +8029,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 12548,
-      "sha256": "dac2f833bd4973ef6fafd38bc628dc5263c98d0b0cdf1c5582e0181bc1c9aafa",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 12542,
+      "sha256": "81be88a124359885b2d76d5c733dae6071069b7534abc16cf7d62eeacb23086f",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E53c_dc",
@@ -8033,8 +8059,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E53c_ex1.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E53c_ex1.svg",
-      "largeur_mm_svg": 35.56,
-      "hauteur_mm_svg": 29.84,
+      "largeur_mm_svg": 71.12,
+      "hauteur_mm_svg": 59.68,
       "viewbox": "0 0 3556.0001 2984",
       "couleurs": [
         "#000000",
@@ -8044,9 +8070,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 4978,
-      "sha256": "05d8e9e1e254d0c0a21d8fae2df5703b7c2b7a644d0cf0203d3e6f65a87a12e3",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 4974,
+      "sha256": "078c70f3e4099d887a4884f812dc18d83a190b3dcd7c2309b991d98f0c54210a",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E53c_ex2",
@@ -8054,8 +8081,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E53c_ex2.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E53c_ex2.svg",
-      "largeur_mm_svg": 25.11,
-      "hauteur_mm_svg": 26.94,
+      "largeur_mm_svg": 50.22,
+      "hauteur_mm_svg": 53.88,
       "viewbox": "0 0 2511.0001 2694.0001",
       "couleurs": [
         "#000000",
@@ -8065,9 +8092,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 15363,
-      "sha256": "6b3fb9cbb736e0f03ad26d8cd9b9839155eb30b5a9eb5524ed254442dada4e22",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 15355,
+      "sha256": "b5de38d03f072b38e056ffd66490520a1841103a566fee3ddce0c8fdd4e0e438",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E54a_ex",
@@ -8075,8 +8103,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E54a_ex.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E54a_ex.svg",
-      "largeur_mm_svg": 78.68,
-      "hauteur_mm_svg": 65.85,
+      "largeur_mm_svg": 157.36,
+      "hauteur_mm_svg": 131.7,
       "viewbox": "0 0 7868.0002 6584.9999",
       "couleurs": [
         "#000000",
@@ -8086,9 +8114,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 9236,
-      "sha256": "f587dae7861ec0f7ace86d609b45f4017064e6cf977e076d91161b2e2d4e8d35",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 9233,
+      "sha256": "e2e91bd1356f208784aa02a7aa4c46bca55b45018926d1c8f0b56b5adb56e88e",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E54b_ex1",
@@ -8096,8 +8125,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E54b_ex1.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E54b_ex1.svg",
-      "largeur_mm_svg": 35.74,
-      "hauteur_mm_svg": 66.02,
+      "largeur_mm_svg": 71.48,
+      "hauteur_mm_svg": 132.04,
       "viewbox": "0 0 3574.0003 6601.9997",
       "couleurs": [
         "#000000",
@@ -8107,9 +8136,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 13676,
-      "sha256": "0d05965f39390fe24230a0d8f4287ac014d17848c37e5585b2ecf386dd2bbe52",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 13669,
+      "sha256": "bc54d6ef0f3f35045388836197dea6afa0ba2b32babfc6deda9108c2abcd1a59",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E54b_ex2",
@@ -8117,8 +8147,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E54b_ex2.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E54b_ex2.svg",
-      "largeur_mm_svg": 79.45,
-      "hauteur_mm_svg": 65.93,
+      "largeur_mm_svg": 158.9,
+      "hauteur_mm_svg": 131.86,
       "viewbox": "0 0 7944.9999 6593.0001",
       "couleurs": [
         "#000000",
@@ -8128,9 +8158,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 14342,
-      "sha256": "7930f4fa3fc59b856135f8dbd15f4640574a8f42c269741a58d2087c6c4258fe",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 14339,
+      "sha256": "32ae386ad44101793cd53110ce31fac73fa2d168cf40aa5c305a2376e5385bc9",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E54c_ex",
@@ -8138,8 +8169,8 @@
       "sous_categorie": "e",
       "chemin": "signaux/localisation/e/E54c_ex.svg",
       "source_cerema": "Panneaux_E_EB/Signaux_E/E54c_ex.svg",
-      "largeur_mm_svg": 35.6,
-      "hauteur_mm_svg": 30.19,
+      "largeur_mm_svg": 71.2,
+      "hauteur_mm_svg": 60.38,
       "viewbox": "0 0 3559.9998 3019.0001",
       "couleurs": [
         "#000000",
@@ -8148,9 +8179,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 6877,
-      "sha256": "01387f7d4120e476b27aadcd534d47bd051164a8957c8911ea319de2e6ec05b7",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 6868,
+      "sha256": "993f18606208557b45dbac14e718da2b70a8ffb7319266e9b181a2bacb171d42",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "E_46_dc",
@@ -8435,8 +8467,8 @@
       "sous_categorie": "m10",
       "chemin": "signaux/panonceaux/m10/M10a_ex2.svg",
       "source_cerema": "Panonceaux_M/Type_M10/M10a_ex2.svg",
-      "largeur_mm_svg": 69.33,
-      "hauteur_mm_svg": 20.12,
+      "largeur_mm_svg": 138.66,
+      "hauteur_mm_svg": 40.24,
       "viewbox": "0 0 6933.0004 2012.0001",
       "couleurs": [
         "#1b1918",
@@ -8445,8 +8477,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2621,
-      "sha256": "ed01d2ed352ebe0ece6ff263b2ca13fabe9a2e65d2f4474cb15a71da52332051"
+      "taille_octets": 2614,
+      "sha256": "dadc1c138effb77cd4a70d1c5eb72865ca1296533721f977125aeea1d00c5507",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M10b",
@@ -8528,8 +8562,8 @@
       "sous_categorie": "m10",
       "chemin": "signaux/panonceaux/m10/M10z.svg",
       "source_cerema": "Panonceaux_M/Type_M10/M10z.svg",
-      "largeur_mm_svg": 68.52,
-      "hauteur_mm_svg": 19.81,
+      "largeur_mm_svg": 137.04,
+      "hauteur_mm_svg": 39.62,
       "viewbox": "0 0 6851.9998 1981",
       "couleurs": [
         "#000000",
@@ -8538,8 +8572,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 9903,
-      "sha256": "7976f8a384a3bee9d95efa9c0f4da2e32965569bddf4bb96774a9df305db1a28"
+      "taille_octets": 9896,
+      "sha256": "50e2e09c71fc2dc083686bba60ed6fbf051aa58f9253eef5ffce40d2a9e1edd5",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M11a",
@@ -8866,18 +8902,39 @@
       "sous_categorie": "m3",
       "chemin": "signaux/panonceaux/m3/M3a1.svg",
       "source_cerema": "Panonceaux_M/Type_M3/M3a1.svg",
-      "largeur_mm_svg": 70.24,
-      "hauteur_mm_svg": 120.92,
-      "viewbox": "0 0 7023.9998 12092",
+      "largeur_mm_svg": 140.44,
+      "hauteur_mm_svg": 70.24,
+      "viewbox": "0 8578 7022 3512",
       "couleurs": [
         "#000000",
-        "#fefefe",
-        "#ffffff"
+        "#fefefe"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 3000,
-      "sha256": "954cf5654ad813f850a9779c3c6252d60cf89cfba29312cac2de322b5d3394b2"
+      "taille_octets": 1632,
+      "sha256": "e52379a3cede2aeb2f5ec06b76eb73859665aadfb27f2334cc0997a2362184df",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Panonceau de 700 × 350 mm, séparé de la planche de deux panonceaux du Cerema. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
+      "corrige_hors_cerema": true
+    },
+    {
+      "code": "M3a1_350x350",
+      "categorie": "panonceaux",
+      "sous_categorie": "m3",
+      "chemin": "signaux/panonceaux/m3/M3a1_350x350.svg",
+      "source_cerema": "Panonceaux_M/Type_M3/M3a1.svg",
+      "largeur_mm_svg": 70.16,
+      "hauteur_mm_svg": 70.48,
+      "viewbox": "1574 14 3508 3524",
+      "couleurs": [
+        "#000000",
+        "#fefefe"
+      ],
+      "contient_texte": false,
+      "contient_image_matricielle": false,
+      "taille_octets": 1635,
+      "sha256": "99264b9d3d5f5d8210f230857f4380802332ecff00cdaed15bfed068e822d6ce",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Panonceau de 350 × 350 mm, séparé de la planche de deux panonceaux du Cerema. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M3a2",
@@ -8885,20 +8942,39 @@
       "sous_categorie": "m3",
       "chemin": "signaux/panonceaux/m3/M3a2.svg",
       "source_cerema": "Panonceaux_M/Type_M3/M3a2.svg",
-      "largeur_mm_svg": 140.45,
-      "hauteur_mm_svg": 35.51,
-      "viewbox": "0 0 14045 3550.9998",
+      "largeur_mm_svg": 141.08,
+      "hauteur_mm_svg": 71.0,
+      "viewbox": "6990 0 7054 3550",
       "couleurs": [
         "#000000",
-        "#fefefe",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2974,
-      "sha256": "d46dbd7c53c027a689b602df310b7593f025d2694749efb7e0fbe74098885532",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Rectangle blanc de fond parasite retiré (nombre : 1). Flèche du second panonceau, vide dans l'original, remplie d'après l'annexe de l'arrêté.",
+      "taille_octets": 1688,
+      "sha256": "7e53d5c00dbdf9a355a5c7d75652475f4e851831bc9c45186f167db8f447dfbd",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Rectangle blanc de fond parasite retiré (nombre : 1). Panonceau de 700 × 350 mm, séparé de la planche de deux panonceaux du Cerema. Flèche vide dans l'original, remplie d'après l'annexe de l'arrêté. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
+    },
+    {
+      "code": "M3a2_350x350",
+      "categorie": "panonceaux",
+      "sous_categorie": "m3",
+      "chemin": "signaux/panonceaux/m3/M3a2_350x350.svg",
+      "source_cerema": "Panonceaux_M/Type_M3/M3a2.svg",
+      "largeur_mm_svg": 70.12,
+      "hauteur_mm_svg": 70.24,
+      "viewbox": "14 22 3506 3512",
+      "couleurs": [
+        "#000000",
+        "#fefefe"
+      ],
+      "contient_texte": false,
+      "contient_image_matricielle": false,
+      "taille_octets": 1642,
+      "sha256": "2ebcfb05f43805cf371a55a016d81b87ce4179a2e1f299d6505fa13dd18ebbec",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Panonceau de 350 × 350 mm, séparé de la planche de deux panonceaux du Cerema. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -8907,20 +8983,39 @@
       "sous_categorie": "m3",
       "chemin": "signaux/panonceaux/m3/M3b1.svg",
       "source_cerema": "Panonceaux_M/Type_M3/M3b1.svg",
-      "largeur_mm_svg": 150.57,
-      "hauteur_mm_svg": 20.27,
-      "viewbox": "0 0 15056.999 2027",
+      "largeur_mm_svg": 140.92,
+      "hauteur_mm_svg": 40.32,
+      "viewbox": "8010 10 7046 2016",
       "couleurs": [
         "#000000",
-        "#fefefe",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2976,
-      "sha256": "e38b7a47b4235e0a2d3153ed905361a8d255acbbb1b338aa2504024d4aefcd2b",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Rectangle blanc de fond parasite retiré (nombre : 1). Flèche du second panonceau, vide dans l'original, remplie d'après l'annexe de l'arrêté.",
+      "taille_octets": 1696,
+      "sha256": "5857a11803c71125be70dcc3484dd71a33a891e65dde3a29090fb0c08cd3e52e",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Rectangle blanc de fond parasite retiré (nombre : 1). Panonceau de 700 × 200 mm, séparé de la planche de deux panonceaux du Cerema. Flèche vide dans l'original, remplie d'après l'annexe de l'arrêté. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
+    },
+    {
+      "code": "M3b1_500x200",
+      "categorie": "panonceaux",
+      "sous_categorie": "m3",
+      "chemin": "signaux/panonceaux/m3/M3b1_500x200.svg",
+      "source_cerema": "Panonceaux_M/Type_M3/M3b1.svg",
+      "largeur_mm_svg": 100.32,
+      "hauteur_mm_svg": 39.68,
+      "viewbox": "26 30 5016 1984",
+      "couleurs": [
+        "#000000",
+        "#fefefe"
+      ],
+      "contient_texte": false,
+      "contient_image_matricielle": false,
+      "taille_octets": 1642,
+      "sha256": "c4b11b855319609df56d1b2688c07952f67e6421a29c3a2f3acbaa685b5e7e0d",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Panonceau de 500 × 200 mm, séparé de la planche de deux panonceaux du Cerema. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -8929,20 +9024,39 @@
       "sous_categorie": "m3",
       "chemin": "signaux/panonceaux/m3/M3b2.svg",
       "source_cerema": "Panonceaux_M/Type_M3/M3b2.svg",
-      "largeur_mm_svg": 150.52,
-      "hauteur_mm_svg": 20.52,
-      "viewbox": "0 0 15052 2052",
+      "largeur_mm_svg": 140.88,
+      "hauteur_mm_svg": 40.92,
+      "viewbox": "8006 4 7044 2046",
       "couleurs": [
         "#000000",
-        "#fefefe",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2976,
-      "sha256": "594aaa856bd50cc1b7aeaa619bcaaa4f6b8c4dd68727303928066bd7633894bb",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Rectangle blanc de fond parasite retiré (nombre : 1). Flèche du second panonceau, vide dans l'original, remplie d'après l'annexe de l'arrêté.",
+      "taille_octets": 1699,
+      "sha256": "f947c0212e39134d5ba62bbd9f7e99650fdf0e5ae6f25c5bb6136de1303a78f0",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Rectangle blanc de fond parasite retiré (nombre : 1). Panonceau de 700 × 200 mm, séparé de la planche de deux panonceaux du Cerema. Flèche vide dans l'original, remplie d'après l'annexe de l'arrêté. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
+    },
+    {
+      "code": "M3b2_500x200",
+      "categorie": "panonceaux",
+      "sous_categorie": "m3",
+      "chemin": "signaux/panonceaux/m3/M3b2_500x200.svg",
+      "source_cerema": "Panonceaux_M/Type_M3/M3b2.svg",
+      "largeur_mm_svg": 100.32,
+      "hauteur_mm_svg": 40.2,
+      "viewbox": "22 24 5016 2010",
+      "couleurs": [
+        "#000000",
+        "#fefefe"
+      ],
+      "contient_texte": false,
+      "contient_image_matricielle": false,
+      "taille_octets": 1645,
+      "sha256": "cb5031452326946d14c568fd55dc855993a9c0f4c7d1ea3adec3970eb5c08a52",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Panonceau de 500 × 200 mm, séparé de la planche de deux panonceaux du Cerema. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -8951,8 +9065,8 @@
       "sous_categorie": "m3",
       "chemin": "signaux/panonceaux/m3/M3b3.svg",
       "source_cerema": "Panonceaux_M/Type_M3/M3b3.svg",
-      "largeur_mm_svg": 70.51,
-      "hauteur_mm_svg": 20.59,
+      "largeur_mm_svg": 141.02,
+      "hauteur_mm_svg": 41.18,
       "viewbox": "0 0 7051.0002 2059",
       "couleurs": [
         "#000000",
@@ -8960,8 +9074,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1625,
-      "sha256": "8d595220921406f855c26c981423e85292e49e9f98b7a1a52089020476605c3c"
+      "taille_octets": 1622,
+      "sha256": "0b187b2328a25faa507ef5f5b68081568f856c140165c910b06da3b39958eafa",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M3b4",
@@ -8969,8 +9085,8 @@
       "sous_categorie": "m3",
       "chemin": "signaux/panonceaux/m3/M3b4.svg",
       "source_cerema": "Panonceaux_M/Type_M3/M3b4.svg",
-      "largeur_mm_svg": 70.57,
-      "hauteur_mm_svg": 20.5,
+      "largeur_mm_svg": 141.14,
+      "hauteur_mm_svg": 41.0,
       "viewbox": "0 0 7057 2050",
       "couleurs": [
         "#000000",
@@ -8978,8 +9094,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1620,
-      "sha256": "bfa3346f6cf8ccfdf76a6daa6f3664204fef14355e07c60791e509efec4ee641"
+      "taille_octets": 1619,
+      "sha256": "099c3df8f4c4fddcecafc8fd94a01b37ba7d5f6e45140a2a608cedda877aa1ac",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M3d",
@@ -9137,8 +9255,8 @@
       "sous_categorie": "m4",
       "chemin": "signaux/panonceaux/m4/M4g.svg",
       "source_cerema": "Panonceaux_M/Type_M4/M4g.svg",
-      "largeur_mm_svg": 70.02,
-      "hauteur_mm_svg": 35.52,
+      "largeur_mm_svg": 140.04,
+      "hauteur_mm_svg": 71.04,
       "viewbox": "0 0 7001.9997 3552",
       "couleurs": [
         "#000000",
@@ -9146,8 +9264,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 3321,
-      "sha256": "e9aced1d71b8dcc24bee4af778c6117b177b8557d9894318c57a71445ccfc023"
+      "taille_octets": 3318,
+      "sha256": "b9dd76254dd8c8af70c6bbb65afaf20c4b8b885290ea4d4fd095f5f9792078f9",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M4h",
@@ -9463,8 +9583,8 @@
       "sous_categorie": "m4",
       "chemin": "signaux/panonceaux/m4/M4y.svg",
       "source_cerema": "Panonceaux_M/Type_M4/M4y.svg",
-      "largeur_mm_svg": 70.02,
-      "hauteur_mm_svg": 35.02,
+      "largeur_mm_svg": 140.04,
+      "hauteur_mm_svg": 70.04,
       "viewbox": "0 0 7001.9997 3502",
       "couleurs": [
         "#000000",
@@ -9473,8 +9593,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2578,
-      "sha256": "95dadcb608adc310f2c4bc6e927d990c9801d799c05b29d9d90e39a3dd90bbbe"
+      "taille_octets": 2575,
+      "sha256": "966d77c2a10bbbbffd32781e8bce8f633d458ddaa9d4bf017b3134cf3f88e578",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M4z",
@@ -9730,9 +9852,9 @@
       "sous_categorie": "m6",
       "chemin": "signaux/panonceaux/m6/M6h.svg",
       "source_cerema": "Panonceaux_M/Type_M6/M6h.svg",
-      "largeur_mm_svg": 101.16,
-      "hauteur_mm_svg": 52.44,
-      "viewbox": "0 0 10116 5243.9999",
+      "largeur_mm_svg": 100.69,
+      "hauteur_mm_svg": 30.79,
+      "viewbox": "4 2164 10069 3079",
       "couleurs": [
         "#000000",
         "#0000ff",
@@ -9741,10 +9863,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 5883,
-      "sha256": "d018cbafaed822ce811d359ec3a12329e909fd1e04b953418790a19cd4d6e374",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Rectangle blanc de fond parasite retiré (nombre : 1).",
-      "complete_hors_cerema": true
+      "taille_octets": 5877,
+      "sha256": "16be3ec8b1d74e7272fd8f3e72bb5b918664bfe67eb6ff0682f26554fc89d74d",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Rectangle blanc de fond parasite retiré (nombre : 1). Cadre corrigé.",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "M6i_ex1",
@@ -9812,8 +9935,8 @@
       "sous_categorie": "m7",
       "chemin": "signaux/panonceaux/m7/M7_ex1.svg",
       "source_cerema": "Panonceaux_M/Type_M7/M7_ex1.svg",
-      "largeur_mm_svg": 50.86,
-      "hauteur_mm_svg": 50.98,
+      "largeur_mm_svg": 101.72,
+      "hauteur_mm_svg": 101.96,
       "viewbox": "0 0 5086.0001 5098",
       "couleurs": [
         "#000000",
@@ -9822,9 +9945,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1200,
-      "sha256": "7ebfb28acd9c14a131e8fb2437eff74364cbd251708559033c3afb05bb451e18",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 2)."
+      "taille_octets": 1198,
+      "sha256": "b4796f9bfec9178013bb97896fbd12c61f2f95e68ee25dd9046d44b4daeac324",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 2). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M7_ex2",
@@ -9832,8 +9956,8 @@
       "sous_categorie": "m7",
       "chemin": "signaux/panonceaux/m7/M7_ex2.svg",
       "source_cerema": "Panonceaux_M/Type_M7/M7_ex2.svg",
-      "largeur_mm_svg": 47.75,
-      "hauteur_mm_svg": 47.79,
+      "largeur_mm_svg": 95.5,
+      "hauteur_mm_svg": 95.58,
       "viewbox": "0 0 4775 4779.0001",
       "couleurs": [
         "#000000",
@@ -9842,9 +9966,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1304,
-      "sha256": "198f11490fe9a84b8cc202c28d57b3f9829020defbf7374a9057d0e458326bec",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 2)."
+      "taille_octets": 1299,
+      "sha256": "4eb191e7f8c568c98b49a107206dd48e734927343e98fd57851916e626f8c599",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 2). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M7_ex3",
@@ -9852,8 +9977,8 @@
       "sous_categorie": "m7",
       "chemin": "signaux/panonceaux/m7/M7_ex3.svg",
       "source_cerema": "Panonceaux_M/Type_M7/M7_ex3.svg",
-      "largeur_mm_svg": 51.77,
-      "hauteur_mm_svg": 51.74,
+      "largeur_mm_svg": 103.54,
+      "hauteur_mm_svg": 103.48,
       "viewbox": "0 0 5177 5174.0002",
       "couleurs": [
         "#000000",
@@ -9862,9 +9987,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1182,
-      "sha256": "858ae4a4c6139b3d633dcee66d1f91964c23ba90cc9998ad452272742db4f885",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 2)."
+      "taille_octets": 1180,
+      "sha256": "500533a1b094be11c2dec07659e0840396c2998e0b38a4ebcf5ddd11182f3801",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 2). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M8a",
@@ -10242,8 +10368,8 @@
       "sous_categorie": "m9",
       "chemin": "signaux/panonceaux/m9/M9g.svg",
       "source_cerema": "Panonceaux_M/Type_M9/M9g.svg",
-      "largeur_mm_svg": 90.26,
-      "hauteur_mm_svg": 25.48,
+      "largeur_mm_svg": 180.52,
+      "hauteur_mm_svg": 50.96,
       "viewbox": "0 0 9026.0002 2548",
       "couleurs": [
         "#000000",
@@ -10252,10 +10378,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 11849,
-      "sha256": "9180a9dfcebe8ed038cdb0bc38077cb4d2a63dc9b9019019dcd0745440e4a0a6",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Sans figure dans l'annexe de l'arrêté du 24 novembre 1967 (version de septembre 2025).",
-      "complete_hors_cerema": true
+      "taille_octets": 11846,
+      "sha256": "27929cd97a5dfcca155142b41444b745c59d62e9d7eba300e944bfbb54a01bdc",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Sans figure dans l'annexe de l'arrêté du 24 novembre 1967 (version de septembre 2025). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "M9j1",
@@ -10341,8 +10468,8 @@
       "sous_categorie": "m9",
       "chemin": "signaux/panonceaux/m9/M9zG2.svg",
       "source_cerema": "Panonceaux_M/Type_M9/M9zG2.svg",
-      "largeur_mm_svg": 90.62,
-      "hauteur_mm_svg": 50.76,
+      "largeur_mm_svg": 181.24,
+      "hauteur_mm_svg": 101.52,
       "viewbox": "0 0 9062.0003 5075.9998",
       "couleurs": [
         "#000000",
@@ -10350,9 +10477,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 13321,
-      "sha256": "7115d5d805e1beecd2b00cff93580e364faea20a86ce60afcb47c0f2fcad86ad",
-      "note": "Exemple de M9z, figuré à l'annexe de l'arrêté du 24 novembre 1967."
+      "taille_octets": 13315,
+      "sha256": "f7f0e0632f135b863720d4f757d9234b4d91a0606f2651c78b0c3cb6e2dfe71a",
+      "note": "Exemple de M9z, figuré à l'annexe de l'arrêté du 24 novembre 1967. Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "M9z_ex1",
@@ -10681,8 +10809,8 @@
       "sous_categorie": "m9",
       "chemin": "signaux/panonceaux/m9/M9zex1cdr.svg",
       "source_cerema": "Panonceaux_M/Type_M9/M9zex1cdr.svg",
-      "largeur_mm_svg": 70.79,
-      "hauteur_mm_svg": 20.52,
+      "largeur_mm_svg": 141.58,
+      "hauteur_mm_svg": 41.04,
       "viewbox": "0 0 7079.0001 2052",
       "couleurs": [
         "#000000",
@@ -10690,9 +10818,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 7857,
-      "sha256": "ce86dd6211579eddef873c04f4f7679109326f15e4e277a5c18cc1173f524a52",
-      "note": "Exemple de M9z, figuré à l'annexe de l'arrêté du 24 novembre 1967."
+      "taille_octets": 7854,
+      "sha256": "78e140e55e708615cd8f54ef9d4c6a8c734b367b828908839e04921779c4566e",
+      "note": "Exemple de M9z, figuré à l'annexe de l'arrêté du 24 novembre 1967. Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "G1",
@@ -13075,9 +13204,9 @@
       "sous_categorie": null,
       "chemin": "signaux/securite-routiere/SR2.svg",
       "source_cerema": "Panneaux_SR/SR2.svg",
-      "largeur_mm_svg": 66.32,
-      "hauteur_mm_svg": 227.36,
-      "viewbox": "0 0 6632 22736",
+      "largeur_mm_svg": 65.72,
+      "hauteur_mm_svg": 227.0,
+      "viewbox": "31 23 6572 22700",
       "couleurs": [
         "#1b1918",
         "#35b135",
@@ -13088,8 +13217,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 46463,
-      "sha256": "ed26a619eab5d9d4256e318d78405449fc5bac7e17ab4bbccc8e10badf65aa8d"
+      "taille_octets": 46179,
+      "sha256": "0359939b76026c945557503b4bbdd3fa7a8c05f3292599461c265e7a56c547ac",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 3). Cadre corrigé.",
+      "corrige_hors_cerema": true
     },
     {
       "code": "SR2a",
@@ -13163,8 +13294,8 @@
       "sous_categorie": null,
       "chemin": "signaux/securite-routiere/SR3_18_12.svg",
       "source_cerema": "Panneaux_SR/SR3_18_12.svg",
-      "largeur_mm_svg": 80.87,
-      "hauteur_mm_svg": 121.05,
+      "largeur_mm_svg": 242.61,
+      "hauteur_mm_svg": 363.15,
       "viewbox": "0 0 8087.0003 12105",
       "couleurs": [
         "#000000",
@@ -13175,9 +13306,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 31987,
-      "sha256": "39a20ab7da2064fa002b5169fc283e85caab2b3d41cd62d4a69471199d5d7c12",
-      "note": "Ancien code ; aujourd'hui SR3a."
+      "taille_octets": 31984,
+      "sha256": "004341d689c2a41494079d19bd4a4994fd776f97fa337dd1801cc80fb169273e",
+      "note": "Ancien code ; aujourd'hui SR3a. Échelle ramenée au 1:5 (1:15 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "SR3_24_16",
@@ -13185,8 +13317,8 @@
       "sous_categorie": null,
       "chemin": "signaux/securite-routiere/SR3_24_16.svg",
       "source_cerema": "Panneaux_SR/SR3_24_16.svg",
-      "largeur_mm_svg": 106.73,
-      "hauteur_mm_svg": 160.06,
+      "largeur_mm_svg": 320.19,
+      "hauteur_mm_svg": 480.18,
       "viewbox": "0 0 10673 16006",
       "couleurs": [
         "#000000",
@@ -13198,8 +13330,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 33276,
-      "sha256": "908db669e46c2a992e588d35f58c5d7330918ae5628f86f51112b4192328484d",
-      "note": "Ancien code ; aujourd'hui SR3a."
+      "sha256": "a86375eb6a707f83ed7bf811e03b769acb36d52457ebd1e3123b36bc8d740d52",
+      "note": "Ancien code ; aujourd'hui SR3a. Échelle ramenée au 1:5 (1:15 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "SR3_36_24",
@@ -13207,8 +13340,8 @@
       "sous_categorie": null,
       "chemin": "signaux/securite-routiere/SR3_36_24.svg",
       "source_cerema": "Panneaux_SR/SR3_36_24.svg",
-      "largeur_mm_svg": 160.06,
-      "hauteur_mm_svg": 240.06,
+      "largeur_mm_svg": 480.18,
+      "hauteur_mm_svg": 720.18,
       "viewbox": "0 0 16006 24006",
       "couleurs": [
         "#000000",
@@ -13220,8 +13353,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 34587,
-      "sha256": "bbb614cad585a2438e440859a1093e4c8aa0272cb028127acd78f9300ec89b1d",
-      "note": "Ancien code ; aujourd'hui SR3a."
+      "sha256": "2457c03f9bf93da2225838a34e655c7d4b6a386958a8af7f42db5ae3a5c89dcc",
+      "note": "Ancien code ; aujourd'hui SR3a. Échelle ramenée au 1:5 (1:15 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "SR3d",
@@ -13229,8 +13363,8 @@
       "sous_categorie": null,
       "chemin": "signaux/securite-routiere/SR3d.svg",
       "source_cerema": "Panneaux_SR/SR3d.svg",
-      "largeur_mm_svg": 160.06,
-      "hauteur_mm_svg": 166.65,
+      "largeur_mm_svg": 320.12,
+      "hauteur_mm_svg": 333.3,
       "viewbox": "0 0 16006 16664.999",
       "couleurs": [
         "#000000",
@@ -13240,8 +13374,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 4469,
-      "sha256": "9e1a2cd6012ccca163b3512b3618fcef12994d6466c1bc07e322741ad29c14b0"
+      "taille_octets": 4465,
+      "sha256": "deb0e4b6812a8df7d582f2698e70c86bbe11ae365645fe356c8e527f594c65c2",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "SR3e",
@@ -13249,8 +13385,8 @@
       "sous_categorie": null,
       "chemin": "signaux/securite-routiere/SR3e.svg",
       "source_cerema": "Panneaux_SR/SR3e.svg",
-      "largeur_mm_svg": 160.06,
-      "hauteur_mm_svg": 231.73,
+      "largeur_mm_svg": 320.12,
+      "hauteur_mm_svg": 463.46,
       "viewbox": "0 0 16006 23173",
       "couleurs": [
         "#000000",
@@ -13263,7 +13399,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 10872,
-      "sha256": "f2fb99d4fb2e7a6d5e74c62a5753a67c5c3248e0d57bd9f225cc70b94e5cb8ab"
+      "sha256": "7660931835ca39affba9f2c6fbad8006e945fc625f6c2eccbca134ce8620bbb9",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "SR4",
@@ -15229,8 +15367,8 @@
       "sous_categorie": "k",
       "chemin": "signaux/temporaire/k/K1.svg",
       "source_cerema": "panneaux_K/signaux_K/K1.svg",
-      "largeur_mm_svg": 54.07,
-      "hauteur_mm_svg": 100.36,
+      "largeur_mm_svg": 108.14,
+      "hauteur_mm_svg": 200.72,
       "viewbox": "0 0 5407.0001 10036",
       "couleurs": [
         "#1b1918",
@@ -15239,10 +15377,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1133,
-      "sha256": "f66ee003fd867cf3c7d161d96d70b90701e1b9078aacdecc32f075239a73af8c",
-      "note": "Supports remplis en gris, couleur non précisée par les textes (nombre : 1).",
-      "complete_hors_cerema": true
+      "taille_octets": 1134,
+      "sha256": "f01bc72c03577451d36c243902eef723218996d4cd541f8a7f992e63fbf121de",
+      "note": "Supports remplis en gris, couleur non précisée par les textes (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "K10",
@@ -15361,8 +15500,8 @@
       "sous_categorie": "k",
       "chemin": "signaux/temporaire/k/K2_ex1.svg",
       "source_cerema": "panneaux_K/signaux_K/K2_ex1.svg",
-      "largeur_mm_svg": 175.17,
-      "hauteur_mm_svg": 139.92,
+      "largeur_mm_svg": 350.34,
+      "hauteur_mm_svg": 279.84,
       "viewbox": "0 0 17517 13992",
       "couleurs": [
         "#1b1918",
@@ -15375,8 +15514,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 8353,
-      "sha256": "b3e6a71c41fe54686f9b89c0c5b9ff0a26214b0f0ac7a6487ce0442959a65bdb",
-      "note": "Cotes, légendes ou débris de l'original retirés.",
+      "sha256": "f340f7618dd63fc047a7362c10caf49266f8095b6673754d498ad338dc3ef587",
+      "note": "Cotes, légendes ou débris de l'original retirés. Échelle ramenée au 1:5 (1:10 dans l'original).",
       "corrige_hors_cerema": true
     },
     {
@@ -15385,8 +15524,8 @@
       "sous_categorie": "k",
       "chemin": "signaux/temporaire/k/K2_ex2.svg",
       "source_cerema": "panneaux_K/signaux_K/K2_ex2.svg",
-      "largeur_mm_svg": 175.09,
-      "hauteur_mm_svg": 134.9,
+      "largeur_mm_svg": 350.18,
+      "hauteur_mm_svg": 269.8,
       "viewbox": "0 0 17509 13489.999",
       "couleurs": [
         "#1b1918",
@@ -15396,8 +15535,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 3281,
-      "sha256": "89bed5f05c8beb119c5b7f89c7cd2d70351cfd5bdbf7b886d4b6f6297880472b"
+      "taille_octets": 3277,
+      "sha256": "266d3206dacaa46f6364b20fa4f4fb2d3ec4c01e68da3a9480fc2caf6cea95a0",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "K5A",
@@ -15405,8 +15546,8 @@
       "sous_categorie": "k",
       "chemin": "signaux/temporaire/k/K5A.svg",
       "source_cerema": "panneaux_K/signaux_K/K5A.svg",
-      "largeur_mm_svg": 39.05,
-      "hauteur_mm_svg": 75.08,
+      "largeur_mm_svg": 78.1,
+      "hauteur_mm_svg": 150.16,
       "viewbox": "0 0 3905 7508.0002",
       "couleurs": [
         "#1b1918",
@@ -15416,10 +15557,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1382,
-      "sha256": "fe1b148173635fedb454dc43cab9b8b1ca96f8b2ef1bacd841cd8581c6576771",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1).",
-      "complete_hors_cerema": true
+      "taille_octets": 1374,
+      "sha256": "59ff0609a0d2fbe59f0e8cab63298448bc644f4cb1327435be70f353df42068b",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "K5B",
@@ -15427,8 +15569,8 @@
       "sous_categorie": "k",
       "chemin": "signaux/temporaire/k/K5B.svg",
       "source_cerema": "panneaux_K/signaux_K/K5B.svg",
-      "largeur_mm_svg": 95.1,
-      "hauteur_mm_svg": 110.13,
+      "largeur_mm_svg": 190.2,
+      "hauteur_mm_svg": 220.26,
       "viewbox": "0 0 9510.0001 11013",
       "couleurs": [
         "#1b1918",
@@ -15439,8 +15581,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 3973,
-      "sha256": "ea6c2aa5ee9ac52536a2b1f9259c376e6548f42eff7fe217df24253096b177c7"
+      "taille_octets": 3969,
+      "sha256": "4d037ce9867a6e718ecfa5084f361e337cfb691ba7b15bbfb7516a9268735904",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "K5D",
@@ -15448,8 +15592,8 @@
       "sous_categorie": "k",
       "chemin": "signaux/temporaire/k/K5D.svg",
       "source_cerema": "panneaux_K/signaux_K/K5D.svg",
-      "largeur_mm_svg": 44.13,
-      "hauteur_mm_svg": 80.02,
+      "largeur_mm_svg": 88.26,
+      "hauteur_mm_svg": 160.04,
       "viewbox": "0 0 4413.0002 8001.9997",
       "couleurs": [
         "#1b1918",
@@ -15458,10 +15602,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1895,
-      "sha256": "7a98e32c83cff3b3ec68856657de56f2db08efb0e9c10efb5c637dd15b61463a",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2).",
-      "complete_hors_cerema": true
+      "taille_octets": 1888,
+      "sha256": "5348b702a1ddae15903cd8df7bc34b43a1ab05b40d4ce265d5ecf87e610df256",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "K5c",
@@ -15469,8 +15614,8 @@
       "sous_categorie": "k",
       "chemin": "signaux/temporaire/k/K5c.svg",
       "source_cerema": "panneaux_K/signaux_K/K5c.svg",
-      "largeur_mm_svg": 96.6,
-      "hauteur_mm_svg": 127.96,
+      "largeur_mm_svg": 193.2,
+      "hauteur_mm_svg": 255.92,
       "viewbox": "0 0 9660.0001 12796",
       "couleurs": [
         "#1b1918",
@@ -15480,10 +15625,11 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2542,
-      "sha256": "8913df581fc79cda86e39485919065e27d2f02f85296f9c4d95c1f7fbe5b989f",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2).",
-      "complete_hors_cerema": true
+      "taille_octets": 2538,
+      "sha256": "f54e014e8c4ef3f2cf64c66145edda8bf9f5d5836ae2e5f9b07d7e6381698b54",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
     },
     {
       "code": "K8",
@@ -15491,8 +15637,8 @@
       "sous_categorie": "k",
       "chemin": "signaux/temporaire/k/K8.svg",
       "source_cerema": "panneaux_K/signaux_K/K8.svg",
-      "largeur_mm_svg": 135.08,
-      "hauteur_mm_svg": 113.58,
+      "largeur_mm_svg": 540.32,
+      "hauteur_mm_svg": 454.32,
       "viewbox": "0 0 13508.001 11358",
       "couleurs": [
         "#1b1918",
@@ -15502,7 +15648,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 2634,
-      "sha256": "16f7644dfdc6b5793613672acf6cf16ec8d0a0ca5a92cde4b49c4f86192f20a9"
+      "sha256": "050bad1f4b9c9045ca10adc537a45a4874b0911e752d56caeb4037966a4353c0",
+      "note": "Échelle ramenée au 1:5 (1:20 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KC1_ex1",
@@ -15510,8 +15658,8 @@
       "sous_categorie": "kc",
       "chemin": "signaux/temporaire/kc/KC1_ex1.svg",
       "source_cerema": "panneaux_K/Signaux_KC/KC1_ex1.svg",
-      "largeur_mm_svg": 160.05,
-      "hauteur_mm_svg": 120.08,
+      "largeur_mm_svg": 320.1,
+      "hauteur_mm_svg": 240.16,
       "viewbox": "0 0 16005.001 12008",
       "couleurs": [
         "#1b1918",
@@ -15519,8 +15667,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 10004,
-      "sha256": "f2a961c9aaf2176447458c1d01c0f6aae52ef46f9e0e6bad2c7c841c690324e6"
+      "taille_octets": 10003,
+      "sha256": "34d21a906d5fe5d0ac0b83e1d6f3593f3cc6c1b78fb967fa8d2685599574d5b8",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KC1_ex2",
@@ -15528,8 +15678,8 @@
       "sous_categorie": "kc",
       "chemin": "signaux/temporaire/kc/KC1_ex2.svg",
       "source_cerema": "panneaux_K/Signaux_KC/KC1_ex2.svg",
-      "largeur_mm_svg": 81.84,
-      "hauteur_mm_svg": 233.93,
+      "largeur_mm_svg": 163.68,
+      "hauteur_mm_svg": 467.86,
       "viewbox": "0 0 8183.9998 23392.999",
       "couleurs": [
         "#000000",
@@ -15538,8 +15688,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 14720,
-      "sha256": "5c7390c91b61138c83cb6af223b61e63f5db31b0b123c2153086355f683cb56c"
+      "taille_octets": 14714,
+      "sha256": "0b6aa57eb82a21c892d97b13b44d84ebaff1e86310043c420d6b8ede6d532065",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KC1_ex3",
@@ -15547,8 +15699,8 @@
       "sous_categorie": "kc",
       "chemin": "signaux/temporaire/kc/KC1_ex3.svg",
       "source_cerema": "panneaux_K/Signaux_KC/KC1_ex3.svg",
-      "largeur_mm_svg": 80.06,
-      "hauteur_mm_svg": 60.07,
+      "largeur_mm_svg": 160.12,
+      "hauteur_mm_svg": 120.14,
       "viewbox": "0 0 8006 6007",
       "couleurs": [
         "#1b1918",
@@ -15556,8 +15708,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8991,
-      "sha256": "b18c5f2fd7e5cf95730d204adc486087a93321978711c8d0e1d07cfcbd527eb6"
+      "taille_octets": 8989,
+      "sha256": "c0a68a46805e065586f4db89cbc8a74c874d65586c4d29c3018287d5881fc756",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD10_a_dc",
@@ -15565,8 +15719,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD10_a_dc.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD10_a_dc.svg",
-      "largeur_mm_svg": 91.22,
-      "hauteur_mm_svg": 91.07,
+      "largeur_mm_svg": 182.44,
+      "hauteur_mm_svg": 182.14,
       "viewbox": "0 0 9122.0004 9107",
       "couleurs": [
         "#1b1918",
@@ -15574,8 +15728,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1584,
-      "sha256": "aeb178f7b04a1d8309062d4eef084966e9d988aebddf6e0152ff2caeb7725a14"
+      "taille_octets": 1582,
+      "sha256": "31d05255419369971e0f26a521889f0154b17815f324a95209e7877c8734ea07",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD10_ex1",
@@ -15583,8 +15739,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD10_ex1.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD10_ex1.svg",
-      "largeur_mm_svg": 105.01,
-      "hauteur_mm_svg": 105.09,
+      "largeur_mm_svg": 210.02,
+      "hauteur_mm_svg": 210.18,
       "viewbox": "0 0 10501 10509",
       "couleurs": [
         "#1b1918",
@@ -15593,7 +15749,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 1467,
-      "sha256": "26318591856bc3cf00e7e6989f643d0b2dd8ed06e53eeb0ac4733de8959860f4"
+      "sha256": "0e990305e7aa15242f5864eab3f84bdd208142f70a69a54bfa9cb40d711a6b67",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD10_ex2",
@@ -15601,8 +15759,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD10_ex2.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD10_ex2.svg",
-      "largeur_mm_svg": 91.22,
-      "hauteur_mm_svg": 91.07,
+      "largeur_mm_svg": 182.44,
+      "hauteur_mm_svg": 182.14,
       "viewbox": "0 0 9122.0004 9107",
       "couleurs": [
         "#1b1918",
@@ -15610,8 +15768,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1584,
-      "sha256": "aeb178f7b04a1d8309062d4eef084966e9d988aebddf6e0152ff2caeb7725a14"
+      "taille_octets": 1582,
+      "sha256": "31d05255419369971e0f26a521889f0154b17815f324a95209e7877c8734ea07",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD10_ex3",
@@ -15619,8 +15779,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD10_ex3.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD10_ex3.svg",
-      "largeur_mm_svg": 105.01,
-      "hauteur_mm_svg": 105.09,
+      "largeur_mm_svg": 210.02,
+      "hauteur_mm_svg": 210.18,
       "viewbox": "0 0 10501 10509",
       "couleurs": [
         "#1b1918",
@@ -15629,7 +15789,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 1711,
-      "sha256": "7fca123cfbe1074dc9f108ea1aa5af82c14fa74d80ee7757f24101993a1400f4"
+      "sha256": "01b19647e67cb391554f3f30442a7c1624c9e9bcf63515e3a68e289133c9e520",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD10b_ex1",
@@ -15637,8 +15799,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD10b_ex1.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD10b_ex1.svg",
-      "largeur_mm_svg": 106.18,
-      "hauteur_mm_svg": 105.99,
+      "largeur_mm_svg": 212.36,
+      "hauteur_mm_svg": 211.98,
       "viewbox": "0 0 10618 10599",
       "couleurs": [
         "#000000",
@@ -15648,7 +15810,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 1500,
-      "sha256": "4a1b324fd60fb86d2a8a0bbba620286177a930b9eef0ad645436863e2f30afb4"
+      "sha256": "b506a59221cfebee2456e9860ed6098f4d74234723ad65834aad2d32f5c75e1b",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD10b_ex2",
@@ -15656,8 +15820,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD10b_ex2.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD10b_ex2.svg",
-      "largeur_mm_svg": 105.87,
-      "hauteur_mm_svg": 105.86,
+      "largeur_mm_svg": 211.74,
+      "hauteur_mm_svg": 211.72,
       "viewbox": "0 0 10587.001 10586",
       "couleurs": [
         "#000000",
@@ -15667,7 +15831,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 1508,
-      "sha256": "4fe44c0c70523ceb66dc25b9f63e31d3b70f94792d8ad29788d1d8a90491954c"
+      "sha256": "bbf876c9a834c0edac27c517e2db0f49fcd8a932bc4770e3c1d32e43bef2d003",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD21a",
@@ -15675,8 +15841,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD21a.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD21a.svg",
-      "largeur_mm_svg": 95.99,
-      "hauteur_mm_svg": 30.18,
+      "largeur_mm_svg": 191.98,
+      "hauteur_mm_svg": 60.36,
       "viewbox": "0 0 9599 3018",
       "couleurs": [
         "#1b1918",
@@ -15684,8 +15850,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2689,
-      "sha256": "8ceb8aba55e8473c567377b72d403b319e5bef79388aababec32188ca5f790d8"
+      "taille_octets": 2686,
+      "sha256": "c7eada725599570faeb273cfa95462743ecc470e6d1a4a758080c26f370a9253",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD21b",
@@ -15693,8 +15861,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD21b.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD21b.svg",
-      "largeur_mm_svg": 138.1,
-      "hauteur_mm_svg": 30.14,
+      "largeur_mm_svg": 276.2,
+      "hauteur_mm_svg": 60.28,
       "viewbox": "0 0 13810.001 3014",
       "couleurs": [
         "#1b1918",
@@ -15702,8 +15870,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2558,
-      "sha256": "d8f33c56b1eef04e1915132dff6b06ca825ea4adf31bfe3b509928041879cf30"
+      "taille_octets": 2550,
+      "sha256": "f15542c6958313986efc0134701a7ee29ab9e61af970e3d0ec7e4c90c96d782f",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD22a",
@@ -15711,8 +15881,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD22a.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD22a.svg",
-      "largeur_mm_svg": 129.44,
-      "hauteur_mm_svg": 30.15,
+      "largeur_mm_svg": 258.88,
+      "hauteur_mm_svg": 60.3,
       "viewbox": "1668 1378 12944 3015",
       "couleurs": [
         "#1b1918",
@@ -15720,9 +15890,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 5052,
-      "sha256": "4ee3e1520e57f738fd737c6bce8f59486bb3c611be8539439002a5358998e979",
-      "note": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé. Cadre corrigé.",
+      "taille_octets": 5051,
+      "sha256": "a70f74d31f6fdd17bfef7b28ba0535d9bf8d31680f1ce4171d7db34dc591226d",
+      "note": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -15731,8 +15901,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD22a_1.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD22a_1.svg",
-      "largeur_mm_svg": 129.44,
-      "hauteur_mm_svg": 30.15,
+      "largeur_mm_svg": 258.88,
+      "hauteur_mm_svg": 60.3,
       "viewbox": "1668 1378 12944 3015",
       "couleurs": [
         "#1b1918",
@@ -15740,9 +15910,9 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 5052,
-      "sha256": "4ee3e1520e57f738fd737c6bce8f59486bb3c611be8539439002a5358998e979",
-      "note": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé. Cadre corrigé.",
+      "taille_octets": 5051,
+      "sha256": "a70f74d31f6fdd17bfef7b28ba0535d9bf8d31680f1ce4171d7db34dc591226d",
+      "note": "Panneaux superposés : seul « Déviation » (exemple 1) est conservé. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -15751,8 +15921,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD22a_2.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD22a_2.svg",
-      "largeur_mm_svg": 129.1,
-      "hauteur_mm_svg": 40.01,
+      "largeur_mm_svg": 258.2,
+      "hauteur_mm_svg": 80.02,
       "viewbox": "0 0 12910 4001",
       "couleurs": [
         "#1b1918",
@@ -15761,8 +15931,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 4486,
-      "sha256": "3e33f31ee42afa765a0ab52521a8a9d136d71b42374e819ef111e2e139aa7dba",
-      "note": "Dessin remplacé par le panneau « Dév.2 » (exemple 2, symbole KS1). Cadre corrigé.",
+      "sha256": "cedcc760e6e4da3a68ba74ffaf7e5d2ad01afb2c36993cf2d95130fd6b6af0d1",
+      "note": "Dessin remplacé par le panneau « Dév.2 » (exemple 2, symbole KS1). Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "corrige_hors_cerema": true
     },
     {
@@ -15771,8 +15941,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD22b.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD22b.svg",
-      "largeur_mm_svg": 175.04,
-      "hauteur_mm_svg": 82.77,
+      "largeur_mm_svg": 350.08,
+      "hauteur_mm_svg": 165.54,
       "viewbox": "0 0 17504 8276.9997",
       "couleurs": [
         "#1b1918",
@@ -15780,8 +15950,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 12066,
-      "sha256": "72817367182143aa0a171411f78a0af8d66f8d6cc6dbaf393f66621601847ec1"
+      "taille_octets": 12060,
+      "sha256": "7c8b3cca4a6073e5c5d9f42b48d145006811e00bd7d4430bfd3aa5a6f8a84ce4",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD22b_2",
@@ -15789,8 +15961,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD22b_2.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD22b_2.svg",
-      "largeur_mm_svg": 170.08,
-      "hauteur_mm_svg": 30.14,
+      "largeur_mm_svg": 340.16,
+      "hauteur_mm_svg": 60.28,
       "viewbox": "0 0 17008.001 3014",
       "couleurs": [
         "#1b1918",
@@ -15798,8 +15970,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 6209,
-      "sha256": "03860f806817900012b45e80a7301e9585463b872d88715feaa918791832a2aa"
+      "taille_octets": 6205,
+      "sha256": "886a2414130f96db13f90aa1083e92ccda9dc97dcf61121c18f55ccf36a0d958",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD42a",
@@ -15807,8 +15981,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD42a.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD42a.svg",
-      "largeur_mm_svg": 160.05,
-      "hauteur_mm_svg": 120.02,
+      "largeur_mm_svg": 320.1,
+      "hauteur_mm_svg": 240.04,
       "viewbox": "0 0 16005 12002",
       "couleurs": [
         "#1b1918",
@@ -15818,8 +15992,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 12596,
-      "sha256": "69953fd5bc8f62da6d7e2949fd811ed098cb8b3c611227c9080fc2f42ba767fc"
+      "taille_octets": 12595,
+      "sha256": "766ab1e9b2754917db37af516b28bd4cb9b02a6441ac9a78e12e4db9a5bc38ad",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD42a_ex1",
@@ -15827,8 +16003,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD42a_ex1.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD42a_ex1.svg",
-      "largeur_mm_svg": 161.43,
-      "hauteur_mm_svg": 121.36,
+      "largeur_mm_svg": 322.86,
+      "hauteur_mm_svg": 242.72,
       "viewbox": "0 0 16142.999 12136",
       "couleurs": [
         "#000000",
@@ -15838,8 +16014,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8137,
-      "sha256": "5eb77e6a09b2bb18da22ae92eb84c9d143a737a5a1ea432cdf1e41d7f5d2ae93"
+      "taille_octets": 8134,
+      "sha256": "798337d118d55996dd6624156e1ee146e1fec08eff689755b5ec714562fd43ff",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD42a_ex2",
@@ -15847,8 +16025,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD42a_ex2.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD42a_ex2.svg",
-      "largeur_mm_svg": 161.43,
-      "hauteur_mm_svg": 121.36,
+      "largeur_mm_svg": 322.86,
+      "hauteur_mm_svg": 242.72,
       "viewbox": "0 0 16142.999 12136",
       "couleurs": [
         "#000000",
@@ -15858,8 +16036,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8018,
-      "sha256": "083c065426bb059297cd816139207565f6835724430c679563d0c620065227ec"
+      "taille_octets": 8015,
+      "sha256": "3fbbda253bf3b0c2e8c270906821e10fa3ff5ac580431797ead6d177f4ebdc44",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD42b",
@@ -15867,8 +16047,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD42b.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD42b.svg",
-      "largeur_mm_svg": 161.43,
-      "hauteur_mm_svg": 121.36,
+      "largeur_mm_svg": 322.86,
+      "hauteur_mm_svg": 242.72,
       "viewbox": "0 0 16142.999 12136",
       "couleurs": [
         "#000000",
@@ -15879,8 +16059,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 24190,
-      "sha256": "131c83df0e19ff2e32d569a442ab31232c17515f1545bfdb31a963db3c1b8747"
+      "taille_octets": 24187,
+      "sha256": "ef9c7be23c00ca1a02d2abd86cfce26d2b9e13ac3943ba079adf20428c8600fd",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD42c",
@@ -15888,8 +16070,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD42c.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD42c.svg",
-      "largeur_mm_svg": 161.43,
-      "hauteur_mm_svg": 121.36,
+      "largeur_mm_svg": 322.86,
+      "hauteur_mm_svg": 242.72,
       "viewbox": "0 0 16142.999 12136",
       "couleurs": [
         "#000000",
@@ -15902,8 +16084,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 13098,
-      "sha256": "14d408df06f9664c32d7c3ffd7df0ac96134881c10953b16d842d8ebeb412e1b"
+      "taille_octets": 13095,
+      "sha256": "fd94439cc91269ce36c7d5f9ec3e2d35d736c9dbc14da9c2b4f23d2a9102bf87",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD42d",
@@ -15911,8 +16095,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD42d.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD42d.svg",
-      "largeur_mm_svg": 161.43,
-      "hauteur_mm_svg": 121.36,
+      "largeur_mm_svg": 322.86,
+      "hauteur_mm_svg": 242.72,
       "viewbox": "0 0 16142.999 12136",
       "couleurs": [
         "#000000",
@@ -15923,8 +16107,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 7584,
-      "sha256": "4c50a63578fbbda6c29c9db250c83afbf3582dd0c8493a30356b04003a8a32a5"
+      "taille_octets": 7581,
+      "sha256": "00cee7eaf8cd7768d71b06f3778d502287c15a9a29a49483aa024c59937ed216",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD42e",
@@ -15932,8 +16118,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD42e.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD42e.svg",
-      "largeur_mm_svg": 161.43,
-      "hauteur_mm_svg": 121.36,
+      "largeur_mm_svg": 322.86,
+      "hauteur_mm_svg": 242.72,
       "viewbox": "0 0 16142.999 12136",
       "couleurs": [
         "#000000",
@@ -15943,8 +16129,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8400,
-      "sha256": "0565494928d556ee4bf0312d666f59ab7844ac46b82e9ccf34b0db3053c7fb09"
+      "taille_octets": 8397,
+      "sha256": "15221286b1d13c897e4c05355559e15453910833c0027030f27e09655de38ff9",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD43a",
@@ -15952,8 +16140,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD43a.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD43a.svg",
-      "largeur_mm_svg": 130.72,
-      "hauteur_mm_svg": 76.07,
+      "largeur_mm_svg": 261.44,
+      "hauteur_mm_svg": 152.14,
       "viewbox": "0 0 13072 7607",
       "couleurs": [
         "#1b1918",
@@ -15961,8 +16149,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8887,
-      "sha256": "244abae7adb946fe570d6dde796ee87b2ce0d202f585739125f2b406d75d44ca"
+      "taille_octets": 8888,
+      "sha256": "8c5d5cd60d3afa614a38d4a484e8bb0a19301e02aab6f46db8fa55ac747b8232",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD43a_ex1",
@@ -15970,8 +16160,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD43a_ex1.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD43a_ex1.svg",
-      "largeur_mm_svg": 130.02,
-      "hauteur_mm_svg": 30.05,
+      "largeur_mm_svg": 260.04,
+      "hauteur_mm_svg": 60.1,
       "viewbox": "0 0 13002 3004.9999",
       "couleurs": [
         "#1b1918",
@@ -15979,8 +16169,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 5093,
-      "sha256": "f8f7e51572403930e021a663e9855d4a9898bad45b5587833d94af85962623cf"
+      "taille_octets": 5088,
+      "sha256": "6ce6827741551142f565fc83b228bc1b489c90cd599f5d516c5c8fdb287c348f",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD43a_ex2",
@@ -15988,8 +16180,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD43a_ex2.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD43a_ex2.svg",
-      "largeur_mm_svg": 129.7,
-      "hauteur_mm_svg": 40.02,
+      "largeur_mm_svg": 259.4,
+      "hauteur_mm_svg": 80.04,
       "viewbox": "0 0 12970 4002",
       "couleurs": [
         "#1b1918",
@@ -15998,7 +16190,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 4168,
-      "sha256": "ca6a37fb3f76f079555e08ec4a14ebf11c685da426b4534eaddedeb1435d236e"
+      "sha256": "4636ff1932511626ab96f5d80e955aa833dae44fb90e6dabce428beac69cf667",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD43b",
@@ -16006,8 +16200,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD43b.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD43b.svg",
-      "largeur_mm_svg": 160.01,
-      "hauteur_mm_svg": 30.04,
+      "largeur_mm_svg": 320.02,
+      "hauteur_mm_svg": 60.08,
       "viewbox": "0 0 16001 3003.9999",
       "couleurs": [
         "#1b1918",
@@ -16015,8 +16209,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 6253,
-      "sha256": "09b20b5b7c8dd8d785123466ac1f111b676ecdff625775d2b5106896e575f532"
+      "taille_octets": 6246,
+      "sha256": "772a8a6af0107eb481c2d74c139c205670cc6da9eb1cb1443b145e1af239a1f5",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD43c",
@@ -16024,8 +16220,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD43c.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD43c.svg",
-      "largeur_mm_svg": 99.94,
-      "hauteur_mm_svg": 29.99,
+      "largeur_mm_svg": 199.88,
+      "hauteur_mm_svg": 59.98,
       "viewbox": "0 0 9994.0005 2999",
       "couleurs": [
         "#1b1918",
@@ -16033,8 +16229,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1489,
-      "sha256": "e8b8d4ecf0adea307e34fe8641a4df4d4cc48dcc83b822a6dc9bf5a3d073d49e"
+      "taille_octets": 1486,
+      "sha256": "3afe5be531c427b43008a459534b651ced36f3b2de2aa376841ce70cf4e43d3a",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD43d",
@@ -16042,8 +16240,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD43d.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD43d.svg",
-      "largeur_mm_svg": 130.02,
-      "hauteur_mm_svg": 29.97,
+      "largeur_mm_svg": 260.04,
+      "hauteur_mm_svg": 59.94,
       "viewbox": "0 0 13002.001 2996.9999",
       "couleurs": [
         "#1b1918",
@@ -16051,8 +16249,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 2647,
-      "sha256": "e34bed65ec1dfe31eb14908fa6c0e767da4f77f86a2b822b6f5da2ec827cdd9f"
+      "taille_octets": 2643,
+      "sha256": "778d0de172e649e1ef88c8f2e91f64e37d12a93be68f2b715088e355c14e51be",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD44a",
@@ -16187,8 +16387,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD69a.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD69a.svg",
-      "largeur_mm_svg": 100.04,
-      "hauteur_mm_svg": 40.13,
+      "largeur_mm_svg": 200.08,
+      "hauteur_mm_svg": 80.26,
       "viewbox": "0 0 10004 4013.0001",
       "couleurs": [
         "#1b1918",
@@ -16197,8 +16397,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 4583,
-      "sha256": "d06f06578910cc0339b308f45a9795f10f9289dd20ca7d4805bd5980ba4deb2c"
+      "taille_octets": 4579,
+      "sha256": "ac7bdebe9b7f850106bed0c0fb6a2e875d99ac29b14ed2c146f5eabaf488d1b4",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD69b",
@@ -16260,8 +16462,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD8_ex1.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD8_ex1.svg",
-      "largeur_mm_svg": 52.56,
-      "hauteur_mm_svg": 68.75,
+      "largeur_mm_svg": 210.24,
+      "hauteur_mm_svg": 275.0,
       "viewbox": "0 0 5256.0001 6875",
       "couleurs": [
         "#000000",
@@ -16270,8 +16472,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 17215,
-      "sha256": "c503a526268790654d50eec1fab7ae659947446ed9075409766c05be7f7f6d5d"
+      "taille_octets": 17210,
+      "sha256": "29d8609e9031381675ba9b51a6bbeaf2cb3c2455e26e48fa849755f34e97fa48",
+      "note": "Échelle ramenée au 1:5 (1:20 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD8_ex2",
@@ -16279,8 +16483,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD8_ex2.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD8_ex2.svg",
-      "largeur_mm_svg": 52.56,
-      "hauteur_mm_svg": 68.75,
+      "largeur_mm_svg": 210.24,
+      "hauteur_mm_svg": 275.0,
       "viewbox": "0 0 5256.0001 6875",
       "couleurs": [
         "#000000",
@@ -16289,8 +16493,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 11703,
-      "sha256": "561c8bcdc78de5e762dcf65f44ad4b4c3258342cc26471607e849f5276bb9abb"
+      "taille_octets": 11698,
+      "sha256": "04de7984bf4c46f34a317b21507fa6cad64a6464bad355fbc8cb9eb6363e5cc3",
+      "note": "Échelle ramenée au 1:5 (1:20 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD8_ex3",
@@ -16298,8 +16504,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD8_ex3.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD8_ex3.svg",
-      "largeur_mm_svg": 52.56,
-      "hauteur_mm_svg": 68.75,
+      "largeur_mm_svg": 210.24,
+      "hauteur_mm_svg": 275.0,
       "viewbox": "0 0 5256.0001 6875",
       "couleurs": [
         "#000000",
@@ -16310,8 +16516,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 18467,
-      "sha256": "a4a36a66f31af14a51434522086fe56f8684e45a979b8d89ef4e392f5df89751"
+      "taille_octets": 18462,
+      "sha256": "74290482d6ad144d193d52d4da8adf2f571537f2d541bd20b95a58e483278c26",
+      "note": "Échelle ramenée au 1:5 (1:20 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD8_ex4",
@@ -16319,8 +16527,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD8_ex4.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD8_ex4.svg",
-      "largeur_mm_svg": 52.56,
-      "hauteur_mm_svg": 68.75,
+      "largeur_mm_svg": 210.24,
+      "hauteur_mm_svg": 275.0,
       "viewbox": "0 0 5256.0001 6875",
       "couleurs": [
         "#000000",
@@ -16329,8 +16537,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 11696,
-      "sha256": "bb41aad883ad10c11ca03a9bd07eadae832dc7fd04c9e0425a6d6f8f16fc4cc4"
+      "taille_octets": 11691,
+      "sha256": "ba8d8c57d88adb35d7e011d85d99e5ad0a28599afd35432ff59e6a1680c5e741",
+      "note": "Échelle ramenée au 1:5 (1:20 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD8_ex5",
@@ -16338,8 +16548,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD8_ex5.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD8_ex5.svg",
-      "largeur_mm_svg": 45.52,
-      "hauteur_mm_svg": 59.34,
+      "largeur_mm_svg": 182.08,
+      "hauteur_mm_svg": 237.36,
       "viewbox": "0 0 4552 5934",
       "couleurs": [
         "#000000",
@@ -16348,9 +16558,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 16916,
-      "sha256": "a3ed1a1244f621375b32dcb60c764bf86332e8223cbe015764b397f951323166",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "taille_octets": 16918,
+      "sha256": "67a717269deb2bdd0418040c0c617b672182b4eb1ec259cbc605d1787fde3b16",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:20 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD8_ex6",
@@ -16358,8 +16569,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD8_ex6.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD8_ex6.svg",
-      "largeur_mm_svg": 45.13,
-      "hauteur_mm_svg": 59.41,
+      "largeur_mm_svg": 180.52,
+      "hauteur_mm_svg": 237.64,
       "viewbox": "0 0 4513.0001 5941",
       "couleurs": [
         "#000000",
@@ -16368,8 +16579,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 15842,
-      "sha256": "8829398e5a634885e741834961c67f19366577d28fbf3b037d8b0ff9a0847ad5"
+      "taille_octets": 15840,
+      "sha256": "bbcf01609b7653769f35be108f87ea2224c1bf7e4509dfb0c53a19f9ab57c38c",
+      "note": "Échelle ramenée au 1:5 (1:20 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KD9_ex4",
@@ -16377,8 +16590,8 @@
       "sous_categorie": "kd",
       "chemin": "signaux/temporaire/kd/KD9_ex4.svg",
       "source_cerema": "panneaux_K/Signaux_KD/KD9_ex4.svg",
-      "largeur_mm_svg": 105.97,
-      "hauteur_mm_svg": 200.59,
+      "largeur_mm_svg": 211.94,
+      "hauteur_mm_svg": 401.18,
       "viewbox": "0 0 10597 20059",
       "couleurs": [
         "#000000",
@@ -16389,8 +16602,9 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 2670,
-      "sha256": "f1a5f025c3556cfdb69a867cd7d2f853c166c3038a0ed32bb91be0b72cc5f280",
-      "note": "Rectangle blanc de fond parasite retiré (nombre : 1)."
+      "sha256": "f163d2dd5e21481302e645872c021ce1afd67fb8051601ce79e264a5b63955fd",
+      "note": "Rectangle blanc de fond parasite retiré (nombre : 1). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "KS1",

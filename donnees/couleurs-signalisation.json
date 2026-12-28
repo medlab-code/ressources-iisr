@@ -66,8 +66,22 @@
     },
     {
       "role": "Gris (neutres, ombres de dessin, symboles)",
-      "svg_cerema": ["#c0c0c0", "#757575", "#cfd0d2", "#808080", "#b2b2b2", "#cccccc", "#d9dadb", "#eceded", "#f4f1f0"],
-      "rendu_srgb_indicatif": "#8e9296",
+      "svg_cerema": ["#757575", "#808080", "#b2b2b2", "#c0c0c0", "#c6cace", "#cccccc", "#cfd0d2", "#d9dadb", "#eceded", "#f4f1f0"],
+      "rendu_srgb_indicatif": null,
+      "rendu_par_teinte": {
+        "#757575": "#797a7a",
+        "#808080": "#828383",
+        "#b2b2b2": "#aaabaa",
+        "#c0c0c0": "#b5b6b5",
+        "#c6cace": "#babec0",
+        "#cccccc": "#bfbfbe",
+        "#cfd0d2": "#c1c3c3",
+        "#d9dadb": "#c9cbca",
+        "#eceded": "#d9dad8",
+        "#f4f1f0": "#dfddda"
+      },
+      "regle": "Une teinte de rendu par gris, pour garder leur ordre de clarté : interpolation, canal par canal, entre le noir de rendu (#1b1d1f, pour 0) et le blanc de rendu (#e8e8e6, pour 255). Tout autre gris suit la même règle.",
+      "note": "#c6cace n'est pas une couleur d'origine du Cerema : il grise les bandes blanches des J1 et J11 (`outils/corrections_signaux.py`).",
       "reference_indicative": "indicatif"
     }
   ],

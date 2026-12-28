@@ -22,7 +22,7 @@ Règles de nettoyage :
   (`id="complement-blanc-N"`) sont ajoutés sous le dessin ;
 - des rectangles blancs de fond parasites sont retirés ;
 - des cadres qui coupaient le dessin, ou trop larges après correction, sont ajustés ;
-- cotes, légendes, textes et dessins défectueux : voir `corrections_signaux.py`.
+- cotes, légendes, textes et dessins défectueux, planches à découper, échelles : voir `corrections_signaux.py`.
 Les fichiers concernés sont signalés dans le catalogue (`note`, `complete_hors_cerema`).
 
 Le nombre de primitives graphiques visibles est vérifié strictement pour chaque fichier,
@@ -282,9 +282,14 @@ TRACES_A_REMPLIR: dict[str, tuple[tuple[str, str], ...]] = {
 # Rectangles blancs de fond parasites que la détection automatique ne traite pas : fonds
 # partiels, ou fonds de page communs à plusieurs plaques (la plaque réelle est dessinée dessus).
 RECTANGLES_A_RETIRER: dict[str, tuple[str, ...]] = {
-    "panonceaux/m3/M3a2.svg": ("path13",),
-    "panonceaux/m3/M3b1.svg": ("path13",),
-    "panonceaux/m3/M3b2.svg": ("path13",),
+    # Fond du petit panonceau des planches M3, retiré des deux fichiers qui en sont tirés.
+    **{
+        f"panonceaux/m3/{nom}.svg": ("path13",)
+        for nom in ("M3a1", "M3a1_350x350", "M3a2", "M3a2_350x350",
+                    "M3b1", "M3b1_500x200", "M3b2", "M3b2_500x200")
+    },
+    # Rectangles blancs dépassant des coins arrondis des trois signaux de la planche.
+    "securite-routiere/SR2.svg": ("path13", "path14", "path15"),
     "panonceaux/m6/M6h.svg": ("path13",),
     "balises/J14b.svg": ("path13",),
     "direction/d/D44.svg": ("path27",),
@@ -378,6 +383,16 @@ CADRES_A_CORRIGER: dict[str, str] = {
     "localisation/e/E52c_ex2.svg": "3892 1907 3502 2509",
     "localisation/e/e31a-ex6_dc.svg": "0 1 19101 6134",
     "panonceaux/m11/M11a.svg": "0 0 6095 3051",
+    "panonceaux/m3/M3a1.svg": "0 8578 7022 3512",
+    "panonceaux/m3/M3a1_350x350.svg": "1574 14 3508 3524",
+    "panonceaux/m3/M3a2.svg": "6990 0 7054 3550",
+    "panonceaux/m3/M3a2_350x350.svg": "14 22 3506 3512",
+    "panonceaux/m3/M3b1.svg": "8010 10 7046 2016",
+    "panonceaux/m3/M3b1_500x200.svg": "26 30 5016 1984",
+    "panonceaux/m3/M3b2.svg": "8006 4 7044 2046",
+    "panonceaux/m3/M3b2_500x200.svg": "22 24 5016 2010",
+    "panonceaux/m6/M6h.svg": "4 2164 10069 3079",
+    "securite-routiere/SR2.svg": "31 23 6572 22700",
     "panonceaux/m9/M9e.svg": "22 20 14031 7030",
     "panonceaux/m9/M9f.svg": "19 21 14027 7027",
     "passages-niveau/G2.svg": "0 0 18173 14555",
@@ -988,6 +1003,14 @@ def main() -> int:
             destinations_vues[cible] = f"{dossier_rel}/{p.name}"
             taches.append((p, cible, f"{dossier_rel}/{p.name}"))
 
+        # Second fichier tiré d'un même original (planches de deux panonceaux).
+        par_cle = {c.relative_to(dossier_sortie).as_posix(): (s, o) for s, c, o in taches}
+        for ajout, origine in corrections_signaux.DECOUPES.items():
+            if origine not in par_cle:
+                raise RuntimeError(f"Planche à découper introuvable : {origine}")
+            src, source_cerema = par_cle[origine]
+            taches.append((src, dossier_sortie / ajout, source_cerema))
+
     entrees_catalogue: list[dict] = []
     octets_avant = 0
     octets_apres = 0
@@ -1025,6 +1048,7 @@ def main() -> int:
         cadre_elargi = corriger_cadre(root, cle)
         nb_cadres += cadre_elargi
         variation = corrections_signaux.appliquer(root, cle)
+        corrections_signaux.mettre_a_l_echelle(root, cle)
         apres = compter_primitives_visibles(root)
 
         attendu = dict(avant)
