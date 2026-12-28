@@ -1038,7 +1038,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 8150,
-      "sha256": "0b1815cbb7c37cd4f6dca730d92dba96f4669c9df490e0cbaa27975d264d1647"
+      "sha256": "0b1815cbb7c37cd4f6dca730d92dba96f4669c9df490e0cbaa27975d264d1647",
+      "note": "Ancien modèle à flèche montante ; aujourd'hui D31e (sortie non numérotée), à flèche oblique vers le bas."
     },
     {
       "code": "D31B_ex2",
@@ -1059,7 +1060,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 10512,
-      "sha256": "3582828c2ec6c84baf739672852dbbefa961d7f523d7013b3c1ae361c068dd7c"
+      "sha256": "3582828c2ec6c84baf739672852dbbefa961d7f523d7013b3c1ae361c068dd7c",
+      "note": "Ancien modèle à flèche montante ; aujourd'hui D31e (sortie non numérotée), à flèche oblique vers le bas."
     },
     {
       "code": "D31D",
@@ -4208,7 +4210,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 143424,
-      "sha256": "4697c9e02c08659ed5e307967f247bc2d70c1a08d8d6cbc969e0430437d74bcf"
+      "sha256": "4697c9e02c08659ed5e307967f247bc2d70c1a08d8d6cbc969e0430437d74bcf",
+      "note": "Dessin de l'IISR (5e partie, version du 5 septembre 2025, p. 95) ; l'annexe de l'arrêté du 24 novembre 1967 (septembre 2025, p. 51 du PDF) en montre un autre (falaise, arbre et chemin)."
     },
     {
       "code": "ID15a5",
@@ -8404,7 +8407,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 4738,
-      "sha256": "9698851a7a66914f0c9fce28191cf034d34e7e090404c25074268e08580fcc3e"
+      "sha256": "9698851a7a66914f0c9fce28191cf034d34e7e090404c25074268e08580fcc3e",
+      "note": "Autre fichier du M10b (même dessin, plus grand)."
     },
     {
       "code": "M10a_ex1",
@@ -10344,7 +10348,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 13321,
-      "sha256": "7115d5d805e1beecd2b00cff93580e364faea20a86ce60afcb47c0f2fcad86ad"
+      "sha256": "7115d5d805e1beecd2b00cff93580e364faea20a86ce60afcb47c0f2fcad86ad",
+      "note": "Exemple de M9z, figuré à l'annexe de l'arrêté du 24 novembre 1967."
     },
     {
       "code": "M9z_ex1",
@@ -10683,7 +10688,8 @@
       "contient_texte": false,
       "contient_image_matricielle": false,
       "taille_octets": 7857,
-      "sha256": "ce86dd6211579eddef873c04f4f7679109326f15e4e277a5c18cc1173f524a52"
+      "sha256": "ce86dd6211579eddef873c04f4f7679109326f15e4e277a5c18cc1173f524a52",
+      "note": "Exemple de M9z, figuré à l'annexe de l'arrêté du 24 novembre 1967."
     },
     {
       "code": "G1",

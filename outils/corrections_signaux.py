@@ -282,12 +282,17 @@ def _ancien(actuel: str) -> str:
 
 
 _SANS_FIGURE = "Sans figure dans l'annexe de l'arrêté du 24 novembre 1967 (version de septembre 2025)."
+_D31B = "Ancien modèle à flèche montante ; aujourd'hui D31e (sortie non numérotée), à flèche oblique vers le bas."
 _M11B = _ancien("M11b1 (période) ou M11b2 (aire piétonne ou zone)")
 
 # Fichiers du Cerema dont le code ou le dessin n'est plus celui des textes en vigueur ; notes de catalogue seulement.
 STATUTS: dict[str, str] = {
     "danger/A9.svg": _ancien("A9b"),
+    "direction/d/D31B_ex1.svg": _D31B,
+    "direction/d/D31B_ex2.svg": _D31B,
     "direction/d/D64.svg": _SANS_FIGURE,
+    "ideogrammes/ID15a47.svg": "Dessin de l'IISR (5e partie, version du 5 septembre 2025, p. 95) ; l'annexe de l'arrêté "
+                               "du 24 novembre 1967 (septembre 2025, p. 51 du PDF) en montre un autre (falaise, arbre et chemin).",
     "indication/C60.svg": _ancien("D47a"),
     "indication/C61.svg": _ancien("D47b"),
     "indication/C63.svg": _ancien("D47c"),
@@ -297,11 +302,14 @@ STATUTS: dict[str, str] = {
     "localisation/e/E35A_dc.svg": _ancien("E34c"),
     "localisation/e/E35B.svg": _ancien("E34d"),
     "localisation/e/E35B_dc.svg": _ancien("E34d"),
+    "panonceaux/m10/M10BL.svg": "Autre fichier du M10b (même dessin, plus grand).",
     "panonceaux/m11/M11b.svg": _M11B,
     "panonceaux/m11/M11b_ex1.svg": _M11B,
     "panonceaux/m11/M11b_ex1_dc.svg": _M11B,
     "panonceaux/m11/M11b_ex2.svg": _M11B,
     "panonceaux/m11/M11b_ex2_dc.svg": _M11B,
+    "panonceaux/m9/M9zG2.svg": "Exemple de M9z, figuré à l'annexe de l'arrêté du 24 novembre 1967.",
+    "panonceaux/m9/M9zex1cdr.svg": "Exemple de M9z, figuré à l'annexe de l'arrêté du 24 novembre 1967.",
     "panonceaux/m9/M9g.svg": _SANS_FIGURE,
     "securite-routiere/SR3_18_12.svg": _ancien("SR3a"),
     "securite-routiere/SR3_24_16.svg": _ancien("SR3a"),
