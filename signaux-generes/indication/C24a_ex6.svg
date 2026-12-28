@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="140.04mm" height="140.04mm" viewBox="0 0 14004 14004" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-linejoin="round">
+    <path fill="#fefefe" stroke="none" d="M0 998V13005C0 13671 333 14004 998 14004H13005C13671 14004 14004 13671 14004 13005V998C14004 333 13671 0 13005 0H998C333 0 0 333 0 998Z" />
+    <path fill="#0000ff" stroke="none" d="M802 1000V13000C802 13134 869 13201 1002 13201H13002C13136 13201 13203 13134 13203 13000V1000C13203 867 13136 800 13002 800H1002C869 800 802 867 802 1000Z" />
+    <path fill="#fefefe" stroke="none" d="M 2257.3,3979.7 L 3235.7,1509.3 L 4214.1,3979.7 Z" />
+    <path fill="#fefefe" stroke="none" d="M 2819.9,3955.3 H 3651.5 V 5716.4 H 2819.9 V 3955.3 Z" />
+    <path fill="#fefefe" stroke="none" d="M 6011.9,3246.0 L 6990.3,1509.3 L 7968.7,3246.0 Z" />
+    <path fill="#fefefe" stroke="none" d="M 6574.5,3221.5 H 7406.1 V 12540.6 H 6574.5 V 3221.5 Z" />
+    <path fill="#fefefe" stroke="none" d="M 9778.7,3246.0 L 10757.0,1509.3 L 11735.4,3246.0 Z" />
+    <path fill="#fefefe" stroke="none" d="M 10341.2,3221.5 H 11172.9 V 12540.6 H 10341.2 V 3221.5 Z" />
+    <path fill="#fefefe" stroke="none" d="M 2819.9,9238.6 H 3651.5 V 12540.6 H 2819.9 V 9238.6 Z" />
+    <path fill="#fefefe" stroke="none" d="M 3235.7,6132.2 L 3994.0,7453.0 L 3235.7,8773.8 L 2477.5,7453.0 Z" />
+    <path fill="#0000ff" stroke="none" d="M 3235.7,6450.2 L 3810.5,7453.0 L 3235.7,8455.8 L 2660.9,7453.0 Z" />
+</svg>

@@ -47,6 +47,7 @@ from fontTools.ttLib import TTFont
 from direction_iisr.eb import TailleInsuffisante, generer_eb as generer_eb_direction
 from feux import FEUX
 from ideogrammes_complementaires import IDEOGRAMMES
+from signaux_2026 import SIGNAUX_2026
 from signaux_complementaires import AVEC_TYPOROUTE, SIGNAUX as SIGNAUX_PERMANENTS
 from signaux_dynamiques import DYNAMIQUES
 from signaux_securite import SIGNAUX_SECURITE
@@ -645,7 +646,7 @@ def generer_ideogramme(code: str) -> tuple[str, tuple[float, float]]:
     return assembler_svg(cote_mm, cote_mm, IDEOGRAMMES[code][0]()), (cote_mm, cote_mm)
 
 
-SIGNAUX = {**SIGNAUX_PERMANENTS, **SIGNAUX_SECURITE, **FEUX, **DYNAMIQUES, **TABLEAUX}
+SIGNAUX = {**SIGNAUX_PERMANENTS, **SIGNAUX_SECURITE, **FEUX, **DYNAMIQUES, **TABLEAUX, **SIGNAUX_2026}
 
 
 def generer_signal(code: str) -> tuple[str, tuple[float, float]]:
@@ -810,7 +811,7 @@ def main() -> int:
     p_signal.add_argument("code", choices=sorted(SIGNAUX))
     p_signal.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot-defaut", help="Génère les 195 fichiers du lot par défaut dans signaux-generes/.")
+    sub.add_parser("lot-defaut", help="Génère les 207 fichiers du lot par défaut dans signaux-generes/.")
 
     args = parser.parse_args()
     font = TTFont(str(POLICE_L1))

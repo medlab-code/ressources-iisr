@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="140.04mm" height="140.04mm" viewBox="0 0 14004 14004" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-linejoin="round">
+    <path fill="#fefefe" stroke="none" d="M0 998V13005C0 13671 333 14004 998 14004H13005C13671 14004 14004 13671 14004 13005V998C14004 333 13671 0 13005 0H998C333 0 0 333 0 998Z" />
+    <path fill="#0000ff" stroke="none" d="M802 1000V13000C802 13134 869 13201 1002 13201H13002C13136 13201 13203 13134 13203 13000V1000C13203 867 13136 800 13002 800H1002C869 800 802 867 802 1000Z" />
+    <path fill="#fefefe" stroke="none" d="M 7002.5,1812.8 L 9973.3,7011.8 L 7002.5,12210.7 L 4031.7,7011.8 Z" />
+    <path fill="#0000ff" stroke="none" d="M 7002.5,3275.7 L 9151.9,7011.8 L 7002.5,10747.8 L 4853.1,7011.8 Z" />
+</svg>

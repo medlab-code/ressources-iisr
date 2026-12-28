@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 195,
+  "nombre_signaux": 207,
   "signaux": [
     {
       "code": "J17",
@@ -1362,6 +1362,51 @@
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large."
     },
     {
+      "code": "XC118",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC118.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC118",
+      "taille_octets": 10104,
+      "sha256": "bbaa77f6b8e7871257435a2864fc7f0b036a8906c86ed5bb899fd52712c3fde7",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Matrice de points d'après la figure ; dimensions indicatives. Figure du Journal officiel du 24 novembre 2026."
+    },
+    {
+      "code": "XC119",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC119.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC119",
+      "taille_octets": 17267,
+      "sha256": "5d7bc2cf10e1011742e68f7e6a4228d5d9e592dd3213893db12f10c86ad5faaf",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Matrice de points d'après la figure ; dimensions indicatives. Figure du Journal officiel du 24 novembre 2026."
+    },
+    {
       "code": "XC24a",
       "categorie": "dynamiques",
       "chemin": "signaux-generes/dynamiques/XC24a.svg",
@@ -1382,6 +1427,28 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté IOMS2401910A du 15 mars 2024",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Motif redessiné sur une matrice de 64 × 64 points ; dimensions indicatives."
+    },
+    {
+      "code": "XC24a_losange",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XC24a_losange.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 140.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        700.0
+      ],
+      "viewbox": "0 0 14000 14000",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XC24a_losange",
+      "taille_octets": 10438,
+      "sha256": "092dcea7f0125e045739cc4794e01a1bcb28722a3f46091c769cbe84931ce0e6",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Matrice de points d'après la figure ; dimensions indicatives. Figure du Journal officiel du 24 novembre 2026."
     },
     {
       "code": "XC4a_70",
@@ -2003,6 +2070,28 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté DEVS1032606A du 6 décembre 2011",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Décor lumineux inversé obtenu à partir du tracé du Cerema, sur une matrice de 64 points de large. Dimensions indicatives."
+    },
+    {
+      "code": "XM4aa",
+      "categorie": "dynamiques",
+      "chemin": "signaux-generes/dynamiques/XM4aa.svg",
+      "largeur_mm_svg": 200.0,
+      "hauteur_mm_svg": 43.75,
+      "dimensions_reelles_mm": [
+        1000.0,
+        218.8
+      ],
+      "viewbox": "0 0 20000 4375",
+      "couleurs": [
+        "#000000",
+        "#fff4b8"
+      ],
+      "commande_generation": "signal XM4aa",
+      "taille_octets": 1327,
+      "sha256": "af91af40b04a39230fd67a3deca85942bc5a0b5807b1f58ff551e75d5e32bdc7",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Matrice de points d'après la figure ; dimensions indicatives. Figure du Journal officiel du 24 novembre 2026."
     },
     {
       "code": "XM4b",
@@ -3433,6 +3522,51 @@
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre de l'ID14b ; voiture redessinée d'après le M6k1."
     },
     {
+      "code": "C118",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C118.svg",
+      "largeur_mm_svg": 140.04,
+      "hauteur_mm_svg": 140.04,
+      "dimensions_reelles_mm": [
+        700.2,
+        700.2
+      ],
+      "viewbox": "0 0 14004 14004",
+      "couleurs": [
+        "#0000ff",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C118",
+      "taille_octets": 846,
+      "sha256": "c16431a08b2c14a360660036f832ee4182ece90e1b1b9a60dfee18707b5691be",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre du C4b. Figure du Journal officiel du 24 novembre 2026."
+    },
+    {
+      "code": "C119",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C119.svg",
+      "largeur_mm_svg": 140.04,
+      "hauteur_mm_svg": 140.04,
+      "dimensions_reelles_mm": [
+        700.2,
+        700.2
+      ],
+      "viewbox": "0 0 14004 14004",
+      "couleurs": [
+        "#0000ff",
+        "#fefefe",
+        "#ff0000"
+      ],
+      "commande_generation": "signal C119",
+      "taille_octets": 1020,
+      "sha256": "e3099099dde277d90b934317261c7b3ad782083936f5c74903c32fbbf9a4c1a2",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre et barre du C4b. Figure du Journal officiel du 24 novembre 2026."
+    },
+    {
       "code": "C20b",
       "categorie": "indication",
       "chemin": "signaux-generes/indication/C20b.svg",
@@ -3455,6 +3589,28 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Panneau du C20c et autobus du C6."
+    },
+    {
+      "code": "C24a_ex6",
+      "categorie": "indication",
+      "chemin": "signaux-generes/indication/C24a_ex6.svg",
+      "largeur_mm_svg": 140.04,
+      "hauteur_mm_svg": 140.04,
+      "dimensions_reelles_mm": [
+        700.2,
+        700.2
+      ],
+      "viewbox": "0 0 14004 14004",
+      "couleurs": [
+        "#0000ff",
+        "#fefefe"
+      ],
+      "commande_generation": "signal C24a_ex6",
+      "taille_octets": 1540,
+      "sha256": "e38b4389d64060396d1a9648563b30522bd9e8af50edc44f7394cc7deca2b63e",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Sixième exemple du C24a. Figure du Journal officiel du 24 novembre 2026."
     },
     {
       "code": "C65c",
@@ -3787,6 +3943,29 @@
       "commande_generation": "m2 \"500 m\"",
       "taille_octets": 9141,
       "sha256": "fdc63194e03366b7a2a9676e57c8b6b993dc5bae470582e0190bb6367109deb0"
+    },
+    {
+      "code": "M4aa",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M4aa.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 53.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        265.0
+      ],
+      "viewbox": "0 0 14000 5300",
+      "couleurs": [
+        "#1b1918",
+        "#35b135",
+        "#fefefe"
+      ],
+      "commande_generation": "signal M4aa",
+      "taille_octets": 1166,
+      "sha256": "2993123843ceaee470a4170740d4eaca4aedd682eddf72eb0eea18413a9282d6",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voiture redessinée ; dimensions indicatives. Figure du Journal officiel du 24 novembre 2026."
     },
     {
       "code": "M6g",
@@ -4388,6 +4567,105 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INST2510065A du 4 avril 2025",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Voiture du SR3a ; chaussée et véhicule de service redessinés."
+    },
+    {
+      "code": "SR54",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR54.svg",
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 420.0,
+      "dimensions_reelles_mm": [
+        1200,
+        2100
+      ],
+      "viewbox": "0 0 24000 42000",
+      "couleurs": [
+        "#000000",
+        "#757575",
+        "#ed1c24",
+        "#fefefe",
+        "#ff0000",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR54",
+      "taille_octets": 75619,
+      "sha256": "c758e98d60083465e2a507942e8407f4f2b89fac7061861fc1d4d7327e0c28cb",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Taille moyenne, avec panonceau de hauteur indicative. Figure du Journal officiel du 24 novembre 2026."
+    },
+    {
+      "code": "SR55a",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR55a.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 330.0,
+      "dimensions_reelles_mm": [
+        1900,
+        1650
+      ],
+      "viewbox": "0 0 38000 33000",
+      "couleurs": [
+        "#000000",
+        "#0000ff",
+        "#757575",
+        "#fefefe",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR55a",
+      "taille_octets": 77036,
+      "sha256": "8d2e7682be6879f54db8268645e11c37ed73a3ad3cf5fe9e87774f0a2c06a93f",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Gamme normale. Figure du Journal officiel du 24 novembre 2026."
+    },
+    {
+      "code": "SR55b",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR55b.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 330.0,
+      "dimensions_reelles_mm": [
+        1900,
+        1650
+      ],
+      "viewbox": "0 0 38000 33000",
+      "couleurs": [
+        "#000000",
+        "#757575",
+        "#fefefe",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR55b",
+      "taille_octets": 77036,
+      "sha256": "27d8f54e83e65e12c3e40a366654db0fd396a19670dc628bc451f153347b97c2",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Gamme normale. Figure du Journal officiel du 24 novembre 2026."
+    },
+    {
+      "code": "SR55c",
+      "categorie": "securite-routiere",
+      "chemin": "signaux-generes/securite-routiere/SR55c.svg",
+      "largeur_mm_svg": 190.0,
+      "hauteur_mm_svg": 254.0,
+      "dimensions_reelles_mm": [
+        950,
+        1270
+      ],
+      "viewbox": "0 0 19000 25400",
+      "couleurs": [
+        "#000000",
+        "#757575",
+        "#fefefe",
+        "#ffff00"
+      ],
+      "commande_generation": "signal SR55c",
+      "taille_octets": 40148,
+      "sha256": "edd5b24ac8cd0c7610cc690c15c1c4b168caeb761261e8d1b26a050e8ac7dd50",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2627334A du 6 novembre 2026",
+      "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Largeur de la gamme normale et proportions de la figure ; l'arrêté donne 950 × 2 250 mm. Figure du Journal officiel du 24 novembre 2026."
     },
     {
       "code": "CE15g",
