@@ -4,7 +4,7 @@
   "unite": "1 unité SVG = 1 cm",
   "sens_circulation": "vers le haut (-y)",
   "materiaux_reference": "donnees/materiaux-marquage.json",
-  "nombre_motifs": 49,
+  "nombre_motifs": 50,
   "motifs": [
     {
       "chemin": "marquage/fleches/B1-rabattement-droite.svg",
@@ -672,6 +672,20 @@
         "enduit_a_chaud"
       ],
       "sha256": "c8c4705de2201ff236c0257fbaf3f79f3d0691075e70bb067a2a678f81700c60"
+    },
+    {
+      "chemin": "marquage/lignes/continue-5u-u6.svg",
+      "categorie": "lignes",
+      "code_annexe": "continue",
+      "designation": "Ligne continue voie réservée / chaussée à 4 voies (module 13,00 m, largeur 5u = 30 cm)",
+      "largeur_m": 0.3,
+      "hauteur_m": 13.0,
+      "source_iisr": "IISR 7e partie, art. 113-2 (p. 8) et art. 114-3 modifié par l'arrêté INTS2627334A du 6 novembre 2026",
+      "materiaux_recommandes": [
+        "peinture",
+        "enduit_a_chaud"
+      ],
+      "sha256": "31a6708a7232644d6f02cc2985724d2c34bf4b16eff9e3b7136dc99207097d39"
     },
     {
       "chemin": "marquage/lignes/mixte-continue-T1-2u-u6.svg",

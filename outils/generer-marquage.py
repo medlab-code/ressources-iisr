@@ -1225,6 +1225,15 @@ def generer_lot() -> int:
             lambda: construire_ligne_longitudinale("continue", 3.0, 6.0, 1, 1300.0),
         ),
         (
+            "marquage/lignes/continue-5u-u6.svg",
+            "lignes",
+            "continue",
+            "Ligne continue voie réservée / chaussée à 4 voies (module 13,00 m, largeur 5u = 30 cm)",
+            f"IISR 7e partie, art. 113-2 (p. 8) et art. 114-3 modifié par l'{ARRETE_2026}",
+            ["peinture", "enduit_a_chaud"],
+            lambda: construire_ligne_longitudinale("continue", 5.0, 6.0, 1, 1300.0),
+        ),
+        (
             "marquage/lignes/mixte-continue-T1-2u-u6.svg",
             "lignes",
             "mixte T1",
