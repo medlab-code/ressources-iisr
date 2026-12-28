@@ -6,6 +6,7 @@ Arrêté du 24/11/1967, art. 5-7 § C ; IISR-5, art. 99-5 et annexe 25.
 
 L'IISR ne fixe aucune dimension : les valeurs par défaut sont celles des modèles de `signaux/localisation/e/`
 lus à l'échelle 1:5 (borne et plaquette de 175 mm de large, plaquette carrée de 125 mm, E51 de 528 × 256 mm).
+L'IISR les dit « normalisées » (art. 99-1) sans citer la norme : l'échelle des modèles reste une hypothèse.
 `--largeur` (mm réels) met tout le dessin à l'échelle. Cotes ci-dessous en unités SVG (20 = 1 mm réel).
 """
 

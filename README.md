@@ -149,7 +149,7 @@ python3 outils/generer-supports.py
 /usr/bin/python3 outils/generer-direction.py cartouche "{SU4} rocade de Dijon" -o E46.svg
 /usr/bin/python3 outils/generer-direction.py e37a "L'Ours blanc" --metier sculpteur --auteur "François Pompon" -o E37a.svg
 /usr/bin/python3 outils/generer-direction.py e39 -o E39.svg
-# Bornes et plaquettes E50 : dimensions des modèles au 1:5 par défaut (l'IISR n'en fixe pas), --largeur en mm
+# Bornes et plaquettes E50 : dimensions des modèles au 1:5 par défaut (l'IISR les dit normalisées, sans les fixer), --largeur en mm
 /usr/bin/python3 outils/generer-direction.py e51 --pr 58,5 -o E51.svg
 /usr/bin/python3 outils/generer-direction.py e53b --route D971 --pr 13 --altitude 450 --cote -o E53b.svg
 /usr/bin/python3 outils/generer-direction.py dc29 --panneau "droite:mairie" \
