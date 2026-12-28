@@ -154,6 +154,13 @@
       "source": "iisr-7-marques-chaussees-2025-04-04.pdf, art. 118-13, p. 56 et annexe D.9, p. 81",
       "condition": "Routes étroites bidirectionnelles hors agglomération de largeur < 5,20 m",
       "interdistance_m": "Environ 15 m (au moins deux marques vues simultanément)"
+    },
+    "voie_reservee_c118": {
+      "source": "arrete-modificatif-2026-11-06.pdf, art. 16, p. 10 et 11 (IISR 7e partie, art. 114-3 et 118-7, annexes D.10 et E.4)",
+      "ligne_separative_voie_permanente": "T3 de largeur 5u, ou ligne continue de largeur 5u si le franchissement est interdit",
+      "ligne_separative_voie_temporaire": "Marquage d'une voie de circulation générale",
+      "losange": { "longueur_m": 4.0, "largeur_m": 1.0, "epaisseur_trait_m": 0.15, "couleur": "blanc" },
+      "rappel_vitesse": { "ellipse_m": "2,50 × 7,20", "hauteur_chiffres_m": 4.0, "largeur_nombre_m": 1.25, "largeur_chiffre_m": 0.5 }
     }
   },
   "inscriptions_sur_chaussee": {

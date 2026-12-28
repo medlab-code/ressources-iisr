@@ -4,7 +4,7 @@
   "unite": "1 unité SVG = 1 cm",
   "sens_circulation": "vers le haut (-y)",
   "materiaux_reference": "donnees/materiaux-marquage.json",
-  "nombre_motifs": 47,
+  "nombre_motifs": 49,
   "motifs": [
     {
       "chemin": "marquage/fleches/B1-rabattement-droite.svg",
@@ -405,6 +405,34 @@
         "thermocolle_prefabrique"
       ],
       "sha256": "371551ad28e712faac0a68413b5eace8989bb805acb4cfbaec63d6aa523e0a2c"
+    },
+    {
+      "chemin": "marquage/speciaux/D10-losange-voie-reservee.svg",
+      "categorie": "speciaux",
+      "code_annexe": "D.10",
+      "designation": "Losange de voie réservée à certaines catégories de véhicules, panneau C118 (4,00 × 1,00 m)",
+      "largeur_m": 1.0,
+      "hauteur_m": 4.0,
+      "source_iisr": "IISR 7e partie, art. 118-7 et annexe D.10, créée par l'arrêté INTS2627334A du 6 novembre 2026 (p. 10)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "e3bb61077a8768c0ae990466207fcad820475b37bb3a59797c3bc93a20c696b4"
+    },
+    {
+      "chemin": "marquage/inscriptions/E4-vitesse-70-voie-reservee.svg",
+      "categorie": "inscriptions",
+      "code_annexe": "E.4",
+      "designation": "Limitation de vitesse sur une voie réservée (« 70 » dans une ellipse 2,50 × 7,20 m)",
+      "largeur_m": 2.5,
+      "hauteur_m": 7.2,
+      "source_iisr": "IISR 7e partie, art. 118-7 et annexe E.4, créée par l'arrêté INTS2627334A du 6 novembre 2026 (p. 11)",
+      "materiaux_recommandes": [
+        "thermocolle_prefabrique",
+        "peinture"
+      ],
+      "sha256": "c7f7bf04b679ecb9aa8fb1a4a26a86512af6d889adc53da182238af175b9ea9d"
     },
     {
       "chemin": "marquage/inscriptions/inscription-STOP-rase-campagne.svg",

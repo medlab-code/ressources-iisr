@@ -8,6 +8,9 @@ transversales, le passage pour piétons, les hachures (`C.3`), les triangles de 
 (`D.8`) et le marquage axial sur route étroite (`D.9`) sont construits analytiquement à partir
 des cotes officielles de l'IISR 7e partie (`reglementation/iisr/iisr-7-marques-chaussees-2025-04-04.pdf`).
 
+Le losange (`D.10`) et la vitesse sur voie réservée (`E.4`) suivent les planches de l'arrêté du 6 novembre 2026
+(`reglementation/arrete-1967/arrete-modificatif-2026-11-06.pdf`).
+
 Les inscriptions au sol (`STOP`, `BUS`, `30`, `50`, `70`, …) sont composées avec les polices
 libres `Typoroute88-7R.ttf` (hors agglomération, 4,00 m) et `Typoroute88-7U.ttf`
 (agglomération, 1,50 m) — dont l'anamorphose verticale est déjà intégrée dans les TTF — puis
@@ -53,6 +56,7 @@ POLICE_7U = RACINE / "polices" / "typoroute" / "ttf" / "Typoroute88-7U.ttf"
 
 BLANC_PUR = "#ffffff"
 SOURCE_IISR7 = "reglementation/iisr/iisr-7-marques-chaussees-2025-04-04.pdf"
+ARRETE_2026 = "arrêté INTS2627334A du 6 novembre 2026"
 
 
 def _fmt(val: float) -> str:
@@ -572,6 +576,49 @@ def _normaliser_sans_accents(texte: str) -> str:
     return sans_accents.upper().strip()
 
 
+def construire_losange_d10() -> tuple[str, float, float]:
+    """Losange des voies réservées à certaines catégories de véhicules (IISR 7e partie, art. 118-7, annexe D.10).
+
+    Cotes de la planche : 4,00 m dans le sens de la marche, 1,00 m de large, trait de 15 cm mesuré
+    perpendiculairement aux côtés.
+    """
+    larg, long, trait = 50.0, 200.0, 15.0  # demi-diagonales et épaisseur
+    cote = math.hypot(larg, long)
+    contours = []
+    for a, b in ((larg, long), (larg - trait * cote / long, long - trait * cote / larg)):
+        contours.append(_pts_path([(larg, long - b), (larg + a, long), (larg, long + b), (larg - a, long)]))
+    return f'  <path d="{" ".join(contours)}" fill="{BLANC_PUR}" fill-rule="evenodd"/>', 2.0 * larg, 2.0 * long
+
+
+def construire_vitesse_70_e4() -> tuple[str, float, float]:
+    """« 70 » dans une ellipse, sur une voie réservée (IISR 7e partie, art. 118-7, annexe E.4).
+
+    Cotes de la planche : ellipse 2,50 × 7,20 m, nombre 1,25 × 4,00 m, zéro de 0,50 m de large. L'épaisseur de
+    l'anneau (17 cm sur les côtés, 48 cm en haut et en bas) et le trait des chiffres, non cotés, sont relevés
+    sur l'image.
+    """
+
+    def ellipse(rx: float, ry: float) -> str:
+        return (
+            f"M {_fmt(125 - rx)},360 A {_fmt(rx)},{_fmt(ry)} 0 1 1 {_fmt(125 + rx)},360 "
+            f"A {_fmt(rx)},{_fmt(ry)} 0 1 1 {_fmt(125 - rx)},360 Z"
+        )
+
+    def oblong(x0: float, y0: float, x1: float, y1: float, ry: float) -> str:
+        rx = (x1 - x0) / 2.0
+        arc = f"A {_fmt(rx)},{_fmt(ry)} 0 0 1"
+        return (
+            f"M {_fmt(x0)},{_fmt(y0 + ry)} {arc} {_fmt(x1)},{_fmt(y0 + ry)} V {_fmt(y1 - ry)} "
+            f"{arc} {_fmt(x0)},{_fmt(y1 - ry)} Z"
+        )
+
+    anneau = f"{ellipse(125, 360)} {ellipse(108, 312)}"
+    sept = _pts_path([(62.5, 160), (115, 160), (115, 210), (80.5, 560), (63.5, 560), (97.5, 209), (62.5, 209)])
+    zero = f"{oblong(137.5, 160, 187.5, 560, 46)} {oblong(153, 206, 172, 514, 18)}"
+    paths = [f'  <path d="{d}" fill="{BLANC_PUR}" fill-rule="evenodd"/>' for d in (anneau, sept, zero)]
+    return "\n".join(paths), 250.0, 720.0
+
+
 def construire_inscription(texte: str, police_code: str, hauteur_m: float) -> tuple[str, float, float]:
     """Vectorise une inscription au sol avec Typoroute88-7R ou 7U (anamorphose déjà intégrée au TTF)."""
     from fontTools.pens.boundsPen import BoundsPen
@@ -1003,6 +1050,24 @@ def generer_lot() -> int:
             "IISR 7e partie, art. 118-13 (p. 56) et annexe D.9 (p. 81)",
             ["peinture", "enduit_a_chaud", "thermocolle_prefabrique"],
             construire_mre_d9,
+        ),
+        (
+            "marquage/speciaux/D10-losange-voie-reservee.svg",
+            "speciaux",
+            "D.10",
+            "Losange de voie réservée à certaines catégories de véhicules, panneau C118 (4,00 × 1,00 m)",
+            f"IISR 7e partie, art. 118-7 et annexe D.10, créée par l'{ARRETE_2026} (p. 10)",
+            ["thermocolle_prefabrique", "peinture"],
+            construire_losange_d10,
+        ),
+        (
+            "marquage/inscriptions/E4-vitesse-70-voie-reservee.svg",
+            "inscriptions",
+            "E.4",
+            "Limitation de vitesse sur une voie réservée (« 70 » dans une ellipse 2,50 × 7,20 m)",
+            f"IISR 7e partie, art. 118-7 et annexe E.4, créée par l'{ARRETE_2026} (p. 11)",
+            ["thermocolle_prefabrique", "peinture"],
+            construire_vitesse_70_e4,
         ),
         # Inscriptions au sol vectorisées
         (
