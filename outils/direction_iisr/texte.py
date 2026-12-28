@@ -28,6 +28,10 @@ SUR_SOUS_RE = re.compile(r"(S/|/S)", re.IGNORECASE)
 PETITS_MOTS_RE = re.compile(r"(?<=\s)(DE|DU|DES|LE|LA|LES|LÈS|LEZ|EN|ET|À|AU|AUX|SUR|SOUS)(?=\s+\S)|(?<=\s)([DL]’)(?=\S)")
 # Petit mot marqué à la main, utile quand un nom est coupé sur deux lignes (« MONTAGNY » / « _LES_ BEAUNE »).
 PETIT_MOT_MARQUE_RE = re.compile(r"_([^_]+)_")
+# Traits d'union à ne pas tracer : contre un article, une préposition ou une abréviation (IISR-5, art. 81-1 § A.a).
+_MOT_SANS_TRAIT = r"DE|DU|DES|LE|LA|LES|LÈS|LEZ|EN|ET|À|AU|AUX|SUR|SOUS|S/|/S"
+TRAIT_AVANT_RE = re.compile(rf"(?<=[^\s-])-(?=(?:{_MOT_SANS_TRAIT})(?:[\s-]|$)|[DL]’|_|[^\s^-]+\^)")
+TRAIT_APRES_RE = re.compile(rf"((?:^|(?<=\s))(?:{_MOT_SANS_TRAIT})|\^[^\s^-]+|\.|_)-(?=\S)")
 ESPACE_PETIT_MOT = 0.55  # blanc de part et d'autre d'un petit mot, en hauteur de capitale (`D31E.svg`)
 ESPACE_EXPOSANT = 0.43  # blanc entre un exposant et le mot suivant, en hauteur de capitale (« Sᵀ ÉLOI », `D63C.svg`)
 
@@ -66,6 +70,14 @@ def normaliser_texte(texte: str, police: str) -> str:
             out.append(m.upper())
             precedent_chiffre = any(c.isdigit() for c in m)
     return "".join(out)
+
+
+def retirer_traits_union(texte: str) -> str:
+    """Remplace par un blanc les traits d'union que l'IISR interdit (« ARNAY-LE-DUC » → « ARNAY LE DUC »).
+
+    Ceux entre deux noms restent (« NUITS-SAINT-GEORGES »).
+    """
+    return TRAIT_APRES_RE.sub(r"\1 ", TRAIT_AVANT_RE.sub(" ", texte))
 
 
 def _shaper_morceau(
@@ -168,6 +180,7 @@ def vectoriser_ligne(
 
     `reduire_petits_mots` : en L1 et L2, articles et prépositions intérieurs réduits de deux gammes, sur la même
     ligne de base (relevé sur `D31E.svg`, `D63C.svg`, `DA31A.svg` ; l'IISR n'énonce pas la règle).
+    Les traits d'union voisins d'un petit mot ou d'une abréviation sont d'abord retirés (`retirer_traits_union`).
     Un mot entre soulignés (`_LES_`) est réduit partout dans la ligne, y compris en tête ou en fin.
     Avec cette option, le blanc entre un exposant et le mot suivant est aussi réduit en L1 et L2 (« Sᵀ ÉLOI ») ;
     les panneaux EB gardent un blanc entier, comme `EB10.svg`.
@@ -175,6 +188,8 @@ def vectoriser_ligne(
     """
     font, chemin = charger_police(cle_police)
     texte_norm = normaliser_texte(texte, cle_police)
+    if reduire_petits_mots and cle_police in ("L1", "L2"):
+        texte_norm = retirer_traits_union(texte_norm)
     if not texte_norm.strip():
         raise ValueError("Tentative de vectorisation d'un texte vide.")
 
