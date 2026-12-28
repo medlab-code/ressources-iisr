@@ -1051,6 +1051,15 @@ def construire_poste_appel(distance: str = "250 m") -> tuple[str, float, float]:
     return "\n".join(corps), 50.0, 100.0
 
 
+def construire_traversee_cyclable(nb_bandes: int = 9) -> tuple[str, float, float]:
+    """Bandes de 25 cm espacées de 40 cm, parallèles à l'axe de la chaussée traversée (art. 118-1 § C, p. 45).
+
+    Longueur de 1,25 m, non précisée par le texte : moitié des 2,50 m au moins d'un passage pour piétons urbain.
+    """
+    bandes = [_rect(i * 65.0, 0, 25.0, 125.0) for i in range(nb_bandes)]
+    return "\n".join(bandes), nb_bandes * 65.0 - 40.0, 125.0
+
+
 def _garder_demi_plan(
     points: list[tuple[float, float]], a: float, b: float, c: float
 ) -> list[tuple[float, float]]:
@@ -1825,6 +1834,15 @@ def generer_lot() -> int:
             "IISR 7e partie, art. 118-1 § C (p. 45)",
             ["peinture", "thermocolle_prefabrique"],
             lambda: construire_fleche_b3(True, 0.5),
+        ),
+        (
+            "marquage/speciaux/traversee-cyclable-bandes.svg",
+            "speciaux",
+            "118-1 C",
+            "Bandes de traversée cyclable (9 bandes de 0,25 m espacées de 0,40 m, longueur de 1,25 m indicative)",
+            "IISR 7e partie, art. 118-1 § C (p. 45) et art. 118 (p. 44)",
+            ["peinture", "thermocolle_prefabrique"],
+            construire_traversee_cyclable,
         ),
     ]
 

@@ -4,7 +4,7 @@
   "unite": "1 unité SVG = 1 cm",
   "sens_circulation": "vers le haut (-y)",
   "materiaux_reference": "donnees/materiaux-marquage.json",
-  "nombre_motifs": 77,
+  "nombre_motifs": 78,
   "motifs": [
     {
       "chemin": "marquage/fleches/B1-rabattement-droite.svg",
@@ -1089,6 +1089,20 @@
         "thermocolle_prefabrique"
       ],
       "sha256": "ef7f22079c89fcdce8775a68bb146dabb58e26294ef82209fa29cb6e8b3118f8"
+    },
+    {
+      "chemin": "marquage/speciaux/traversee-cyclable-bandes.svg",
+      "categorie": "speciaux",
+      "code_annexe": "118-1 C",
+      "designation": "Bandes de traversée cyclable (9 bandes de 0,25 m espacées de 0,40 m, longueur de 1,25 m indicative)",
+      "largeur_m": 5.45,
+      "hauteur_m": 1.25,
+      "source_iisr": "IISR 7e partie, art. 118-1 § C (p. 45) et art. 118 (p. 44)",
+      "materiaux_recommandes": [
+        "peinture",
+        "thermocolle_prefabrique"
+      ],
+      "sha256": "848a8153ea99f3091f1ec8303278da2fd7417a80217ecabfbcf6b22be9dbdaf5"
     }
   ]
 }

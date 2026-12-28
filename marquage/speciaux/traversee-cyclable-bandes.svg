@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="545cm" height="125cm" viewBox="0 0 545 125">
+  <title>Bandes de traversée cyclable (9 bandes de 0,25 m espacées de 0,40 m, longueur de 1,25 m indicative)</title>
+  <desc>Source : IISR 7e partie, art. 118-1 § C (p. 45) et art. 118 (p. 44). Unité : 1 unité SVG = 1 cm.</desc>
+  <rect x="0" y="0" width="25" height="125" fill="#ffffff"/>
+  <rect x="65" y="0" width="25" height="125" fill="#ffffff"/>
+  <rect x="130" y="0" width="25" height="125" fill="#ffffff"/>
+  <rect x="195" y="0" width="25" height="125" fill="#ffffff"/>
+  <rect x="260" y="0" width="25" height="125" fill="#ffffff"/>
+  <rect x="325" y="0" width="25" height="125" fill="#ffffff"/>
+  <rect x="390" y="0" width="25" height="125" fill="#ffffff"/>
+  <rect x="455" y="0" width="25" height="125" fill="#ffffff"/>
+  <rect x="520" y="0" width="25" height="125" fill="#ffffff"/>
+</svg>
