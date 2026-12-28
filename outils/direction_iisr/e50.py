@@ -4,10 +4,11 @@
 
 Arrêté du 24/11/1967, art. 5-7 § C ; IISR-5, art. 99-5 et annexe 25.
 
-L'IISR ne fixe aucune dimension : les valeurs par défaut sont celles des modèles de `signaux/localisation/e/`
-lus à l'échelle 1:5 (borne et plaquette de 175 mm de large, plaquette carrée de 125 mm, E51 de 528 × 256 mm).
-L'IISR les dit « normalisées » (art. 99-1) sans citer la norme : l'échelle des modèles reste une hypothèse.
-`--largeur` (mm réels) met tout le dessin à l'échelle. Cotes ci-dessous en unités SVG (20 = 1 mm réel).
+L'IISR dit les bornes et plaquettes « normalisées » (art. 99-1) sans cote ni référence de norme. Les modèles de
+`signaux/localisation/e/` sont au 1:10, et non au 1:5 comme les autres signaux : borne de 350 × 650 mm, plaquettes de
+350 × 250 et 250 × 250 mm, comme aux catalogues des fabricants (BFC Signaux, Signaux Girod, Isosign). Le modèle de
+l'E51 n'est à aucune échelle utile : 300 mm de large par défaut, d'après les mêmes catalogues.
+`--largeur` (mm réels) met tout le dessin à l'échelle. Cotes ci-dessous en unités des modèles (10 = 1 mm réel, sauf E51).
 """
 
 from __future__ import annotations
@@ -43,6 +44,10 @@ L_E51, H_E51 = 10560.0, 5130.0
 
 # Blanc entre deux lettres voisines et entre deux mots, en hauteur de capitale (modèles plus serrés que la police).
 SERRE_ROUTE, SERRE_MENTION, ESPACE = 0.14, 0.16, 0.5
+
+# Échelle par défaut : unités SVG (20 = 1 mm réel) par unité d'un modèle au 1:10, et largeur de l'E51 en mm.
+ECHELLE_MODELES = 2.0
+LARGEUR_E51_MM = 300.0
 
 Ligne = tuple[list[tuple[str, float]], float]
 
@@ -154,7 +159,7 @@ def _document(type_iisr: str, w: float, h: float, largeur_reference: float, larg
     """Met le dessin à l'échelle demandée (`largeur` en mm de l'élément principal) et l'enveloppe."""
     if largeur is not None and not 20.0 <= largeur <= 5000.0:
         raise ValueError(f"{type_iisr} : largeur {largeur:g} mm hors limites (20 à 5000).")
-    echelle = 1.0 if largeur is None else largeur * UNITES_PAR_MM_REEL / largeur_reference
+    echelle = ECHELLE_MODELES if largeur is None else largeur * UNITES_PAR_MM_REEL / largeur_reference
     if echelle != 1.0:
         balises = [f'  <g transform="scale({echelle:.6f})">', *balises, "  </g>"]
     dimensions = [round(v * echelle / UNITES_PAR_MM_REEL, 1) for v in (w, h)]
@@ -172,7 +177,7 @@ def generer_e51(pr: str, largeur: float | None = None) -> tuple[str, dict]:
     texte = _lire_pr("E51", pr)
     ligne, cap = _ajuster(lambda c: _pr(texte, c, 0.795, 0.13), 3232.0, 0.85 * L_E51)
     balises = [_rect(0.0, 0.0, L_E51, H_E51, BLANC), *_centrer(ligne, L_E51 / 2.0, (H_E51 + cap) / 2.0)]
-    return _document("E51", L_E51, H_E51, L_E51, largeur, balises, {"L1"})
+    return _document("E51", L_E51, H_E51, L_E51, LARGEUR_E51_MM if largeur is None else largeur, balises, {"L1"})
 
 
 def _borne(type_iisr, route, pr, sens, mot_rocade, altitude, cote, fleche, localite, rocade):

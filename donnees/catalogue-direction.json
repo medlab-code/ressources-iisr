@@ -4835,13 +4835,13 @@
       "famille": "e50",
       "type_iisr": "E51",
       "chemin": "direction/e50/E51_58_5.svg",
-      "largeur_mm_svg": 105.6,
-      "hauteur_mm_svg": 51.3,
+      "largeur_mm_svg": 60.0,
+      "hauteur_mm_svg": 29.14,
       "dimensions_reelles_mm": [
-        528.0,
-        256.5
+        300.0,
+        145.7
       ],
-      "viewbox": "0 0 10560.0 5130.0",
+      "viewbox": "0 0 6000.0 2914.8",
       "polices": [
         "L1"
       ],
@@ -4851,21 +4851,21 @@
         "#fefefe"
       ],
       "commande_generation": "e51 --pr \"58,5\"",
-      "taille_octets": 7770,
-      "sha256": "069d87055da767aef647ad96769477f42d95e88b7f49373814cb256e3213ff84"
+      "taille_octets": 7809,
+      "sha256": "5042cb936bddfeb7e57c31cfa7215ce3017eabcbf3df185a1b0cb085cd67f645"
     },
     {
       "code": "E52a_A38",
       "famille": "e50",
       "type_iisr": "E52a",
       "chemin": "direction/e50/E52a_A38.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 65.0,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 130.0,
       "dimensions_reelles_mm": [
-        175.2,
-        325.0
+        350.4,
+        650.0
       ],
-      "viewbox": "0 0 3504.0 6499.9",
+      "viewbox": "0 0 7008.0 12999.8",
       "polices": [
         "L1",
         "L2"
@@ -4877,21 +4877,21 @@
         "#ff0000"
       ],
       "commande_generation": "e52a --route \"A38\" --pr \"12\" --sens D",
-      "taille_octets": 9094,
-      "sha256": "7e84109d2d9282d4dc9e2f66e9d5f3dc602cff3effbc373a31544eeef245616c"
+      "taille_octets": 9137,
+      "sha256": "fc7070ec94e86810cdb064c9f73e613dcb3f7f7ba3a91764e825e81612c90a82"
     },
     {
       "code": "E52b_A38",
       "famille": "e50",
       "type_iisr": "E52b",
       "chemin": "direction/e50/E52b_A38.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 65.0,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 130.0,
       "dimensions_reelles_mm": [
-        175.2,
-        325.0
+        350.4,
+        650.0
       ],
-      "viewbox": "0 0 3504.0 6499.9",
+      "viewbox": "0 0 7008.0 12999.8",
       "polices": [
         "L1",
         "L2",
@@ -4904,21 +4904,21 @@
         "#ff0000"
       ],
       "commande_generation": "e52b --route \"A38\" --pr \"10\" --altitude 555",
-      "taille_octets": 33006,
-      "sha256": "d053de468ab4bbf49eae641473f1a9a49a74869e0a76fe4ae594da6cb94bb424"
+      "taille_octets": 33049,
+      "sha256": "b6ee5a677ab5c167ad94c5ad2eed7eebd7e84829b109a6c9595ea4cec6077e1e"
     },
     {
       "code": "E52c_A31",
       "famille": "e50",
       "type_iisr": "E52c",
       "chemin": "direction/e50/E52c_A31.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 25.0,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 50.0,
       "dimensions_reelles_mm": [
-        175.2,
-        125.0
+        350.4,
+        250.0
       ],
-      "viewbox": "0 0 3504.0 2500.0",
+      "viewbox": "0 0 7008.0 5000.0",
       "polices": [
         "L1",
         "L2"
@@ -4930,21 +4930,21 @@
         "#ff0000"
       ],
       "commande_generation": "e52c --route \"A31\" --pr \"14,200\" --sens G",
-      "taille_octets": 13642,
-      "sha256": "2f7bb5c4869ec558d2a2e7a43a13464503bbb701a929915bdd850a69e3198881"
+      "taille_octets": 13683,
+      "sha256": "0bd46966449c2a5ea703579a8ddf609b1a5c89c91e564ecdbdd9bf4e8d68cf30"
     },
     {
       "code": "E53a_D974",
       "famille": "e50",
       "type_iisr": "E53a",
       "chemin": "direction/e50/E53a_D974.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 65.0,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 130.0,
       "dimensions_reelles_mm": [
-        175.2,
-        325.0
+        350.4,
+        650.0
       ],
-      "viewbox": "0 0 3504.0 6499.9",
+      "viewbox": "0 0 7008.0 12999.8",
       "polices": [
         "L1"
       ],
@@ -4955,21 +4955,21 @@
         "#ffec00"
       ],
       "commande_generation": "e53a --route \"D974\" --pr \"22\"",
-      "taille_octets": 8442,
-      "sha256": "4027ef5f3d6cd9fae4fc5ac67e5ddbc9528fa2bb51cc096e28995a55dd2f4b28"
+      "taille_octets": 8485,
+      "sha256": "c3aa12c1d526f05e7b9c6349334c4328e77115668e9c0b216aca35612e0ea09c"
     },
     {
       "code": "E53b_D971",
       "famille": "e50",
       "type_iisr": "E53b",
       "chemin": "direction/e50/E53b_D971.svg",
-      "largeur_mm_svg": 78.46,
-      "hauteur_mm_svg": 65.0,
+      "largeur_mm_svg": 156.92,
+      "hauteur_mm_svg": 130.0,
       "dimensions_reelles_mm": [
-        392.3,
-        325.0
+        784.6,
+        650.0
       ],
-      "viewbox": "0 0 7846.0 6499.9",
+      "viewbox": "0 0 15692.0 12999.8",
       "polices": [
         "L1",
         "L4-clair"
@@ -4981,21 +4981,21 @@
         "#ffec00"
       ],
       "commande_generation": "e53b --route \"D971\" --pr \"13\" --altitude 512 --cote",
-      "taille_octets": 22854,
-      "sha256": "d81a8d586440fbdcfb00c4b34617c5a8e25d6bad5b2088a5971484b2e1a9204d"
+      "taille_octets": 22899,
+      "sha256": "0476df40091c2f9a2fb017e117ac24d99a6431efaea83d84d29d71cd584fac90"
     },
     {
       "code": "E53c_D974",
       "famille": "e50",
       "type_iisr": "E53c",
       "chemin": "direction/e50/E53c_D974.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 29.4,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 58.8,
       "dimensions_reelles_mm": [
-        175.2,
-        147.0
+        350.4,
+        294.0
       ],
-      "viewbox": "0 0 3504.0 2940.0",
+      "viewbox": "0 0 7008.0 5880.0",
       "polices": [
         "L1"
       ],
@@ -5006,21 +5006,21 @@
         "#ffec00"
       ],
       "commande_generation": "e53c --route \"D974\" --pr \"24\" --fleche gauche",
-      "taille_octets": 7443,
-      "sha256": "599d01afec1f69143e83ad68fce8aacf0c85c36b4b6b83e089427814b0b84e02"
+      "taille_octets": 7484,
+      "sha256": "03a6c65c20d847779085588d10f4bf8a3c61ddc9130ee88b68077e4531ad5c6e"
     },
     {
       "code": "E54a_C6",
       "famille": "e50",
       "type_iisr": "E54a",
       "chemin": "direction/e50/E54a_C6.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 65.0,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 130.0,
       "dimensions_reelles_mm": [
-        175.2,
-        325.0
+        350.4,
+        650.0
       ],
-      "viewbox": "0 0 3504.0 6499.9",
+      "viewbox": "0 0 7008.0 12999.8",
       "polices": [
         "L1"
       ],
@@ -5030,21 +5030,21 @@
         "#fefefe"
       ],
       "commande_generation": "e54a --route \"C6\" --pr \"13\"",
-      "taille_octets": 9296,
-      "sha256": "66ae49bd4d75400b6a5c57b31ef1d2a17177b107379bd402f9b92d705b898ed9"
+      "taille_octets": 9339,
+      "sha256": "e4992c64bb994226cfac21f165d67ba7b035ef49fcd994e122eb850fb1cebb26"
     },
     {
       "code": "E54b_C6",
       "famille": "e50",
       "type_iisr": "E54b",
       "chemin": "direction/e50/E54b_C6.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 65.0,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 130.0,
       "dimensions_reelles_mm": [
-        175.2,
-        325.0
+        350.4,
+        650.0
       ],
-      "viewbox": "0 0 3504.0 6499.9",
+      "viewbox": "0 0 7008.0 12999.8",
       "polices": [
         "L1",
         "L4-clair"
@@ -5055,21 +5055,21 @@
         "#fefefe"
       ],
       "commande_generation": "e54b --route \"C6\" --pr \"13\" --altitude 450",
-      "taille_octets": 22426,
-      "sha256": "44df53ea9f38daa1aae2cd1c213490bce15074014cdde553d461e8f881c68cb8"
+      "taille_octets": 22469,
+      "sha256": "2f6173afeedd474ce90e6c634efaafe9a1365607b295c1584ac569feaa7e0a92"
     },
     {
       "code": "E54c_C8",
       "famille": "e50",
       "type_iisr": "E54c",
       "chemin": "direction/e50/E54c_C8.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 29.4,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 58.8,
       "dimensions_reelles_mm": [
-        175.2,
-        147.0
+        350.4,
+        294.0
       ],
-      "viewbox": "0 0 3504.0 2940.0",
+      "viewbox": "0 0 7008.0 5880.0",
       "polices": [
         "L1"
       ],
@@ -5079,21 +5079,21 @@
         "#fefefe"
       ],
       "commande_generation": "e54c --route \"C8\" --pr \"5\" --fleche gauche",
-      "taille_octets": 8317,
-      "sha256": "0af3e6fe26fcf96bc51c899e7eb4a705664f75650cd9c1a24992413447d5bb85"
+      "taille_octets": 8358,
+      "sha256": "77745f59c3fceb38591c61f088dce6f6b82040a12724dfd80c34e8c787f403e1"
     },
     {
       "code": "E57a_M274_rocade",
       "famille": "e50",
       "type_iisr": "E57a",
       "chemin": "direction/e50/E57a_M274_rocade.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 100.04,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 200.08,
       "dimensions_reelles_mm": [
-        175.2,
-        500.2
+        350.4,
+        1000.4
       ],
-      "viewbox": "0 0 3504.0 10003.9",
+      "viewbox": "0 0 7008.0 20007.8",
       "polices": [
         "L1",
         "L2"
@@ -5105,21 +5105,21 @@
         "#fefefe"
       ],
       "commande_generation": "e57a --route \"M274\" --pr \"6\" --rocade-sens exterieur --rocade",
-      "taille_octets": 13296,
-      "sha256": "5bfa09edccc4716c6e6d5fe12f839af7343f7e7923acdf41902f92a575502ef7"
+      "taille_octets": 13337,
+      "sha256": "04148dff6a40e97d6299bae1bf98b74dc8b94f3516d56523c83a492200582b64"
     },
     {
       "code": "E57a_M974",
       "famille": "e50",
       "type_iisr": "E57a",
       "chemin": "direction/e50/E57a_M974.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 65.0,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 130.0,
       "dimensions_reelles_mm": [
-        175.2,
-        325.0
+        350.4,
+        650.0
       ],
-      "viewbox": "0 0 3504.0 6499.9",
+      "viewbox": "0 0 7008.0 12999.8",
       "polices": [
         "L1",
         "L2"
@@ -5131,21 +5131,21 @@
         "#fefefe"
       ],
       "commande_generation": "e57a --route \"M974\" --pr \"46\"",
-      "taille_octets": 7743,
-      "sha256": "52f3c317fab024446eacc916735944b98739c14fc12973c304e93edfda78a9e5"
+      "taille_octets": 7786,
+      "sha256": "f824cf60fde2e717018fb2b0d2f58f5f020425ff5f813de476dfa811bed86e0f"
     },
     {
       "code": "E57b_M971",
       "famille": "e50",
       "type_iisr": "E57b",
       "chemin": "direction/e50/E57b_M971.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 65.0,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 130.0,
       "dimensions_reelles_mm": [
-        175.2,
-        325.0
+        350.4,
+        650.0
       ],
-      "viewbox": "0 0 3504.0 6499.9",
+      "viewbox": "0 0 7008.0 12999.8",
       "polices": [
         "L1",
         "L2",
@@ -5158,21 +5158,21 @@
         "#fefefe"
       ],
       "commande_generation": "e57b --route \"M971\" --pr \"9\" --altitude 467",
-      "taille_octets": 19652,
-      "sha256": "1d0eabe85ac535cab6b9ec0a13c1b62949d458b138de1d42b6862bbec686bd04"
+      "taille_octets": 19695,
+      "sha256": "46fff4db1f6fb446e7a557285b41a629b4b347055dff348f5f9d157fe30872d8"
     },
     {
       "code": "E57c_M974",
       "famille": "e50",
       "type_iisr": "E57c",
       "chemin": "direction/e50/E57c_M974.svg",
-      "largeur_mm_svg": 35.04,
-      "hauteur_mm_svg": 29.4,
+      "largeur_mm_svg": 70.08,
+      "hauteur_mm_svg": 58.8,
       "dimensions_reelles_mm": [
-        175.2,
-        147.0
+        350.4,
+        294.0
       ],
-      "viewbox": "0 0 3504.0 2940.0",
+      "viewbox": "0 0 7008.0 5880.0",
       "polices": [
         "L1",
         "L2"
@@ -5184,8 +5184,8 @@
         "#fefefe"
       ],
       "commande_generation": "e57c --route \"M974\" --pr \"48\" --fleche gauche",
-      "taille_octets": 8278,
-      "sha256": "f1aa60d6f153d692115ea5d6b61fb0fdd74c8566079d5ad0f67ad79728239eba"
+      "taille_octets": 8319,
+      "sha256": "507ddbcc9742be753c7699a3443d271b8b52b590ce5769dea50543903e86703c"
     },
     {
       "code": "EB10_Beaune",

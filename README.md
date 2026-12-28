@@ -47,7 +47,7 @@ Ressources libres et vérifiées pour la signalisation routière française (IIS
 
 ## Notes pratiques pour le rendu réaliste
 
-- **Échelle des SVG Cerema (1:5)** : les attributs `width` / `height` en `mm` sont généralement à l'échelle 1:5 de la gamme normale (`AB4.svg` = 160 mm → 800 mm ; disques `B` = 170 mm → 850 mm ; triangles `A` = 185,18 × 163,08 mm → côté nominal 1 000 mm). Les gammes réglementaires et règles d'implantation figurent dans [`donnees/gammes-dimensions-iisr.json`](donnees/gammes-dimensions-iisr.json).
+- **Échelle des SVG Cerema (1:5)** : les attributs `width` / `height` en `mm` sont généralement à l'échelle 1:5 de la gamme normale (`AB4.svg` = 160 mm → 800 mm ; disques `B` = 170 mm → 850 mm ; triangles `A` = 185,18 × 163,08 mm → côté nominal 1 000 mm). Exception : les bornes et plaquettes `E52` à `E54` sont au 1:10 (borne de 35 × 65 mm → 350 × 650 mm) et `E51` n'est à aucune échelle usuelle. Les gammes réglementaires et règles d'implantation figurent dans [`donnees/gammes-dimensions-iisr.json`](donnees/gammes-dimensions-iisr.json).
 - **Couleurs** : les fichiers SVG conservent les couleurs d'origine du Cerema (ex. `#ff0000`, `#fefefe`, `#000000`). Pour l'incrustation sur photographie réelle, utiliser la table de correspondance indicative [`donnees/couleurs-signalisation.json`](donnees/couleurs-signalisation.json) afin d'éviter des rouges trop saturés ou des blancs écrêtés, et ajuster à l'éclairage de la scène.
 - **Ensembles composés** : certains fichiers (ex. `AB3a.svg`) incluent déjà le panneau et son panonceau associé (`M9c`) dans le même SVG, toujours à l'échelle 1:5.
 - **Doublon écarté** : le fichier `auou.svg` du dossier `Panneaux_A` du Cerema est une copie exacte de `A13a.svg` (« Endroit fréquenté par les enfants ») ; il n'est pas repris dans `signaux/` (table `DOUBLONS_IGNORES` de `outils/nettoyer-svg.py`).
@@ -149,7 +149,7 @@ python3 outils/generer-supports.py
 /usr/bin/python3 outils/generer-direction.py cartouche "{SU4} rocade de Dijon" -o E46.svg
 /usr/bin/python3 outils/generer-direction.py e37a "L'Ours blanc" --metier sculpteur --auteur "François Pompon" -o E37a.svg
 /usr/bin/python3 outils/generer-direction.py e39 -o E39.svg
-# Bornes et plaquettes E50 : dimensions des modèles au 1:5 par défaut (l'IISR les dit normalisées, sans les fixer), --largeur en mm
+# Bornes et plaquettes E50 : borne de 350 × 650 mm, plaquettes de 350 et 250 mm, E51 de 300 mm par défaut (formats des fabricants, l'IISR ne les fixe pas), --largeur en mm
 /usr/bin/python3 outils/generer-direction.py e51 --pr 58,5 -o E51.svg
 /usr/bin/python3 outils/generer-direction.py e53b --route D971 --pr 13 --altitude 450 --cote -o E53b.svg
 /usr/bin/python3 outils/generer-direction.py dc29 --panneau "droite:mairie" \

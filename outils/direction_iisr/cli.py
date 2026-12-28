@@ -683,7 +683,7 @@ def main() -> int:
 
     p_e51 = sub.add_parser("e51", help="Plaquette de repérage E51 (point de repère seul).")
     p_e51.add_argument("--pr", required=True, help="Point de repère (« 58,5 »).")
-    p_e51.add_argument("--largeur", type=float, help="Largeur en mm réels (défaut : 528, modèle au 1:5).")
+    p_e51.add_argument("--largeur", type=float, help="Largeur en mm réels (défaut : 300).")
     p_e51.add_argument("-o", "--sortie", type=Path, required=True)
 
     for type_e50 in TYPES_E50:
@@ -699,7 +699,7 @@ def main() -> int:
         p_e50.add_argument("--fleche", choices=("gauche", "droite"), help="Sens des PR croissants.")
         p_e50.add_argument("--localite", help="Localité et distance sur la face d'une borne (« GAP 5,3 »).")
         p_e50.add_argument("--rocade", action="store_true", help="Ajoute l'élément SU4 au-dessous.")
-        p_e50.add_argument("--largeur", type=float, help="Largeur de la face en mm réels (défaut : modèle au 1:5).")
+        p_e50.add_argument("--largeur", type=float, help="Largeur de la face en mm réels (défaut : 350, ou 250 pour une plaquette carrée).")
         p_e50.add_argument("-o", "--sortie", type=Path, required=True)
 
     for type_e37, aide in (("E37a", "Œuvre d'art et auteur E37a."), ("E37b", "Auteur d'une œuvre d'art E37b.")):
