@@ -26,7 +26,7 @@ from .d44 import (
     generer_d47,
 )
 from .d48 import TYPES_D48, LigneD48, generer_d48
-from .d50 import TYPES_D51, TYPES_D52, DirectionD52, generer_d51, generer_d52
+from .d50 import SIGNAUX_INCORPORES, TYPES_D51, TYPES_D52, DirectionD52, generer_d51, generer_d52
 from .d60 import TYPES_D60, RegistreD60, generer_d60
 from .d63 import TYPES_D63, generer_d63
 from .d70 import (
@@ -514,6 +514,7 @@ def main() -> int:
             p_d52.add_argument(f"--{nom}", action="append", required=True, help="Format 'fond:mention1\\nmention2'.")
         if regles["numero"]:
             p_d52.add_argument("--sortie-numero", required=True, help="Numéro de la sortie (« 19 », « 40b »).")
+        p_d52.add_argument("--signal", choices=tuple(SIGNAUX_INCORPORES), help="Signal dynamique sous la branche (IISR-9, art. 180).")
         p_d52.add_argument("--cote", choices=("droite", "gauche"), default="droite", help="Côté de la sortie.")
         p_d52.add_argument("--ajuste", action="store_true", help="Dimensions exactes, hors tableau de l'IISR.")
         p_d52.add_argument("-o", "--sortie", type=Path, required=True)
@@ -521,6 +522,7 @@ def main() -> int:
     p_d44 = sub.add_parser("d44", help="Signalisation avancée d'un village étape D44.")
     p_d44.add_argument("nom", help="Nom du village étape.")
     p_d44.add_argument("--sortie-numero", help="Numéro de la sortie (« 19 », « 40b »).")
+    p_d44.add_argument("--encart", action="append", default=[], help="Route bidirectionnelle (« N 81 »), sans sortie.")
     p_d45 = sub.add_parser("d45", help="Présignalisation d'un village étape D45.")
     p_d45.add_argument("nom", help="Nom du village étape.")
     p_d45.add_argument("--cartouche", action="append", required=True, help="Autoroute (« A 6 ») ; E41 en plus admis.")
@@ -722,7 +724,7 @@ def main() -> int:
     _ajouter_commandes_dv(sub)
     _ajouter_commandes_h(sub)
 
-    sub.add_parser("lot", help="Génère les 160 fichiers du lot directionnel par défaut dans direction/.")
+    sub.add_parser("lot", help="Génère les 163 fichiers du lot directionnel par défaut dans direction/.")
 
     args = parser.parse_args()
     if args.commande == "lot":
@@ -840,9 +842,10 @@ def main() -> int:
             args.hb,
             args.cote,
             args.ajuste,
+            args.signal,
         )
     elif args.commande == "d44":
-        svg, _ = generer_d44(args.nom, args.distance, args.ce, args.sortie_numero, args.hb, args.ajuste)
+        svg, _ = generer_d44(args.nom, args.distance, args.ce, args.sortie_numero, args.hb, args.ajuste, args.encart)
     elif args.commande == "d45":
         svg, _ = generer_d45(args.nom, args.cartouche, args.distance, args.ce, args.hb, args.ajuste)
     elif hasattr(args, "type_d46"):

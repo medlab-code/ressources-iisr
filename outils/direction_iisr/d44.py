@@ -37,6 +37,8 @@ HB_VILLAGE = 250.0
 # Côtés des panneaux CE en mm (IISR-1, art. 5-3).
 COTES_CE_MM = (350.0, 500.0, 700.0, 900.0, 1050.0, 1200.0, 1500.0)
 CE_RE = re.compile(r"CE([0-9]{1,2})([a-f]?)", re.IGNORECASE)
+# Route bidirectionnelle (arrêté du 4 septembre 2025) : encarts de la tête.
+ENCARTS_D44 = ("E41", "E42", "E43")
 IDEOGRAMME_VILLAGE = "ideogrammes/ID28.svg"
 
 
@@ -213,17 +215,28 @@ def generer_d44(
     sortie: str | None = None,
     hb_mm: float | None = None,
     ajuste: bool = False,
+    encarts: list[str] | None = None,
 ) -> tuple[str, dict]:
-    """Génère un panneau D44 ; `sortie` : numéro de sortie facultatif ; `ce` : 3 ou 6 codes CE."""
+    """Génère un panneau D44 ; `sortie` : numéro de sortie facultatif ; `ce` : 3 ou 6 codes CE.
+
+    `encarts` : route à la place de la sortie, sur route bidirectionnelle. La figure de l'arrêté du
+    4 septembre 2025 y montre un CE15 dans la seconde rangée ; il reste exclu des trois premiers.
+    """
+    encarts = encarts or []
+    if encarts:
+        if sortie is not None:
+            raise ValueError(f"D44 : numéro de sortie ou route en encart, pas les deux ({REFERENCE_VILLAGE}).")
+        controler_cartouches("D44", encarts, ENCARTS_D44, "encart", REFERENCE_VILLAGE)
     _exiger_distance("D44", distance, REFERENCE_VILLAGE)
     if len(ce) not in (3, 6):
         raise ValueError(f"D44 : il faut 3 ou 6 panneaux CE, pas {len(ce)} ({REFERENCE_VILLAGE}).")
-    chemins = _controler_ce("D44", ce, sans_carburant=True)
+    chemins = _controler_ce("D44", ce[:3], sans_carburant=True)
+    chemins += _controler_ce("D44", ce[3:], sans_carburant=not encarts)
     hb_mm = HB_VILLAGE if hb_mm is None else hb_mm
     hc_mm = hc_pour_fond(hb_mm, "blanc")
     polices: set[str] = set()
     tete = mesurer_tete_d41(
-        "D44", "blanc", hb_mm, distance, sortie, [], _ep(hc_mm * UNITES_PAR_MM_REEL), polices, unite_reduite=True
+        "D44", "blanc", hb_mm, distance, sortie, encarts, _ep(hc_mm * UNITES_PAR_MM_REEL), polices, unite_reduite=True
     )
     tete["dessiner"] = lambda i, y, w, ep, r_ext: dessiner_tete_d41(i, hb_mm, y, w, ep, r_ext, False)
     infos = [tete, _registre_village("D44", nom, hc_mm, polices)]

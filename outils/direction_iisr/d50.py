@@ -28,6 +28,7 @@ from .d60 import RegistreD60, controler_registres, dessiner_cadre, dessiner_regi
 from .dimensions import dimensions_panneaux, hc_pour_fond, normaliser_panneaux
 from .mentions import dessiner_ligne_mention, mesurer_mention, parser_mention
 from .sortie import dessiner_sortie, mesurer_sortie
+from .symboles import dessiner_fichier
 from .texte import vectoriser_ligne
 from .trace import assembler_svg, chemin_rect_arrondi
 
@@ -53,6 +54,15 @@ TYPES_D52: dict[str, dict] = {
     "Da52b": {"da": True, "fond": "blanc", "encarts": True, "numero": False,
               "cartouches": ("E42", "E43"), "hb": 250.0},
 }  # fmt: skip
+# Signal dynamique incorporé (IISR-9, art. 180) : fichiers de `signaux/`, diamètre minimal en mm (IISR-1,
+# art. 5-3 : grande gamme sur autoroute, gamme normale ailleurs) et part du disque dans le caisson noir (figure).
+SIGNAUX_INCORPORES = {
+    "B0": "prescription/interdiction/B0.svg",
+    "B1": "prescription/interdiction/B1.svg",
+    **{code: f"../signaux-generes/dynamiques/{code}.svg" for code in ("XB8", "XB12", "XB13")},
+}
+DIAMETRES_SIGNAL_MM = {"bleu": 1050.0, "blanc": 850.0}
+PART_DISQUE = 0.92
 TYPES_D50: dict[str, dict] = {**TYPES_D51, **TYPES_D52}
 
 # Tracés du schéma, en multiples de Hc.
@@ -212,6 +222,25 @@ def _bloc_direction(
         return cartouches.dessiner(x + dx_c, y) + mentions.dessiner(x + dx_m, y + cartouches.h + blanc)
 
     return Bloc(w, cartouches.h + blanc + mentions.h, dessiner, cartouches.h + blanc / 2.0)
+
+
+def _avec_signal(bloc: Bloc, signal: str, fond: str, hc_u: float, gauche: bool) -> Bloc:
+    """Direction suivie, 0,75 Hc plus bas, du signal dynamique dans son caisson noir (IISR-9, annexe 2)."""
+    diametre = DIAMETRES_SIGNAL_MM[fond] * UNITES_PAR_MM_REEL
+    cote = diametre / PART_DISQUE
+    w, haut = max(bloc.w, cote), bloc.h + 0.75 * hc_u
+
+    def dessiner(x: float, y: float) -> list[str]:
+        dx_b, dx_s = (w - bloc.w, w - cote) if gauche else (0.0, 0.0)
+        marge = (cote - diametre) / 2.0
+        caisson = chemin_rect_arrondi(x + dx_s, y + haut, cote, cote, 0.0)
+        return [
+            *bloc.dessiner(x + dx_b, y),
+            f'  <path fill="#000000" stroke="none" d="{caisson}" />',
+            *dessiner_fichier(SIGNAUX_INCORPORES[signal], x + dx_s + marge, y + haut + marge, diametre),
+        ]
+
+    return Bloc(w, haut + cote, dessiner, bloc.t)
 
 
 def _chemin_schema(
@@ -427,9 +456,17 @@ def generer_d52(
     hb_mm: float | None = None,
     cote: str = "droite",
     ajuste: bool = False,
+    signal: str | None = None,
 ) -> tuple[str, dict]:
-    """Génère un panneau D52a, D52b, D52c, Da52a ou Da52b ; `sortie` : numéro de sortie (D52c seulement)."""
+    """Génère un panneau D52a, D52b, D52c, Da52a ou Da52b ; `sortie` : numéro de sortie (D52c seulement).
+
+    `signal` : signal dynamique de prescription incorporé sous la branche (IISR-9, art. 180).
+    """
     regles = TYPES_D52[type_iisr]
+    if signal is not None and signal not in SIGNAUX_INCORPORES:
+        raise ValueError(
+            f"{type_iisr} : signal incorporé inconnu {signal!r} ({', '.join(SIGNAUX_INCORPORES)} ; IISR-9, art. 180)."
+        )
     _controler_communs(type_iisr, distance, cote)
     if regles["numero"] and sortie is None:
         raise ValueError(f"{type_iisr} : le numéro de sortie est obligatoire ({REFERENCE}).")
@@ -447,6 +484,8 @@ def generer_d52(
     haut.y = 0.5 * hc_u
     y_pointe = haut.y + haut.h + 0.5 * hc_u
     premier = _bloc_direction(type_iisr, branche, hb_mm, hc_u, gauche, polices)
+    if signal is not None:
+        premier = _avec_signal(premier, signal, fond, hc_u, gauche)
     premier.y = y_pointe + 0.33 * hc_u
     if not regles["da"]:  # la branche s'attache au tronc sous la base de sa pointe
         premier.y = max(premier.y, y_pointe - premier.t)

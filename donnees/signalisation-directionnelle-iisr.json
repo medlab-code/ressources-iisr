@@ -360,11 +360,11 @@
       "D47c": "Présignalisation du paiement du péage ; Hb 250 mm.",
       "D47d": "Fin d'une section à péage en flux libre ; Hb 250 mm."
     },
-    "registres": "D44 : tête du D41a, puis village. D45 : cartouche, village, distance en km. D46 : aire, distance. D47 : texte, distance (aucune sur D47d). Village : nom en capitales, puis ID28 et « village étape ».",
+    "registres": "D44 : tête du D41a (sortie, ou route en encart E41 à E43 sur route bidirectionnelle), puis village. D45 : cartouche, village, distance en km. D46 : aire, distance. D47 : texte, distance (aucune sur D47d). Village : nom en capitales, puis ID28 et « village étape ».",
     "fonds": "D47 : bleu sur les voiries à statut autoroutier, blanc ailleurs.",
     "distances": "Unité composée à la gamme inférieure, à 0,35 Hc du nombre.",
     "cartouches": "Posé sur le D45 seulement : E42 obligatoire, E41 en plus admis ; composé à la gamme supérieure à Hc.",
-    "panneaux_ce": "D44 : 3 ou 6 ; D45 : 3 ; D46 : de 0 à 8, quatre par rangée au plus. CE15 (carburant) exclu des D44 et D45. Côté pris dans la série 350 à 1500 mm, ou exact avec la composition ajustée."
+    "panneaux_ce": "D44 : 3 ou 6 ; D45 : 3 ; D46 : de 0 à 8, quatre par rangée au plus. CE15 (carburant) exclu des D44 et D45, sauf seconde rangée du D44 sur route bidirectionnelle (figure de l'arrêté du 4 septembre 2025). Côté pris dans la série 350 à 1500 mm, ou exact avec la composition ajustée."
   },
   "panneaux_d48": {
     "statut": "reglementaire_iisr",
@@ -395,6 +395,7 @@
     "numero_de_sortie": "Un sur D51c et D51cr, deux sur D51d et D51dr, un sur D52c (branche du bas).",
     "cartouches": "Aucun cartouche posé. En encart sur D52 : E42 (D52a, D52c) ; E42, E43 ou E44 (D52b) ; E41 en plus, à gauche et jamais seul.",
     "mentions": "D52a et D52c : sur le fond bleu ; D52b : en encart bleu ou vert. Sans distance.",
+    "signal_dynamique": "Facultatif sur les D52 et Da52, sous la branche : B0, B1, XB8, XB12 ou XB13 (IISR 9e partie, art. 180, annexe 2). Disque de 1 050 mm sur fond bleu et de 850 mm sur fond blanc (minimum de l'IISR 1re partie, art. 5-3), dans un caisson noir.",
     "disposition": "Tronc à gauche, branches en pointe de flèche, symboles de sortie, aire et directions à droite. Sur D52, direction principale en haut à gauche.",
     "sortie_a_gauche": "Schéma en miroir avec SE2c, sans modèle officiel."
   },

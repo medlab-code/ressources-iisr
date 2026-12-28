@@ -60,7 +60,7 @@ COULEUR_RE = re.compile(r"#[0-9a-fA-F]{6}")
 
 
 def produire_lot_defaut() -> None:
-    """Génère les 160 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
+    """Génère les 163 panneaux directionnels de démonstration et `donnees/catalogue-direction.json`."""
     dossier = RACINE / "direction"
     catalogue_path = RACINE / "donnees" / "catalogue-direction.json"
 
@@ -400,7 +400,15 @@ def produire_lot_defaut() -> None:
         svg_meta = generer_d52(type_d52, principale, branche, distance, numero, 250.0)
         taches.append((code, "d50", f"direction/d50/{code}.svg", cmd, svg_meta))
 
-    # Village étape D44 et D45 (2), aires D46 (2) et péage D47 (4)
+    # Signal dynamique incorporé (arrêté du 4 septembre 2025 ; IISR-9, annexe 2)
+    cmd = 'd52a --hb 250 --distance "2000 m" --signal XB13'
+    for nom, (routes, fond, mention) in zip(("principale", "branche"), a6):
+        cmd += "".join(f' --{nom}-route "{r}"' for r in routes) + f' --{nom} "{fond}:{mention}"'
+    principale, branche = (DirectionD52(routes, [RegistreD60(fond, [m])]) for routes, fond, m in a6)
+    svg_meta = generer_d52("D52a", principale, branche, "2000 m", None, 250.0, signal="XB13")
+    taches.append(("D52a_A6_XB13", "d50", "direction/d50/D52a_A6_XB13.svg", cmd, svg_meta))
+
+    # Village étape D44 et D45 (4), aires D46 (2) et péage D47 (4)
     services = ["CE16", "CE17", "CE3a", "CE23", "CE25", "CE24"]
     cmd_ce = [f" --ce {c}" for c in services]
     taches.append((
@@ -412,6 +420,19 @@ def produire_lot_defaut() -> None:
         "D45_Pouilly", "d44", "direction/d44/D45_Pouilly.svg",
         'd45 "POUILLY EN AUXOIS" --hb 250 --cartouche "A 6" --distance "20 km"' + "".join(cmd_ce[:3]),
         generer_d45("POUILLY EN AUXOIS", ["A 6"], "20 km", services[:3], 250.0),
+    ))  # fmt: skip
+    # Village étape sur route bidirectionnelle (arrêté du 4 septembre 2025)
+    services = ["CE16", "CE17", "CE3a", "CE23", "CE15a", "CE24"]
+    cmd_ce = [f" --ce {c}" for c in services]
+    taches.append((
+        "D44_Arnay", "d44", "direction/d44/D44_Arnay.svg",
+        'd44 "ARNAY LE DUC" --hb 160 --encart "N 81" --distance "500 m"' + "".join(cmd_ce),
+        generer_d44("ARNAY LE DUC", "500 m", services, None, 160.0, encarts=["N 81"]),
+    ))  # fmt: skip
+    taches.append((
+        "D45_Arnay", "d44", "direction/d44/D45_Arnay.svg",
+        'd45 "ARNAY LE DUC" --hb 160 --cartouche "N 81" --distance "10 km"' + "".join(cmd_ce[:3]),
+        generer_d45("ARNAY LE DUC", ["N 81"], "10 km", services[:3], 160.0),
     ))  # fmt: skip
     for code, type_d46, texte, distance, hb in (
         ("D46a_Gevrey", "D46a", "aire de\nGevrey Chambertin", "2000 m", 250.0),

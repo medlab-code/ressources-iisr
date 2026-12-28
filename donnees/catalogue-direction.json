@@ -9,7 +9,7 @@
     "polices/provisoires-iisr/IISR2002-L5-provisoire.ttf (Etalab-2.0)"
   ],
   "generateur": "outils/generer-direction.py (GPL-2.0-or-later)",
-  "nombre_panneaux": 160,
+  "nombre_panneaux": 163,
   "panneaux": [
     {
       "code": "E41_E15",
@@ -1169,6 +1169,73 @@
       ]
     },
     {
+      "code": "D44_Arnay",
+      "famille": "d44",
+      "type_iisr": "D44",
+      "chemin": "direction/d44/D44_Arnay.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 454.64,
+      "dimensions_reelles_mm": [
+        1900.0,
+        2273.2
+      ],
+      "viewbox": "0 0 38000.0 45464.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffffff"
+      ],
+      "commande_generation": "d44 \"ARNAY LE DUC\" --hb 160 --encart \"N 81\" --distance \"500 m\" --ce CE16 --ce CE17 --ce CE3a --ce CE23 --ce CE15a --ce CE24",
+      "taille_octets": 68240,
+      "sha256": "ea9ad5256e2d584ebe945da648dca9d2fbd598503dec3435232928d7527a4880",
+      "hb_mm": 160.0,
+      "hc_mm": [
+        160.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          400.0
+        ],
+        [
+          1900.0,
+          750.0
+        ],
+        [
+          500.0,
+          500.0
+        ],
+        [
+          500.0,
+          500.0
+        ],
+        [
+          500.0,
+          500.0
+        ],
+        [
+          500.0,
+          500.0
+        ],
+        [
+          500.0,
+          500.0
+        ],
+        [
+          500.0,
+          500.0
+        ]
+      ]
+    },
+    {
       "code": "D44_Pouilly",
       "famille": "d44",
       "type_iisr": "D44",
@@ -1230,6 +1297,61 @@
         [
           1200.0,
           1200.0
+        ]
+      ]
+    },
+    {
+      "code": "D45_Arnay",
+      "famille": "d44",
+      "type_iisr": "D45",
+      "chemin": "direction/d44/D45_Arnay.svg",
+      "largeur_mm_svg": 380.0,
+      "hauteur_mm_svg": 410.64,
+      "dimensions_reelles_mm": [
+        1900.0,
+        2053.2
+      ],
+      "viewbox": "0 0 38000.0 41064.0",
+      "polices": [
+        "L1",
+        "L2",
+        "L4-clair"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#ffffff"
+      ],
+      "commande_generation": "d45 \"ARNAY LE DUC\" --hb 160 --cartouche \"N 81\" --distance \"10 km\" --ce CE16 --ce CE17 --ce CE3a",
+      "taille_octets": 59026,
+      "sha256": "969212f621921021ddd74f999ce10c48c512e7916f79762ec4cb57cabad8c064",
+      "hb_mm": 160.0,
+      "hc_mm": [
+        160.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          1900.0,
+          750.0
+        ],
+        [
+          1900.0,
+          400.0
+        ],
+        [
+          500.0,
+          500.0
+        ],
+        [
+          500.0,
+          500.0
+        ],
+        [
+          500.0,
+          500.0
         ]
       ]
     },
@@ -1856,6 +1978,49 @@
         [
           3500.0,
           2500.0
+        ],
+        [
+          3500.0,
+          750.0
+        ]
+      ]
+    },
+    {
+      "code": "D52a_A6_XB13",
+      "famille": "d50",
+      "type_iisr": "D52a",
+      "chemin": "direction/d50/D52a_A6_XB13.svg",
+      "largeur_mm_svg": 700.0,
+      "hauteur_mm_svg": 907.28,
+      "dimensions_reelles_mm": [
+        3500.0,
+        4536.4
+      ],
+      "viewbox": "0 0 70000.0 90728.0",
+      "polices": [
+        "L2",
+        "L4-fonce"
+      ],
+      "couleurs": [
+        "#000000",
+        "#006ab3",
+        "#009035",
+        "#1b1918",
+        "#fefefe",
+        "#ff0000",
+        "#fff4b8"
+      ],
+      "commande_generation": "d52a --hb 250 --distance \"2000 m\" --signal XB13 --principale-route \"A 6\" --principale \"bleu:PARIS\" --branche-route \"E 17\" --branche-route \"A 31\" --branche \"bleu:DIJON\"",
+      "taille_octets": 51222,
+      "sha256": "ea577f155e8c1149fdb2714e6a20553f96198db86b39520434199a9b014bfca8",
+      "hb_mm": 250.0,
+      "hc_mm": [
+        320.0
+      ],
+      "dimensions_panneaux_mm": [
+        [
+          3500.0,
+          3700.0
         ],
         [
           3500.0,

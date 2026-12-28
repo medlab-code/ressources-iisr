@@ -51,7 +51,7 @@ def lire_symbole(chemin: Path) -> tuple[float, float, str, list[str]]:
                 translations.append(elem.attrib["transform"])
         elif balise == "path":
             attributs = []
-            for nom in ("fill", "stroke", "stroke-width", "stroke-linejoin", "d"):
+            for nom in ("fill", "stroke", "stroke-width", "stroke-linejoin", "stroke-linecap", "d"):
                 if nom in elem.attrib:
                     valeur = COULEURS_SYMBOLES.get(elem.attrib[nom].lower(), elem.attrib[nom])
                     attributs.append(f'{nom}="{valeur}"')
