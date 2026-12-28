@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 213,
+  "nombre_signaux": 216,
   "signaux": [
     {
       "code": "J17",
@@ -4110,6 +4110,66 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1529357A du 8 janvier 2016",
       "licence": "Etalab-2.0",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). « SAUF » du M6h ; voiture redessinée."
+    },
+    {
+      "code": "M9k1",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M9k1.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 70.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        350.0
+      ],
+      "viewbox": "0 0 14000 7000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m9z \"VOIE\\nRÉSERVÉE\"",
+      "taille_octets": 9514,
+      "sha256": "3b41850d9e1666f351536f701d53996951a5371bf72e1857b22fd1f84c7f19af"
+    },
+    {
+      "code": "M9k2",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M9k2.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 70.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        350.0
+      ],
+      "viewbox": "0 0 14000 7000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m9z \"VOIES\\nRÉSERVÉES\"",
+      "taille_octets": 14280,
+      "sha256": "8f4cb4760c6e8c0bea58bf92c06f37adabc185567b04fb6e7a1033cf5803cc52"
+    },
+    {
+      "code": "M9l",
+      "categorie": "panonceaux",
+      "chemin": "signaux-generes/panonceaux/M9l.svg",
+      "largeur_mm_svg": 140.0,
+      "hauteur_mm_svg": 40.0,
+      "dimensions_reelles_mm": [
+        700.0,
+        200.0
+      ],
+      "viewbox": "0 0 14000 4000",
+      "couleurs": [
+        "#000000",
+        "#1b1918",
+        "#fefefe"
+      ],
+      "commande_generation": "m9z \"BRUIT\"",
+      "taille_octets": 4409,
+      "sha256": "2373ecdaf5358b173b6936aefa2a35e455c3083db811728a7695e0eebd7f7b40"
     },
     {
       "code": "M9z_CEDEZ_LE_PASSAGE",

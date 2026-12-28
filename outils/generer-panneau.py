@@ -718,6 +718,10 @@ def produire_lot_defaut(font: TTFont) -> None:
         ("M2_1000m", "panonceaux", "signaux-generes/panonceaux/M2_1000m.svg", 'm2 "1 000 m"', generer_m2(font, "1 000 m")),
         ("M9z_RAPPEL", "panonceaux", "signaux-generes/panonceaux/M9z_RAPPEL.svg", 'm9z "RAPPEL"', generer_m9z(font, "RAPPEL")),
         ("M9z_CEDEZ_LE_PASSAGE", "panonceaux", "signaux-generes/panonceaux/M9z_CEDEZ_LE_PASSAGE.svg", 'm9z "CÉDEZ LE\\nPASSAGE"', generer_m9z(font, "CÉDEZ LE\nPASSAGE")),
+        # Panonceaux du SR3d : inscription fixée par l'arrêté, sans figure officielle ; composés comme un M9z.
+        ("M9k1", "panonceaux", "signaux-generes/panonceaux/M9k1.svg", 'm9z "VOIE\\nRÉSERVÉE"', generer_m9z(font, "VOIE\nRÉSERVÉE")),
+        ("M9k2", "panonceaux", "signaux-generes/panonceaux/M9k2.svg", 'm9z "VOIES\\nRÉSERVÉES"', generer_m9z(font, "VOIES\nRÉSERVÉES")),
+        ("M9l", "panonceaux", "signaux-generes/panonceaux/M9l.svg", 'm9z "BRUIT"', generer_m9z(font, "BRUIT")),
         ("EB10_DIJON", "localisation", "signaux-generes/localisation/EB10_DIJON.svg", 'eb10 "DIJON"', generer_eb("DIJON", False)),
         ("EB20_DIJON", "localisation", "signaux-generes/localisation/EB20_DIJON.svg", 'eb20 "DIJON"', generer_eb("DIJON", True)),
     ]
@@ -813,7 +817,7 @@ def main() -> int:
     p_signal.add_argument("code", choices=sorted(SIGNAUX))
     p_signal.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot-defaut", help="Génère les 213 fichiers du lot par défaut dans signaux-generes/.")
+    sub.add_parser("lot-defaut", help="Génère les 216 fichiers du lot par défaut dans signaux-generes/.")
 
     args = parser.parse_args()
     font = TTFont(str(POLICE_L1))
