@@ -44,6 +44,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
+from chevrons_kr44 import CHEVRONS_KR44
 from direction_iisr.eb import TailleInsuffisante, generer_eb as generer_eb_direction
 from feux import FEUX
 from ideogrammes_complementaires import IDEOGRAMMES
@@ -646,11 +647,11 @@ def generer_ideogramme(code: str) -> tuple[str, tuple[float, float]]:
     return assembler_svg(cote_mm, cote_mm, IDEOGRAMMES[code][0]()), (cote_mm, cote_mm)
 
 
-SIGNAUX = {**SIGNAUX_PERMANENTS, **SIGNAUX_SECURITE, **FEUX, **DYNAMIQUES, **TABLEAUX, **SIGNAUX_2026}
+SIGNAUX = {**SIGNAUX_PERMANENTS, **SIGNAUX_SECURITE, **FEUX, **DYNAMIQUES, **TABLEAUX, **SIGNAUX_2026, **CHEVRONS_KR44}
 
 
 def generer_signal(code: str) -> tuple[str, tuple[float, float]]:
-    """Signal ou feu absent des SVG du Cerema (modules `signaux_*.py`, `feux.py` et `tableaux_dynamiques.py`)."""
+    """Signal ou feu absent des SVG du Cerema (modules `signaux_*.py`, `feux.py`, `tableaux_dynamiques.py`, `chevrons_kr44.py`)."""
     corps, larg_mm, haut_mm = SIGNAUX[code][1]()
     return assembler_svg(larg_mm, haut_mm, corps), (larg_mm, haut_mm)
 
@@ -811,7 +812,7 @@ def main() -> int:
     p_signal.add_argument("code", choices=sorted(SIGNAUX))
     p_signal.add_argument("-o", "--sortie", type=Path, required=True)
 
-    sub.add_parser("lot-defaut", help="Génère les 207 fichiers du lot par défaut dans signaux-generes/.")
+    sub.add_parser("lot-defaut", help="Génère les 210 fichiers du lot par défaut dans signaux-generes/.")
 
     args = parser.parse_args()
     font = TTFont(str(POLICE_L1))

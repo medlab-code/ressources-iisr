@@ -3,7 +3,7 @@
   "police_source": "polices/typoroute/ttf/Typoroute2002-L1_100.ttf (SIL OFL 1.1)",
   "geometries_reference": "signaux/ (Cerema, Etalab-2.0)",
   "generateur": "outils/generer-panneau.py (GPL-2.0-or-later)",
-  "nombre_signaux": 207,
+  "nombre_signaux": 210,
   "signaux": [
     {
       "code": "J17",
@@ -4786,6 +4786,72 @@
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1529357A du 8 janvier 2016",
       "licence": "Etalab-2.0 ; SIL OFL 1.1 (glyphes Typoroute)",
       "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cadre des CE15 ; voiture redessinée d'après le M6k1."
+    },
+    {
+      "code": "KR44_defilant_droite",
+      "categorie": "temporaire",
+      "chemin": "signaux-generes/temporaire/KR44_defilant_droite.svg",
+      "largeur_mm_svg": 128.34,
+      "hauteur_mm_svg": 32.46,
+      "dimensions_reelles_mm": [
+        641.7,
+        162.3
+      ],
+      "viewbox": "0 0 12834 3246",
+      "couleurs": [
+        "#000000",
+        "#ffff00"
+      ],
+      "commande_generation": "signal KR44_defilant_droite",
+      "taille_octets": 4003,
+      "sha256": "b483c233ed52bb5dc41198ccf441403196db14fa70fafd7aa0ddbe288cd96608",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2521311A du 4 septembre 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Dimensions du KR44 du Cerema. Figure du Journal officiel du 7 septembre 2025, exemple 3 (défilant)."
+    },
+    {
+      "code": "KR44_defilant_gauche",
+      "categorie": "temporaire",
+      "chemin": "signaux-generes/temporaire/KR44_defilant_gauche.svg",
+      "largeur_mm_svg": 128.34,
+      "hauteur_mm_svg": 32.46,
+      "dimensions_reelles_mm": [
+        641.7,
+        162.3
+      ],
+      "viewbox": "0 0 12834 3246",
+      "couleurs": [
+        "#000000",
+        "#ffff00"
+      ],
+      "commande_generation": "signal KR44_defilant_gauche",
+      "taille_octets": 4027,
+      "sha256": "c45d3a117bf84b6e2acc2e7f32453d0e7ce52c2c629d6ab8831369f80c5edc7d",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2521311A du 4 septembre 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Dimensions du KR44 du Cerema. Figure du Journal officiel du 7 septembre 2025, exemple 4 (défilant)."
+    },
+    {
+      "code": "KR44_gauche",
+      "categorie": "temporaire",
+      "chemin": "signaux-generes/temporaire/KR44_gauche.svg",
+      "largeur_mm_svg": 128.34,
+      "hauteur_mm_svg": 32.46,
+      "dimensions_reelles_mm": [
+        641.7,
+        162.3
+      ],
+      "viewbox": "0 0 12834 3246",
+      "couleurs": [
+        "#000000",
+        "#ffff00"
+      ],
+      "commande_generation": "signal KR44_gauche",
+      "taille_octets": 7704,
+      "sha256": "97e6008a8f30a7f12976e5e2382aa90f94cf01f2c9651256f441b62123b28f4f",
+      "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2521311A du 4 septembre 2025",
+      "licence": "Etalab-2.0",
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Dimensions du KR44 du Cerema. Figure du Journal officiel du 7 septembre 2025, exemple 2 (fixe ou clignotant)."
     }
   ]
 }
