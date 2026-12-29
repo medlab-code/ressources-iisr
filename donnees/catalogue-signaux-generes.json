@@ -4630,94 +4630,92 @@
       "code": "B56",
       "categorie": "prescription",
       "chemin": "signaux-generes/prescription/B56.svg",
-      "largeur_mm_svg": 140.06,
-      "hauteur_mm_svg": 180.02,
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 360.0,
       "dimensions_reelles_mm": [
-        700.3,
-        900.1
+        1200.0,
+        1800.0
       ],
-      "viewbox": "0 0 14006 18002",
+      "viewbox": "0 0 24000 36000",
       "couleurs": [
         "#000000",
-        "#1b1918",
         "#fefefe",
         "#ff0000"
       ],
       "commande_generation": "signal B56",
-      "taille_octets": 2875,
-      "sha256": "bcbc85e0d1cb7724e27c681bbd12f47c1eb598f5989726789177f161cb8c9862",
+      "taille_octets": 2685,
+      "sha256": "9e8fb77f9970ab310563be9705e843b683fa0e6b49370b523e0949d5416273e8",
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
       "licence": "Etalab-2.0",
-      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Panneau du B30 et anneau aux proportions du B0."
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes de l'IISR (1re partie, art. 5-3) ; texte du B30 et anneau aux proportions du B0."
     },
     {
       "code": "B57",
       "categorie": "prescription",
       "chemin": "signaux-generes/prescription/B57.svg",
-      "largeur_mm_svg": 140.06,
-      "hauteur_mm_svg": 180.02,
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 360.0,
       "dimensions_reelles_mm": [
-        700.3,
-        900.1
+        1200.0,
+        1800.0
       ],
-      "viewbox": "0 0 14006 18002",
+      "viewbox": "0 0 24000 36000",
       "couleurs": [
         "#000000",
-        "#1b1918",
         "#c0c0c0",
         "#fefefe"
       ],
       "commande_generation": "signal B57",
-      "taille_octets": 3696,
-      "sha256": "25788db364570ffa7d3eca3e8d7109bd2f8657794a5ebbaf751df0997c26a5e8",
+      "taille_octets": 4036,
+      "sha256": "4e99b2d7e2209ba5ae3027d913fa1f73a1bbe14a7c6caa2e5d5e4e5b1c620e82",
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS1823662A du 12 décembre 2018",
       "licence": "Etalab-2.0",
-      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Panneau du B51 et anneau aux proportions du B0."
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). L'IISR ne donne pas ses cotes : celles du B56. Texte et barre du B51, anneau aux proportions du B0."
     },
     {
       "code": "B58",
       "categorie": "prescription",
       "chemin": "signaux-generes/prescription/B58.svg",
-      "largeur_mm_svg": 140.0,
-      "hauteur_mm_svg": 210.0,
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 360.0,
       "dimensions_reelles_mm": [
-        700.0,
-        1050.0
+        1200.0,
+        1800.0
       ],
-      "viewbox": "0 0 14000 21000",
+      "viewbox": "0 0 24000 36000",
       "couleurs": [
         "#000000",
         "#fefefe",
         "#ff0000"
       ],
       "commande_generation": "signal B58",
-      "taille_octets": 69918,
-      "sha256": "ddca64c145f4662c3be4a3dc12aa78621ab8b5cb26aa0ac0612def9d01d1949f",
+      "taille_octets": 81825,
+      "sha256": "1de05f1f54e8d09343f839571ef9cb8841bcd2a52a39f0c06c337c7882126e79",
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2115387A du 23 juin 2021",
       "licence": "Etalab-2.0",
-      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Cotes de l'IISR (1re partie, art. 5-3) ; pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."
     },
     {
       "code": "B59",
       "categorie": "prescription",
       "chemin": "signaux-generes/prescription/B59.svg",
-      "largeur_mm_svg": 140.0,
-      "hauteur_mm_svg": 210.0,
+      "largeur_mm_svg": 240.0,
+      "hauteur_mm_svg": 360.0,
       "dimensions_reelles_mm": [
-        700.0,
-        1050.0
+        1200.0,
+        1800.0
       ],
-      "viewbox": "0 0 14000 21000",
+      "viewbox": "0 0 24000 36000",
       "couleurs": [
         "#000000",
         "#fefefe"
       ],
       "commande_generation": "signal B59",
-      "taille_octets": 70990,
-      "sha256": "28c51868d0cdc4cf98bb797624c1a8b3c8698c99b63765cd5c93cc7f6c298a28",
+      "taille_octets": 83070,
+      "sha256": "03c13b006dc484261d44a29d253fa55d2274c2775511a928b50a38c3cf90c21e",
       "source": "Annexe de l'arrêté du 24/11/1967 et IISR ; arrêté INTS2115387A du 23 juin 2021",
       "licence": "Etalab-2.0",
-      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."
+      "note": "Composé d'après la figure officielle (SVG non fourni par le Cerema). L'IISR ne donne pas ses cotes : celles du B58. Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."
     },
     {
       "code": "SR3b",

@@ -8,6 +8,7 @@ motif existe déjà dans `signaux/`. Unités : 20 par mm réel, comme les autres
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from functools import partial
 
@@ -25,6 +26,8 @@ BLANC = "#fefefe"
 NOIR = "#000000"
 CONTOUR = "#1b1918"
 ROUGE = "#ff0000"
+# Anneau des sorties de zone du Cerema (B51).
+GRIS_DE_FIN = "#c0c0c0"
 JAUNE_VIF = "#ffff00"
 ORANGE_B18C = "#faab44"
 BLEU_B21 = "#0000ff"
@@ -481,23 +484,55 @@ def b1j() -> Dessin:
     return [fond, *_groupe(b1, 1519 - marge, 5265 - marge)], 1050.0, 1050.0
 
 
-def _disque_b0(traces: dict[str, tuple[str, str]]) -> list[str]:
-    """Anneau d'un B30 ou B51 et son disque blanc, ramené aux proportions du B0 (0,63 du diamètre)."""
-    cx, cy, k = 10150.0, 16076.0, 0.6297 * 8576.0 / 6036.0
-    centre = transformer(traces["path18"][1], k, k, cx * (1 - k), cy * (1 - k))
-    return [traces["path17"][0], path_plein(BLANC, centre)]
+# B56 à B59 : dessinés sur 14 000 × 21 000 unités, puis portés aux 1 200 × 1 800 mm de l'IISR (1re partie, art. 5-3).
+ECHELLE_DE_ZONE = 24000.0 / 14000.0
+CENTRE_ZCR = (7000.0, 13000.0)
+
+
+def _aux_cotes_de_l_iisr(balises: list[str]) -> list[str]:
+    """Tracés et épaisseurs de trait d'un panneau de zone, portés à ses cotes."""
+    k = ECHELLE_DE_ZONE
+    agrandies = [re.sub(r' d="([^"]*)"', lambda m: f' d="{transformer(m[1], k, k, 0.0, 0.0)}"', b) for b in balises]
+    return [re.sub(r'stroke-width="([\d.]+)"', lambda m: f'stroke-width="{float(m[1]) * k:g}"', b) for b in agrandies]
+
+
+def _zcr(couleur: str, anneau: str, barre: bool, texte: tuple[str, float]) -> list[str]:
+    """Contenu du B30 ou du B51, redistribué dans la hauteur, et anneau aux proportions du B0 (0,63 du diamètre)."""
+    x, y = CENTRE_ZCR
+    rayon = 4288.0
+
+    def disque(r: float) -> str:
+        return f"M {x - r:g},{y:g} A {r:g},{r:g} 0 1 1 {x + r:g},{y:g} A {r:g},{r:g} 0 1 1 {x - r:g},{y:g} Z"
+
+    traces = [
+        (couleur, chemin_rect_arrondi(0, 0, 14000, 21000, 1000)),
+        (BLANC, chemin_rect_arrondi(400, 400, 13200, 20200, 600)),
+    ]
+    if barre:
+        # Barre à 45° et liseré de l'anneau du B51 : demi-largeur 1 968 sur l'horizontale, liseré de 202
+        traces += [
+            (couleur, "M 400,17632 L 13600,4432 V 8368 L 1368,20600 H 1000 A 600,600 0 0 1 400,20000 Z"),
+            (BLANC, disque(rayon + 202.0)),
+        ]
+    d, decalage = texte
+    traces += [
+        (anneau, disque(rayon)),
+        (BLANC, disque(0.6297 * rayon)),
+        (NOIR, transformer(d, 1.0, 1.0, -3150.0, decalage - 5081.0)),
+    ]
+    return _aux_cotes_de_l_iisr([path_plein(teinte, d) for teinte, d in traces])
 
 
 def b56() -> Dessin:
     """Entrée de zone de circulation restreinte (zone à faibles émissions avec un M11d)."""
-    traces = lire_traces("prescription/prescription-zonale/B30.svg")
-    return _groupe([*_balises(traces, 13, 14, 15, 16), *_disque_b0(traces)], 3150, 5081), 700.3, 900.1
+    zone = lire_traces("prescription/prescription-zonale/B30.svg")["path16"][1]
+    return _zcr(ROUGE, ROUGE, False, (zone, 1000.0)), 1200.0, 1800.0
 
 
 def b57() -> Dessin:
     """Sortie de zone de circulation restreinte."""
-    traces = lire_traces("prescription/prescription-zonale/B51.svg")
-    return _groupe([*_balises(traces, 13, 14, 15, 16), *_disque_b0(traces), *_balises(traces, 19)], 3150, 5081), 700.3, 900.1
+    fin = lire_traces("prescription/prescription-zonale/B51.svg")["path19"][1]
+    return _zcr(NOIR, GRIS_DE_FIN, True, (fin, 500.0)), 1200.0, 1800.0
 
 
 # Valise des B58 et B59, redessinée dans les pixels de la figure agrandie trois fois.
@@ -544,7 +579,7 @@ def _equipements_hiver(symbole_neige: bool) -> list[str]:
 
 
 def _cadre_zone(couleur: str) -> list[str]:
-    """Panneau de 700 × 1 050 mm au listel de 20 mm, comme `B30.svg`."""
+    """Fond et listel d'un panneau de zone, aux proportions du `B30.svg`."""
     return [
         path_plein(couleur, chemin_rect_arrondi(0, 0, 14000, 21000, 1000)),
         path_plein(BLANC, chemin_rect_arrondi(400, 400, 13200, 20200, 600)),
@@ -555,7 +590,7 @@ def b58() -> Dessin:
     """Entrée de zone d'obligation d'équipements en période hivernale."""
     zone = lire_traces("prescription/prescription-zonale/B30.svg")["path16"][1]
     corps = [*_cadre_zone(ROUGE), *_equipements_hiver(True), path_plein(NOIR, caler(zone, 2610, 5790, 11390))]
-    return corps, 700.0, 1050.0
+    return _aux_cotes_de_l_iisr(corps), 1200.0, 1800.0
 
 
 def b59() -> Dessin:
@@ -573,7 +608,7 @@ def b59() -> Dessin:
         f'  <path fill="{NOIR}" fill-rule="evenodd" stroke="none" d="{chemin_rect_arrondi(0, 0, 14000, 21000, 1000)} '
         f'{chemin_rect_arrondi(400, 400, 13200, 20200, 600)}" />',
     ]
-    return corps, 700.0, 1050.0
+    return _aux_cotes_de_l_iisr(corps), 1200.0, 1800.0
 
 
 def c65c() -> Dessin:
@@ -841,10 +876,10 @@ def id34a_gauche() -> Dessin:
 SIGNAUX: dict[str, tuple[str, Callable[[], Dessin], str, str]] = {
     "A9a": ("danger", a9a, "arrêté INTS1823662A du 12 décembre 2018", "Triangle de l'A9 et autobus du C6."),
     "B1j": ("prescription", b1j, "arrêté INTS1509819A du 11 juin 2015", "B1 de 850 mm sur un carré de 1 050 mm."),
-    "B56": ("prescription", b56, "arrêté INTS1823662A du 12 décembre 2018", "Panneau du B30 et anneau aux proportions du B0."),
-    "B57": ("prescription", b57, "arrêté INTS1823662A du 12 décembre 2018", "Panneau du B51 et anneau aux proportions du B0."),
-    "B58": ("prescription", b58, "arrêté INTS2115387A du 23 juin 2021", "Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."),
-    "B59": ("prescription", b59, "arrêté INTS2115387A du 23 juin 2021", "Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."),
+    "B56": ("prescription", b56, "arrêté INTS1823662A du 12 décembre 2018", "Cotes de l'IISR (1re partie, art. 5-3) ; texte du B30 et anneau aux proportions du B0."),
+    "B57": ("prescription", b57, "arrêté INTS1823662A du 12 décembre 2018", "L'IISR ne donne pas ses cotes : celles du B56. Texte et barre du B51, anneau aux proportions du B0."),
+    "B58": ("prescription", b58, "arrêté INTS2115387A du 23 juin 2021", "Cotes de l'IISR (1re partie, art. 5-3) ; pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."),
+    "B59": ("prescription", b59, "arrêté INTS2115387A du 23 juin 2021", "L'IISR ne donne pas ses cotes : celles du B58. Pneu à chaînes du B26 ; montagne et pneu vectorisés, valise redessinée."),
     "C20b": ("indication", c20b, "arrêté INTS1823662A du 12 décembre 2018", "Panneau du C20c et autobus du C6."),
     "C65c": ("indication", c65c, "arrêté INTS2521311A du 4 septembre 2025", "Panneau du D46a, texte en L4."),
     **{
