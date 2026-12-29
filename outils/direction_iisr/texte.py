@@ -106,7 +106,7 @@ def _shaper_morceau(
                 "--features=+kern,+calt",
                 "--output-format=json",
                 str(chemin_police),
-                morceau,
+                f"--text={morceau}",  # un texte commençant par « - » n'est pas une option
             ],
             capture_output=True,
             text=True,

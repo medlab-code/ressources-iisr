@@ -31,6 +31,11 @@ def _charger_vagues_e32() -> list[str]:
     return [traces[i] for i in identifiants]
 
 
+# Coins des E31 et E32, en multiples de Hc : ceux des EB10, plus ronds que sur les SVG du Cerema (0,16), pour
+# l'homogénéité des panneaux (choix de l'auteur).
+RAYON_E30 = 0.40
+
+
 def generer_e30(
     type_iisr: str,
     lignes: list[str],
@@ -105,7 +110,7 @@ def generer_e30(
         balises.extend(dessiner_ligne_mention(data, "noir", x, None, y + hauteur / 2.0))
         y += hauteur + 0.50 * hc_u
 
-    fond = f'  <path fill="{NOIR}" stroke="{CONTOUR}" stroke-width="10" d="{chemin_rect_arrondi(0.0, 0.0, w, h, 0.16 * hc_u)}" />'
+    fond = f'  <path fill="{NOIR}" stroke="{CONTOUR}" stroke-width="10" d="{chemin_rect_arrondi(0.0, 0.0, w, h, RAYON_E30 * hc_u)}" />'
     larg_mm = w / UNITES_PAR_MM_REEL
     haut_mm = h / UNITES_PAR_MM_REEL
     meta = {

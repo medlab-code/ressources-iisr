@@ -503,8 +503,8 @@
         "#fefefe"
       ],
       "commande_generation": "d29a --panneau \"droite:Changey|2,5\"",
-      "taille_octets": 27608,
-      "sha256": "9fabdbaaf734e22dc2ab30532501f1e13dbbe9d05c8df53233683b5afea7a18e",
+      "taille_octets": 27629,
+      "sha256": "c417279e71a3ebcc6348e06d2bbe17711583eb25928c3063182184486e93dcca",
       "hb_mm": 62.5,
       "hc_mm": [
         62.5
@@ -537,8 +537,8 @@
         "#fefefe"
       ],
       "commande_generation": "d29b --panneau \"droite:ferme de la Combe\" --panneau \"gauche:les Avots\"",
-      "taille_octets": 58266,
-      "sha256": "45e3f107b59b7be5b8f1bd3840f52d6b63938ee32e6a62e37eab81f7afcd5834",
+      "taille_octets": 58302,
+      "sha256": "1400256616530319f967d7667735360935546a4db0a5aca4fd1832d44fb1ea07",
       "hb_mm": 62.5,
       "hc_mm": [
         62.5
@@ -4353,7 +4353,7 @@
       ],
       "commande_generation": "e31 \"Clos\\nde Vougeot\" --hb 100 --symbole ID16a",
       "taille_octets": 41950,
-      "sha256": "41f1233e62316cdc70e05d382e588b67fa284c924d9c10fcca3e0d14bfedf8d1",
+      "sha256": "ecda6ce2d31d92e063c7939b23e7d278a9b22fccb52f320c443794afa5592964",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
@@ -4387,7 +4387,7 @@
       ],
       "commande_generation": "e31 \"combe Lavaux\" --hb 100",
       "taille_octets": 29518,
-      "sha256": "eebf0ea736bf0be426c52d4d8b68c33c50b705a95df8e2d642b1b1aed0e08b12",
+      "sha256": "0388b96bb54875da3bb40076b932949438a7356fb35395498883de0546610f63",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
@@ -4421,7 +4421,7 @@
       ],
       "commande_generation": "e31 \"forêt\\nde Cîteaux\" --hb 100",
       "taille_octets": 34441,
-      "sha256": "8a0302a01a5364a176825b3e9d6030aee5a1d85801c83aa9bb1345b8cb49da5e",
+      "sha256": "aca2ab558faca2c4d37b0fc17ae844af154f413777ec6625a02f18850a59a8fb",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
@@ -4455,7 +4455,7 @@
       ],
       "commande_generation": "e31 \"mont Afrique\\n~~altitude 600 m\" --hb 100",
       "taille_octets": 49328,
-      "sha256": "ac19b0521a04ee032f08fc769bf8a83c8e828b5c965beccb9dc8356441d9b971",
+      "sha256": "662bbe86dc9f9af2ac73d957223fccbec727a895066d3a10c547e6b7d7ff98ae",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
@@ -4489,7 +4489,7 @@
       ],
       "commande_generation": "e31 \"rocade\\nde Dijon\" --hb 100 --symbole SU4",
       "taille_octets": 38363,
-      "sha256": "2d9b8504e6774a3c65dad72bb32ad684fe805f84475676a48fb5edba440fcb3c",
+      "sha256": "a292de0730e0e983c4e533b17146a8113d9698f278d143679d2cb3e5c6334866",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0
@@ -4523,7 +4523,7 @@
       ],
       "commande_generation": "e32 \"La Saône\" --hb 100",
       "taille_octets": 21729,
-      "sha256": "b0d7dd647b35148b859fa6769e846ebb14963eb4f7d7c844bb96a309af585390",
+      "sha256": "e74c6457b62ce9b952fa8e83605d4b311c74581b1f0ea6d13db01c33987a4d2e",
       "hb_mm": 100.0,
       "hc_mm": [
         100.0

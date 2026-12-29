@@ -28,7 +28,8 @@ LONGUEURS_D29: dict[int, tuple[int, ...]] = {
 HB_D29 = (62.5, 100.0, 125.0)
 
 # En multiples de la hauteur H du panneau.
-PROFONDEUR_POINTE, RAYON = 0.6, 0.03
+# Coins : ceux des Dc29, plus ronds que sur l'annexe 8 (0,03), pour l'homogénéité des panneaux (choix de l'auteur).
+PROFONDEUR_POINTE, RAYON = 0.6, 0.08
 # En multiples de Hc.
 MARGE = 0.5  # du talon au texte
 ECART_POINTE = 0.3  # entre le texte et les coins noirs

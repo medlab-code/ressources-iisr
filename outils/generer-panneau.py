@@ -133,7 +133,7 @@ def _shaper_texte(font: TTFont, chemin_police: Path, ligne: str) -> list[tuple[s
                 "--features=+kern,+calt",
                 "--output-format=json",
                 str(chemin_police),
-                ligne,
+                f"--text={ligne}",  # un texte commençant par « - » n'est pas une option
             ],
             capture_output=True,
             text=True,

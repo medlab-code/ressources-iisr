@@ -313,6 +313,9 @@ def generer_d42(
             f"{type_iisr} : Hc = {hc_velo_mm:g} mm non admis pour l'encart vélo (50 mm au plus, sans dépasser "
             f"Hb = {hb_mm:g} mm ; IISR-5, art. 91-1)."
         )
+    # L'anneau est ouvert sur l'entrée entre ces angles : une branche y serait détachée du schéma.
+    if est_giratoire and any(-157.5 < b.angle_deg < -112.5 for b in branches):
+        raise ValueError(f"{type_iisr} : pas de branche entre -157,5° et -112,5°, place de l'entrée du giratoire.")
     hc_velo_mm = min(40.0, hb_mm) if hc_velo_mm is None else hc_velo_mm
     if avec_velo:
         for br in branches:
@@ -473,6 +476,15 @@ def generer_d42(
         ecart = y_haut_lat - y_bas_hautes
         if ecart < 0.85 * hb_u:
             boites, diag_d, min_x, max_x, min_y, max_y = placer_tout(0.85 * hb_u - ecart + 0.30 * hb_u)
+
+    for i, a in enumerate(boites):
+        for b in boites[:i]:
+            if (a["bx"] < b["bx"] + b["bw"] and b["bx"] < a["bx"] + a["bw"]
+                    and a["by"] < b["by"] + b["bh"] and b["by"] < a["by"] + a["bh"]):  # fmt: skip
+                raise ValueError(
+                    f"{type_iisr} : les mentions des branches à {b['e']['br'].angle_deg:g}° et "
+                    f"{a['e']['br'].angle_deg:g}° se chevauchent ; écarter les branches ou réduire les textes."
+                )
 
     # Distance d'implantation en bas à gauche (L4-clair, IISR-1 art. 11 § E).
     d_dist, (dxmin, _, dxmax, _), _ = vectoriser_ligne("L4-clair", distance_m, hb_u)
