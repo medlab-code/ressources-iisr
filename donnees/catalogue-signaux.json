@@ -6,9 +6,9 @@
     "licence": "Etalab-2.0",
     "date_recuperation": "2026-12-27"
   },
-  "nombre_signaux": 834,
+  "nombre_signaux": 835,
   "taille_brute_octets": 15403035,
-  "taille_nettoyee_octets": 6787203,
+  "taille_nettoyee_octets": 6787328,
   "signaux": [
     {
       "code": "J1",
@@ -375,23 +375,44 @@
       "sha256": "1358b8abb1e697e725db2ccab0c06de61637a26abf4b47e86fff3ed70d08ad84"
     },
     {
-      "code": "J6",
+      "code": "J6-d",
       "categorie": "balises",
       "sous_categorie": null,
-      "chemin": "signaux/balises/J6.svg",
+      "chemin": "signaux/balises/J6-d.svg",
       "source_cerema": "Panneaux_G_balises_J/Balises_J/J6.svg",
-      "largeur_mm_svg": 344.74,
-      "hauteur_mm_svg": 215.8,
-      "viewbox": "0 0 17237 10790",
+      "largeur_mm_svg": 30.38,
+      "hauteur_mm_svg": 215.7,
+      "viewbox": "14128 0 1519 10785",
       "couleurs": [
         "#1b1918",
         "#ffffff"
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 1973,
-      "sha256": "f14c32f339cbcf6a4f908867ea3d31e13b5a0210f1b106be8327519e83abb5ba",
-      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 2). Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "taille_octets": 1060,
+      "sha256": "80f834d553e095c2ecf613477825588ca25c9335ea17ce543d51a3b18bd6b362",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Balise du côté droit de la route, séparée de la planche des deux côtés du Cerema. Trait de sol retiré. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
+      "complete_hors_cerema": true,
+      "corrige_hors_cerema": true
+    },
+    {
+      "code": "J6-g",
+      "categorie": "balises",
+      "sous_categorie": null,
+      "chemin": "signaux/balises/J6-g.svg",
+      "source_cerema": "Panneaux_G_balises_J/Balises_J/J6.svg",
+      "largeur_mm_svg": 30.38,
+      "hauteur_mm_svg": 215.7,
+      "viewbox": "2922 0 1519 10785",
+      "couleurs": [
+        "#1b1918",
+        "#ffffff"
+      ],
+      "contient_texte": false,
+      "contient_image_matricielle": false,
+      "taille_octets": 1041,
+      "sha256": "b16d73eb5c735f43c756fedcb4d419cb320b4acdc820fae12863cb3f2df7ec5f",
+      "note": "Fonds blancs absents de l'original Cerema ajoutés (nombre : 1). Balise du côté gauche de la route, séparée de la planche des deux côtés du Cerema. Trait de sol retiré. Échelle ramenée au 1:5 (1:10 dans l'original). Cadre corrigé.",
       "complete_hors_cerema": true,
       "corrige_hors_cerema": true
     },
@@ -7204,8 +7225,8 @@
       "sous_categorie": null,
       "chemin": "signaux/intersections-priorite/AB5.svg",
       "source_cerema": "Panneaux_AB/AB5.svg",
-      "largeur_mm_svg": 92.64,
-      "hauteur_mm_svg": 131.47,
+      "largeur_mm_svg": 185.28,
+      "hauteur_mm_svg": 262.94,
       "viewbox": "0 0 9264.0002 13147",
       "couleurs": [
         "#000000",
@@ -7216,8 +7237,10 @@
       ],
       "contient_texte": false,
       "contient_image_matricielle": false,
-      "taille_octets": 8336,
-      "sha256": "ca82be803f8fda7de1e5d4e7511f8c74166cb2521301f03e90d338c7ce3083b5"
+      "taille_octets": 8333,
+      "sha256": "4b4c131a76eafe871c0bc147e0a597d9ef28554ce60133fae4d016fcff83be1c",
+      "note": "Échelle ramenée au 1:5 (1:10 dans l'original).",
+      "corrige_hors_cerema": true
     },
     {
       "code": "AB6",

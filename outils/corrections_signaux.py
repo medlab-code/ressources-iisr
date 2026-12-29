@@ -8,7 +8,7 @@ Corrections toutes décrites par les tables ci-dessous :
   est exacte, sinon Typoroute L1 ou polices provisoires IISR 2002 du dépôt) ;
 - `REMPLISSAGES`, `DESSINS`, `FACES_A_COMPLETER` et `DEPLACEMENTS` : dessins défectueux repris
   d'après l'annexe de l'arrêté de 1967 ou l'IISR ;
-- `DECOUPES` : planches de deux panonceaux séparées en un fichier par panonceau ;
+- `DECOUPES` : planches de deux signaux (panonceaux M3, balises J6) séparées en un fichier par signal ;
 - `ECHELLES` : `width` / `height` ramenées au 1:5 (`viewBox` et tracés inchangés).
 
 Coordonnées des textes : repère d'affichage du fichier d'origine (viewBox commençant à 0,0).
@@ -41,6 +41,9 @@ ELEMENTS_A_RETIRER: dict[str, tuple[str, ...]] = {
     "balises/J1.svg": ("path13", "path18"),
     "balises/J1_bis.svg": ("path14", "path17"),
     "balises/J3.svg": ("path13", "path18"),
+    # Trait de sol et balise de l'autre côté (voir DECOUPES).
+    "balises/J6-d.svg": _p(13, 18),
+    "balises/J6-g.svg": ("path13",) + _p(18, 22),
     "balises/J11.svg": ("path13",),
     "balises/J12.svg": ("path13",),
     "balises/J13.svg": ("path13", "path26"),
@@ -260,11 +263,11 @@ DEPLACEMENTS: dict[str, dict[str, tuple[str, ...]]] = {
     },
 }
 
-# Fichiers du Cerema réunissant deux panonceaux : {fichier ajouté: fichier qui garde le nom d'origine, le plus large}.
+# Fichiers du Cerema réunissant deux signaux : {fichier ajouté: fichier tiré directement de l'original}.
 DECOUPES: dict[str, str] = {
     f"panonceaux/m3/{nom}_{format_}.svg": f"panonceaux/m3/{nom}.svg"
     for nom, format_ in (("M3a1", "350x350"), ("M3a2", "350x350"), ("M3b1", "500x200"), ("M3b2", "500x200"))
-}
+} | {"balises/J6-g.svg": "balises/J6-d.svg"}
 
 
 def _echelle(denominateur: int, dossier: str, *noms: str) -> dict[str, int]:
@@ -275,10 +278,11 @@ def _echelle(denominateur: int, dossier: str, *noms: str) -> dict[str, int]:
 # Preuve : cotes de l'IISR (1re partie, art. 5-3, 9-1 et 9-2 ; 8e partie, annexes II, III et V).
 # Les bornes et plaquettes E52 à E54, sans cote réglementaire, suivent les formats des fabricants.
 ECHELLES: dict[str, int] = {
-    **_echelle(10, "balises", "J1", "J1_bis", "J3", "J4-d", "J4-g", "J4ex2", "J6", "J10-d", "J10-g", "J11", "J12",
+    **_echelle(10, "balises", "J1", "J1_bis", "J3", "J4-d", "J4-g", "J4ex2", "J6-d", "J6-g", "J10-d", "J10-g", "J11", "J12",
                "J13"),
     **_echelle(10, "indication", "C14_ex1", "C14_ex2", "C14_ex3", "C14_ex4"),
     **_echelle(20, "indication", "C25a", "C25b"),
+    **_echelle(10, "intersections-priorite", "AB5"),
     **_echelle(10, "localisation/e", "E52a_ex1", "E52a_ex2", "E52a_ex3", "E52b_ex2", "E52c_ex1", "E52c_ex2",
                "E53a_ex1", "E53a_ex2", "E53b_ex1", "E53b_ex2", "E53c_ex1", "E53c_ex2", "E54a_ex", "E54b_ex1",
                "E54b_ex2", "E54c_ex"),
@@ -319,6 +323,8 @@ NOTES: dict[str, str] = {
     "balises/J1.svg": "Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré.",
     "balises/J1_bis.svg": "Bande rétroréfléchissante blanche légèrement grisée pour la distinguer du corps. Trait de sol retiré.",
     "balises/J3.svg": "Trait de sol retiré.",
+    "balises/J6-d.svg": "Balise du côté droit de la route, séparée de la planche des deux côtés du Cerema. Trait de sol retiré.",
+    "balises/J6-g.svg": "Balise du côté gauche de la route, séparée de la planche des deux côtés du Cerema. Trait de sol retiré.",
     "balises/J12.svg": "Trait de sol retiré.",
     "balises/J13.svg": "Trait de sol retiré.",
     "balises/J11.svg": "Bandes rétroréfléchissantes blanches légèrement grisées pour les distinguer du corps. Trait de sol retiré.",

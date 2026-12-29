@@ -100,10 +100,12 @@ DOUBLONS_IGNORES: dict[str, str] = {
     "Panneaux_C/C65b.svg": "Panneaux_D/Signaux_D/D46b.svg",
 }
 
-# Fichiers du Cerema nommés d'après un ancien code : {chemin d'origine: nom dans le dépôt}.
+# Fichiers du Cerema renommés (ancien code, planche séparée) : {chemin d'origine: nom dans le dépôt}.
 RENOMMAGES = {
     "Panneaux_E_EB/Signaux_E/E31b.svg": "E32.svg",
     "Panneaux_E_EB/Signaux_E/E32.svg": "E38.svg",
+    # Planche des deux côtés de la route, séparée (voir DECOUPES).
+    "Panneaux_G_balises_J/Balises_J/J6.svg": "J6-d.svg",
 }
 
 CLASSEMENT_DOSSIERS: dict[str, str] = {
@@ -161,7 +163,8 @@ CONTOURS_A_REMPLIR: dict[str, tuple[str, ...]] = {
     "balises/J1.svg": ("path14",),
     "balises/J1_bis.svg": ("path15",),
     "balises/J3.svg": ("path16",),
-    "balises/J6.svg": ("path14", "path19"),
+    "balises/J6-d.svg": ("path19",),
+    "balises/J6-g.svg": ("path14",),
     "balises/J10-d.svg": ("path16", "path20", "path23"),
     "balises/J10-g.svg": ("path16", "path17", "path19"),
     "balises/J11.svg": ("path18", "path21"),
@@ -347,6 +350,8 @@ CADRES_A_CORRIGER: dict[str, str] = {
     "balises/J1.svg": "3459 0 2003 13005",
     "balises/J1_bis.svg": "3459 0 2003 13005",
     "balises/J3.svg": "5589 0 2003 13005",
+    "balises/J6-d.svg": "14128 0 1519 10785",
+    "balises/J6-g.svg": "2922 0 1519 10785",
     "balises/J11.svg": "1307 0 2006 8001",
     "balises/J12.svg": "1307 0 2006 8001",
     "balises/J13.svg": "1854 0 2505 11920",
